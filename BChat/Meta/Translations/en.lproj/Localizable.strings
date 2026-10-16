@@ -847,3 +847,25 @@
 "EMOJI_CATEGORY_SYMBOLS_NAME" = "Symbols";
 /* The name for the emoji category 'Flags' */
 "EMOJI_CATEGORY_FLAGS_NAME" = "Flags";
+
+/* Hops settings */
+"HOPS" = "Hops";
+"ONION_ROUTING" = "Onion Routing";
+"ONION_ROUTING_HOPS_TITLE" = "Hops";
+"ONION_ROUTING_NO_HOPS" = "No Hops";
+"ONION_ROUTING_ONE_HOP" = "1 Hop";
+"ONION_ROUTING_THREE_HOPS" = "3 Hops (Default)";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "With this option selected, messages will be sent directly to the recipient's swarm without routing through intermediary nodes.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "With this option selected, messages are routed through one intermediary node.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "With this option selected, messages will be routed through three intermediary nodes.";
+"ONION_ROUTING_ENTRY_NODE" = "Entry Node";
+"ONION_ROUTING_MASTER_NODE" = "Master Node";
+"ONION_ROUTING_YOU" = "You";
+"ONION_ROUTING_DESTINATION" = "Destination";
+"ONION_ROUTING_RESOLVING" = "Resolving…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Hops (Direct Message)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Hops (1 Hop)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Hops (3 Hops)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "Your messages are routed through three intermediary Beldex masternodes before reaching the destination.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "Your messages are routed through one intermediary Beldex masternode before reaching the destination.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "No Hops sends your messages directly to the destination without routing them through Beldex masternodes.";

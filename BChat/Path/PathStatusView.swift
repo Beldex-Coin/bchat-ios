@@ -1,4 +1,5 @@
 import UIKit
+import BChatSnodeKit
 
 final class PathStatusView : UIView {
     
@@ -19,12 +20,7 @@ final class PathStatusView : UIView {
     private func setUpViewHierarchy() {
         layer.cornerRadius = PathStatusView.size / 2
         layer.masksToBounds = false
-        if NetworkReachabilityStatus.isConnectedToNetworkSignal() {
-            setColor(to: UIColor(hex: 0x00BD40), isAnimated: true)
-        } else {
-            OnionRequestAPI.paths = Storage.shared.getOnionRequestPaths()
-            setColor(to: UIColor(hex: 0xFF3E3E), isAnimated: true)
-        }
+        refreshStatus()
     }
 
     private func registerObservers() {
@@ -44,12 +40,26 @@ final class PathStatusView : UIView {
         setCircularGlow(with: glowConfiguration)
     }
 
+    /// With onion routing on, the connection is established once there is at least one usable path
+    /// for the selected hop count. With onion routing off (No Hops) no paths are built, so being
+    /// online is enough.
+    private func refreshStatus() {
+        let isConnected = NetworkReachabilityStatus.isConnectedToNetworkSignal()
+        if !isConnected {
+            setColor(to: UIColor(hex: 0xFF3E3E), isAnimated: true) // Offline
+        } else if OnionRequestAPI.isOnionRoutingEnabled() && OnionRequestAPI.selectedHopPaths.isEmpty {
+            setColor(to: UIColor(hex: 0xFFA500), isAnimated: true) // Building paths
+        } else {
+            setColor(to: UIColor(hex: 0x00BD40), isAnimated: true) // Connected
+        }
+    }
+
     @objc private func handleBuildingPathsNotification() {
-        setColor(to: UIColor(hex: 0x00BD40), isAnimated: true)
+        refreshStatus()
     }
 
     @objc private func handlePathsBuiltNotification() {
-        setColor(to: UIColor(hex: 0x00BD40), isAnimated: true)
+        refreshStatus()
     }
 }
 public class NetworkReachabilityStatus {

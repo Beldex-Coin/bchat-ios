@@ -6,19 +6,26 @@ public final class PushNotificationAPI: NSObject {
 
     // MARK: Properties
     
-    /// Specifies the Server for the Push Notification
+    /// Specifies the Server for the Push Notification.
+    ///
+    /// The iOS push API is the legacy (V1) flavour: it uses the `/register`, `/unregister`,
+    /// `/subscribe_closed_group` and `/notify` routes with a V2 onion endpoint, exactly like Android's
+    /// `PushRegistryV1` and `NotifyPNServerJob`, which both target `Server.LEGACY`
+    /// (`http://pushnotificationv1.rpcnode.stream`). The `pushnotificationv2` host does not serve the V2
+    /// onion endpoint (`/beldex/v2/lsrpc` returns 404), which is what made `/notify` fail.
     public static var server: String {
         #if MAINNET
-            return "http://pushnotificationv2.rpcnode.stream"
+            return "http://pushnotificationv1.rpcnode.stream"
         #else
             return "http://13.235.134.218:5000"
         #endif
     }
     
-    /// Specifies the Server Public key for the Push Notification
+    /// Specifies the Server Public key for the Push Notification (the legacy/V1 key, matching
+    /// Android's `Server.LEGACY.publicKey`).
     public static var serverPublicKey: String {
         #if MAINNET
-            return "d6caced35a04f65022468b2854fbe61aa86f415c4832876353dc774a2848b30c"
+            return "589f8d0d376933e6a48266423235f323dfa4eb4179903314cf5dfb30d6cf794a"
         #else
             return "589f8d0d376933e6a48266423235f323dfa4eb4179903314cf5dfb30d6cf794a"
         #endif

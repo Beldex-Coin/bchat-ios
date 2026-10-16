@@ -3,6 +3,58 @@
 //
 
 import Foundation
+import BChatSnodeKit
+
+/// Number of intermediate snodes a message is routed through.
+///
+/// Raw values are persisted on disk, so they must never be reordered or reused.
+public enum OnionRoutingHops: Int {
+    /// Send messages directly, without any intermediary node.
+    case noHops = 0
+
+    /// Route messages through one intermediary node.
+    case oneHop = 1
+
+    /// Route messages through three intermediary nodes.
+    case threeHops = 3
+
+    /// Every option in the order they are presented to the user.
+    public static let allCases: [OnionRoutingHops] = [.noHops, .oneHop, .threeHops]
+
+    /// Localized name of the option, e.g. "3 Hops".
+    public var displayName: String {
+        switch self {
+        case .noHops:
+            return NSLocalizedString("ONION_ROUTING_NO_HOPS", comment: "Onion routing option: send messages directly without intermediary nodes")
+        case .oneHop:
+            return NSLocalizedString("ONION_ROUTING_ONE_HOP", comment: "Onion routing option: route messages through one intermediary node")
+        case .threeHops:
+            return NSLocalizedString("ONION_ROUTING_THREE_HOPS", comment: "Onion routing option: route messages through three intermediary nodes")
+        }
+    }
+
+    /// Localized explanation of the option, shown underneath the option list.
+    public var optionDescription: String {
+        switch self {
+        case .noHops:
+            return NSLocalizedString("ONION_ROUTING_NO_HOPS_DESCRIPTION", comment: "Description of the onion routing option that sends messages directly")
+        case .oneHop:
+            return NSLocalizedString("ONION_ROUTING_ONE_HOP_DESCRIPTION", comment: "Description of the onion routing option that uses one intermediary node")
+        case .threeHops:
+            return NSLocalizedString("ONION_ROUTING_THREE_HOPS_DESCRIPTION", comment: "Description of the onion routing option that uses three intermediary nodes")
+        }
+    }
+
+    /// The selected value shown on the settings row. Options that carry a "(Default)" qualifier
+    /// place it on a second line, matching Android's `OnionRoutingPreference`.
+    public var settingsDisplayValue: String {
+        let name = displayName
+        guard let range = name.range(of: " (") else { return name }
+        let head = String(name[..<range.lowerBound])
+        let qualifier = String(name[range.lowerBound...]).trimmingCharacters(in: .whitespaces)
+        return head + "\n" + qualifier
+    }
+}
 
 @objc
 public class SSKPreferences: NSObject {
@@ -52,6 +104,16 @@ public class SSKPreferences: NSObject {
         }
     }
     
+    // MARK: -
+    /// Onion routing hop count selected by the user.
+    ///
+    /// This is backed by `OnionRequestAPI` because the routing layer lives in BChatSnodeKit, which
+    /// cannot import BChatMessagingKit. The persisted keys are owned by `OnionRequestAPI`.
+    public static var onionRoutingHops: OnionRoutingHops {
+        get { return OnionRoutingHops(rawValue: OnionRequestAPI.onionRoutingPathCount) ?? .threeHops }
+        set { OnionRequestAPI.onionRoutingPathCount = newValue.rawValue }
+    }
+
     //Gif first time permission enabled
     private static let areGifPermissionEnabledKey = "areGifPermissionEnabled"
 

@@ -3,6 +3,7 @@ import WebRTC
 import BChatUIKit
 import UIKit
 import BChatMessagingKit
+import BChatSnodeKit
 
 extension AppDelegate {
 
@@ -178,6 +179,22 @@ extension AppDelegate {
         }
     }
     
+    // MARK: Onion routing
+    /// One-time migration that forces the default three-hop onion routing path for existing users.
+    ///
+    /// Runs exactly once (guarded by a persisted flag), so it never overrides a later explicit user
+    /// choice. Invoked from `-[AppDelegate versionMigrationsDidCompleteNeedingConfigSync:]`.
+    @objc(runOnionRoutingForcedThreeHopMigrationIfNeeded)
+    func runOnionRoutingForcedThreeHopMigrationIfNeeded() {
+        guard !OnionRequestAPI.hasCompletedOnionRoutingForcedMigration else { return }
+        let currentHopCount = OnionRequestAPI.onionRoutingPathCount
+        if currentHopCount != 3 {
+            OnionRequestAPI.onionRoutingPathCount = 3
+            OnionRequestAPI.onionRoutingEnabled = true
+        }
+        OnionRequestAPI.hasCompletedOnionRoutingForcedMigration = true
+    }
+
     // MARK: Configuration message
     @objc(syncConfigurationIfNeeded)
     func syncConfigurationIfNeeded() {
@@ -201,7 +218,6 @@ extension AppDelegate {
         guard OWSIdentityManager.shared().identityKeyPair() != nil else { return }
         ClosedGroupPoller.shared.start()
     }
-
     @objc func stopClosedGroupPoller() {
         ClosedGroupPoller.shared.stop()
     }

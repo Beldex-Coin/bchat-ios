@@ -4,6 +4,10 @@ import UIKit
 import BChatUIKit
 import SignalUtilitiesKit
 import AVFAudio
+import BChatMessagingKit
+import BChatSnodeKit
+
+typealias HopsSelectionVCNew = HopsSelectionViewController
 
 class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
 
@@ -24,8 +28,8 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
     var appAccessTitleArray = ["Screen Lock","Disable Preview in app switcher"]
     var appAccessDescArray = ["Require Touch ID, Face ID or your device passcode to unlock BChat’s screen. You can still receive notifications when Screen Lock is enabled. Use BChat’s notification settings to customise the information displayed in notifications.","Prevent BChat previews from appearing in the app switcher."]
     
-    var communicationTitleArray = ["Read receipts","Type indicators","Send link previews","Voice and video calls","Keep chats archived","Clear conversation History"]
-    var communicationDescArray = ["if read receipts are disabled, you won’t be able to see read receipts from others","if typing indicators are disabled, you won’t be able to see typing indicators from others.","Previews are supported for imgur, instagram, pinterest, Reddit, and Youtube links.","Allow access to accept voice and video calls from other users.","Archived chats will remain archived when you receive a new message", ""]
+    var communicationTitleArray = ["Read receipts","Type indicators","Send link previews","Voice and video calls","Onion Routing","Keep chats archived","Clear conversation History"]
+    var communicationDescArray = ["if read receipts are disabled, you won’t be able to see read receipts from others","if typing indicators are disabled, you won’t be able to see typing indicators from others.","Previews are supported for imgur, instagram, pinterest, Reddit, and Youtube links.","Allow access to accept voice and video calls from other users.", "If enabled, onion routing will be used to deliver your messages", "Archived chats will remain archived when you receive a new message", ""]
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -205,6 +209,16 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
                 cell.toggleSwitch.addTarget(self, action: #selector(voiceAndVideoCallsSwitchValueChanged(_:)), for: .valueChanged)
             }
             if indexPath.row == 4 {
+                let logoImage = "ic_onion_routing"
+                cell.logoImage.image = UIImage(named: logoImage)
+                cell.titleLabel.text = communicationTitleArray[indexPath.row]
+                cell.titleLabel.textColor = Colors.titleColor2
+                cell.titleDescriptionLabel.text = communicationDescArray[indexPath.row]
+                cell.toggleSwitch.isHidden = true
+                // Show the currently selected option on the right, with a trailing chevron.
+                cell.setDisplayValue(SSKPreferences.onionRoutingHops.settingsDisplayValue)
+            }
+            if indexPath.row == 5 {
                 let logoImage = "ic_archive"
                 cell.logoImage.image = UIImage(named: logoImage)
                 // Keep Chats Archived
@@ -219,7 +233,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
                 cell.toggleSwitch.tag = indexPath.row
                 cell.toggleSwitch.addTarget(self, action: #selector(keepChatsArchivedSwitchValueChanged(_:)), for: .valueChanged)
             }
-            if indexPath.row == 5 {
+            if indexPath.row == 6 {
                 let logoImage = isLightMode ? "ic_clear_convo_dark" : "ic_clear_imgaes"
                 cell.logoImage.image = UIImage(named: logoImage)
                 cell.backGroundView.layer.cornerRadius = 16
@@ -257,7 +271,22 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
             }
         }
         if indexPath.section == 1 {
-            if indexPath.row == 5 { // Clear Conversation History
+            if indexPath.row == 4 { // Onion Routing
+                let popup = HopsSelectionVCNew(selectedHops: SSKPreferences.onionRoutingHops)
+                popup.onConfirm = { [weak self] (hops: OnionRoutingHops) in
+                    guard let self = self else { return }
+                    // Turning onion routing off from an enabled state requires confirmation.
+                    if hops == .noHops, OnionRequestAPI.onionRoutingEnabled {
+                        self.showOnionRoutingDisableConfirmation { [weak self] in
+                            self?.applyOnionRoutingHops(hops, at: indexPath)
+                        }
+                    } else {
+                        self.applyOnionRoutingHops(hops, at: indexPath)
+                    }
+                }
+                present(popup, animated: true, completion: nil)
+            }
+            if indexPath.row == 6 { // Clear Conversation History
                 let alert = UIAlertController(
                     title: nil,
                     message: NSLocalizedString("Are you sure? This cannot be undone.", comment: "Alert message before user confirms clearing history"),
@@ -391,6 +420,30 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         let isSwitchOn = sender.isOn
         sender.thumbTintColor = isSwitchOn ? Colors.bothGreenColor : Colors.switchOffBackgroundColor
         SSKPreferences.keepChatArchive = isSwitchOn
+    }
+    
+    // MARK: Onion Routing
+    private func showOnionRoutingDisableConfirmation(onConfirm: @escaping () -> Void) {
+        let alert = UIAlertController(
+            title: "Onion Routing",
+            message: "Turning off onion routing exposes your IP address to the masternode and reveals to network observers that you're using BChat. Your messages remain encrypted either way. Turn off anyway ?",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in onConfirm() })
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        present(alert, animated: true, completion: nil)
+    }
+    
+    private func applyOnionRoutingHops(_ hops: OnionRoutingHops, at indexPath: IndexPath) {
+        SSKPreferences.onionRoutingHops = hops
+        OnionRequestAPI.onionRoutingEnabled = (hops != .noHops)
+        switch hops {
+        case .noHops:
+            OnionRequestAPI.disableOnionRouting()
+        case .oneHop, .threeHops:
+            OnionRequestAPI.setOnionRequestPathCount(hops.rawValue)
+        }
+        self.tableView.reloadRows(at: [indexPath], with: .none)
     }
     
     // Clear Conversation History
@@ -574,6 +627,54 @@ class BChatSettingsTableCell: UITableViewCell {
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
+    /// Selected value shown on the right of the row (e.g. "3 Hops"). Hidden unless set.
+    private lazy var valueLabel: UILabel = {
+        let result = UILabel()
+        result.textColor = Colors.settingsResultTitleCellLabelColor
+        result.font = Fonts.semiOpenSans(ofSize: 13)
+        result.textAlignment = .right
+        result.numberOfLines = 2
+        result.translatesAutoresizingMaskIntoConstraints = false
+        result.isHidden = true
+        return result
+    }()
+    /// Chevron shown on the right of the row, next to `valueLabel`.
+    private lazy var arrowImageView: UIImageView = {
+        let result = UIImageView(image: UIImage(named: "ic_arrow"))
+        result.contentMode = .scaleAspectFit
+        result.translatesAutoresizingMaskIntoConstraints = false
+        result.isHidden = true
+        return result
+    }()
+    private lazy var trailingStackView: UIStackView = {
+        let result = UIStackView(arrangedSubviews: [ valueLabel, arrowImageView, toggleSwitch ])
+        result.axis = .horizontal
+        result.alignment = .center
+        result.spacing = 8
+        result.translatesAutoresizingMaskIntoConstraints = false
+        return result
+    }()
+    /// Vertically centres the trailing content for the switch rows.
+    private var trailingCenterYConstraint: NSLayoutConstraint?
+    /// Vertically centres the selected value within the row for the onion routing row.
+    private var trailingValueCenterYConstraint: NSLayoutConstraint?
+    
+    /// Shows (or hides) the selected value and the trailing chevron.
+    func setDisplayValue(_ value: String?) {
+        valueLabel.text = value
+        valueLabel.isHidden = (value == nil)
+        arrowImageView.isHidden = (value == nil)
+        // With a value the row is split in two parts: [icon + title + subtitle] and
+        // [selected value + chevron], the value being vertically centred.
+        trailingValueCenterYConstraint?.isActive = (value != nil)
+        trailingCenterYConstraint?.isActive = (value == nil)
+    }
+    
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        setDisplayValue(nil)
+        toggleSwitch.isHidden = false
+    }
     
     // MARK: - Initialization
     
@@ -583,7 +684,7 @@ class BChatSettingsTableCell: UITableViewCell {
         // Add subviews to the cell
         contentView.addSubview(backGroundView)
         backGroundView.addSubview(logoImage)
-        backGroundView.addSubview(toggleSwitch)
+        backGroundView.addSubview(trailingStackView)
         backGroundView.addSubview(stackView)
         
         if toggleSwitch.isOn == true {
@@ -602,13 +703,19 @@ class BChatSettingsTableCell: UITableViewCell {
             logoImage.widthAnchor.constraint(equalToConstant: 18),
             logoImage.heightAnchor.constraint(equalToConstant: 18),
             logoImage.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor, constant: -5),
-            toggleSwitch.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -20),
-            toggleSwitch.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
+            trailingStackView.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -20),
+            arrowImageView.widthAnchor.constraint(equalToConstant: 14),
+            arrowImageView.heightAnchor.constraint(equalToConstant: 14),
             stackView.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 22),
             stackView.leadingAnchor.constraint(equalTo: logoImage.trailingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: toggleSwitch.leadingAnchor, constant: -10),
+            stackView.trailingAnchor.constraint(equalTo: trailingStackView.leadingAnchor, constant: -10),
             stackView.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -22),
         ])
+        
+        // One of these two is active at a time (see `setDisplayValue`).
+        trailingCenterYConstraint = trailingStackView.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor)
+        trailingValueCenterYConstraint = trailingStackView.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor)
+        trailingCenterYConstraint?.isActive = true
     }
     
     required init?(coder aDecoder: NSCoder) {

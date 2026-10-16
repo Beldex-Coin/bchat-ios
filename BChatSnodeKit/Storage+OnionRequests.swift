@@ -29,15 +29,15 @@ extension Storage {
         // FIXME: This approach assumes either 1 or 2 paths of length 3 each. We should do better than this.
         clearOnionRequestPaths(using: transaction)
         guard let transaction = transaction as? YapDatabaseReadWriteTransaction else { return }
-        guard paths.count >= 1 else { return }
-        let path0 = paths[0]
-        guard path0.count == 3 else { return }
+        // Only persisted paths of length 3 are supported; skip paths of other sizes (e.g. 1-hop chat paths).
+        let pathsOfSize3 = paths.filter { $0.count == 3 }
+        guard pathsOfSize3.count >= 1 else { return }
+        let path0 = pathsOfSize3[0]
         transaction.setObject(path0[0], forKey: "0-0", inCollection: collection)
         transaction.setObject(path0[1], forKey: "0-1", inCollection: collection)
         transaction.setObject(path0[2], forKey: "0-2", inCollection: collection)
-        guard paths.count >= 2 else { return }
-        let path1 = paths[1]
-        guard path1.count == 3 else { return }
+        guard pathsOfSize3.count >= 2 else { return }
+        let path1 = pathsOfSize3[1]
         transaction.setObject(path1[0], forKey: "1-0", inCollection: collection)
         transaction.setObject(path1[1], forKey: "1-1", inCollection: collection)
         transaction.setObject(path1[2], forKey: "1-2", inCollection: collection)

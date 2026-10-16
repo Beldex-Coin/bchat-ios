@@ -148,29 +148,42 @@ public final class SnodeAPI : NSObject {
     
     // MARK: Internal API
     internal static func invoke(_ method: Snode.Method, on snode: Snode, associatedWith publicKey: String? = nil, parameters: JSON) -> RawResponsePromise {
-        if Features.useOnionRequests {
+        if Features.useOnionRequests && OnionRequestAPI.isOnionRoutingEnabled() {
             return OnionRequestAPI.sendOnionRequest(to: snode, invoking: method, with: parameters, associatedWith: publicKey)
                 .map2 { json in
-                    if let hf = json["hf"] as? [Int] {
-                        if hf[1] > softfork {
-                            softfork = hf[1]
-                            UserDefaults.standard[.softfork] = softfork
-                        }
-                        if hf[0] > hardfork {
-                            hardfork = hf[0]
-                            UserDefaults.standard[.hardfork] = hardfork
-                            softfork = hf[1]
-                            UserDefaults.standard[.softfork] = softfork
-                        }
-                    }
+                    SnodeAPI.updateForkInfo(from: json)
                     return json as Any
                 }
         } else {
+            // "No Hops": send straight to the mnode with no onion layers. This reveals the user's IP
+            // to the mnode, which is exactly what "No Hops" means. Real mnodes still serve
+            // `/storage_rpc/v1`, and the body uses the same `{ method, params }` envelope the onion
+            // payload uses. (The bootstrap seed nodes are not mnodes and answer 404 here, so don't
+            // test this against them.)
             let url = "\(snode.address):\(snode.port)/storage_rpc/v1"
-            return HTTP.execute(.post, url, parameters: parameters).map2 { $0 as Any }.recover2 { error -> Promise<Any> in
+            let payload: JSON = [ "method" : method.rawValue, "params" : parameters ]
+            return HTTP.execute(.post, url, parameters: payload).map2 { json in
+                SnodeAPI.updateForkInfo(from: json)
+                return json as Any
+            }.recover2 { error -> Promise<Any> in
                 guard case HTTP.Error.httpRequestFailed(let statusCode, let json) = error else { throw error }
                 throw SnodeAPI.handleError(withStatusCode: statusCode, json: json, forSnode: snode, associatedWith: publicKey) ?? error
             }
+        }
+    }
+    
+    /// Applies the hard/soft fork info from a mnode response to the cached values.
+    private static func updateForkInfo(from json: JSON) {
+        guard let hf = json["hf"] as? [Int] else { return }
+        if hf[1] > softfork {
+            softfork = hf[1]
+            UserDefaults.standard[.softfork] = softfork
+        }
+        if hf[0] > hardfork {
+            hardfork = hf[0]
+            UserDefaults.standard[.hardfork] = hardfork
+            softfork = hf[1]
+            UserDefaults.standard[.softfork] = softfork
         }
     }
     

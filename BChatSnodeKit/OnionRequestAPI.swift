@@ -4,7 +4,7 @@ import BChatUtilitiesKit
 
 /// See the "Onion Requests" section of [The BChat Whitepaper](https://arxiv.org/pdf/2002.04609.pdf) for more information.
 public enum OnionRequestAPI {
-    private static var buildPathsPromise: Promise<[Path]>? = nil
+    private static var buildPathsPromises: [UInt:Promise<[Path]>] = [:]
     /// - Note: Should only be accessed from `Threading.workQueue` to avoid race conditions.
     private static var pathFailureCount: [Path:UInt] = [:]
     /// - Note: Should only be accessed from `Threading.workQueue` to avoid race conditions.
@@ -15,8 +15,6 @@ public enum OnionRequestAPI {
 
     // MARK: Settings
     public static let maxRequestSize = 10_000_000 // 10 MB
-    /// The number of snodes (including the guard snode) in a path.
-    private static let pathSize: UInt = 3
     /// The number of times a path can fail before it's replaced.
     private static let pathFailureThreshold: UInt = 3
     /// The number of times a snode can fail before it's replaced.
@@ -123,12 +121,15 @@ public enum OnionRequestAPI {
         }
     }
 
-    /// Builds and returns `targetPathCount` paths. The returned promise errors out with `Error.insufficientSnodes`
-    /// if not enough (reliable) snodes are available.
+    /// Builds and returns `targetPathCount` paths of the given size. The returned promise errors out
+    /// with `Error.insufficientSnodes` if not enough (reliable) snodes are available.
+    ///
+    /// - Note: The cache holds paths of mixed sizes at once (e.g. 1-hop chat paths beside always-3-hop
+    ///   social group paths), so only paths of the requested size are replaced.
     @discardableResult
-    private static func buildPaths(reusing reusablePaths: [Path]) -> Promise<[Path]> {
-        if let existingBuildPathsPromise = buildPathsPromise { return existingBuildPathsPromise }
-        SNLog("Building onion request paths.")
+    private static func buildPaths(reusing reusablePaths: [Path], pathSize: UInt) -> Promise<[Path]> {
+        if let existingBuildPathsPromise = buildPathsPromises[pathSize] { return existingBuildPathsPromise }
+        SNLog("Building onion request paths of size \(pathSize).")
         DispatchQueue.main.async {
             NotificationCenter.default.post(name: .buildingPaths, object: nil)
         }
@@ -149,35 +150,39 @@ public enum OnionRequestAPI {
                 SNLog("Built new onion request path: \(result.prettifiedDescription).")
                 return result
             }
-        }.map2 { paths in
-            OnionRequestAPI.paths = paths + reusablePaths
+        }.map2 { newPaths in
+            // Replace only the paths of this size, keeping paths of other sizes intact.
+            let otherPaths = OnionRequestAPI.paths.filter { $0.count != Int(pathSize) }
+            let mergedPaths = newPaths + reusablePaths + otherPaths
+            OnionRequestAPI.paths = mergedPaths
             SNSnodeKitConfiguration.shared.storage.writeSync { transaction in
                 SNLog("Persisting onion request paths to database.")
-                SNSnodeKitConfiguration.shared.storage.setOnionRequestPaths(to: paths, using: transaction)
+                SNSnodeKitConfiguration.shared.storage.setOnionRequestPaths(to: mergedPaths, using: transaction)
             }
             DispatchQueue.main.async {
                 NotificationCenter.default.post(name: .pathsBuilt, object: nil)
             }
-            return paths
+            return newPaths
         }
-        promise.done2 { _ in buildPathsPromise = nil }
-        promise.catch2 { _ in buildPathsPromise = nil }
-        buildPathsPromise = promise
+        promise.done2 { _ in buildPathsPromises[pathSize] = nil }
+        promise.catch2 { _ in buildPathsPromises[pathSize] = nil }
+        buildPathsPromises[pathSize] = promise
         return promise
     }
 
-    /// Returns a `Path` to be used for building an onion request. Builds new paths as needed.
-    private static func getPath(excluding snode: Snode?) -> Promise<Path> {
+    /// Returns a `Path` (of the requested size) to be used for building an onion request. Builds new
+    /// paths as needed.
+    private static func getPath(excluding snode: Snode?, pathSize: UInt) -> Promise<Path> {
         guard pathSize >= 1 else { preconditionFailure("Can't build path of size zero.") }
-        var paths = OnionRequestAPI.paths
+        var paths = OnionRequestAPI.paths.filter { $0.count == Int(pathSize) }
         if paths.isEmpty {
-            paths = SNSnodeKitConfiguration.shared.storage.getOnionRequestPaths()
-            OnionRequestAPI.paths = paths
-            if !paths.isEmpty {
-                guardSnodes.formUnion([ paths[0][0] ])
-                if paths.count >= 2 {
-                    guardSnodes.formUnion([ paths[1][0] ])
-                }
+            // Only size-3 paths are persisted, so this mostly helps the default (3-hop) case.
+            let persistedPaths = SNSnodeKitConfiguration.shared.storage.getOnionRequestPaths().filter { $0.count == Int(pathSize) }
+            if !persistedPaths.isEmpty {
+                paths = persistedPaths
+                let otherPaths = OnionRequestAPI.paths.filter { $0.count != Int(pathSize) }
+                OnionRequestAPI.paths = persistedPaths + otherPaths
+                guardSnodes.formUnion(persistedPaths.map { $0[0] })
             }
         }
         // randomElement() uses the system's default random generator, which is cryptographically secure
@@ -189,35 +194,29 @@ public enum OnionRequestAPI {
                 } else {
                     return Promise { $0.fulfill(paths.randomElement()!) }
                 }
-                // Don't remove this line
-//                return Promise { $0.fulfill(paths.filter { !$0.contains(snode) }.randomElement()!) }
             } else {
                 return Promise { $0.fulfill(paths.randomElement()!) }
             }
         } else if !paths.isEmpty {
             if let snode = snode {
                 if let path = paths.first(where: { !$0.contains(snode) }) {
-                    buildPaths(reusing: paths) // Re-build paths in the background
+                    buildPaths(reusing: paths, pathSize: pathSize) // Re-build paths in the background
                     return Promise { $0.fulfill(path) }
                 } else {
-                    return buildPaths(reusing: paths).map2 { paths in
+                    return buildPaths(reusing: paths, pathSize: pathSize).map2 { paths in
                         if let randomPath = paths.filter({ !$0.contains(snode) }).randomElement() {
                             return randomPath
                         } else {
                             throw Error.insufficientSnodes
                         }
                     }
-                    // Don't remove this line
-//                    return buildPaths(reusing: paths).map2 { paths in
-//                        return paths.filter { !$0.contains(snode) }.randomElement()!
-//                    }
                 }
             } else {
-                buildPaths(reusing: paths) // Re-build paths in the background
+                buildPaths(reusing: paths, pathSize: pathSize) // Re-build paths in the background
                 return Promise { $0.fulfill(paths.randomElement()!) }
             }
         } else {
-            return buildPaths(reusing: []).map2 { paths in
+            return buildPaths(reusing: [], pathSize: pathSize).map2 { paths in
                 if let snode = snode {
                     if let path = paths.filter({ !$0.contains(snode) }).randomElement() {
                         return path
@@ -286,13 +285,13 @@ public enum OnionRequestAPI {
     }
 
     /// Builds an onion around `payload` and returns the result.
-    private static func buildOnion(around payload: JSON, targetedAt destination: Destination) -> Promise<OnionBuildingResult> {
+    private static func buildOnion(around payload: JSON, targetedAt destination: Destination, pathSize: UInt) -> Promise<OnionBuildingResult> {
         var guardSnode: Snode!
         var targetSnodeSymmetricKey: Data! // Needed by invoke(_:on:with:) to decrypt the response sent back by the destination
         var encryptionResult: AESGCM.EncryptionResult!
         var snodeToExclude: Snode?
         if case .snode(let snode) = destination { snodeToExclude = snode }
-        return getPath(excluding: snodeToExclude).then2 { path -> Promise<AESGCM.EncryptionResult> in
+        return getPath(excluding: snodeToExclude, pathSize: pathSize).then2 { path -> Promise<AESGCM.EncryptionResult> in
             guardSnode = path.first!
             // Encrypt in reverse order, i.e. the destination first
             return encrypt(payload, for: destination).then2 { r -> Promise<AESGCM.EncryptionResult> in
@@ -318,11 +317,140 @@ public enum OnionRequestAPI {
         }.map2 { _ in (guardSnode, encryptionResult, targetSnodeSymmetricKey) }
     }
 
+    // MARK: - Routing Preferences
+    //
+    // These preferences are intentionally stored in `UserDefaults` (rather than `SSKPreferences` in
+    // BChatMessagingKit) because BChatSnodeKit sits *below* BChatMessagingKit in the module graph and
+    // therefore cannot import it. The preference keys are stable and shared with the higher layers.
+    public static let onionRoutingPathCountKey = "pref_onion_routing_path_count"
+    public static let onionRoutingEnabledKey = "pref_onion_routing"
+    public static let onionRoutingAppliedPathSizeKey = "pref_onion_routing_applied_path_size"
+    public static let onionRoutingForcedThreeHopMigrationKey = "pref_onion_routing_forced_three_hop_migration"
+
+    /// Only 0, 1 and 3 are valid hop counts.
+    public static func isValidHopCount(_ count: Int) -> Bool {
+        return count == 0 || count == 1 || count == 3
+    }
+
+    /// The user's selected hop count (0, 1 or 3). Defaults to 3.
+    ///
+    /// - Note: Reads type-safely. A legacy `String` value is parsed and re-written as an `Int`.
+    public static var onionRoutingPathCount: Int {
+        get {
+            let defaults = UserDefaults.standard
+            let stored = defaults.object(forKey: onionRoutingPathCountKey)
+            if let number = stored as? NSNumber, !(stored is String) {
+                let value = number.intValue
+                guard isValidHopCount(value) else {
+                    defaults.set(3, forKey: onionRoutingPathCountKey)
+                    return 3
+                }
+                return value
+            }
+            if let string = stored as? String, let parsed = Int(string), isValidHopCount(parsed) {
+                defaults.set(parsed, forKey: onionRoutingPathCountKey) // Re-write as Int
+                return parsed
+            }
+            // Nothing (or an unusable value) stored yet.
+            defaults.set(3, forKey: onionRoutingPathCountKey)
+            return 3
+        }
+        set {
+            UserDefaults.standard.set(isValidHopCount(newValue) ? newValue : 3, forKey: onionRoutingPathCountKey)
+        }
+    }
+
+    /// Whether onion routing is enabled. Defaults to `true`.
+    public static var onionRoutingEnabled: Bool {
+        get { return UserDefaults.standard.object(forKey: onionRoutingEnabledKey) as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: onionRoutingEnabledKey) }
+    }
+
+    /// The path size that was last applied. Defaults to `-1`.
+    public static var onionRoutingAppliedPathSize: Int {
+        get { return UserDefaults.standard.object(forKey: onionRoutingAppliedPathSizeKey) as? Int ?? -1 }
+        set { UserDefaults.standard.set(newValue, forKey: onionRoutingAppliedPathSizeKey) }
+    }
+
+    /// Whether the one-time forced 3-hop migration has run. Defaults to `false`.
+    public static var hasCompletedOnionRoutingForcedMigration: Bool {
+        get { return UserDefaults.standard.bool(forKey: onionRoutingForcedThreeHopMigrationKey) }
+        set { UserDefaults.standard.set(newValue, forKey: onionRoutingForcedThreeHopMigrationKey) }
+    }
+
+    // MARK: - Routing Behaviour Helpers
+    /// The number of snodes in the paths currently used for routing (at least 1).
+    public static func currentPathSize() -> Int {
+        return max(onionRoutingPathCount, 1)
+    }
+
+    public static func isOnionRoutingEnabled() -> Bool {
+        return onionRoutingEnabled
+    }
+
+    /// Whether the file server is onion routed.
+    ///
+    /// The file server can only be sent to directly or through a full 3-hop onion path (a server
+    /// destination cannot use a single hop), so it is onion routed only when onion routing is enabled
+    /// *and* the user selected three hops. At "No Hops" and "1 Hop" the file server request is sent
+    /// directly with no onion layers.
+    public static func isServerOnionRoutingEnabled() -> Bool {
+        return isOnionRoutingEnabled() && onionRoutingPathCount >= 3
+    }
+
+    /// Chat (master node) requests are onion routed through `max(hopCount, 1)` snares.
+    public static func requestedChatPathSize() -> Int {
+        return max(onionRoutingPathCount, 1)
+    }
+
+    /// Persists the applied path size and wipes the cached onion paths and guard mnode cache so that
+    /// fresh paths of the new size are built. Only 1 and 3 are accepted (0 means "direct" and does not
+    /// build paths; use `disableOnionRouting()` for that).
+    public static func setOnionRequestPathCount(_ count: Int) {
+        guard count == 1 || count == 3 else { return }
+        if count == onionRoutingAppliedPathSize { return }
+        onionRoutingAppliedPathSize = count
+        Threading.workQueue.async { // Avoid race conditions on `paths` and `guardSnodes`
+            OnionRequestAPI.wipeCachedPaths()
+            // Proactively build fresh paths of the requested size.
+            _ = OnionRequestAPI.buildPaths(reusing: [], pathSize: UInt(count))
+        }
+    }
+
+    /// Disables onion routing: wipes the cached paths and guard mnode cache without building new ones.
+    public static func disableOnionRouting() {
+        onionRoutingAppliedPathSize = -1
+        Threading.workQueue.async {
+            OnionRequestAPI.wipeCachedPaths()
+        }
+    }
+
+    /// Wipes the in-memory path cache, guard mnode cache and any persisted paths.
+    public static func wipeCachedPaths() {
+        paths = []
+        guardSnodes = []
+        pathFailureCount = [:]
+        snodeFailureCount = [:]
+        buildPathsPromises = [:]
+        SNSnodeKitConfiguration.shared.storage.writeSync { transaction in
+            SNSnodeKitConfiguration.shared.storage.setOnionRequestPaths(to: [], using: transaction)
+        }
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(name: .pathsBuilt, object: nil)
+        }
+    }
+
+    /// The cached paths that match the user's current hop selection. Used for display.
+    public static var selectedHopPaths: [Path] {
+        let current = currentPathSize()
+        return paths.filter { $0.count == current }
+    }
+    
     // MARK: Public API
     /// Sends an onion request to `snode`. Builds new paths as needed.
     public static func sendOnionRequest(to snode: Snode, invoking method: Snode.Method, with parameters: JSON, associatedWith publicKey: String? = nil) -> Promise<JSON> {
         let payload: JSON = [ "method" : method.rawValue, "params" : parameters ]
-        return sendOnionRequest(with: payload, to: Destination.snode(snode)).recover2 { error -> Promise<JSON> in
+        return sendOnionRequest(with: payload, to: Destination.snode(snode), pathSize: UInt(requestedChatPathSize())).recover2 { error -> Promise<JSON> in
             guard case OnionRequestAPI.Error.httpRequestFailedAtDestination(let statusCode, let json, _) = error else { throw error }
             throw SnodeAPI.handleError(withStatusCode: statusCode, json: json, forSnode: snode, associatedWith: publicKey) ?? error
         }
@@ -371,18 +499,30 @@ public enum OnionRequestAPI {
             "headers" : headers
         ]
         let destination = Destination.server(host: host, target: target, x25519PublicKey: x25519PublicKey, scheme: scheme, port: port)
-        let promise = sendOnionRequest(with: payload, to: destination)
+        // Server destinations always use a full 3-hop onion path when they are onion routed at all.
+        // Open groups / push / notify are always onion routed; the file server is only onion routed
+        // when `isServerOnionRoutingEnabled()` is true (3 hops) and is sent directly otherwise.
+        let promise = sendOnionRequest(with: payload, to: destination, pathSize: 3)
         promise.catch2 { error in
             SNLog("Couldn't reach server: \(url) due to error: \(error).")
         }
         return promise
     }
 
-    public static func sendOnionRequest(with payload: JSON, to destination: Destination) -> Promise<JSON> {
+    public static func sendOnionRequest(with payload: JSON, to destination: Destination, pathSize: UInt? = nil) -> Promise<JSON> {
+        let resolvedPathSize: UInt
+        if let pathSize = pathSize {
+            resolvedPathSize = pathSize
+        } else {
+            switch destination {
+            case .snode: resolvedPathSize = UInt(requestedChatPathSize())
+            case .server: resolvedPathSize = 3
+            }
+        }
         let (promise, seal) = Promise<JSON>.pending()
         var guardSnode: Snode?
         Threading.workQueue.async { // Avoid race conditions on `guardSnodes` and `paths`
-            buildOnion(around: payload, targetedAt: destination).done2 { intermediate in
+            buildOnion(around: payload, targetedAt: destination, pathSize: resolvedPathSize).done2 { intermediate in
                 guardSnode = intermediate.guardSnode
                 let url = "\(guardSnode!.address):\(guardSnode!.port)/onion_req/v2"
                 let finalEncryptionResult = intermediate.finalEncryptionResult

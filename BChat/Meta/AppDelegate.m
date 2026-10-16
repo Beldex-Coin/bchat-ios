@@ -540,6 +540,9 @@ static NSTimeInterval launchStartedAt;
 
     self.areVersionMigrationsComplete = YES;
     
+    // Run the one-time forced 3-hop onion routing migration (implemented in Swift).
+    [self runOnionRoutingForcedThreeHopMigrationIfNeeded];
+    
     // If we need a config sync then trigger it now
     if (needsConfigSync) {
         [SNMessageSender forceSyncConfigurationNow];
