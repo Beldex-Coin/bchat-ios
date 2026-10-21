@@ -209,8 +209,11 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
                 cell.toggleSwitch.addTarget(self, action: #selector(voiceAndVideoCallsSwitchValueChanged(_:)), for: .valueChanged)
             }
             if indexPath.row == 4 {
-                let logoImage = "ic_onion_routing"
-                cell.logoImage.image = UIImage(named: logoImage)
+                // `ic_onion_routing` only ships a light-on-dark glyph, so it was invisible on the
+                // white theme. Render it as a template and tint it with the same colour the other
+                // rows' icons use (light #333333 / dark #EBEBEB) so it shows in both themes.
+                cell.logoImage.image = UIImage(named: "ic_onion_routing")?.withRenderingMode(.alwaysTemplate)
+                cell.logoImage.tintColor = Colors.titleColor
                 cell.titleLabel.text = communicationTitleArray[indexPath.row]
                 cell.titleLabel.textColor = Colors.titleColor2
                 cell.titleDescriptionLabel.text = communicationDescArray[indexPath.row]
@@ -658,12 +661,27 @@ class BChatSettingsTableCell: UITableViewCell {
     private var trailingCenterYConstraint: NSLayoutConstraint?
     /// Vertically centres the selected value within the row for the onion routing row.
     private var trailingValueCenterYConstraint: NSLayoutConstraint?
+    /// Pins `valueLabel` to the width of its widest line (see `setDisplayValue`).
+    private var valueLabelWidthConstraint: NSLayoutConstraint?
     
     /// Shows (or hides) the selected value and the trailing chevron.
     func setDisplayValue(_ value: String?) {
         valueLabel.text = value
         valueLabel.isHidden = (value == nil)
         arrowImageView.isHidden = (value == nil)
+        valueLabelWidthConstraint?.isActive = false
+        valueLabelWidthConstraint = nil
+        if let value = value {
+            let font = valueLabel.font ?? UIFont.systemFont(ofSize: 13)
+            let widestLine = value
+                .components(separatedBy: "\n")
+                .map { ($0 as NSString).size(withAttributes: [.font: font]).width }
+                .max() ?? 0
+            // Round up (plus a point of slack) so the widest line can never wrap onto an extra line.
+            let constraint = valueLabel.widthAnchor.constraint(equalToConstant: ceil(widestLine) + 1)
+            constraint.isActive = true
+            valueLabelWidthConstraint = constraint
+        }
         // With a value the row is split in two parts: [icon + title + subtitle] and
         // [selected value + chevron], the value being vertically centred.
         trailingValueCenterYConstraint?.isActive = (value != nil)
@@ -674,6 +692,7 @@ class BChatSettingsTableCell: UITableViewCell {
         super.prepareForReuse()
         setDisplayValue(nil)
         toggleSwitch.isHidden = false
+        logoImage.tintColor = nil
     }
     
     // MARK: - Initialization
