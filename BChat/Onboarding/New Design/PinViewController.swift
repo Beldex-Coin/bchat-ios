@@ -1,5 +1,4 @@
 // Copyright © 2026 Beldex International Limited OU. All rights reserved.
-
 import UIKit
 import BChatUIKit
 import BChatMessagingKit
@@ -26,8 +25,7 @@ class PinViewController: BaseVC {
     private lazy var iconView: UIImageView = {
         let result = UIImageView()
         result.image = UIImage(named: "ic_lock")
-        result.set(.width, to: 120)
-        result.set(.height, to: 120)
+        result.translatesAutoresizingMaskIntoConstraints = false
         result.layer.masksToBounds = true
         result.contentMode = .scaleAspectFit
         return result
@@ -41,6 +39,21 @@ class PinViewController: BaseVC {
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
+    }()
+    
+    /// "6 Digit PIN →" / "4 Digit PIN →" switch, shown only while choosing a new PIN.
+    private lazy var pinLengthToggleButton: UIButton = {
+        let button = UIButton(type: .custom)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.titleLabel?.font = Fonts.semiOpenSans(ofSize: 12)
+        button.setTitleColor(Colors.titleNewColor, for: .normal)
+        button.backgroundColor = .clear
+        button.layer.borderWidth = 1
+        button.layer.borderColor = Colors.borderColorNew.cgColor
+        button.layer.cornerRadius = 8
+        button.contentEdgeInsets = UIEdgeInsets(top: 8, left: 16, bottom: 8, right: 16)
+        button.addTarget(self, action: #selector(pinLengthToggleTapped), for: .touchUpInside)
+        return button
     }()
     
     private lazy var keypadView: UIView = {
@@ -65,23 +78,38 @@ class PinViewController: BaseVC {
     
     // MARK: - Properties
     
+    /// Supported PIN lengths. 4 is the default / legacy length.
+    private enum PinLength: Int, CaseIterable {
+        case four = 4
+        case six = 6
+        var other: PinLength { self == .four ? .six : .four }
+    }
+    
     private var pinLabels: [UILabel] = []
-    private let pinLength = 4
+    private var selectedPinLength: PinLength = .four
+    private var pinLength: Int { selectedPinLength.rawValue }
+    
+    private var pinStackView: UIStackView?
+    /// Gap between `pinLabel` and the toggle. Set to 0 when the toggle is hidden.
+    private var labelToToggleConstraint: NSLayoutConstraint?
+    /// Gap between the toggle and the keypad.
+    private var toggleToKeypadConstraint: NSLayoutConstraint?
+    
+    public var hidesSeedBackButton = false
     
     private var currentPin = ""
     private var firstPinEntry: String?
     public var flowStep: PinFlowStep = .verifyPin
     public var createPinDestination: CreatePinDestination = .restoreSeed
-
+    
     // MARK: - View life cycle
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         setupView()
-        setupPinFields()
         setupKeypad()
-        configureFlow()
+        configureFlow()   // builds the PIN boxes for the resolved length
     }
     
     // MARK: - Setup View
@@ -92,18 +120,29 @@ class PinViewController: BaseVC {
         
         view.addSubview(iconView)
         view.addSubview(pinLabel)
+        view.addSubview(pinLengthToggleButton)
         view.addSubview(keypadView)
         view.addSubview(nextButton)
         
         enableNextButton(false)
         
+        let labelToToggle = pinLabel.bottomAnchor.constraint(equalTo: pinLengthToggleButton.topAnchor, constant: -14)
+        let toggleToKeypad = pinLengthToggleButton.bottomAnchor.constraint(equalTo: keypadView.topAnchor, constant: -20)
+        labelToToggleConstraint = labelToToggle
+        toggleToKeypadConstraint = toggleToKeypad
+        
         NSLayoutConstraint.activate([
-            iconView.topAnchor.constraint(equalTo: view.topAnchor, constant: 16),
+            iconView.topAnchor.constraint(equalTo: view.topAnchor, constant: 0),
             iconView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            iconView.widthAnchor.constraint(equalTo: iconView.heightAnchor),
+            iconView.heightAnchor.constraint(lessThanOrEqualToConstant: 120),
             
             pinLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0),
             pinLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0),
-            pinLabel.bottomAnchor.constraint(equalTo: keypadView.topAnchor, constant: -26),
+            labelToToggle,
+            
+            pinLengthToggleButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            toggleToKeypad,
             
             keypadView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0),
             keypadView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0),
@@ -115,61 +154,104 @@ class PinViewController: BaseVC {
             nextButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -33),
             nextButton.heightAnchor.constraint(equalToConstant: 58),
         ])
+        
+        // Preferred icon size is 120, but it may shrink (down to 64) so it never overlaps the PIN boxes.
+        let iconPreferredHeight = iconView.heightAnchor.constraint(equalToConstant: 120)
+        iconPreferredHeight.priority = .defaultHigh   // 750, gives way to the spacing rule below
+        let iconMinHeight = iconView.heightAnchor.constraint(greaterThanOrEqualToConstant: 64)
+        iconMinHeight.priority = UILayoutPriority(999)
+        NSLayoutConstraint.activate([iconPreferredHeight, iconMinHeight])
+        // The label and the 4/6 switch must never be squashed; only the icon may shrink.
+        pinLabel.setContentCompressionResistancePriority(.required, for: .vertical)
+        pinLabel.setContentHuggingPriority(.required, for: .vertical)
+        pinLengthToggleButton.setContentCompressionResistancePriority(.required, for: .vertical)
+        pinLengthToggleButton.setContentHuggingPriority(.required, for: .vertical)
     }
-
+    
     // MARK: - Setup PIN Boxes
     
-    private func setupPinFields() {
+    /// (Re)creates the PIN boxes for the current `pinLength` and clears any typed digits.
+    private func buildPinFields() {
+        pinStackView?.removeFromSuperview()
+        pinStackView = nil
+        pinLabels.removeAll()
+        currentPin = ""
+        
+        let isSixDigit = (selectedPinLength == .six)
+        let boxWidth: CGFloat  = isSixDigit ? 40 : 56
+        let boxHeight: CGFloat = isSixDigit ? 48 : 56
+        let spacing: CGFloat   = isSixDigit ? 8 : 18
+        
         let stackView = UIStackView()
         stackView.axis = .horizontal
-        stackView.spacing = 18
-        stackView.distribution = .fillEqually
-
-        for _ in 0..<pinLength {
+        stackView.alignment = .center
+        stackView.spacing = spacing
+        stackView.distribution = .fill
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        
+        for index in 0..<pinLength {
+            // Separator between the two groups of three on a 6-digit PIN.
+            if isSixDigit && index == 3 {
+                let dash = UILabel()
+                dash.text = "-"
+                dash.font = Fonts.boldOpenSans(ofSize: 20)
+                dash.textColor = Colors.titleNewColor
+                dash.textAlignment = .center
+                dash.translatesAutoresizingMaskIntoConstraints = false
+                dash.widthAnchor.constraint(equalToConstant: 12).isActive = true
+                stackView.addArrangedSubview(dash)
+            }
+            
             let label = UILabel()
             label.textAlignment = .center
-            label.font = Fonts.boldOpenSans(ofSize: 26)
+            label.font = Fonts.boldOpenSans(ofSize: isSixDigit ? 22 : 26)
             label.textColor = Colors.titleNewColor
             label.backgroundColor = .clear
             label.layer.borderWidth = 1
             label.layer.borderColor = Colors.borderColorNew.cgColor
-            label.layer.cornerRadius = Values.buttonRadius
+            label.layer.cornerRadius = isSixDigit ? 10 : Values.buttonRadius
             label.clipsToBounds = true
-            label.heightAnchor.constraint(equalToConstant: 56).isActive = true
+            label.translatesAutoresizingMaskIntoConstraints = false
+            label.widthAnchor.constraint(equalToConstant: boxWidth).isActive = true
+            label.heightAnchor.constraint(equalToConstant: boxHeight).isActive = true
             pinLabels.append(label)
             stackView.addArrangedSubview(label)
         }
-
+        
         view.addSubview(stackView)
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-
+        pinStackView = stackView
+        
         NSLayoutConstraint.activate([
             stackView.bottomAnchor.constraint(equalTo: pinLabel.topAnchor, constant: -16),
             stackView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            stackView.widthAnchor.constraint(equalToConstant: 260)
+            // Always keep a gap between the lock and the PIN boxes.
+            stackView.topAnchor.constraint(greaterThanOrEqualTo: iconView.bottomAnchor, constant: 16)
         ])
+        
+        updatePinLengthToggleTitle()
+        enableNextButton(false)
     }
-
+    
     // MARK: - Setup Keypad
     
     private func setupKeypad() {
         let keypadStack = UIStackView()
         keypadStack.axis = .vertical
         keypadStack.spacing = 18
-
+        
         let numbers = [
             ["1","2","3"],
             ["4","5","6"],
             ["7","8","9"],
             ["","0","⌫"]
         ]
-
+        
         for row in numbers {
             let rowStack = UIStackView()
             rowStack.axis = .horizontal
             rowStack.spacing = 18
             rowStack.distribution = .fillEqually
-
+            
             for value in row {
                 let button = UIButton(type: .system)
                 button.setTitle(value, for: .normal)
@@ -179,21 +261,21 @@ class PinViewController: BaseVC {
                 button.layer.cornerRadius = Values.buttonRadius
                 button.heightAnchor.constraint(equalToConstant: 60).isActive = true
                 button.addTarget(self, action: #selector(keyTapped(_:)), for: .touchUpInside)
-
+                
                 if value.isEmpty {
                     button.isEnabled = false
                     button.backgroundColor = .clear
                 }
-
+                
                 rowStack.addArrangedSubview(button)
             }
-
+            
             keypadStack.addArrangedSubview(rowStack)
         }
-
+        
         keypadView.addSubview(keypadStack)
         keypadStack.translatesAutoresizingMaskIntoConstraints = false
-
+        
         NSLayoutConstraint.activate([
             keypadStack.topAnchor.constraint(equalTo: keypadView.topAnchor, constant: 40),
             keypadStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 50),
@@ -209,28 +291,67 @@ class PinViewController: BaseVC {
             flowStep = .createPin
             title = "Create Password"
             pinLabel.text = "Enter your PIN"
+            selectedPinLength = .four
+            setPinLengthToggleVisible(true)
             
         case .enterNewPin:
             flowStep = .enterOldPin
             title = "Change Password"
             pinLabel.text = "Enter Old PIN"
+            selectedPinLength = storedPinLength()
+            setPinLengthToggleVisible(false)
             
         case .verifyPin:
             flowStep = .verifyPin
             title = "Verify PIN"
-            pinLabel.text = "Enter your 4 digit PIN"
+            selectedPinLength = storedPinLength()
+            pinLabel.text = "Enter your \(pinLength) digit PIN"
+            setPinLengthToggleVisible(false)
             
         case .enterOldPin, .confirmNewPin, .confirmCreatePin:
             break
         }
+        buildPinFields()
     }
-
+    
+    /// Length of the PIN already saved on this device (4 for legacy / unset).
+    private func storedPinLength() -> PinLength {
+        let stored = SaveUserDefaultsData.BChatPassword
+        return PinLength(rawValue: stored.count) ?? .four
+    }
+    
+    private func setPinLengthToggleVisible(_ isVisible: Bool) {
+        pinLengthToggleButton.isHidden = !isVisible
+        // A hidden view still takes part in layout, so collapse the surrounding gaps as well.
+        labelToToggleConstraint?.constant = isVisible ? -14 : 0
+        toggleToKeypadConstraint?.constant = isVisible ? -20 : -26
+    }
+    
+    private func updatePinLengthToggleTitle() {
+        pinLengthToggleButton.setTitle("\(selectedPinLength.other.rawValue) Digit PIN →", for: .normal)
+    }
+    
+    /// Returns the user to the "enter a new PIN" step with the length toggle available again.
+    private func restartNewPinEntry(step: PinFlowStep, labelText: String) {
+        flowStep = step
+        firstPinEntry = nil
+        pinLabel.text = labelText
+        setPinLengthToggleVisible(true)
+        buildPinFields()
+    }
+    
     // MARK: - Actions
+    
+    @objc private func pinLengthToggleTapped() {
+        selectedPinLength = selectedPinLength.other
+        firstPinEntry = nil
+        buildPinFields()
+    }
     
     // Keypad action
     @objc private func keyTapped(_ sender: UIButton) {
         guard let value = sender.title(for: .normal) else { return }
-
+        
         if value == "⌫" {
             deleteDigit()
         } else {
@@ -240,6 +361,7 @@ class PinViewController: BaseVC {
     
     // Next button action
     @objc private func nextButtonTapped() {
+        guard currentPin.count == pinLength else { return }
         handlePinCompletion()
     }
     
@@ -247,26 +369,28 @@ class PinViewController: BaseVC {
     
     // Add digit to PIN
     private func addDigit(_ digit: String) {
-        guard currentPin.count < pinLength else { return }
-
+        guard currentPin.count < pinLength, currentPin.count < pinLabels.count else { return }
+        
         currentPin.append(digit)
         
         let index = currentPin.count - 1
         pinLabels[index].text = "*"
         pinLabels[index].layer.borderColor = Colors.bothGreenColor.cgColor
-
+        
         if currentPin.count == pinLength {
             enableNextButton(true)
         }
     }
-
+    
     // Delete last digit from PIN
     private func deleteDigit() {
         guard !currentPin.isEmpty else { return }
-
+        
         let index = currentPin.count - 1
-        pinLabels[index].text = ""
-        pinLabels[index].layer.borderColor = Colors.borderColorNew.cgColor
+        if index < pinLabels.count {
+            pinLabels[index].text = ""
+            pinLabels[index].layer.borderColor = Colors.borderColorNew.cgColor
+        }
         currentPin.removeLast()
         enableNextButton(false)
     }
@@ -284,6 +408,7 @@ class PinViewController: BaseVC {
             firstPinEntry = currentPin
             flowStep = .confirmNewPin
             pinLabel.text = "Re-enter your PIN"
+            setPinLengthToggleVisible(false)   // length is locked once the first entry is captured
             resetPinUI()
             
         case .confirmNewPin:
@@ -293,6 +418,7 @@ class PinViewController: BaseVC {
             firstPinEntry = currentPin
             flowStep = .confirmCreatePin
             pinLabel.text = "Re-enter your PIN"
+            setPinLengthToggleVisible(false)
             resetPinUI()
             
         case .confirmCreatePin:
@@ -300,7 +426,7 @@ class PinViewController: BaseVC {
         }
     }
     
-    // Reset pin UI
+    // Reset pin UI (keeps the current length)
     private func resetPinUI() {
         currentPin = ""
         pinLabels.forEach {
@@ -323,9 +449,8 @@ class PinViewController: BaseVC {
     // Validate old pin
     private func validateOldPin() {
         if currentPin == SaveUserDefaultsData.BChatPassword {
-            flowStep = .enterNewPin
-            pinLabel.text = "Enter New PIN"
-            resetPinUI()
+            selectedPinLength = .four   // new PIN starts at 4; the user may switch to 6
+            restartNewPinEntry(step: .enterNewPin, labelText: "Enter New PIN")
         } else {
             showErrorMessage(Alert.Alert_BChat_Enter_Pin_Message2)
             resetPinUI()
@@ -335,34 +460,30 @@ class PinViewController: BaseVC {
     // Validate new pin confirmation
     private func validateNewPinConfirmation() {
         guard let firstPin = firstPinEntry else { return }
-
+        
         if currentPin == SaveUserDefaultsData.BChatPassword {
             showErrorMessage("New password should not be same as old password.")
-            flowStep = .enterNewPin
-            pinLabel.text = "Enter New PIN"
-            resetPinUI()
+            restartNewPinEntry(step: .enterNewPin, labelText: "Enter New PIN")
             return
         }
-
+        
         if currentPin == firstPin {
             SaveUserDefaultsData.BChatPassword = currentPin
             showConfirmationModal("Your password has been changed successfully!")
         } else {
             showErrorMessage("PIN do not match.")
-            flowStep = .enterNewPin
-            pinLabel.text = "Enter New PIN"
-            resetPinUI()
+            restartNewPinEntry(step: .enterNewPin, labelText: "Enter New PIN")
         }
     }
     
     // Validate create pin confirmation
     private func validateCreatePinConfirmation() {
         guard let firstPin = firstPinEntry else { return }
-
+        
         if currentPin == firstPin {
             SaveUserDefaultsData.BChatPassword = currentPin
             showConfirmationModal("Your password has been set up successfully!")
-
+            
             switch createPinDestination {
             case .restoreSeed:
                 gotoRestoreSeedView()
@@ -371,9 +492,7 @@ class PinViewController: BaseVC {
             }
         } else {
             showErrorMessage("PIN do not match.")
-            flowStep = .createPin
-            pinLabel.text = "Enter your PIN"
-            resetPinUI()
+            restartNewPinEntry(step: .createPin, labelText: "Enter your PIN")
         }
     }
     
@@ -404,6 +523,7 @@ class PinViewController: BaseVC {
     // Go to restore seed view
     private func gotoRestoreSeedView() {
         let vc = NewRestoreSeedVC()
+        vc.hidesBackNavigation = true
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -434,3 +554,4 @@ class PinViewController: BaseVC {
         present(confirmationModal, animated: true, completion: nil)
     }
 }
+

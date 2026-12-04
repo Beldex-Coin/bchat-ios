@@ -3,20 +3,20 @@ import BChatSnodeKit
 import WebRTC
 
 extension MessageReceiver {
-
+    
     public static func handle(_ message: Message, associatedWithProto proto: SNProtoContent, openGroupID: String?, isBackgroundPoll: Bool, using transaction: Any) throws {
         switch message {
-            case let message as ReadReceipt: handleReadReceipt(message, using: transaction)
-            case let message as TypingIndicator: handleTypingIndicator(message, using: transaction)
-            case let message as ClosedGroupControlMessage: handleClosedGroupControlMessage(message, using: transaction)
-            case let message as DataExtractionNotification: handleDataExtractionNotification(message, using: transaction)
-            case let message as ExpirationTimerUpdate: handleExpirationTimerUpdate(message, using: transaction)
-            case let message as ConfigurationMessage: handleConfigurationMessage(message, using: transaction)
-            case let message as UnsendRequest: handleUnsendRequest(message, using: transaction)
-            case let message as CallMessage: handleCallMessage(message, using: transaction)
-            case let message as MessageRequestResponse: handleMessageRequestResponse(message, using: transaction)
-            case let message as VisibleMessage: try handleVisibleMessage(message, associatedWithProto: proto, openGroupID: openGroupID, isBackgroundPoll: isBackgroundPoll, using: transaction)
-            default: fatalError()
+        case let message as ReadReceipt: handleReadReceipt(message, using: transaction)
+        case let message as TypingIndicator: handleTypingIndicator(message, using: transaction)
+        case let message as ClosedGroupControlMessage: handleClosedGroupControlMessage(message, using: transaction)
+        case let message as DataExtractionNotification: handleDataExtractionNotification(message, using: transaction)
+        case let message as ExpirationTimerUpdate: handleExpirationTimerUpdate(message, using: transaction)
+        case let message as ConfigurationMessage: handleConfigurationMessage(message, using: transaction)
+        case let message as UnsendRequest: handleUnsendRequest(message, using: transaction)
+        case let message as CallMessage: handleCallMessage(message, using: transaction)
+        case let message as MessageRequestResponse: handleMessageRequestResponse(message, using: transaction)
+        case let message as VisibleMessage: try handleVisibleMessage(message, associatedWithProto: proto, openGroupID: openGroupID, isBackgroundPoll: isBackgroundPoll, using: transaction)
+        default: fatalError()
         }
         
         var isMainAppAndActive = false
@@ -29,7 +29,7 @@ extension MessageReceiver {
         guard let threadID = storage.getOrCreateThread(for: message.sender!, groupPublicKey: message.groupPublicKey, openGroupID: openGroupID, using: transaction) else { return }
         ThreadUpdateBatcher.shared.touch(threadID)
     }
-
+    
     
     
     // MARK: - Read Receipts
@@ -37,7 +37,7 @@ extension MessageReceiver {
     private static func handleReadReceipt(_ message: ReadReceipt, using transaction: Any) {
         SSKEnvironment.shared.readReceiptManager.processReadReceipts(fromRecipientId: message.sender!, sentTimestamps: message.timestamps!.map { NSNumber(value: $0) }, readTimestamp: message.receivedTimestamp!)
     }
-
+    
     
     
     // MARK: - Typing Indicators
@@ -48,7 +48,7 @@ extension MessageReceiver {
         case .stopped: hideTypingIndicatorIfNeeded(for: message.sender!)
         }
     }
-
+    
     public static func showTypingIndicatorIfNeeded(for senderPublicKey: String) {
         var threadOrNil: TSContactThread?
         Storage.read { transaction in
@@ -66,7 +66,7 @@ extension MessageReceiver {
             }
         }
     }
-
+    
     public static func hideTypingIndicatorIfNeeded(for senderPublicKey: String) {
         var threadOrNil: TSContactThread?
         Storage.read { transaction in
@@ -84,7 +84,7 @@ extension MessageReceiver {
             }
         }
     }
-
+    
     public static func cancelTypingIndicatorsIfNeeded(for senderPublicKey: String) {
         var threadOrNil: TSContactThread?
         Storage.read { transaction in
@@ -110,7 +110,7 @@ extension MessageReceiver {
     private static func handleDataExtractionNotification(_ message: DataExtractionNotification, using transaction: Any) {
         let transaction = transaction as! YapDatabaseReadWriteTransaction
         guard message.groupPublicKey == nil,
-            let thread = TSContactThread.fetch(for: message.sender!, using: transaction) else { return }
+              let thread = TSContactThread.fetch(for: message.sender!, using: transaction) else { return }
         let type: TSInfoMessageType
         switch message.kind! {
         case .screenshot: type = .screenshotNotification
@@ -123,7 +123,7 @@ extension MessageReceiver {
     
     
     // MARK: - Expiration Timers
-
+    
     private static func handleExpirationTimerUpdate(_ message: ExpirationTimerUpdate, using transaction: Any) {
         if message.duration! > 0 {
             setExpirationTimer(to: message.duration!, for: message.sender!, syncTarget: message.syncTarget, groupPublicKey: message.groupPublicKey, messageSentTimestamp: message.sentTimestamp!, using: transaction)
@@ -131,7 +131,7 @@ extension MessageReceiver {
             disableExpirationTimer(for: message.sender!, syncTarget: message.syncTarget, groupPublicKey: message.groupPublicKey, messageSentTimestamp: message.sentTimestamp!, using: transaction)
         }
     }
-
+    
     public static func setExpirationTimer(to duration: UInt32, for senderPublicKey: String, syncTarget: String?, groupPublicKey: String?, messageSentTimestamp: UInt64, using transaction: Any) {
         let transaction = transaction as! YapDatabaseReadWriteTransaction
         var threadOrNil: TSThread?
@@ -150,13 +150,13 @@ extension MessageReceiver {
             senderDisplayName = Storage.shared.getContact(with: senderPublicKey)?.displayName(for: .regular) ?? senderPublicKey
         }
         let message = OWSDisappearingConfigurationUpdateInfoMessage(timestamp: messageSentTimestamp, thread: thread,
-            configuration: configuration, createdByRemoteName: senderDisplayName, createdInExistingGroup: false)
+                                                                    configuration: configuration, createdByRemoteName: senderDisplayName, createdInExistingGroup: false)
         message.save(with: transaction)
         transaction.addCompletionQueue(nil) {
             SSKEnvironment.shared.disappearingMessagesJob.startIfNecessary()
         }
     }
-
+    
     public static func disableExpirationTimer(for senderPublicKey: String, syncTarget: String?, groupPublicKey: String?, messageSentTimestamp: UInt64, using transaction: Any) {
         let transaction = transaction as! YapDatabaseReadWriteTransaction
         var threadOrNil: TSThread?
@@ -175,7 +175,7 @@ extension MessageReceiver {
             senderDisplayName = Storage.shared.getContact(with: senderPublicKey)?.displayName(for: .regular) ?? senderPublicKey
         }
         let message = OWSDisappearingConfigurationUpdateInfoMessage(timestamp: messageSentTimestamp, thread: thread,
-            configuration: configuration, createdByRemoteName: senderDisplayName, createdInExistingGroup: false)
+                                                                    configuration: configuration, createdByRemoteName: senderDisplayName, createdInExistingGroup: false)
         message.save(with: transaction)
         transaction.addCompletionQueue(nil) {
             SSKEnvironment.shared.disappearingMessagesJob.startIfNecessary()
@@ -200,7 +200,7 @@ extension MessageReceiver {
         var userProfileKey: OWSAES256Key? = nil
         if let profileKey = message.profileKey { userProfileKey = OWSAES256Key(data: profileKey) }
         updateProfileIfNeeded(publicKey: userPublicKey, name: message.displayName, profilePictureURL: message.profilePictureURL,
-            profileKey: userProfileKey, sentTimestamp: message.sentTimestamp!, transaction: transaction)
+                              profileKey: userProfileKey, sentTimestamp: message.sentTimestamp!, transaction: transaction)
         
         if isInitialSync || messageSentTimestamp > lastConfigTimestamp {
             if isInitialSync {
@@ -261,8 +261,8 @@ extension MessageReceiver {
                 for closedGroup in message.closedGroups {
                     guard !allClosedGroupPublicKeys.contains(closedGroup.publicKey) else { continue }
                     handleNewClosedGroup(groupPublicKey: closedGroup.publicKey, name: closedGroup.name, encryptionKeyPair: closedGroup.encryptionKeyPair,
-                        members: [String](closedGroup.members), admins: [String](closedGroup.admins), expirationTimer: closedGroup.expirationTimer,
-                        messageSentTimestamp: message.sentTimestamp!, using: transaction)
+                                         members: [String](closedGroup.members), admins: [String](closedGroup.admins), expirationTimer: closedGroup.expirationTimer,
+                                         messageSentTimestamp: message.sentTimestamp!, using: transaction)
                 }
             }
             
@@ -321,7 +321,8 @@ extension MessageReceiver {
             SNLog("[Calls] Received pre-offer message.")
             // It is enough just ignoring the pre offers, other call messages
             // for this call would be dropped because of no BChat call instance
-            guard let sender = message.sender, let contact = Storage.shared.getContact(with: sender), contact.isApproved else { return }
+            guard let sender = message.sender, let contact = Storage.shared.getContact(with: sender), contact.isApproved else {
+                return }
             handleNewCallOfferMessageIfNeeded?(message, transaction)
         case .offer:
             SNLog("[Calls] Received offer message.")
@@ -354,7 +355,7 @@ extension MessageReceiver {
     
     
     // MARK: - Visible Messages
-
+    
     @discardableResult
     public static func handleVisibleMessage(_ message: VisibleMessage, associatedWithProto proto: SNProtoContent, openGroupID: String?, isBackgroundPoll: Bool, using transaction: Any) throws -> String {
         let storage = SNMessagingKitConfiguration.shared.storage
@@ -377,7 +378,7 @@ extension MessageReceiver {
             var contactProfileKey: OWSAES256Key? = nil
             if let profileKey = profile.profileKey { contactProfileKey = OWSAES256Key(data: profileKey) }
             updateProfileIfNeeded(publicKey: bchatId, name: profile.displayName, profilePictureURL: profile.profilePictureURL,
-                profileKey: contactProfileKey, sentTimestamp: message.sentTimestamp!, transaction: transaction)
+                                  profileKey: contactProfileKey, sentTimestamp: message.sentTimestamp!, transaction: transaction)
         }
         // Get or create thread
         guard let threadID = storage.getOrCreateThread(for: message.syncTarget ?? message.sender!, groupPublicKey: message.groupPublicKey, openGroupID: openGroupID, using: transaction) else { throw Error.noThread }
@@ -421,16 +422,20 @@ extension MessageReceiver {
             }
             if let serverHash = message.serverHash { reactMessage.messageId = serverHash }
             switch reaction.kind {
-                case .react:
-                    tsMessage?.addReaction(reactMessage, transaction: transaction)
-                case .remove:
-                    tsMessage?.removeReaction(reactMessage, transaction: transaction)
-                case .none:
-                    break
+            case .react:
+                tsMessage?.addReaction(reactMessage, transaction: transaction)
+            case .remove:
+                tsMessage?.removeReaction(reactMessage, transaction: transaction)
+            case .none:
+                break
             }
             
             if reaction.kind == .react {
-                SSKEnvironment.shared.notificationsManager?.notifyUser(forReaction: reactMessage, in: thread, transaction: transaction)
+                // In groups, only notify when someone reacts to one of my own messages.
+                let isReactionToMyMessage = tsMessage is TSOutgoingMessage
+                if !thread.isGroupThread() || isReactionToMyMessage {
+                    SSKEnvironment.shared.notificationsManager?.notifyUser(forReaction: reactMessage, in: thread, transaction: transaction)
+                }
             }
             
             return ""
@@ -454,7 +459,7 @@ extension MessageReceiver {
         }
         // Persist the message
         guard let tsMessageID = storage.persist(message, quotedMessage: tsQuotedMessage, linkPreview: owsLinkPreview,
-            groupPublicKey: message.groupPublicKey, openGroupID: openGroupID, using: transaction) else { throw Error.duplicateMessage }
+                                                groupPublicKey: message.groupPublicKey, openGroupID: openGroupID, using: transaction) else { throw Error.duplicateMessage }
         message.threadID = threadID
         // Start attachment downloads if needed
         let isContactTrusted = Storage.shared.getContact(with: message.sender!)?.isTrusted ?? false
@@ -485,10 +490,10 @@ extension MessageReceiver {
             
             // Keep track of server hash
             if let serverHash = message.serverHash { tsMessage.serverHash = serverHash }
-             tsMessage.save(with: transaction)
+            tsMessage.save(with: transaction)
         }
         if let tsOutgoingMessage = TSMessage.fetch(uniqueId: tsMessageID, transaction: transaction) as? TSOutgoingMessage,
-            let thread = TSThread.fetch(uniqueId: threadID, transaction: transaction) {
+           let thread = TSThread.fetch(uniqueId: threadID, transaction: transaction) {
             // Mark previous messages as read if there is a sync message
             OWSReadReceiptManager.shared().markAsReadLocally(beforeSortId: tsOutgoingMessage.sortId, thread: thread, trySendReadReceipt: true)
         }
@@ -532,7 +537,7 @@ extension MessageReceiver {
         
         // Notify the user if needed
         guard let tsIncomingMessage = TSMessage.fetch(uniqueId: tsMessageID, transaction: transaction) as? TSIncomingMessage,
-            let thread = TSThread.fetch(uniqueId: threadID, transaction: transaction) else { return tsMessageID }
+              let thread = TSThread.fetch(uniqueId: threadID, transaction: transaction) else { return tsMessageID }
         // Use the same identifier for notifications when in backgroud polling to prevent spam
         let notificationIdentifier = isBackgroundPoll ? thread.uniqueId : UUID().uuidString
         tsIncomingMessage.setNotificationIdentifier(notificationIdentifier, transaction: transaction)
@@ -544,7 +549,7 @@ extension MessageReceiver {
     
     // MARK: - Profile Updating
     private static func updateProfileIfNeeded(publicKey: String, name: String?, profilePictureURL: String?,
-        profileKey: OWSAES256Key?, sentTimestamp: UInt64, transaction: YapDatabaseReadWriteTransaction) {
+                                              profileKey: OWSAES256Key?, sentTimestamp: UInt64, transaction: YapDatabaseReadWriteTransaction) {
         let isCurrentUser = (publicKey == getUserHexEncodedPublicKey())
         let userDefaults = UserDefaults.standard
         let contact = Storage.shared.getContact(with: publicKey) ?? Contact(bchatID: publicKey) // New API
@@ -576,7 +581,7 @@ extension MessageReceiver {
         }
         // Profile picture & profile key
         if let profileKey = profileKey, let profilePictureURL = profilePictureURL,
-            profileKey.keyData.count == kAES256_KeyByteLength, profileKey != contact.profileEncryptionKey {
+           profileKey.keyData.count == kAES256_KeyByteLength, profileKey != contact.profileEncryptionKey {
             let shouldUpdate: Bool
             if isCurrentUser {
                 shouldUpdate = given(userDefaults[.lastProfilePictureUpdate]) { sentTimestamp > UInt64($0.timeIntervalSince1970 * 1000) } ?? true
@@ -601,19 +606,19 @@ extension MessageReceiver {
             SSKEnvironment.shared.profileManager.downloadAvatar(forUserProfile: contact)
         }
     }
-
+    
     
     
     // MARK: - Closed Groups
     public static func handleClosedGroupControlMessage(_ message: ClosedGroupControlMessage, using transaction: Any) {
         switch message.kind! {
-            case .new: handleNewClosedGroup(message, using: transaction)
-            case .encryptionKeyPair: handleClosedGroupEncryptionKeyPair(message, using: transaction)
-            case .nameChange: handleClosedGroupNameChanged(message, using: transaction)
-            case .membersAdded: handleClosedGroupMembersAdded(message, using: transaction)
-            case .membersRemoved: handleClosedGroupMembersRemoved(message, using: transaction)
-            case .memberLeft: handleClosedGroupMemberLeft(message, using: transaction)
-            case .encryptionKeyPairRequest: handleClosedGroupEncryptionKeyPairRequest(message, using: transaction) // Currently not used
+        case .new: handleNewClosedGroup(message, using: transaction)
+        case .encryptionKeyPair: handleClosedGroupEncryptionKeyPair(message, using: transaction)
+        case .nameChange: handleClosedGroupNameChanged(message, using: transaction)
+        case .membersAdded: handleClosedGroupMembersAdded(message, using: transaction)
+        case .membersRemoved: handleClosedGroupMembersRemoved(message, using: transaction)
+        case .memberLeft: handleClosedGroupMemberLeft(message, using: transaction)
+        case .encryptionKeyPairRequest: handleClosedGroupEncryptionKeyPairRequest(message, using: transaction) // Currently not used
         }
     }
     
@@ -623,9 +628,9 @@ extension MessageReceiver {
         let members = membersAsData.map { $0.toHexString() }
         let admins = adminsAsData.map { $0.toHexString() }
         handleNewClosedGroup(groupPublicKey: groupPublicKey, name: name, encryptionKeyPair: encryptionKeyPair,
-            members: members, admins: admins, expirationTimer: expirationTimer, messageSentTimestamp: message.sentTimestamp!, using: transaction)
+                             members: members, admins: admins, expirationTimer: expirationTimer, messageSentTimestamp: message.sentTimestamp!, using: transaction)
     }
-
+    
     private static func handleNewClosedGroup(groupPublicKey: String, name: String, encryptionKeyPair: ECKeyPair, members: [String], admins: [String], expirationTimer: UInt32, messageSentTimestamp: UInt64, using transaction: Any) {
         let transaction = transaction as! YapDatabaseReadWriteTransaction
         
@@ -634,16 +639,16 @@ extension MessageReceiver {
         // on old or modified clients)
         
         // MARK: - Don't remove below comented lines, will remove later.
-//        var hasApprovedAdmin: Bool = false
-//        
-//        for adminId in admins {
-//            if let contact: Contact = Storage.shared.getContact(with: adminId), contact.isApproved {
-//                hasApprovedAdmin = true
-//                break
-//            }
-//        }
-//        
-//        guard hasApprovedAdmin else { return }
+        //        var hasApprovedAdmin: Bool = false
+        //        
+        //        for adminId in admins {
+        //            if let contact: Contact = Storage.shared.getContact(with: adminId), contact.isApproved {
+        //                hasApprovedAdmin = true
+        //                break
+        //            }
+        //        }
+        //        
+        //        guard hasApprovedAdmin else { return }
         
         // Create the group
         let groupID = LKGroupUtilities.getEncodedClosedGroupIDAsData(groupPublicKey)
@@ -687,13 +692,13 @@ extension MessageReceiver {
         // Notify the PN server
         let _ = PushNotificationAPI.performOperation(.subscribe, for: groupPublicKey, publicKey: getUserHexEncodedPublicKey())
     }
-
+    
     /// Extracts and adds the new encryption key pair to our list of key pairs if there is one for our public key, AND the message was
     /// sent by the group admin.
     private static func handleClosedGroupEncryptionKeyPair(_ message: ClosedGroupControlMessage, using transaction: Any) {
         // Prepare
         guard case let .encryptionKeyPair(explicitGroupPublicKey, wrappers) = message.kind,
-            let groupPublicKey = explicitGroupPublicKey?.toHexString() ?? message.groupPublicKey else { return }
+              let groupPublicKey = explicitGroupPublicKey?.toHexString() ?? message.groupPublicKey else { return }
         let transaction = transaction as! YapDatabaseReadWriteTransaction
         let userPublicKey = getUserHexEncodedPublicKey()
         guard let userKeyPair = SNMessagingKitConfiguration.shared.storage.getUserKeyPair() else {
@@ -793,7 +798,7 @@ extension MessageReceiver {
             infoMessage.save(with: transaction)
         }
     }
- 
+    
     /// Removes the given members from the group IF
     /// • it wasn't the admin that was removed (that should happen through a `MEMBER_LEFT` message).
     /// • the admin sent the message (only the admin can truly remove members).
@@ -887,17 +892,17 @@ extension MessageReceiver {
     
     private static func handleClosedGroupEncryptionKeyPairRequest(_ message: ClosedGroupControlMessage, using transaction: Any) {
         /*
-        guard case .encryptionKeyPairRequest = message.kind else { return }
-        let transaction = transaction as! YapDatabaseReadWriteTransaction
-        guard let groupPublicKey = message.groupPublicKey else { return }
-        performIfValid(for: message, using: transaction) { groupID, _, group in
-            let publicKey = message.sender!
-            // Guard against self-sends
-            guard publicKey != getUserHexEncodedPublicKey() else {
-                return SNLog("Ignoring invalid closed group update.")
-            }
-            MessageSender.sendLatestEncryptionKeyPair(to: publicKey, for: groupPublicKey, using: transaction)
-        }
+         guard case .encryptionKeyPairRequest = message.kind else { return }
+         let transaction = transaction as! YapDatabaseReadWriteTransaction
+         guard let groupPublicKey = message.groupPublicKey else { return }
+         performIfValid(for: message, using: transaction) { groupID, _, group in
+         let publicKey = message.sender!
+         // Guard against self-sends
+         guard publicKey != getUserHexEncodedPublicKey() else {
+         return SNLog("Ignoring invalid closed group update.")
+         }
+         MessageSender.sendLatestEncryptionKeyPair(to: publicKey, for: groupPublicKey, using: transaction)
+         }
          */
     }
     

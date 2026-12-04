@@ -187,10 +187,13 @@ extension AppDelegate {
     @objc(runOnionRoutingForcedThreeHopMigrationIfNeeded)
     func runOnionRoutingForcedThreeHopMigrationIfNeeded() {
         guard !OnionRequestAPI.hasCompletedOnionRoutingForcedMigration else { return }
-        let currentHopCount = OnionRequestAPI.onionRoutingPathCount
-        if currentHopCount != 3 {
-            OnionRequestAPI.onionRoutingPathCount = 3
-            OnionRequestAPI.onionRoutingEnabled = true
+        // Fresh install (nothing stored): keep the default, just mark the migration as done.
+        if OnionRequestAPI.hasStoredPathCount {
+            let currentHopCount = OnionRequestAPI.onionRoutingPathCount
+            if currentHopCount != 3 {
+                OnionRequestAPI.onionRoutingPathCount = 3
+                OnionRequestAPI.onionRoutingEnabled = true
+            }
         }
         OnionRequestAPI.hasCompletedOnionRoutingForcedMigration = true
     }

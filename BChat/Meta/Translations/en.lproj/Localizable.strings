@@ -853,8 +853,8 @@
 "ONION_ROUTING" = "Onion Routing";
 "ONION_ROUTING_HOPS_TITLE" = "Hops";
 "ONION_ROUTING_NO_HOPS" = "No Hops";
-"ONION_ROUTING_ONE_HOP" = "1 Hop";
-"ONION_ROUTING_THREE_HOPS" = "3 Hops (Default)";
+"ONION_ROUTING_ONE_HOP" = "1 Hop (Default)";
+"ONION_ROUTING_THREE_HOPS" = "3 Hops";
 "ONION_ROUTING_NO_HOPS_DESCRIPTION" = "With this option selected, messages will be sent directly to the recipient's swarm without routing through intermediary nodes.";
 "ONION_ROUTING_ONE_HOP_DESCRIPTION" = "With this option selected, messages are routed through one intermediary node.";
 "ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "With this option selected, messages will be routed through three intermediary nodes.";

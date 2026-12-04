@@ -110,7 +110,7 @@ public class SSKPreferences: NSObject {
     /// This is backed by `OnionRequestAPI` because the routing layer lives in BChatSnodeKit, which
     /// cannot import BChatMessagingKit. The persisted keys are owned by `OnionRequestAPI`.
     public static var onionRoutingHops: OnionRoutingHops {
-        get { return OnionRoutingHops(rawValue: OnionRequestAPI.onionRoutingPathCount) ?? .threeHops }
+        get { return OnionRoutingHops(rawValue: OnionRequestAPI.onionRoutingPathCount) ?? .oneHop }
         set { OnionRequestAPI.onionRoutingPathCount = newValue.rawValue }
     }
 

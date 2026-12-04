@@ -646,6 +646,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
             self.hangUpButtonSecond.isHidden = false
             self.callDurationLabel.isHidden = false
             self.bottomView.isHidden = false
+            if !bChatCall.hasConnected { self.callDurationLabel.text = "Connecting..." }
         }
     }
     

@@ -47,7 +47,18 @@ public final class NotifyPNServerJob : NSObject, Job, NSCoding { // NSObject/NSC
         let request = TSRequest(url: url, method: "POST", parameters: parameters)
         request.allHTTPHeaderFields = [ "Content-Type" : "application/json" ]
         let promise = attempt(maxRetryCount: 4, recoveringOn: DispatchQueue.global()) {
-            OnionRequestAPI.sendOnionRequest(request, to: server, target: "/beldex/v2/lsrpc", using: PushNotificationAPI.serverPublicKey).map { _ in }
+            OnionRequestAPI.sendOnionRequest(
+                request,
+                to: server,
+                target: "/beldex/v2/lsrpc",
+                using: PushNotificationAPI.serverPublicKey
+            ).map2 { response in
+                NSLog(
+                    "[Push Debug][Sender] Push server accepted /notify. recipient=%@ response=%@",
+                    self.message.recipient,
+                    response
+                )
+            }
         }
         let _ = promise.done(on: DispatchQueue.global()) { // Intentionally capture self
             self.handleSuccess()

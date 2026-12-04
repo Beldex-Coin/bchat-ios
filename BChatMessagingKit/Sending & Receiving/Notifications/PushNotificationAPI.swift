@@ -15,7 +15,8 @@ public final class PushNotificationAPI: NSObject {
     /// onion endpoint (`/beldex/v2/lsrpc` returns 404), which is what made `/notify` fail.
     public static var server: String {
         #if MAINNET
-            return "http://pushnotificationv1.rpcnode.stream"
+        return "http://bchatpushnotification.rpcnode.stream"
+//            return "http://pushnotificationv1.rpcnode.stream"  // commected for testing.
         #else
             return "http://13.235.134.218:5000"
         #endif
@@ -25,7 +26,8 @@ public final class PushNotificationAPI: NSObject {
     /// Android's `Server.LEGACY.publicKey`).
     public static var serverPublicKey: String {
         #if MAINNET
-            return "589f8d0d376933e6a48266423235f323dfa4eb4179903314cf5dfb30d6cf794a"
+        return "456fda8fcfb9d8725f64c6bfdbd8016abb5049362697062b6fb575c502a1d065"
+//            return "589f8d0d376933e6a48266423235f323dfa4eb4179903314cf5dfb30d6cf794a"  // commected for testing.
         #else
             return "589f8d0d376933e6a48266423235f323dfa4eb4179903314cf5dfb30d6cf794a"
         #endif

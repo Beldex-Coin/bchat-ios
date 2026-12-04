@@ -73,11 +73,6 @@
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
 			</dict>
-			<key>publicnode5.rpcnode.stream</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-				<true/>
-			</dict>
 			<key>publicnode3.rpcnode.stream</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
@@ -107,6 +102,8 @@
 	<string>com.beldex.bchat</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>BChat needs access to your microphone to record media.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>BChat uses your local network to connect voice and video calls directly when both devices are on the same Wi-Fi.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>BChat needs access to your library to save photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

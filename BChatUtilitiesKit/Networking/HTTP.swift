@@ -48,15 +48,15 @@ public enum HTTP {
         return cert
     }()
     
-    private static let publicBeldexFoundationCert5: SecCertificate? = {
-        guard let path = Bundle.main.path(forResource: "publicnode5", ofType: "der"),
-              let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
-              let cert = SecCertificateCreateWithData(nil, data as CFData) else {
-            print("Failed to load certificate from publicnode5.der")
-            return nil
-        }
-        return cert
-    }()
+//    private static let publicBeldexFoundationCert5: SecCertificate? = {
+//        guard let path = Bundle.main.path(forResource: "publicnode5", ofType: "der"),
+//              let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
+//              let cert = SecCertificateCreateWithData(nil, data as CFData) else {
+//            print("Failed to load certificate from publicnode5.der")
+//            return nil
+//        }
+//        return cert
+//    }()
     
     // MARK: Settings
     public static let timeout: TimeInterval = 30
@@ -71,7 +71,7 @@ public enum HTTP {
                 return
             }
             
-            let certificates = [ storageSeed1Cert, storageSeed3Cert, publicBeldexFoundationCert, publicBeldexFoundationCert4, publicBeldexFoundationCert5 ]
+            let certificates = [ storageSeed1Cert, storageSeed3Cert, publicBeldexFoundationCert, publicBeldexFoundationCert4 ]
             
             SecTrustSetAnchorCertificates(serverTrust, certificates as CFArray)
             SecTrustSetAnchorCertificatesOnly(serverTrust, false)

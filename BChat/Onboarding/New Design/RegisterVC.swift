@@ -180,6 +180,7 @@ class RegisterVC: BaseVC {
     @objc private func continueButtonTapped() {
         let vc = PinViewController()
         vc.flowStep = .createPin
+        vc.hidesSeedBackButton = true
         navigationController?.pushViewController(vc, animated: true)
     }
 }
