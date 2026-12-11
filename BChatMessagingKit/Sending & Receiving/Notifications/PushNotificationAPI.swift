@@ -15,7 +15,7 @@ public final class PushNotificationAPI: NSObject {
     /// onion endpoint (`/beldex/v2/lsrpc` returns 404), which is what made `/notify` fail.
     public static var server: String {
         #if MAINNET
-        return "http://bchatpushnotification.rpcnode.stream"
+        return "https://bchatpushnotification.rpcnode.stream"
 //            return "http://pushnotificationv1.rpcnode.stream"  // commected for testing.
         #else
             return "http://13.235.134.218:5000"

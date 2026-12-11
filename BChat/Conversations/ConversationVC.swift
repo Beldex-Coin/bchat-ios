@@ -289,6 +289,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     private var daemonBlockChainHeight: UInt64 = 0
     lazy var conncetingState = { return Observable<Bool>(false) }()
     var isKeyboardPresented = false
+    /// Last keyboard + input bar overlap seen in keyboardWillChangeFrame (0 when only the bar is showing).
+    private var lastKeyboardOverlap: CGFloat = 0
     var backAPI = false
     var hashArray = [RecipientDomainSchema]()
     var recipientAddressON = false
@@ -535,6 +537,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         let notificationCenter = NotificationCenter.default
         notificationCenter.addObserver(self, selector: #selector(handleKeyboardWillChangeFrameNotification(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
         notificationCenter.addObserver(self, selector: #selector(handleKeyboardWillHideNotification(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(refreshBottomInsetFromInputBar), name: UIResponder.keyboardDidChangeFrameNotification, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(refreshBottomInsetFromInputBar), name: UIResponder.keyboardDidHideNotification, object: nil)
         notificationCenter.addObserver(self, selector: #selector(handleAudioDidFinishPlayingNotification(_:)), name: .SNAudioDidFinishPlaying, object: nil)
         notificationCenter.addObserver(self, selector: #selector(addOrRemoveBlockedBanner), name: .contactBlockedStateChanged, object: nil)
         notificationCenter.addObserver(self, selector: #selector(handleGroupUpdatedNotification), name: .groupThreadUpdated, object: nil)
@@ -602,6 +606,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         self.showInputAccessoryView()
         self.isInputViewShow = true
         hideInputViewForBlockedContact()
+        refreshBottomInsetFromInputBar()
         
         if AppEnvironment.shared.callManager.currentCall == nil {
             callView.isHidden = true
@@ -619,6 +624,10 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         didFinishInitialLayout = true
         markAllAsRead()
         recoverInputView()
+        refreshBottomInsetFromInputBar()
+        DispatchQueue.main.async { [weak self] in
+            self?.refreshBottomInsetFromInputBar()
+        }
         if backAPI == true {
             DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 0.1) {
                 CustomSlideView.isFromExpandAttachment = false
@@ -692,6 +701,11 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             }
         }
         updateAttachmentButtonLayout()
+    }
+    
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        refreshBottomInsetFromInputBar()
     }
     
     override func appDidBecomeActive(_ notification: Notification) {
@@ -1168,17 +1182,28 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         }
         
         self.isKeyboardPresented = keyboardHeight > 0
+        self.lastKeyboardOverlap = keyboardHeight
         
         let safeBottom = view.safeAreaInsets.bottom
         let insetBottom = max(70, keyboardHeight - safeBottom)
         let offset = insetBottom > 0 ? insetBottom + Values.veryLargeSpacing : Values.mediumSpacing
+        let newInset = offset + Values.mediumSpacing
+        
+        // If the last message was in view before the keyboard moved, keep it in view after.
+        // Checked before the inset changes; skipped if the space doesn't change (e.g. repeated notifications).
+        let shouldStickToBottom = isScrolledToBottom && abs(messagesTableView.contentInset.bottom - newInset) > 0.5
         
         UIView.animate(withDuration: duration, delay: 0, options: options) {
             self.messageRequestsViewBotomConstraint?.constant = -offset
             self.scrollButtonBottomConstraint?.constant = -offset
-            self.messagesTableView.contentInset.bottom = offset + Values.mediumSpacing
+            self.messagesTableView.contentInset.bottom = newInset
             
             self.view.layoutIfNeeded()
+            
+            // Scrolling inside the animation block makes the list move up together with the keyboard.
+            if shouldStickToBottom {
+                self.scrollToBottom(isAnimated: false)
+            }
         }
     }
     
@@ -1190,6 +1215,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         let options = UIView.AnimationOptions(rawValue: UInt(curveValue << 16))
         
         self.isKeyboardPresented = false
+        self.lastKeyboardOverlap = 0
+        // Don't measure here: the bar is still at the top of the keyboard. Use the bar-only value; keyboardDidHide re-measures.
+        let restingOffset = hasVisibleInputBar ? 70 + Values.veryLargeSpacing : Values.mediumSpacing
         
         UIView.animate(
             withDuration: duration,
@@ -1198,10 +1226,10 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             animations: { [weak self] in
                 guard let self else { return }
                 
-                // keyboard is hidden → height = 0
-                self.scrollButtonBottomConstraint?.constant = -Values.mediumSpacing
-                self.messageRequestsViewBotomConstraint?.constant = -Values.mediumSpacing
-                self.messagesTableView.contentInset.bottom = Values.mediumSpacing
+                // Keyboard hidden, but the input bar is still on screen → keep room for it
+                self.scrollButtonBottomConstraint?.constant = -restingOffset
+                self.messageRequestsViewBotomConstraint?.constant = -restingOffset
+                self.messagesTableView.contentInset.bottom = restingOffset + Values.mediumSpacing
                 
                 let scrollButtonOpacity = self.getScrollButtonOpacity()
                 self.scrollButton.alpha = scrollButtonOpacity
@@ -1212,6 +1240,54 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             completion: nil
         )
     }
+    
+    /// How much of the screen bottom the input bar (and keyboard, if open) covers, measured on screen.
+    /// nil if it can't be measured (e.g. bar not in a window yet).
+    private func measuredBottomObstruction() -> CGFloat? {
+        guard view.window != nil,
+              let bar = inputAccessoryView, bar.window != nil, !bar.isHidden, bar.bounds.height > 0 else { return nil }
+        let barFrame = view.convert(bar.convert(bar.bounds, to: nil), from: nil)
+        guard barFrame.intersects(view.bounds) else { return nil }
+        return max(0, view.bounds.maxY - barFrame.minY)
+    }
+
+    /// True when there is an input bar the list must stay above.
+    private var hasVisibleInputBar: Bool {
+        guard let bar = inputAccessoryView else { return false }
+        return !bar.isHidden && bar.alpha > 0
+    }
+
+    /// Bottom offset using the same rules as handleKeyboardWillChangeFrameNotification.
+    /// If measuring fails, falls back to the last keyboard value (0 = bar only), so the list always gets the resting space.
+    private func currentBottomOffset() -> CGFloat {
+        guard hasVisibleInputBar else { return Values.mediumSpacing }
+        let obstruction = measuredBottomObstruction() ?? lastKeyboardOverlap
+        let insetBottom = max(70, obstruction - view.safeAreaInsets.bottom)
+        return insetBottom + Values.veryLargeSpacing
+    }
+
+    /// True when the last message is in view (within 40 pt), so we keep it in view after the space changes.
+    private var isScrolledToBottom: Bool {
+        let visibleBottom = messagesTableView.contentOffset.y + messagesTableView.bounds.height - messagesTableView.contentInset.bottom
+        return visibleBottom >= messagesTableView.contentSize.height - 40
+    }
+
+    /// Sets the list's bottom space, and the scroll button / message-request bar positions, from the input bar.
+    @objc private func refreshBottomInsetFromInputBar() {
+        let offset = currentBottomOffset()
+        let newInset = offset + Values.mediumSpacing
+        #if DEBUG
+        print("[ChatInset] measured=\(String(describing: measuredBottomObstruction())) lastKb=\(lastKeyboardOverlap) safe=\(view.safeAreaInsets.bottom) -> inset=\(newInset)")
+        #endif
+        guard abs(messagesTableView.contentInset.bottom - newInset) > 0.5 else { return }
+        let wasAtBottom = isScrolledToBottom
+        messageRequestsViewBotomConstraint?.constant = -offset
+        scrollButtonBottomConstraint?.constant = -offset
+        messagesTableView.contentInset.bottom = newInset
+        view.layoutIfNeeded()
+        if wasAtBottom { scrollToBottom(isAnimated: false) }
+    }
+    
     
     func conversationViewModelWillUpdate() {
         // Not currently in use

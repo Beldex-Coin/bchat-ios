@@ -726,7 +726,6 @@ static NSTimeInterval launchStartedAt;
         OWSFailDebug(@"App launch failed");
         return;
     }
-
     OWSLogError(@"Failed to register push token with error: %@.", error);
 #ifdef DEBUG
     OWSLogWarn(@"We're in debug mode. Faking success for remote registration with a fake push identifier.");
