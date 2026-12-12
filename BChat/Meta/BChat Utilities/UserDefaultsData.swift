@@ -3,7 +3,7 @@
 import Foundation
 
 struct SaveUserDefaultsData {
-    static var messageString = NSLocalizedString("Message", comment: "")
+    static var messageString = NSLocalizedString("MESSAGE", comment: "")
     
     static var isSignedIn : Bool {
         set { UserDefaults.standard.set(newValue, forKey: UserDefaultsKeys.isSignedIn) }

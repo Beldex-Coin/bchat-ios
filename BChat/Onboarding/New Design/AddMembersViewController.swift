@@ -17,7 +17,7 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 1
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 23, height: result.frame.size.height))
@@ -130,9 +130,9 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
         
         searchTextField.delegate = self
         
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 14.0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14.0).isActive = true
         tableView.topAnchor.constraint(equalTo: searchTextField.bottomAnchor, constant: 14.0).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -14.0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14.0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: bottomButtonView.topAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self

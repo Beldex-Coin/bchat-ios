@@ -16,7 +16,7 @@ public final class AttachmentUploadJob : NSObject, Job, NSCoding { // NSObject/N
 
         public var errorDescription: String? {
             switch self {
-            case .noAttachment: return "No such attachment."
+            case .noAttachment: return NSLocalizedString("ERROR_NO_SUCH_ATTACHMENT", comment: "")
             case .encryptionFailed: return "Couldn't encrypt file."
             }
         }

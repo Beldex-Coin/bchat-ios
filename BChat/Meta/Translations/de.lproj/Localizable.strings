@@ -1,22 +1,6 @@
 
 "MEDIA_GALLERY_MORE_ITEMS_FORMAT" = "+%@";
 
-// My Account language settings
-"MY_ACCOUNT_HOPS" = "Hops";
-"MY_ACCOUNT_CHANGE_PASSWORD" = "Passwort ändern";
-"MY_ACCOUNT_BLOCKED_CONTACTS" = "Blockierte Kontakte";
-"MY_ACCOUNT_CLEAR_DATA" = "Daten löschen";
-"MY_ACCOUNT_FEEDBACK" = "Feedback";
-"MY_ACCOUNT_FAQ" = "FAQ";
-"MY_ACCOUNT_CHANGELOG" = "Änderungsprotokoll";
-"MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Sprache auswählen";
-"MY_ACCOUNT_BNS_VERIFIED" = "BNS verifiziert";
-"MY_ACCOUNT_SHOW_QR" = "QR anzeigen";
-"MY_ACCOUNT_LINK_YOUR_BNS" = "Dein BNS verknüpfen";
-"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "Mehr über BNS";
-"MY_ACCOUNT_SCAN_QR_CODE" = "QR-Code scannen";
-
-
 
 // Side Menu
 "SIDE_MENU_SETTINGS" = "Einstellungen";
@@ -59,7 +43,6 @@
 "BCHAT_ID_DESCRIPTION" = "Deine BChat-ID ist wie dein Benutzername. Du kannst sie mit deinen Freunden teilen, um eine Unterhaltung zu beginnen.";
 "BELDEX_ADDRESS" = "Beldex-Adresse";
 "BELDEX_ADDRESS_DESCRIPTION" = "Deine Beldex-Adresse ist mit deiner BChat-ID verknüpft. Du kannst diese Adresse verwenden, um BDX zu empfangen.";
-"CONTINUE" = "Weiter";
 "REGISTER" = "Registrierung";
 
 
@@ -69,7 +52,6 @@
 "RE_ENTER_PIN" = "PIN erneut eingeben";
 "NEXT" = "Weiter";
 "PASSWORD_CREATED_SUCCESSFULLY" = "Passwort erfolgreich erstellt.";
-"OK" = "Ok";
 "PASSWORD_DOES_NOT_MATCH" = "Passwörter stimmen nicht überein";
 
 
@@ -79,7 +61,6 @@
 "COPY_SEED" = "Seed kopieren";
 "SAVE" = "Speichern";
 "COPY_AND_SAVE_SEED_TO_CONTINUE" = "Kopiere und speichere den Seed, um fortzufahren";
-"CONTINUE" = "Weiter";
 "COPIED_TO_CLIPBOARD" = "In die Zwischenablage kopiert";
 
 
@@ -88,7 +69,6 @@
 "ENTER_SEED" = "Seed eingeben";
 "CLEAR" = "Löschen";
 "PASTE_SEED_TO_CONTINUE" = "Füge den Seed ein, um fortzufahren";
-"CONTINUE" = "Weiter";
 "PLEASE_ENTER_VALID_SEED" = "Bitte gib einen gültigen Seed ein";
 "SOMETHING_WENT_WRONG_CHECK_MNEMONIC" = "Etwas ist schiefgelaufen. Bitte überprüfe deine Mnemonik und versuche es erneut";
 
@@ -96,8 +76,6 @@
 
 // Restore from Seed:
 "RESTORE_FROM_SEED" = "Wiederherstellung mit Seed";
-"DISPLAY_NAME" = "Anzeigename";
-"ENTER_NAME" = "Name eingeben";
 "PICK_RESTORE_HEIGHT" = "Wiederherstellungshöhe auswählen";
 "ENTER_BLOCKHEIGHT_TO_RESTORE" = "Blockhöhe zur Wiederherstellung eingeben";
 "PICK_DATE" = "Datum auswählen";
@@ -106,9 +84,6 @@
 "RESTORE_FROM_HEIGHT" = "Ab Blockhöhe wiederherstellen";
 "RESTORE" = "Wiederherstellen";
 "SETUP_SUCCESS" = "Jippie! Dein BChat wird eingerichtet!";
-"PLEASE_PICK_DISPLAY_NAME" = "Bitte wähle einen Anzeigenamen";
-"PLEASE_ENTER_VALID_NAME" = "Bitte gib einen gültigen Namen ein";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Bitte wähle einen kürzeren Anzeigenamen";
 "ENTER_VALID_BLOCKHEIGHT" = "Gib eine gültige Blockhöhe ein";
 "ENTER_BLOCKHEIGHT_LESS_THAN_CURRENT" = "Gib eine Blockhöhe ein, die kleiner als die aktuelle Blockhöhe ist";
 
@@ -116,8 +91,6 @@
 // Account Settings Screen:
 "EDIT" = "Bearbeiten";
 "DONE" = "Fertig";
-"BELDEX_ADDRESS" = "Beldex-Adresse";
-"BCHAT_ID" = "BChat-ID";
 "SHOW_QR" = "QR anzeigen";
 "SCAN_QR_CODE" = "QR-Code scannen";
 "SHARE" = "Teilen";
@@ -134,9 +107,7 @@
 "PROFILE_PICTURE" = "Profilbild";
 "UPLOAD" = "Hochladen";
 "REMOVE_PICTURE" = "Bild entfernen";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Bitte wähle einen kürzeren Anzeigenamen";
 //"PLEASE_PICK_DISPLAY_NAME" = "Bitte wähle einen Anzeigenamen";
-"PLEASE_ENTER_VALID_NAME" = "Bitte gib einen gültigen Namen ein";
 
 
 // Link BNS Screen:
@@ -150,7 +121,6 @@
 "LINK" = "Verknüpfen";
 "INVALID_BNS" = "Ungültiger BNS";
 "BNS_LINKED_SUCCESSFULLY" = "BNS erfolgreich verknüpft";
-"OK" = "Ok";
 
 
 // Hops screen:
@@ -171,12 +141,9 @@
 "CHANGE_PASSWORD_SCREEN" = "Passwort ändern";
 "ENTER_OLD_PIN" = "Alte PIN eingeben";
 "ENTER_NEW_PIN" = "Neue PIN eingeben";
-"NEXT" = "Weiter";
 "NEW_PASSWORD_NOT_SAME" = "Neues Passwort darf nicht mit dem alten Passwort übereinstimmen";
 "INCORRECT_PASSWORD_ENTERED" = "Falsches Passwort eingegeben";
-"PASSWORD_DOES_NOT_MATCH" = "Passwörter stimmen nicht überein";
 "PASSWORD_CHANGED_SUCCESSFULLY" = "Passwort erfolgreich geändert";
-"OK" = "Ok";
 
 
 // Screen Inactivity Timeout:
@@ -188,10 +155,8 @@
 "5_MINUTES" = "5 Minuten";
 "15_MINUTES" = "15 Minuten";
 "30_MINUTES" = "30 Minuten";
-"OK" = "Ok";
 
 // Chat Settings:
-"CHAT_SETTINGS" = "Chat";
 "ENTER_KEY_SENDS" = "Eingabetaste sendet";
 "MESSAGE_TRIMMING" = "Nachrichtenbegrenzung";
 "DELETE_OLD_MESSAGES" = "Alte Nachrichten löschen";
@@ -203,10 +168,8 @@
 "DELETE_ALL_OLD_MESSAGES_NOW" = "Alle alten Nachrichten jetzt löschen?";
 "TRIM_CONFIRMATION" = "Dadurch werden alle Unterhaltungen sofort auf die 500 neuesten Nachrichten gekürzt";
 "DELETE" = "Löschen";
-"CANCEL" = "Abbrechen";
 
 // Blocked Contacts:
-"BLOCKED_CONTACTS" = "Blockierte Kontakte";
 "NO_BLOCKED_CONTACT_YET" = "Noch keine blockierten Kontakte";
 "UNBLOCK" = "Blockierung aufheben";
 "UNBLOCK_SELECTED" = "Ausgewählte freigeben";
@@ -218,17 +181,12 @@
 "DELETE_DATA_ON_DEVICE" = "Daten auf diesem Gerät löschen";
 "DELETE_ENTIRE_ACCOUNT" = "Gesamtes Konto löschen";
 "DELETE_DATA_FROM_NETWORK" = "Daten aus dem Netzwerk löschen";
-"OK" = "Ok";
-"CANCEL" = "Abbrechen";
 
 // Clear all data confirmation
 "CLEAR_ALL_DATA_CONFIRMATION" = "Bist du sicher, dass du alle Daten von diesem Gerät dauerhaft löschen möchtest?";
-"CLEAR" = "Löschen";
-"CANCEL" = "Abbrechen";
 
 // Delete entire account:
 "DELETE_ENTIRE_ACCOUNT_CONFIRMATION" = "Bist du sicher, dass du alle Daten im Beldex-Netzwerk dauerhaft löschen möchtest?";
-"DELETE" = "Löschen";
 "CANCEL_LOWERCASE" = "Abbrechen";
 
 
@@ -242,7 +200,6 @@
 "WALLET" = "Wallet";
 "START_WALLET" = "Wallet starten";
 "ENABLE_WALLET_DESCRIPTION" = "Durch Aktivieren der Wallet kannst du BDX senden und empfangen.";
-"PAY_AS_YOU_CHAT" = "Pay as you chat";
 "PAY_AS_CHAT_DESCRIPTION" = "Durch Aktivieren von „Pay as you chat“ kannst du BDX direkt im Chatfenster senden und empfangen.";
 
 // Communication
@@ -255,11 +212,12 @@
 "LINK_PREVIEWS_DESCRIPTION" = "Vorschauen werden für Imgur-, Instagram-, Pinterest-, Reddit- und YouTube-Links unterstützt.";
 "VOICE_VIDEO_CALLS" = "Sprach- und Videoanrufe";
 "VOICE_VIDEO_CALLS_DESCRIPTION" = "Zugriff erlauben, um Sprach- und Videoanrufe von anderen Nutzern anzunehmen.";
+"KEEP_CHATS_ARCHIVED" = "Chats archiviert lassen";
+"KEEP_CHATS_ARCHIVED_DESCRIPTION" = "Archivierte Chats bleiben archiviert, wenn du eine neue Nachricht erhältst.";
 
 // Voice/video calls
 "VOICE_VIDEO_CALLS_WARNING" = "Die aktuelle Implementierung von Sprachanrufen legt deine IP-Adresse gegenüber den Beldex-Servern sowie dem anrufenden/angerufenen Nutzer offen.";
 "ENABLE" = "Aktivieren";
-"CANCEL" = "Abbrechen";
 
 // Notifications
 "NOTIFICATIONS" = "Benachrichtigungen";
@@ -278,7 +236,6 @@
 "NAME_AND_CONTENT" = "Name und Inhalt";
 "NAME_ONLY" = "Nur Name";
 "NO_NAME_OR_CONTENT" = "Weder Name noch Inhalt";
-"CANCEL" = "Abbrechen";
 
 // Message Requests
 "MESSAGE_REQUESTS" = "Nachrichtenanfragen";
@@ -286,16 +243,13 @@
 "ACCEPT_REQUEST" = "Anfrage annehmen?";
 "ACCEPT_REQUEST_CONFIRMATION" = "Bist du sicher, dass du diese Anfrage annehmen möchtest?";
 "ACCEPT" = "Annehmen";
-"CANCEL" = "Abbrechen";
 "BLOCK_REQUEST" = "Anfrage blockieren?";
 "BLOCK_REQUEST_CONFIRMATION" = "Bist du sicher, dass du diese Anfrage blockieren möchtest?";
 "BLOCK" = "Blockieren";
 "DELETE_REQUEST" = "Anfrage löschen?";
 "DELETE_REQUEST_CONFIRMATION" = "Bist du sicher, dass du diese Anfrage löschen möchtest?";
-"DELETE" = "Löschen";
 
 // Recovery Seed
-"RECOVERY_SEED" = "Wiederherstellungs-Seed";
 "IMPORTANT" = "Wichtig";
 "NEVER_SHARE_SEED" = "Teile deinen Seed niemals mit irgendjemandem!";
 "SEED_WARNING" = "Dein Seed kann verwendet werden, um dein Konto wiederherzustellen. Teile ihn niemals mit anderen und speichere keine digitale Kopie davon. Gib deinen Seed niemals auf einer anderen Website oder in einer anderen Anwendung ein, außer in BChat oder der offiziellen Beldex-Wallet.";
@@ -313,7 +267,6 @@
 // Invite
 "INVITE" = "Einladen";
 "SHARING_TEXT" = "Text teilen";
-"CANCEL" = "Abbrechen";
 "INVITE_MESSAGE" = "Hey, ich nutze BChat, um sicher und vertraulich zu chatten. Komm und mach mit! Lade es hier herunter:";
 
 
@@ -330,9 +283,7 @@
 // New Chat
 "ENTER_CHAT_ID_OR_BNS_NAME" = "Chat-ID oder BNS-Namen eingeben";
 "CHECK_BCHAT_ID_OR_BNS" = "Bitte überprüfe die BChat-ID oder den BNS-Namen und versuche es erneut";
-"VERIFYING" = "Überprüfung";
 "INVALID_QR_CODE" = "Es konnte kein gültiger Code aus dem hochgeladenen Bild erkannt werden";
-"CANCEL" = "Abbrechen";
 "LETS_BCHAT" = "Lass uns Bchatten";
 "SCAN_QR" = "QR scannen";
 "UPLOAD_FROM_GALLERY" = "Aus Galerie hochladen";
@@ -349,22 +300,17 @@
 
 
 // Social Group
-"SOCIAL_GROUP" = "Social-Gruppe";
 "JOIN_SOCIAL_GROUP" = "Social-Gruppe beitreten";
 "ENTER_SOCIAL_GROUP_URL" = "URL der Social-Gruppe eingeben";
-"NEXT" = "Weiter";
 "OR_JOIN" = "Oder beitreten";
 "COULDNT_JOIN_GROUP" = "Konnte der Gruppe nicht beitreten";
 "INVALID_URL" = "Ungültige URL";
 
 // Scan QR
-"SCAN_QR" = "QR scannen";
-"UPLOAD_FROM_GALLERY" = "Aus Galerie hochladen";
 "SCAN_SOCIAL_GROUP_QR_DESCRIPTION" = "Scanne den QR-Code einer Social-Gruppe, um beizutreten. QR-Codes findest du auf der Website der Social-Gruppe.";
 
 // Home Screen
 "CHATS" = "Chats";
-"SEARCH_PEOPLE_AND_GROUPS" = "Personen und Gruppen suchen";
 "EMPTY_STATE_MESSAGE" = "Viel leer. So wow.";
 "INVITE_FRIENDS_MESSAGE" = "Lade dir Freunde zu BChat ein!";
 "HOP_CONNECTION_ERROR" = "Du bist nicht mit dem Hop verbunden. Überprüfe deine Internetverbindung oder starte die App neu!";
@@ -376,12 +322,9 @@
 "DETAILS" = "Details";
 "PIN" = "Anpinnen";
 "UNPIN" = "Löschen von Anpinnen";
-"BLOCK" = "Blockieren";
-"UNBLOCK" = "Entblocken";
 "ARCHIVE_CHAT" = "Chat archivieren";
 "MUTE_NOTIFICATION" = "Benachrichtigungen stummschalten";
 "UNMUTE" = "Benachrichtigungen wieder aktivieren";
-"DELETE" = "Löschen";
 "NOTIFICATION_SETTINGS" = "Benachrichtigungseinstellungen";
 "MARK_ALL_AS_READ" = "Alle als gelesen markieren";
 
@@ -389,7 +332,6 @@
 "WALLET_SYNCING" = "Wallet-Synchronisierung";
 "WALLET_SYNCING_WARNING" = "Wenn du die Wallet schließt, wird die Synchronisierung pausiert. Möchtest du die Wallet wirklich verlassen?";
 "EXIT" = "Beenden";
-"CANCEL" = "Abbrechen";
 
 // Details
 "ENTER_NICKNAME" = "Spitzname eingeben";
@@ -411,14 +353,11 @@
 
 // Block Contact
 "BLOCK_CONTACT" = "Kontakt blockieren";
-"BLOCK_CONTACT_CONFIRMATION" = "Möchtest du diesen Kontakt wirklich blockieren?";
 "YES" = "Ja";
-"CANCEL" = "Abbrechen";
 
 // Unblock Contact
 "UNBLOCK_CONTACT" = "Kontakt entblocken";
 "UNBLOCK_CONTACT_CONFIRMATION" = "Möchtest du diesen Kontakt wirklich entblocken?";
-"UNBLOCK" = "Entblocken";
 
 // Delete Conversation - Group Delete
 "DELETE_CONVERSATION" = "Unterhaltung löschen";
@@ -432,17 +371,14 @@
 "DELETE_CONVERSATION_CONFIRMATION" = "Möchtest du diese Unterhaltung wirklich löschen?";
 
 // Archived Chats
-"ARCHIVED_CHATS" = "Archivierte Chats";
 "AUTO_UNARCHIVE_MESSAGE" = "Chats werden automatisch aus dem Archiv geholt, wenn eine neue Nachricht empfangen wird";
 "UNARCHIVE_CHAT" = "Chat aus Archiv holen";
-"MUTE_NOTIFICATION" = "Benachrichtigungen stummschalten";
 "UNMUTE_NOTIFICATION" = "Benachrichtigungen wieder aktivieren";
 
 
 // Chats Screen
 "MESSAGE_REQUEST" = "Nachrichtenanfrage";
 "MESSAGE_REQUEST_INFO" = "Eine Nachricht an diesen Benutzer senden, akzeptiert automatisch seine Nachrichtenanfrage und zeigt deine BChat-ID";
-"ACCEPT" = "Akzeptieren";
 "DECLINE" = "Ablehnen";
 
 // Permissions
@@ -465,12 +401,10 @@
 "CALL_MISSED" = "Anruf verpasst!";
 //"CALL_MISSED_PERMISSION" = "Anruf von “” verpasst, weil du die Berechtigung „Sprach- und Videoanrufe“ in den Datenschutzeinstellungen aktivieren musstest";
 "CALL_MISSED_PERMISSION" = "Anruf von “%@” verpasst, weil du die Berechtigung „Sprach- und Videoanrufe“ in den Datenschutzeinstellungen aktivieren musstest";
-"OK" = "Ok";
 
 // Open URL
 "OPEN_URL" = "URL öffnen?";
 "OPEN_URL_CONFIRMATION" = "Möchtest du wirklich öffnen";
-"COPY" = "Kopieren";
 "OPEN" = "Öffnen";
 
 // Reactions
@@ -480,8 +414,6 @@
 // Delete Messages
 "DELETE_SELECTED_MESSAGE" = "Ausgewählte Nachricht löschen?";
 "DELETE_SELECTED_MESSAGE_INFO" = "Dies löscht die ausgewählte Nachricht dauerhaft";
-"DELETE" = "Löschen";
-"CANCEL" = "Abbrechen";
 
 "DELETE_MESSAGE" = "Nachricht löschen";
 "DELETE_JUST_FOR_ME" = "Nur für mich löschen";
@@ -497,22 +429,17 @@
 "SEARCH" = "Suchen";
 "ADD_TO_HOME_SCREEN" = "Zur Startseite hinzufügen";
 "DISAPPEARING_MESSAGES" = "Verschwindende Nachrichten";
-"BLOCK" = "Blockieren";
-"MUTE_NOTIFICATION" = "Benachrichtigungen stummschalten";
 "MESSAGE_DETAILS" = "Nachrichtendetails";
 "COPY_TEXT" = "Text kopieren";
 
 // Chats Screen More Option
 "SELECT" = "Auswählen";
 "REPLY" = "Antworten";
-"COPY" = "Kopieren";
-"DELETE" = "Löschen";
 
 // Warning
 "WARNING" = "Warnung";
 "RECOVERY_SEED_WARNING" = "Dies ist dein Recovery-Seed. Wenn du ihn jemandem sendest, hat diese Person vollen Zugriff auf dein Konto.";
 "SEND" = "Senden";
-"CANCEL" = "Abbrechen";
 
 // Chats Screen Control Messages
 "ACCEPTED_MESSAGE_REQUEST" = "Du hast die Nachrichtenanfrage von … akzeptiert";
@@ -532,8 +459,6 @@
 // Call Permission Required
 "CALL_PERMISSION_REQUIRED" = "Berechtigung für Anrufe erforderlich";
 "ENABLE_VOICE_VIDEO_CALLS" = "Du kannst die Berechtigung „Sprach- und Videoanrufe“ in den Datenschutzeinstellungen aktivieren.";
-"SETTINGS" = "Einstellungen";
-"CANCEL" = "Abbrechen";
 
 // Record Permission Required
 "RECORD_PERMISSION_REQUIRED" = "Berechtigung für Aufnahme erforderlich";
@@ -544,21 +469,16 @@
 // Pay As You Chat
 "PAY_AS_YOU_CHAT" = "Bezahlen beim Chatten";
 "ENABLE_PAY_AS_YOU_CHAT" = "Aktivieren Sie „Bezahlen beim Chatten“ unter Einstellungen → Wallet-Einstellungen → Bezahlen beim Chatten, um diese Option zu nutzen.";
-"OK" = "OK";
-"CANCEL" = "Abbrechen";
 
 // Trust
 "TRUST" = "Vertrauen";
 "DOWNLOAD_MEDIA_CONFIRMATION" = "Möchtest du die von … gesendeten Medien wirklich herunterladen?";
 "DOWNLOAD" = "Herunterladen";
-"CANCEL" = "Abbrechen";
 
 
 // Save to Storage
 "SAVE_TO_STORAGE" = "In Speicher speichern";
 "SAVE_TO_STORAGE_WARNING" = "Wenn du dieses Medium in den Speicher speicherst, können andere Apps auf deinem Gerät darauf zugreifen.";
-"YES" = "Ja";
-"NO" = "Nein";
 "PLEASE_WAIT_DOWNLOAD" = "Bitte warte, bis der Anhang vollständig heruntergeladen wurde";
 "SAVING_ATTACHMENT" = "Anhang wird gespeichert…";
 "SAVING_ATTACHMENT_TO_STORAGE" = "Anhang wird in den Speicher gespeichert";
@@ -567,27 +487,21 @@
 // Clear Chat
 "CLEAR_CHAT" = "Chat löschen";
 "CLEAR_CHAT_CONFIRMATION" = "Möchtest du wirklich alle Nachrichten dieses Kontakts löschen?";
-"CLEAR" = "Löschen";
-"CANCEL" = "Abbrechen";
 
 // Message Details
-"MESSAGE_DETAILS" = "Nachrichten-Details";
 "SENT" = "Gesendet";
 
 // All Media
-"ALL_MEDIA" = "Alle Medien";
 "MEDIA" = "Medien";
 "DOCUMENT" = "Dokument";
 "NO_MEDIA_ITEMS" = "Keine Medien zum Anzeigen";
 "NO_DOCUMENT_ITEMS" = "Keine Dokumente zum Anzeigen";
 
 // Search
-"SEARCH" = "Suchen";
 "NO_MATCHES_FOUND" = "Keine Übereinstimmungen gefunden!";
 
 // Forward
 "FORWARD" = "Weiterleiten";
-"SEARCH_CONTACT" = "Kontakt suchen";
 "SECRET_GROUPS" = "Geheime Gruppen";
 "SOCIAL_GROUPS" = "Soziale Gruppen";
 "CONTACTS" = "Kontakte";
@@ -597,24 +511,14 @@
 
 // Share Contacts
 "SHARE_CONTACTS" = "Kontakte teilen";
-"SEARCH_CONTACT" = "Kontakt suchen";
 "NO_CONTACT_FOUND" = "Kein Kontakt gefunden";
-"SEND" = "Senden";
 
 // Group Chat More Option
 "GROUP_CHAT_MORE_OPTION" = "Weitere Optionen im Gruppenchat";
-"SELECT" = "Auswählen";
-"REPLY" = "Antworten";
-"COPY" = "Kopieren";
 "COPY_BCHAT_ID" = "BChat-ID kopieren";
-"DELETE" = "Löschen";
-"MESSAGE_DETAILS" = "Nachrichten-Details";
-"COPY_TEXT" = "Text kopieren";
 
 // Group Info
 "GROUP_INFO" = "Gruppeninfo";
-"ALL_MEDIA" = "Alle Medien";
-"DISAPPEARING_MESSAGES" = "Verschwindende Nachrichten";
 "DISAPPEARING_MESSAGES_INFO" = "Wenn aktiviert, verschwinden Nachrichten zwischen dir und der Gruppe, nachdem sie gelesen wurden.";
 "EDIT_GROUP" = "Gruppe bearbeiten";
 "NOTIFY_FOR_MENTION_ONLY" = "Nur bei Erwähnung benachrichtigen";
@@ -623,7 +527,6 @@
 "MEMBERS" = "Mitglieder";
 "MESSAGE_TO" = "Nachricht an";
 "SEARCH_MEMBERS" = "Mitglieder suchen";
-"ENTER_NAME" = "Name eingeben";
 "NO_RECORDS_FOUND" = "Keine Einträge gefunden!";
 
 
@@ -632,21 +535,13 @@
 "LEAVE_GROUP_CREATOR" = "Gruppe verlassen";
 "LEAVE_GROUP_CREATOR_WARNING" = "Da du der Ersteller dieser Gruppe bist, wird sie für alle gelöscht. Dies kann nicht rückgängig gemacht werden.";
 "LEAVE" = "Verlassen";
-"CANCEL" = "Abbrechen";
 
 // Leave Group
-"LEAVE_GROUP" = "Gruppe verlassen";
-"LEAVE_GROUP_CONFIRMATION" = "Bist du sicher, dass du diese Gruppe verlassen möchtest?";
-"LEAVE" = "Verlassen";
-"CANCEL" = "Abbrechen";
 
 // Edit Group
-"EDIT_GROUP" = "Gruppe bearbeiten";
 "ENTER_NEW_GROUP_NAME" = "Gib einen neuen Gruppennamen ein";
 "REMOVE_USER_FROM_GROUP" = "Benutzer aus der Gruppe entfernen";
 "SELECT_CONTACTS" = "Kontakte auswählen";
-"SEARCH_CONTACT" = "Kontakt suchen";
-"NO_CONTACT_FOUND" = "Kein Kontakt gefunden";
 "ADD" = "Hinzufügen";
 "GROUP_CANT_BE_EMPTY" = "Die Gruppe darf nicht leer sein";
 "ENTER_DIFFERENT_NAME" = "Gib einen anderen Namen ein";
@@ -664,12 +559,7 @@
 
 // Social Group Chat
 "SOCIAL_GROUP_CHAT" = "Gruppenchat";
-"ALL_MEDIA" = "Alle Medien";
-"SEARCH" = "Suche";
-"ADD_TO_HOME_SCREEN" = "Zum Startbildschirm hinzufügen";
-"NOTIFICATION_SETTINGS" = "Benachrichtigungseinstellungen";
 "ADD_MEMBERS" = "Mitglieder hinzufügen";
-"SEARCH_CONTACT" = "Kontakt suchen";
 "NO_CONTACTS_FOUND" = "Keine Kontakte gefunden";
 "COMMUNITY_GUIDELINES" = "Community-Richtlinien";
 "READ" = "Lesen";
@@ -694,12 +584,10 @@
 "SCAM_WARNING" = "Seien Sie vorsichtig vor Betrügern. Administratoren werden Sie nicht zuerst per Direktnachricht kontaktieren.";
 
 // Toast Message
-"COPIED_TO_CLIPBOARD" = "In die Zwischenablage kopiert";
 
 // Verify Password
 "VERIFY_PASSWORD" = "Passwort überprüfen";
 "ENTER_BCHAT_PIN" = "Gib deine 4-stellige BChat-PIN ein";
-"INVALID_PASSWORD" = "Ungültiges Passwort";
 
 
 
@@ -717,30 +605,819 @@
 "CLEAR_CONVERSATION_HISTORY" = "Konversationsverlauf löschen";
 "CLEAR_CONVERSATION_HISTORY_CONFIRMATION" = "Sind Sie sicher? Dies kann nicht rückgängig gemacht werden.";
 "DELETE_EVERYTHING" = "Alles löschen";
-"CANCEL" = "Abbrechen";
 
 "NOTIFICATION_SOUNDS" = "Benachrichtigungstöne";
 "MESSAGE_SOUND" = "Nachrichtenton";
 "PLAY_WHILE_OPEN" = "Wird abgespielt, während die App geöffnet ist";
+"NOTIFICATION CONTENT DESCRIPTION" = "Die Informationen, die in Benachrichtigungen angezeigt werden, wenn dein Telefon gesperrt ist.";
 
 "CONTACT_INFO" = "Kontaktinformationen";
-"DISPLAY_NAME" = "Anzeigename";
-"DONE" = "Fertig";
-"ALL_MEDIA" = "Alle Medien";
 "SEARCH_CONVERSATION" = "Konversation durchsuchen";
 
-"DISAPPEARING_MESSAGES" = "Selbstlöschende Nachrichten";
 "DISAPPEARING_MESSAGES_DESCRIPTION" = "Wenn aktiviert, werden Nachrichten zwischen Ihnen und der Gruppe gelöscht, nachdem sie gesehen wurden";
 
 "MUTE" = "Stumm";
 
 "BLOCK_THIS_USER" = "Diesen Benutzer blockieren";
-"BLOCK_CONTACT" = "Kontakt blockieren";
 "BLOCK_CONTACT_CONFIRMATION" = "Sind Sie sicher, dass Sie diesen Kontakt blockieren möchten?";
-"BLOCK" = "Blockieren";
 
 "REPORT" = "Melden";
 "REPORT_USER_DESCRIPTION" = "Dieser Benutzer wird dem BChat-Team gemeldet";
 "OK" = "OK";
 
 
+// My Account Settings . About BNS screens.
+"MY_ACCOUNT_HOPS" = "Hops";
+"MY_ACCOUNT_CHANGE_PASSWORD" = "Kennwort ändern";
+"MY_ACCOUNT_BLOCKED_CONTACTS" = "Blockierte Kontakte";
+"MY_ACCOUNT_CLEAR_DATA" = "Daten löschen";
+"MY_ACCOUNT_FEEDBACK" = "Rückmeldung";
+"MY_ACCOUNT_FAQ" = "Häufig gestellte Fragen";
+"MY_ACCOUNT_CHANGELOG" = "Änderungsprotokoll";
+//"MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Seleccionar idioma";
+"MY_ACCOUNT_SHOW_QR" = "QR-Code anzeigen";
+"MY_ACCOUNT_LINK_YOUR_BNS" = "Verknüpfe dein BNS";
+"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "Erfahren Sie mehr über BNS";
+
+// About BNS Screen.
+"MY_ACCOUNT_ABOUT_BNS" = "Über BNS";
+"MY_ACCOUNT_BNS_HEADLINE" = "BNS: Deine dezentrale Identität im Beldex-Ökosystem";
+"MY_ACCOUNT_BNS_HEADLINE_CONTENT" = "BNS (Beldex Name Service) ist Ihr Zugang zu einer nahtlosen Nutzererfahrung innerhalb des Beldex-Ökosystems. Mit BNS können Sie einen einzigartigen, leicht zu merkenden Namen erstellen, der mit Ihren verschiedenen Beldex-Identitäten verknüpft ist.";
+"MY_ACCOUNT_KEY_BENEFITS" = "Wichtige Vorteile";
+"MY_ACCOUNT_UNIFIED_IDENTITY" = "Einheitliche Identität";
+"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = "Verknüpfe deine BChat-ID, deine Beldex-Wallet-Adresse und deine BelNet-ID mit einem einzigen BNS-Namen. Dies vereinfacht deine Interaktionen innerhalb des gesamten Beldex-Ökosystems.";
+"MY_ACCOUNT_EASE_OF_USE" = "Benutzerfreundlichkeit";
+"MY_ACCOUNT_EASE_OF_USE_CONTENT" = "Verabschieden Sie sich von komplizierten alphanumerischen Zeichenfolgen. Mit Ihrem BNS-Namen werden Nachrichtenübermittlung und Transaktionen unkompliziert und benutzerfreundlich.";
+"MY_ACCOUNT_BADGE" = "Vertrauenssiegel";
+"MY_ACCOUNT_BADGE_CONTENT" = "Verknüpfe deine BChat-ID mit deinem BNS-Namen und schließe den Verifizierungsprozess ab, um ein BNS-Abzeichen zu erhalten. Dieses Abzeichen sorgt für mehr Vertrauen und Wiedererkennung innerhalb der Community.";
+"MY_ACCOUNT_PRICING" = "Preisgestaltung";
+"MY_ACCOUNT_PRICING_1" = "Nutzer können ihre BNS-Namen für 1, 2, 5 und 10 Jahre ab einem bestimmten Betrag registrieren.";
+"MY_ACCOUNT_PRICING_2" = "650 BDX, 1000 BDX, 2000 BDX und 4000 BDX";
+"MY_ACCOUNT_PRICING_3" = "jeweils";
+"MY_ACCOUNT_USING_BNS_CONTENT" = "Die Verwendung von BNS-Namen erhöht Ihre Privatsphäre, Sicherheit und den Komfort. Ganz gleich, ob Sie eine Nachricht versenden, eine Transaktion durchführen oder dezentrale Dienste nutzen – Ihr BNS-Namen sorgt für ein einheitliches und vereinfachtes Nutzererlebnis.";
+"MY_ACCOUNT_USING_GET_STARTED" = "Legen Sie noch heute mit Ihrem BNS-Namen los und profitieren Sie von den Vorteilen einer dezentralen Identität über alle Ihre Beldex-Dienste hinweg!";
+
+// Contact Info Screen
+
+"CONTACT_INFO_TITLE" = "Kontaktinformationen";
+"CONTACT_INFO_ALL_MEDIA" = "Alle Medien";
+"CONTACT_INFO_SEARCH_CONVERSATION" = "Unterhaltung durchsuchen";
+"CONTACT_INFO_DISAPPEARING_MESSAGES" = "Selbstlöschende Nachrichten";
+"CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION" = "Wenn diese Funktion aktiviert ist, verschwinden Nachrichten zwischen dir und der Gruppe, nachdem sie angesehen wurden.";
+"CONTACT_INFO_MESSAGE_SOUND" = "Nachrichtenton";
+"CONTACT_INFO_SOUND_NOTE" = "Notiz";
+"CONTACT_INFO_MUTE" = "Stummschalten";
+"CONTACT_INFO_BLOCK_USER" = "Diesen Benutzer blockieren";
+"CONTACT_INFO_REPORT_USER" = "melden";
+
+// Contact Info - Group Settings
+
+"CONTACT_INFO_ADD_MEMBERS" = "Mitglieder hinzufügen";
+"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "Nur bei Erwähnungen benachrichtigen";
+"CONTACT_INFO_EDIT_GROUP" = "Gruppe bearbeiten";
+"CONTACT_INFO_LEAVE_GROUP" = "Gruppe verlassen";
+"CONTACT_INFO_UNBLOCK_THIS_USER" = "Diesen Benutzer entsperren";
+// Sound Selection Screen
+"APPLY CHANGES" = "Änderungen übernehmen";
+"MEMBER" = "Mitglied";
+"vc_conversation_settings_notify_for_mentions_only_explanation" = "Wenn diese Option aktiviert ist, erhältst du nur Benachrichtigungen über Nachrichten, in denen du erwähnt wirst.";
+
+"SOUND_SCREEN_TITLE" = "Ton";
+"SOUND_SECTION_TITLE" = "Ton";
+"SOUND_OPTION_NONE" = "Keiner";
+"SOUND_OPTION_NOTE_DEFAULT" = "Note (Standard)";
+
+// Missing keys added this. language.
+"fast_mode_explanation" = "Du wirst zuverlässig und sofort über neue Nachrichten benachrichtigt – über die Benachrichtigungsserver von Apple.";
+"fast_mode" = "Schnellmodus";
+"slow_mode_explanation" = "BChat prüft gelegentlich im Hintergrund, ob neue Nachrichten vorliegen.";
+"slow_mode" = "Langsamer Modus";
+"vc_pn_mode_title" = "Nachrichtenbenachrichtigungen";
+"vc_notification_settings_notification_mode_title" = "Schnellmodus verwenden";
+"vc_link_device_recovery_phrase_tab_title" = "Wiederherstellungsphrase";
+"vc_link_device_scan_qr_code_explanation" = "Gehe auf deinem anderen Gerät zu Einstellungen → Wiederherstellungsphrase, um deinen QR-Code anzuzeigen.";
+"vc_enter_recovery_phrase_title" = "Wiederherstellungsphrase";
+"vc_enter_recovery_phrase_explanation" = "Um dein Gerät zu verknüpfen, gib die Wiederherstellungsphrase ein, die du bei der Registrierung erhalten hast.";
+"vc_enter_public_key_text_field_hint" = "BChat-ID oder ONS-Namen eingeben";
+"vc_home_title" = "Nachrichten";
+"admin_group_leave_warning" = "Da du der Ersteller dieser Gruppe bist, wird sie für alle gelöscht. Dies kann nicht rückgängig gemacht werden.";
+"vc_join_open_group_suggestions_title" = "Oder tritt einer dieser Gruppen bei...";
+"vc_settings_invite_a_friend_button_title" = "Einen Freund einladen";
+"vc_settings_help_us_translate_button_title" = "Hilf uns, BChat zu übersetzen";
+"copied" = "Kopiert";
+//"vc_conversation_settings_copy_session_id_button_title" = "BChat-ID kopieren";
+"vc_conversation_input_prompt" = "Nachricht";
+"vc_conversation_voice_message_cancel_message" = "Zum Abbrechen wischen";
+"modal_download_attachment_title" = "%@ vertrauen?";
+"modal_download_attachment_explanation" = "Möchtest du von %@ gesendete Medien wirklich herunterladen?";
+"modal_download_button_title" = "Herunterladen";
+"modal_open_url_title" = "URL öffnen?";
+"modal_open_url_explanation" = "Möchtest du %@ wirklich öffnen?";
+"modal_open_url_button_title" = "Öffnen";
+"modal_copy_url_button_title" = "Link kopieren";
+"modal_blocked_title" = "%@ entsperren?";
+"modal_blocked_explanation" = "Möchtest du %@ wirklich entsperren?";
+"modal_blocked_button_title" = "Entsperren";
+"modal_link_previews_title" = "Linkvorschauen aktivieren?";
+"modal_link_previews_explanation" = "Wenn du Linkvorschauen aktivierst, werden Vorschauen für URLs angezeigt, die du sendest und empfängst. Das kann nützlich sein, aber BChat muss die verlinkten Websites kontaktieren, um Vorschauen zu erstellen. Du kannst Linkvorschauen jederzeit in den BChat-Einstellungen deaktivieren.";
+"modal_link_previews_button_title" = "Aktivieren";
+"modal_call_title" = "Sprach-/Videoanrufe";
+"modal_call_explanation" = "Die aktuelle Implementierung von Sprach-/Videoanrufen macht deine IP-Adresse für die Server der Beldex Foundation und den anrufenden bzw. angerufenen Nutzer sichtbar.";
+"modal_share_logs_title" = "Protokolle teilen";
+"modal_share_logs_explanation" = "Möchtest du deine App-Protokolle exportieren, um sie zur Fehlerbehebung zu teilen?";
+"vc_share_title" = "Mit BChat teilen";
+"vc_share_loading_message" = "Anhänge werden vorbereitet...";
+"vc_share_sending_message" = "Wird gesendet...";
+"vc_share_link_previews_unsecure" = "Vorschau für unsicheren Link nicht geladen";
+"vc_share_link_previews_error" = "Vorschau konnte nicht geladen werden";
+"vc_share_link_previews_disabled_title" = "Linkvorschauen deaktiviert";
+"vc_share_link_previews_disabled_explanation" = "Wenn du Linkvorschauen aktivierst, werden Vorschauen für URLs angezeigt, die du teilst. Das kann nützlich sein, aber BChat muss die verlinkten Websites kontaktieren, um Vorschauen zu erstellen.\n\nDu kannst Linkvorschauen in den BChat-Einstellungen aktivieren.";
+"view_open_group_invitation_description" = "Einladung zu offener Gruppe";
+"vc_conversation_settings_invite_button_title" = "Mitglieder hinzufügen";
+"vc_settings_faq_button_title" = "FAQ";
+"vc_settings_survey_button_title" = "Feedback / Umfrage";
+"vc_settings_support_button_title" = "Debug-Protokoll";
+"modal_send_seed_title" = "Warnung";
+"modal_send_seed_explanation" = "Dies ist deine Wiederherstellungsphrase. Wenn du sie an jemanden sendest, hat diese Person vollen Zugriff auf dein Konto.";
+"modal_send_seed_send_button_title" = "Senden";
+"vc_conversation_settings_notify_for_mentions_only_title" = "Nur bei Erwähnungen benachrichtigen";
+"view_conversation_title_notify_for_mentions_only" = "Benachrichtigung nur bei Erwähnungen";
+"message_deleted" = "Diese Nachricht wurde gelöscht";
+"delete_message_for_me" = "Nur für mich löschen";
+"delete_message_for_everyone" = "Für alle löschen";
+"delete_message_for_me_and_recipient" = "Für mich und %@ löschen";
+"context_menu_reply" = "Antworten";
+"context_menu_save" = "Speichern";
+"context_menu_ban_user" = "Nutzer sperren";
+"context_menu_ban_and_delete_all" = "Sperren und alles löschen";
+"accessibility_expanding_attachments_button" = "Anhänge hinzufügen";
+"accessibility_gif_button" = "GIF";
+"accessibility_document_button" = "Dokument";
+"accessibility_library_button" = "Fotomediathek";
+"accessibility_camera_button" = "Kamera";
+"accessibility_main_button_collapse" = "Anhangsoptionen einklappen";
+"invalid_recovery_phrase" = "Ungültige Wiederherstellungsphrase";
+"DISMISS_BUTTON_TEXT" = "Schließen";
+/* Button text which opens the settings app */
+"OPEN_SETTINGS_BUTTON" = "Einstellungen";
+"call_outgoing" = "Du hast %@ angerufen";
+"call_incoming" = "%@ hat dich angerufen";
+"call_missed" = "Verpasster Anruf von %@";
+"call_rejected" = "Abgelehnter Anruf";
+"call_cancelled" = "Abgebrochener Anruf";
+"call_timeout" = "Unbeantworteter Anruf";
+"voice_call" = "Sprachanruf";
+"video_call" = "Videoanruf";
+"APN_Message" = "Du hast eine neue Nachricht.";
+"APN_Collapsed_Messages" = "Du hast %@ neue Nachrichten.";
+"system_mode_theme" = "System";
+"dark_mode_theme" = "Dunkel";
+"light_mode_theme" = "Hell";
+"PIN_BUTTON_TEXT" = "Anheften";
+"UNPIN_BUTTON_TEXT" = "Lösen";
+"modal_call_missed_tips_title" = "Anruf verpasst";
+"modal_call_missed_tips_explanation" = "Anruf von '%@' verpasst, da du die Berechtigung 'Sprach- und Videoanrufe' in den Datenschutzeinstellungen aktivieren musst.";
+"meida_saved" = "Medien von %@ gespeichert.";
+"screenshot_taken" = "%@ hat einen Screenshot gemacht.";
+"SEARCH_SECTION_CONTACTS" = "Kontakte und Gruppen";
+"SEARCH_SECTION_MESSAGES" = "Nachrichten";
+"SEARCH_SECTION_RECENT" = "Zuletzt";
+"RECENT_SEARCH_LAST_MESSAGE_DATETIME" = "letzte Nachricht: %@";
+"MESSAGE_REQUESTS_TITLE" = "Nachrichtenanfragen";
+"MESSAGE_REQUESTS_EMPTY_TEXT" = "Keine ausstehenden Nachrichtenanfragen";
+"MESSAGE_REQUESTS_CLEAR_ALL" = "Alle löschen";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_TITLE" = "Möchtest du wirklich alle Nachrichtenanfragen löschen?";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_ACTON" = "Löschen";
+"MESSAGE_REQUESTS_DELETE_CONFIRMATION_ACTON" = "Möchtest du diese Nachrichtenanfrage wirklich löschen?";
+"MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE" = "Beim Annehmen dieser Nachrichtenanfrage ist ein Fehler aufgetreten";
+"MESSAGE_REQUESTS_INFO" = "Wenn du diesem Nutzer eine Nachricht sendest, wird seine Nachrichtenanfrage automatisch angenommen.";
+"MESSAGE_REQUESTS_ACCEPTED" = "Deine Nachrichtenanfrage wurde angenommen.";
+"MESSAGE_REQUESTS_NOTIFICATION" = "Du hast eine neue Nachrichtenanfrage";
+"TXT_HIDE_TITLE" = "Ausblenden";
+"TXT_DELETE_ACCEPT" = "Annehmen";
+"NEW_CONVERSATION_MENU_OPEN_GROUP" = "Offene Gruppe";
+"NEW_CONVERSATION_MENU_DIRECT_MESSAGE" = "Direktnachricht";
+"NEW_CONVERSATION_MENU_CLOSED_GROUP" = "Geschlossene Gruppe";
+"modal_call_permission_request_title" = "Anrufberechtigungen erforderlich";
+"modal_call_permission_request_explanation" = "Du kannst die Berechtigung 'Sprach- und Videoanrufe' in den Datenschutzeinstellungen aktivieren.";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_TITLE" = "Hoppla, ein Fehler ist aufgetreten";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_SUBTITLE" = "Bitte versuche es später erneut";
+
+// Remaning Keys added to the localization.
+
+"APP_UPDATE_NAG_ALERT_DISMISS_BUTTON" = "Nicht jetzt";
+"APP_UPDATE_NAG_ALERT_MESSAGE_FORMAT" = "Version %@ ist jetzt im App Store verfügbar.";
+"APP_UPDATE_NAG_ALERT_TITLE" = "Eine neue Version von BChat ist verfügbar";
+"APP_UPDATE_NAG_ALERT_UPDATE_BUTTON" = "Aktualisieren";
+"ATTACHMENT" = "Anhang";
+"ATTACHMENT_APPROVAL_CAPTION_LENGTH_LIMIT_REACHED" = "Zeichenlimit für die Bildunterschrift erreicht.";
+"ATTACHMENT_APPROVAL_CAPTION_PLACEHOLDER" = "Bildunterschrift hinzufügen…";
+"ATTACHMENT_APPROVAL_CAPTION_TITLE" = "Bildunterschrift";
+"ATTACHMENT_APPROVAL_FILE_EXTENSION_FORMAT" = "Dateityp: %@";
+"ATTACHMENT_APPROVAL_FILE_SIZE_FORMAT" = "Größe: %@";
+"ATTACHMENT_APPROVAL_MESSAGE_LENGTH_LIMIT_REACHED" = "Nachrichtenlimit erreicht";
+"ATTACHMENT_APPROVAL_SEND_BUTTON" = "Senden";
+"ATTACHMENT_DEFAULT_FILENAME" = "Anhang";
+"ATTACHMENT_ERROR_ALERT_TITLE" = "Fehler beim Senden des Anhangs";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_JPEG" = "Bild kann nicht konvertiert werden.";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_MP4" = "Video kann nicht verarbeitet werden.";
+"ATTACHMENT_ERROR_COULD_NOT_PARSE_IMAGE" = "Bild kann nicht gelesen werden.";
+"ATTACHMENT_ERROR_COULD_NOT_REMOVE_METADATA" = "Metadaten konnten nicht aus dem Bild entfernt werden.";
+"ATTACHMENT_ERROR_COULD_NOT_RESIZE_IMAGE" = "Bildgröße kann nicht geändert werden.";
+"ATTACHMENT_ERROR_FILE_SIZE_TOO_LARGE" = "Der Anhang ist zu groß.";
+"ATTACHMENT_ERROR_INVALID_DATA" = "Der Anhang enthält ungültigen Inhalt.";
+"ATTACHMENT_ERROR_INVALID_FILE_FORMAT" = "Der Anhang hat ein ungültiges Dateiformat.";
+"ATTACHMENT_ERROR_MISSING_DATA" = "Der Anhang ist leer.";
+"ATTACHMENT_PICKER_DOCUMENTS_FAILED_ALERT_TITLE" = "Dokument konnte nicht ausgewählt werden.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_BODY" = "Bitte erstelle ein komprimiertes Archiv dieser Datei oder dieses Ordners und versuche stattdessen, dieses zu senden.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_TITLE" = "Nicht unterstützte Datei";
+"ATTACHMENT_TYPE_VOICE_MESSAGE" = "Sprachnachricht";
+"BACKUP_EXPORT_ERROR_COULD_NOT_EXPORT" = "Die Sicherungsdaten konnten nicht exportiert werden.";
+"BACKUP_EXPORT_ERROR_INVALID_CLOUDKIT_RESPONSE" = "Ungültige Dienstantwort";
+"BACKUP_EXPORT_PHASE_CLEAN_UP" = "Sicherung wird bereinigt";
+"BACKUP_EXPORT_PHASE_CONFIGURATION" = "Sicherung wird initialisiert";
+"BACKUP_EXPORT_PHASE_DATABASE_EXPORT" = "Daten werden exportiert";
+"BACKUP_EXPORT_PHASE_EXPORT" = "Sicherung wird exportiert";
+"BACKUP_EXPORT_PHASE_UPLOAD" = "Sicherung wird hochgeladen";
+"BACKUP_IMPORT_ERROR_COULD_NOT_IMPORT" = "Die Sicherung konnte nicht importiert werden.";
+"BACKUP_IMPORT_PHASE_CONFIGURATION" = "Sicherung wird konfiguriert";
+"BACKUP_IMPORT_PHASE_DOWNLOAD" = "Sicherungsdaten werden heruntergeladen";
+"BACKUP_IMPORT_PHASE_FINALIZING" = "Sicherung wird abgeschlossen";
+"BACKUP_IMPORT_PHASE_IMPORT" = "Sicherung wird importiert.";
+"BACKUP_IMPORT_PHASE_RESTORING_DATABASE" = "Datenbank wird wiederhergestellt";
+"BACKUP_IMPORT_PHASE_RESTORING_FILES" = "Dateien werden wiederhergestellt";
+"BACKUP_RESTORE_DECISION_TITLE" = "Sicherung verfügbar";
+"BACKUP_RESTORE_DESCRIPTION" = "Sicherung wird wiederhergestellt";
+"BACKUP_RESTORE_PROGRESS" = "Fortschritt";
+"BACKUP_RESTORE_STATUS" = "Status";
+"BACKUP_UNEXPECTED_ERROR" = "Unerwarteter Sicherungsfehler";
+"BLOCK_LIST_BLOCK_BUTTON" = "Blockieren";
+"BLOCK_LIST_BLOCK_USER_TITLE_FORMAT" = "%@ blockieren?";
+"BLOCK_LIST_UNBLOCK_TITLE_FORMAT" = "%@ entsperren?";
+"BLOCK_LIST_UNBLOCK_BUTTON" = "Entsperren";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_MESSAGE_FORMAT" = "%@ wurde blockiert.";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_TITLE" = "Nutzer blockiert";
+"BLOCK_LIST_VIEW_UNBLOCKED_ALERT_TITLE_FORMAT" = "%@ wurde entsperrt.";
+"BLOCK_LIST_VIEW_UNBLOCKED_GROUP_ALERT_BODY" = "Bestehende Mitglieder können dich jetzt wieder zur Gruppe hinzufügen.";
+"BLOCK_USER_BEHAVIOR_EXPLANATION" = "Blockierte Nutzer können dich weder anrufen noch dir Nachrichten senden.";
+"BUTTON_DONE" = "Fertig";
+"BUTTON_SELECT" = "Auswählen";
+"CHECK_FOR_BACKUP_DO_NOT_RESTORE" = "Nicht wiederherstellen";
+"CHECK_FOR_BACKUP_RESTORE" = "Wiederherstellen";
+"CLOUDKIT_STATUS_COULD_NOT_DETERMINE" = "BChat konnte den Status deines iCloud-Kontos nicht ermitteln. Melde dich in der iOS-Einstellungen-App bei deinem iCloud-Konto an, um deine BChat-Daten zu sichern.";
+"CLOUDKIT_STATUS_NO_ACCOUNT" = "Kein iCloud-Konto. Melde dich in der iOS-Einstellungen-App bei deinem iCloud-Konto an, um deine BChat-Daten zu sichern.";
+"CLOUDKIT_STATUS_RESTRICTED" = "BChat wurde der Zugriff auf dein iCloud-Konto für Sicherungen verweigert. Erlaube BChat in der iOS-Einstellungen-App den Zugriff auf dein iCloud-Konto, um deine BChat-Daten zu sichern.";
+"CONFIRM_LEAVE_GROUP_DESCRIPTION" = "Du kannst in dieser Gruppe keine Nachrichten mehr senden oder empfangen.";
+"CONFIRM_LEAVE_GROUP_TITLE" = "Möchtest du die Gruppe wirklich verlassen?";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_MESSAGE" = "Dies kann nicht rückgängig gemacht werden.";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_TITLE" = "Unterhaltung löschen?";
+"CONVERSATION_SEARCH_NO_RESULTS" = "Keine Treffer";
+"CONVERSATION_SEARCH_ONE_RESULT" = "1 Treffer";
+"CONVERSATION_SEARCH_RESULTS_FORMAT" = "%d von %d Treffern";
+"CONVERSATION_SETTINGS" = "Unterhaltungseinstellungen";
+"CONVERSATION_SETTINGS_BLOCK_THIS_USER" = "Diesen Nutzer blockieren";
+"CONVERSATION_SETTINGS_MUTE_ACTION_SHEET_TITLE" = "Stummschalten";
+"CONVERSATION_SETTINGS_MUTE_LABEL" = "Stummschalten";
+"CONVERSATION_SETTINGS_MUTE_NOT_MUTED" = "Nicht stummgeschaltet";
+"CONVERSATION_SETTINGS_MUTE_ONE_DAY_ACTION" = "Für einen Tag stummschalten";
+"CONVERSATION_SETTINGS_MUTE_ONE_HOUR_ACTION" = "Für eine Stunde stummschalten";
+"CONVERSATION_SETTINGS_MUTE_ONE_MINUTE_ACTION" = "Für eine Minute stummschalten";
+"CONVERSATION_SETTINGS_MUTE_ONE_WEEK_ACTION" = "Für eine Woche stummschalten";
+"CONVERSATION_SETTINGS_MUTE_ONE_YEAR_ACTION" = "Für ein Jahr stummschalten";
+"CONVERSATION_SETTINGS_MUTED_UNTIL_FORMAT" = "bis %@";
+"CONVERSATION_SETTINGS_SEARCH" = "Unterhaltung durchsuchen";
+"CONVERSATION_SETTINGS_UNMUTE_ACTION" = "Stummschaltung aufheben";
+"CROP_SCALE_IMAGE_VIEW_TITLE" = "Verschieben und skalieren";
+"DATABASE_VIEW_OVERLAY_SUBTITLE" = "Dies kann einige Minuten dauern.";
+"DATABASE_VIEW_OVERLAY_TITLE" = "Datenbank wird optimiert";
+"DATE_HOURS_AGO_FORMAT" = "Vor %@ Std.";
+"DATE_MINUTES_AGO_FORMAT" = "Vor %@ Min.";
+"DATE_NOW" = "Jetzt";
+"DATE_TODAY" = "Heute";
+"DATE_YESTERDAY" = "Gestern";
+"DISAPPEARING_MESSAGES_CONFIGURATION_GROUP_EXISTING_FORMAT" = "Nachrichten in dieser Unterhaltung verschwinden nach %@.";
+"EDIT_GROUP_ACTION" = "Gruppe bearbeiten";
+"GALLERY_TILES_EMPTY_GALLERY" = "In dieser Unterhaltung gibt es keine Medien.";
+"GALLERY_TILES_LOADING_MORE_RECENT_LABEL" = "Neuere Medien werden geladen…";
+"GALLERY_TILES_LOADING_OLDER_LABEL" = "Ältere Medien werden geladen…";
+"GIF_PICKER_ERROR_FETCH_FAILURE" = "Das angeforderte GIF konnte nicht abgerufen werden. Bitte stelle sicher, dass du online bist.";
+"GIF_PICKER_ERROR_GENERIC" = "Ein unbekannter Fehler ist aufgetreten.";
+"GIF_PICKER_FAILURE_ALERT_TITLE" = "GIF kann nicht ausgewählt werden";
+"GIF_PICKER_VIEW_MISSING_QUERY" = "Bitte gib einen Suchbegriff ein.";
+"GIF_VIEW_SEARCH_ERROR" = "Fehler. Zum Wiederholen tippen.";
+"GIF_VIEW_SEARCH_NO_RESULTS" = "Keine Ergebnisse.";
+"GROUP_CREATED" = "Gruppe erstellt";
+"GROUP_MEMBER_JOINED" = " %@ ist der Gruppe beigetreten. ";
+"GROUP_MEMBER_LEFT" = " %@ hat die Gruppe verlassen. ";
+"GROUP_MEMBER_REMOVED" = " %@ wurde aus der Gruppe entfernt. ";
+"GROUP_MEMBERS_REMOVED" = " %@ wurden aus der Gruppe entfernt. ";
+"GROUP_TITLE_CHANGED" = "Der Titel lautet jetzt '%@'. ";
+"GROUP_UPDATED" = "Gruppe aktualisiert.";
+"GROUP_YOU_LEFT" = "Du hast die Gruppe verlassen.";
+"YOU_WERE_REMOVED" = " Du wurdest aus der Gruppe entfernt. ";
+"IMAGE_PICKER_CAN_SELECT_NO_MORE_TOAST_FORMAT" = "Du kannst nicht mehr als %@ Elemente teilen.";
+"IMAGE_PICKER_FAILED_TO_PROCESS_ATTACHMENTS" = "Anhang konnte nicht ausgewählt werden.";
+"INVALID_AUDIO_FILE_ALERT_ERROR_MESSAGE" = "Ungültige Audiodatei.";
+"KEEP_MESSAGES_FOREVER" = "Nachrichten verschwinden nicht.";
+"LEAVE_BUTTON_TITLE" = "Verlassen";
+"LEAVE_GROUP_ACTION" = "Gruppe verlassen";
+"LONG_TEXT_VIEW_TITLE" = "Nachricht";
+"MEDIA_DETAIL_VIEW_ALL_MEDIA_BUTTON" = "Alle Medien";
+"MEDIA_FROM_LIBRARY_BUTTON" = "Fotomediathek";
+"MEDIA_GALLERY_DELETE_MULTIPLE_MESSAGES_FORMAT" = "%d Nachrichten löschen";
+"MEDIA_GALLERY_DELETE_SINGLE_MESSAGE" = "Nachricht löschen";
+"MEDIA_GALLERY_LANDSCAPE_TITLE_FORMAT" = "%@ am %@";
+"MEDIA_GALLERY_SENDER_NAME_YOU" = "Du";
+"MEDIA_GALLERY_THIS_MONTH_HEADER" = "Diesen Monat";
+"MESSAGE_STATUS_DELIVERED" = "Zugestellt";
+"MESSAGE_STATUS_FAILED" = "Senden fehlgeschlagen.";
+"MESSAGE_STATUS_FAILED_SHORT" = "Fehlgeschlagen";
+"MESSAGE_STATUS_READ" = "Gelesen";
+"MESSAGE_STATUS_RECIPIENT_SKIPPED" = "Übersprungen";
+"MESSAGE_STATUS_SENDING" = "Wird gesendet…";
+"MESSAGE_STATUS_SENT" = "Gesendet";
+"MESSAGE_STATUS_UPLOADING" = "Wird hochgeladen…";
+"MISSING_MEDIA_LIBRARY_PERMISSION_MESSAGE" = "Du kannst diese Berechtigung in der iOS-Einstellungen-App aktivieren.";
+"MISSING_MEDIA_LIBRARY_PERMISSION_TITLE" = "BChat benötigt für diese Funktion Zugriff auf deine Fotos.";
+"MUTE_BEHAVIOR_EXPLANATION" = "Du erhältst keine Benachrichtigungen für stummgeschaltete Unterhaltungen.";
+"NEW_GROUP_MESSAGE_NOTIFICATION_TITLE" = "%@ an %@";
+"NOTIFICATION_BODY_PHONE_LOCKED_FORMAT" = "Möglicherweise hast du Nachrichten erhalten, während dein %@ neu gestartet wurde.";
+"NOTIFICATIONS_FOOTER_WARNING" = "Aufgrund bekannter Fehler im Push-Framework von Apple werden Nachrichtenvorschauen nur angezeigt, wenn die Nachricht innerhalb von 30 Sekunden nach dem Senden abgerufen wird. Das App-Badge kann dadurch ungenau sein.";
+"NOTIFICATIONS_SECTION_INAPP" = "Wiedergabe bei geöffneter App";
+"NOTIFICATIONS_SECTION_SOUNDS" = "Töne";
+"NOTIFICATIONS_SENDER_AND_MESSAGE" = "Name und Inhalt";
+"NOTIFICATIONS_SENDER_ONLY" = "Nur Name";
+"NOTIFICATIONS_NONE" = "Kein Name und kein Inhalt";
+"NOTIFICATIONS_SHOW" = "Anzeigen";
+"BUTTON_OK" = "OK";
+"OTHER_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ hat verschwindende Nachrichten deaktiviert.";
+"OTHER_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ hat die Zeit für verschwindende Nachrichten auf %@ gesetzt";
+"PHOTO_CAPTURE_GENERIC_ERROR" = "Bild kann nicht aufgenommen werden.";
+"PHOTO_CAPTURE_UNABLE_TO_CAPTURE_IMAGE" = "Bild kann nicht aufgenommen werden.";
+"PHOTO_CAPTURE_UNABLE_TO_INITIALIZE_CAMERA" = "Kamera konnte nicht konfiguriert werden.";
+"PHOTO_PICKER_UNNAMED_COLLECTION" = "Unbenanntes Album";
+"PUSH_MANAGER_MARKREAD" = "Als gelesen markieren";
+"PUSH_MANAGER_REPLY" = "Antworten";
+"REGISTRATION_ERROR_BLANK_VERIFICATION_CODE" = "Wir können dein Konto erst aktivieren, wenn du den Code bestätigst, den wir dir gesendet haben.";
+"SCREEN_LOCK_ACTIVITY_TIMEOUT_NONE" = "Sofort";
+"SCREEN_LOCK_REASON_UNLOCK_SCREEN_LOCK" = "Authentifiziere dich, um BChat zu öffnen.";
+"SCREEN_LOCK_UNLOCK_FAILED" = "Authentifizierung fehlgeschlagen";
+"SEND_MEDIA_ABANDON_TITLE" = "Medien verwerfen?";
+"SEND_MEDIA_CONFIRM_ABANDON_ALBUM" = "Medien verwerfen";
+"SEND_MEDIA_RETURN_TO_CAMERA" = "Zurück zur Kamera";
+"SEND_MEDIA_RETURN_TO_MEDIA_LIBRARY" = "Zurück zur Mediathek";
+"SETTINGS_AUDIO_DEFAULT_TONE_LABEL_FORMAT" = "%@ (Standard)";
+"SETTINGS_BACKUP" = "Sicherung";
+"SETTINGS_BACKUP_BACKUP_NOW" = "Jetzt sichern";
+"SETTINGS_BACKUP_CANCEL_BACKUP" = "Sicherung abbrechen";
+"SETTINGS_BACKUP_ENABLING_SWITCH" = "Sicherung aktiviert";
+"SETTINGS_BACKUP_ICLOUD_STATUS" = "iCloud-Status";
+"SETTINGS_BACKUP_IMPORT_STATUS_FAILED" = "Wiederherstellung der Sicherung fehlgeschlagen";
+"SETTINGS_BACKUP_IMPORT_STATUS_IDLE" = "Wiederherstellung der Sicherung inaktiv";
+"SETTINGS_BACKUP_IMPORT_STATUS_IN_PROGRESS" = "Wiederherstellung der Sicherung läuft";
+"SETTINGS_BACKUP_IMPORT_STATUS_SUCCEEDED" = "Wiederherstellung der Sicherung erfolgreich";
+"SETTINGS_BACKUP_PHASE" = "Phase";
+"SETTINGS_BACKUP_PROGRESS" = "Fortschritt";
+"SETTINGS_BACKUP_STATUS" = "Status";
+"SETTINGS_BACKUP_STATUS_FAILED" = "Sicherung fehlgeschlagen";
+"SETTINGS_BACKUP_STATUS_IDLE" = "Wartet";
+"SETTINGS_BACKUP_STATUS_IN_PROGRESS" = "Sicherung läuft";
+"SETTINGS_BACKUP_STATUS_SUCCEEDED" = "Sicherung erfolgreich";
+"SETTINGS_CLEAR_HISTORY" = "Unterhaltungsverlauf löschen";
+"SETTINGS_DELETE_HISTORYLOG_CONFIRMATION_BUTTON" = "Alles löschen";
+"SETTINGS_HISTORYLOG_TITLE" = "Unterhaltungsverlauf löschen";
+"SETTINGS_ITEM_NOTIFICATION_SOUND" = "Nachrichtenton";
+"SETTINGS_LINK_PREVIEWS" = "Linkvorschauen senden";
+"SETTINGS_LINK_PREVIEWS_FOOTER" = "Vorschauen werden für die meisten URLs unterstützt.";
+"SETTINGS_LINK_PREVIEWS_HEADER" = "Linkvorschauen";
+"SETTINGS_CALLS" = "Sprach- und Videoanrufe";
+"SETTINGS_WALLET" = "Wallet starten";
+"SETTINGS_WALLET_PAY_AS_YOU_CHAT" = "Beim Chatten bezahlen";
+"SETTINGS_CALLS_FOOTER" = "Erlaube den Zugriff, um Sprach- und Videoanrufe von anderen Nutzern anzunehmen.";
+"SETTINGS_WALLET_FOOTER" = "Wenn du die Wallet aktivierst, kannst du BDX senden und empfangen";
+"SETTINGS_WALLET_FOOTER_PAY_AS_YOU_CHAT" = "Wenn du 'Beim Chatten bezahlen' aktivierst, kannst du BDX direkt im Chatfenster senden und empfangen";
+"SETTINGS_CALLS_HEADER" = "Anrufe";
+"SETTINGS_WALLET_HEADER" = "Wallet (BETA)";
+"SETTINGS_WALLET_HEADER_PAY_AS_YOU_CHAT" = "BEIM CHATTEN BEZAHLEN";
+"SETTINGS_NOTIFICATION_CONTENT_TITLE" = "Benachrichtigungsinhalt";
+"SETTINGS_READ_RECEIPT" = "Lesebestätigungen";
+"SETTINGS_READ_RECEIPTS_SECTION_FOOTER" = "Sieh und teile, wann Nachrichten gelesen wurden. Diese Einstellung ist optional und gilt für alle Unterhaltungen.";
+"SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT" = "Zeitlimit der Bildschirmsperre";
+"SETTINGS_SCREEN_LOCK_SECTION_TITLE" = "Bildschirmsperre";
+"SETTINGS_SCREEN_LOCK_SWITCH_LABEL" = "Bildschirmsperre";
+"SETTINGS_SECTION_SOUNDS" = "Töne";
+"SETTINGS_SECURITY_TITLE" = "Bildschirmsicherheit";
+"SETTINGS_TYPING_INDICATORS" = "Tippanzeigen";
+"SOUNDS_NONE" = "Keine";
+"TIME_AMOUNT_DAYS" = "%@ Tage";
+"TIME_AMOUNT_DAYS_SHORT_FORMAT" = "%@T";
+"TIME_AMOUNT_HOURS" = "%@ Stunden";
+"TIME_AMOUNT_HOURS_SHORT_FORMAT" = "%@h";
+"TIME_AMOUNT_MINUTES" = "%@ Minuten";
+"TIME_AMOUNT_MINUTES_SHORT_FORMAT" = "%@m";
+"TIME_AMOUNT_SECONDS" = "%@ Sekunden";
+"TIME_AMOUNT_SECONDS_SHORT_FORMAT" = "%@s";
+"TIME_AMOUNT_SINGLE_DAY" = "%@ Tag";
+"TIME_AMOUNT_SINGLE_HOUR" = "%@ Stunde";
+"TIME_AMOUNT_SINGLE_MINUTE" = "%@ Minute";
+"TIME_AMOUNT_SINGLE_WEEK" = "%@ Woche";
+"TIME_AMOUNT_WEEKS" = "%@ Wochen";
+"TIME_AMOUNT_WEEKS_SHORT_FORMAT" = "%@W";
+"TXT_CANCEL_TITLE" = "Abbrechen";
+"TXT_DELETE_TITLE" = "Löschen";
+"VOICE_MESSAGE_FILE_NAME" = "Sprachnachricht";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_MESSAGE" = "Tippe und halte, um eine Sprachnachricht aufzunehmen.";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_TITLE" = "Sprachnachricht";
+"YOU_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Du hast verschwindende Nachrichten deaktiviert.";
+"YOU_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Du hast die Zeit für verschwindende Nachrichten auf %@ gesetzt";
+
+// Bchatkey's added.
+
+"vc_landing_title_2" = "Dein BChat beginnt hier...";
+"vc_landing_register_button_title" = "BChat-ID erstellen";
+"vc_landing_restore_button_title" = "Dein BChat fortsetzen";
+"vc_landing_link_button_title" = "Gerät verknüpfen";
+"view_fake_chat_bubble_1" = "Was ist BChat?";
+"view_fake_chat_bubble_2" = "Es ist eine dezentrale, verschlüsselte Messaging-App";
+"view_fake_chat_bubble_3" = "Es erfasst also weder meine persönlichen Daten noch die Metadaten meiner Unterhaltungen? Wie funktioniert das?";
+"view_fake_chat_bubble_4" = "Durch eine Kombination aus fortschrittlichem anonymem Routing und Ende-zu-Ende-Verschlüsselung.";
+"view_fake_chat_bubble_5" = "Freunde lassen Freunde keine kompromittierten Messenger benutzen. Gern geschehen.";
+"vc_register_title" = "Sag Hallo zu deiner BChat-ID";
+"vc_register_explanation" = "Deine BChat-ID ist die eindeutige Adresse, über die dich andere auf BChat kontaktieren können. Ohne Verbindung zu deiner echten Identität ist deine BChat-ID von Grund auf völlig anonym und privat.";
+"vc_restore_title" = "Konto wiederherstellen";
+"vc_restore_explanation" = "Gib die Wiederherstellungsphrase ein, die du bei der Registrierung erhalten hast, um dein Konto wiederherzustellen.";
+"vc_restore_seed_text_field_hint" = "Gib deine Wiederherstellungsphrase ein";
+"vc_link_device_title" = "Gerät verknüpfen";
+"vc_link_device_scan_qr_code_tab_title" = "QR-Code scannen";
+"vc_display_name_title_2" = "Wähle deinen Anzeigenamen";
+"vc_display_name_explanation" = "Dies ist dein Name, wenn du BChat verwendest. Es kann dein echter Name, ein Alias oder etwas anderes sein, das dir gefällt.";
+"vc_display_name_text_field_hint" = "Anzeigenamen eingeben";
+"vc_display_name_display_name_missing_error" = "Bitte wähle einen Anzeigenamen";
+"vc_display_name_display_name_too_long_error" = "Bitte wähle einen kürzeren Anzeigenamen";
+"vc_pn_mode_recommended_option_tag" = "Empfohlen";
+"vc_pn_mode_no_option_picked_modal_title" = "Bitte wähle eine Option";
+"vc_home_empty_state_message" = "Du hast noch keine Kontakte";
+"vc_home_empty_state_button_title" = "BChat starten";
+"vc_seed_title" = "Deine Wiederherstellungsphrase";
+"vc_seed_title_2" = "Lerne deine Wiederherstellungsphrase kennen";
+"vc_seed_explanation" = "Deine Wiederherstellungsphrase ist der Hauptschlüssel zu deiner BChat-ID – damit kannst du deine BChat-ID wiederherstellen, wenn du den Zugriff auf dein Gerät verlierst. Bewahre deine Wiederherstellungsphrase an einem sicheren Ort auf und gib sie niemandem weiter.";
+"vc_seed_reveal_button_title" = "Zum Anzeigen gedrückt halten";
+"view_seed_reminder_subtitle_1" = "Sichere dein Konto, indem du deine Wiederherstellungsphrase speicherst";
+"view_seed_reminder_subtitle_2" = "Halte die geschwärzten Wörter gedrückt, um deine Wiederherstellungsphrase anzuzeigen, und bewahre sie dann sicher auf, um deine BChat-ID zu schützen.";
+"view_seed_reminder_subtitle_3" = "Bewahre deine Wiederherstellungsphrase unbedingt an einem sicheren Ort auf";
+"vc_path_title" = "Pfad";
+"vc_path_explanation" = "BChat verbirgt deine IP-Adresse, indem es deine Nachrichten über mehrere Service-Knoten im dezentralen Netzwerk von BChat leitet. Dies sind die Länder, über die deine Verbindung derzeit geleitet wird:";
+"vc_path_device_row_title" = "Du";
+"vc_path_guard_node_row_title" = "Einstiegsknoten";
+"vc_path_service_node_row_title" = "Service-Knoten";
+"vc_path_destination_row_title" = "Ziel";
+"vc_path_learn_more_button_title" = "Mehr erfahren";
+"vc_create_private_chat_title" = "Neuer BChat";
+"vc_create_private_chat_enter_bchat_id_tab_title" = "BChat-ID eingeben";
+"vc_create_private_chat_scan_qr_code_tab_title" = "QR-Code scannen";
+"vc_create_private_chat_scan_qr_code_explanation" = "Scanne den QR-Code eines Nutzers, um einen BChat zu starten. QR-Codes findest du, indem du in den Kontoeinstellungen auf das QR-Code-Symbol tippst.";
+"vc_enter_public_key_explanation" = "Nutzer können ihre BChat-ID teilen, indem sie in ihre Kontoeinstellungen gehen und auf \"BChat-ID teilen\" tippen oder ihren QR-Code teilen.";
+"vc_scan_qr_code_camera_access_explanation" = "BChat benötigt Kamerazugriff, um QR-Codes zu scannen";
+"vc_scan_qr_code_grant_camera_access_button_title" = "Kamerazugriff erlauben";
+"vc_create_closed_group_title" = "Neue geschlossene Gruppe";
+"vc_create_closed_group_text_field_hint" = "Gruppennamen eingeben";
+"vc_create_closed_group_empty_state_message" = "Du hast noch keine Kontakte";
+"vc_create_closed_group_empty_state_button_title" = "BChat starten";
+"vc_create_closed_group_group_name_missing_error" = "Bitte gib einen Gruppennamen ein";
+"vc_create_closed_group_group_name_too_long_error" = "Bitte gib einen kürzeren Gruppennamen ein";
+"vc_create_closed_group_too_many_group_members_error" = "Eine geschlossene Gruppe kann nicht mehr als 100 Mitglieder haben";
+"vc_join_public_chat_title" = "Offener Gruppe beitreten";
+"vc_join_public_chat_enter_group_url_tab_title" = "URL der offenen Gruppe";
+"vc_join_public_chat_scan_qr_code_tab_title" = "QR-Code scannen";
+"vc_join_public_chat_scan_qr_code_explanation" = "Scanne den QR-Code der offenen Gruppe, der du beitreten möchtest";
+"vc_enter_chat_url_text_field_hint" = "URL einer offenen Gruppe eingeben";
+"vc_settings_title" = "Einstellungen";
+"vc_settings_display_name_text_field_hint" = "Anzeigenamen eingeben";
+"vc_settings_display_name_missing_error" = "Bitte wähle einen Anzeigenamen";
+"vc_settings_display_name_too_long_error" = "Bitte wähle einen kürzeren Anzeigenamen";
+"vc_settings_privacy_button_title" = "Einstellungen";
+"vc_settings_notifications_button_title" = "Benachrichtigungen";
+"vc_settings_recovery_phrase_button_title" = "Wiederherstellungsphrase";
+"vc_settings_clear_all_data_button_title" = "Daten löschen";
+"vc_notification_settings_title" = "Benachrichtigungen";
+"vc_privacy_settings_title" = "Einstellungen";
+"preferences_notifications_strategy_category_title" = "Benachrichtigungsstrategie";
+"modal_seed_title" = "Deine Wiederherstellungsphrase";
+"modal_seed_explanation" = "Dies ist deine Wiederherstellungsphrase. Damit kannst du deine BChat-ID auf einem neuen Gerät wiederherstellen oder übertragen.";
+"modal_clear_all_data_title" = "Alle Daten löschen";
+"modal_clear_all_data_explanation" = "Dadurch werden deine Nachrichten, BChats und Kontakte dauerhaft gelöscht.";
+"modal_clear_all_data_explanation_2" = "Möchtest du nur dieses Gerät löschen oder dein gesamtes Konto?";
+"dialog_clear_all_data_deletion_failed_1" = "Daten wurden von 1 Service-Knoten nicht gelöscht. Service-Knoten-ID: %@.";
+"dialog_clear_all_data_deletion_failed_2" = "Daten wurden von %@ Service-Knoten nicht gelöscht. Service-Knoten-IDs: %@.";
+"modal_clear_all_data_device_only_button_title" = "Nur Gerät";
+"modal_clear_all_data_entire_account_button_title" = "Gesamtes Konto";
+"vc_qr_code_title" = "QR-Code";
+"vc_qr_code_view_my_qr_code_tab_title" = "Meinen QR-Code anzeigen";
+"vc_qr_code_view_scan_qr_code_tab_title" = "QR-Code scannen";
+"vc_qr_code_view_scan_qr_code_explanation" = "Scanne den QR-Code einer Person, um eine Unterhaltung mit ihr zu beginnen";
+"vc_view_my_qr_code_explanation" = "Dies ist dein QR-Code. Andere Nutzer können ihn scannen, um einen BChat mit dir zu starten.";
+
+// Missing Keys.
+
+"continue_2" = "Weiter";
+"copy" = "Kopieren";
+"next" = "Weiter";
+"share" = "Teilen";
+"EMOJI_CATEGORY_RECENTS_NAME" = "Zuletzt verwendet";
+"EMOJI_CATEGORY_SMILEYSANDPEOPLE_NAME" = "Smileys & Personen";
+"EMOJI_CATEGORY_ANIMALS_NAME" = "Tiere & Natur";
+"EMOJI_CATEGORY_FOOD_NAME" = "Essen & Trinken";
+"EMOJI_CATEGORY_ACTIVITIES_NAME" = "Aktivitäten";
+"EMOJI_CATEGORY_TRAVEL_NAME" = "Reisen & Orte";
+"EMOJI_CATEGORY_OBJECTS_NAME" = "Objekte";
+"EMOJI_CATEGORY_SYMBOLS_NAME" = "Symbole";
+"EMOJI_CATEGORY_FLAGS_NAME" = "Flaggen";
+"vc_ok_title" = "OK";
+"CLEAR_BUTTON" = "Löschen";
+"DONE_BUTTON_NEW" = "Fertig";
+"CANECEL_BUTTON_NEW" = "Abbrechen";
+"SHARE_OPTION_NEW" = "Teilen";
+"SAVA_OPTION_NEW" = "Speichern";
+"Next_Button_New" = "Weiter";
+"invalid_bchat_id" = "Ungültige BChat-ID";
+"vc_conversation_settings_copy_bchat_id_button_title" = "BChat-ID kopieren";
+"BCHAT_ID_NEW" = "BChat-ID";
+"BCHAT_ID_COPIED_NEW" = "Deine BChat-ID wurde in die Zwischenablage kopiert";
+"INVALID_BCHAT_ID_NEW" = "Ungültige BChat-ID";
+"ENTER_CHAT_ID_NEW" = "BChat-ID oder BNS-Namen eingeben";
+"BCHAT_INFO_TITLE_LABEL" = "Deine BChat-ID ist wie dein Benutzername. Du kannst sie mit deinen Freunden teilen, um eine Unterhaltung zu beginnen.";
+"DISPLAY_NAME_NEW" = "Anzeigename";
+"ENTER_NAME_TITLE_NEW" = "Namen eingeben";
+"NAME_TITLE_NEW" = "Anzeigename";
+"PROFILE_PICTURE_NEW" = "Profilbild";
+"REMOVE_PICTURE_ACTION_NEW" = "Bild entfernen";
+"LETS_BCHAT_NEW" = "Los geht's mit BChat";
+"NEW_CHAT_NEW" = "Neuer Chat";
+"CREATE_GROUP" = "Geheime Gruppe erstellen +";
+"SECRET_GROUP_TITLE" = "Geheime Gruppe";
+"Enter_Group_Url_New" = "Gruppen-URL eingeben";
+"SOCIAL_GROUP_TITLE" = "Soziale Gruppe";
+"SEARCH_CONTACT_NEW" = "Kontakt suchen";
+"COULDN_NOT_JOIN" = "Beitritt nicht möglich";
+"SCAN_SUB_TITLE_FOR_NEWCHAT" = "Scanne den QR-Code eines Nutzers, um einen BChat zu starten. Den QR-Code findest du, indem du in den Kontoeinstellungen auf das QR-Code-Symbol tippst";
+"VALID_URL_CHECKING" = "Bitte überprüfe die eingegebene URL und versuche es erneut.";
+"SCAN_SOCIAL_GROUP_MESSAGE" = "Scanne den QR-Code einer sozialen Gruppe, um ihr beizutreten. QR-Codes findest du auf dem Website-Link der sozialen Gruppe.";
+"ERROR_MSG" = "Fehler";
+"ERROR_SCANNING_PLS_TRY_AGAIN" = "Scannen fehlgeschlagen. Bitte versuche es erneut";
+"shareExtensionDatabaseError" = "Beim Öffnen der Datenbank ist ein Problem aufgetreten. Bitte starte die App neu und versuche es erneut.";
+"shareExtensionNoAccountError" = "Hoppla! Du hast anscheinend noch kein BChat-Konto. Du musst in der BChat-App eines erstellen, bevor du teilen kannst.";
+"context_menu_message_detail" = "Nachrichtendetails";
+"MESSAGE_REQUESTS_ACCEPTED_BY_YOU" = "Du hast die Nachrichtenanfrage angenommen";
+"EMOJI_REACTS_NOTIFICATION" = "hat auf deine Nachricht reagiert %@";
+
+"YOUR_CHAT_ID_NEW" = "Deine Chat-ID";
+
+// hardcoded keys.
+/* ===== Common / shared ===== */
+"COMMON_ANONYMOUS" = "Anonym";
+"COMMON_UNKNOWN_GROUP" = "Unbekannte Gruppe";
+"COMMON_AN_ERROR_OCCURRED" = "Ein Fehler ist aufgetreten.";
+"COMMON_CHECK_INTERNET_AND_RETRY" = "Bitte überprüfe deine Internetverbindung und versuche es erneut.";
+"COMMON_ARE_YOU_SURE_CANNOT_BE_UNDONE" = "Bist du sicher? Das kann nicht rückgängig gemacht werden.";
+"COMMON_CANNOT_BE_UNDONE" = "Das kann nicht rückgängig gemacht werden.";
+"COMMON_PRIVACY_SETTINGS" = "Datenschutzeinstellungen";
+"COMMON_RESEND" = "Erneut senden";
+"COMMON_BACK" = "Zurück";
+"COMMON_REMOVE" = "Entfernen";
+"COMMON_MUTED" = "Stummgeschaltet";
+"COMMON_CHAT_ID" = "Chat-ID";
+"APPLICATION_NAME" = "BChat";
+"MESSAGE" = "Nachricht";
+"accessibility_share_contact_button" = "Kontakt teilen";
+
+/* ===== Language screen / My account (keys already used in code but missing in English) ===== */
+"MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Sprache auswählen";
+"MY_ACCOUNT_BNS_VERIFIED" = "BNS verifiziert";
+"MY_ACCOUNT_SCAN_QR_CODE" = "QR-Code scannen";
+
+/* ===== Call screen (in-call) and call banner ===== */
+"CALL_END_TO_END_ENCRYPTED" = "Ende-zu-Ende-verschlüsselt";
+"CALL_CONNECTING" = "Verbindung wird hergestellt...";
+"CALL_RECONNECTING" = "Verbindung wird wiederhergestellt...";
+"CALL_CALLING" = "Anruf läuft...";
+"CALL_INCOMING" = "Eingehender Anruf...";
+"CALL_ENDED" = "Anruf beendet";
+"CALL_PERSON" = "Person";
+"CALL_CANT_START" = "Anruf kann nicht gestartet werden.";
+"CALL_CANT_ANSWER" = "Anruf kann nicht angenommen werden.";
+"CALL_PREVIEW" = "Vorschau";
+"CALL_TAP_TO_RETURN" = "Tippe, um zum Anruf zurückzukehren";
+"CALL_IN_PROGRESS" = "Anruf läuft";
+
+/* ===== Conversation – call message cells ===== */
+"CALL_MSG_TAP_TO_CALL_BACK" = "Tippe, um zurückzurufen";
+"CALL_MSG_CALL" = "Anruf";
+"CALL_MSG_NO_ANSWER" = "Keine Antwort";
+
+/* ===== Conversation (chat) screen ===== */
+"CONVERSATION_SEARCH_GIF" = "GIFs suchen";
+"CONVERSATION_GIF_METADATA_WARNING" = "Beim Senden von GIFs hast du keinen vollständigen Metadatenschutz";
+"CONVERSATION_TEXT_LIMIT_EXCEEDED" = "Textlimit überschritten: Nachrichten dürfen höchstens 4096 Zeichen lang sein";
+"CONVERSATION_CHAT_WITH_CONTACT_NOW" = "Möchtest du jetzt mit diesem Kontakt chatten?";
+"CONVERSATION_COPY_MASTER_NODE_INFO" = "Master-Node-Infos kopieren";
+"CONVERSATION_REPORT_DELETE_TITLE" = "Melden und löschen";
+"CONVERSATION_REPORT_DELETE_MESSAGE" = "Diese Nachricht wird an das BChat-Team weitergeleitet und gelöscht.";
+"CONVERSATION_REPORT_MESSAGE" = "Diese Nachricht wird dem BChat-Team gemeldet.";
+"CONVERSATION_SAVE_TO_GALLERY_TITLE" = "In Galerie speichern?";
+"CONVERSATION_SAVE_TO_GALLERY_MESSAGE" = "Wenn du dieses Medium in deiner Galerie speicherst, können alle anderen Apps auf deinem Gerät darauf zugreifen.";
+"CONVERSATION_BAN_USER_MESSAGE" = "Dadurch wird der ausgewählte Nutzer aus diesem Raum verbannt. Aus anderen Räumen wird er nicht verbannt.";
+"CONVERSATION_BAN_AND_DELETE_MESSAGE" = "Dadurch wird der ausgewählte Nutzer aus diesem Raum verbannt und alle von ihm gesendeten Nachrichten werden gelöscht. Aus anderen Räumen wird er nicht verbannt und die dort gesendeten Nachrichten werden nicht gelöscht.";
+"CONVERSATION_DECLINE_REQUEST_CONFIRM" = "Wenn du diese Anfrage ablehnst, wird dieser Nutzer dauerhaft blockiert. Bist du sicher?";
+"CONVERSATION_DELETE_CHAT_TITLE" = "Chat löschen";
+"CONVERSATION_DELETE_CHAT_CONFIRM" = "Möchtest du diesen Chat mit diesem Kontakt wirklich löschen?";
+"CONVERSATION_YOU_BLOCKED_FORMAT" = "Du hast %@ blockiert! Tippe hier, um die Blockierung aufzuheben.";
+"CONVERSATION_FILE" = "Datei";
+"CONVERSATION_AUDIO" = "Audio";
+"CONVERSATION_VIEW_ALL" = "Alle anzeigen";
+"CONVERSATION_VIEW_CONTACTS" = "Kontakte anzeigen";
+"CONVERSATION_VOICE_PAUSE" = "Pause";
+
+/* ===== Message details ===== */
+"MSG_DETAILS_NO_NETWORK" = "Keine Netzwerkverbindung";
+"MSG_DETAILS_SENDING" = "Wird gesendet";
+
+/* ===== Conversation settings (old screen) ===== */
+"CONV_SETTINGS_ENTER_NAME" = "Namen eingeben";
+"CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT" = "Verschwindet nach %@";
+"CONV_SETTINGS_DISAPPEAR_EXPLANATION" = "Wenn aktiviert, verschwinden Nachrichten zwischen dir und %@, nachdem sie gesehen wurden.";
+
+/* ===== Chat settings screen ===== */
+"CHAT_SETTINGS_CONTACT_BLOCKED" = "Dieser Kontakt ist blockiert. Wenn du das ändern möchtest, hebe die Blockierung auf.";
+"CHAT_SETTINGS_DEFAULT" = "Standard";
+"CHAT_SETTINGS_DISAPPEAR" = "Verschwinden";
+"CHAT_SETTINGS_AFTER_1_DAY" = "nach 1 Tag";
+"CHAT_SETTINGS_DELETE_GROUP_CREATOR" = "Da du der Ersteller dieser Gruppe bist, wird sie für alle gelöscht. Das kann nicht rückgängig gemacht werden.";
+"CHAT_SETTINGS_REPORT_USER_FORMAT" = "%@ melden";
+"CHAT_SETTINGS_REPORT_USER_MESSAGE" = "Dieser Nutzer wird dem BChat-Team gemeldet.";
+
+/* ===== Home (chat list) ===== */
+"HOME_START_A_CHAT" = "Chat starten";
+"HOME_DELETE_CONVERSATION_TITLE" = "Unterhaltung löschen?";
+"HOME_HIDE_REQUEST_TITLE" = "Nachrichtenanfrage ausblenden?";
+"HOME_HIDE_REQUEST_MESSAGE" = "Sobald sie ausgeblendet sind, kannst du in den Einstellungen unter „Nachrichtenanfragen“ darauf zugreifen.";
+"HOME_ARCHIVE" = "Archivieren";
+"HOME_NAME_AND_OTHERS_FORMAT" = "%1$@ und %2$@ weitere";
+
+/* ===== Archived chats ===== */
+"ARCHIVE_SETTINGS_TITLE" = "Archiv-Einstellungen";
+"ARCHIVE_INFO_FORMAT" = "Diese Chats bleiben %@, wenn neue Nachrichten eingehen. Zum Ändern tippen";
+"ARCHIVE_STATUS_ARCHIVED" = "archiviert";
+"ARCHIVE_STATUS_UNARCHIVED" = "nicht archiviert";
+"ARCHIVE_UNARCHIVE" = "Archivierung aufheben";
+
+/* ===== Join open group modal ===== */
+"JOIN_GROUP_TITLE_FORMAT" = "%@ beitreten?";
+"JOIN_GROUP_CONFIRM_FORMAT" = "Möchtest du der offenen Gruppe %@ wirklich beitreten?";
+"JOIN_GROUP_BUTTON" = "Beitreten";
+
+/* ===== Permission modals and alerts ===== */
+"PERMISSION_ACCESS_REQUIRED_FORMAT" = "BChat benötigt Zugriff auf %@, um fortzufahren. Du kannst den Zugriff in den iOS-Einstellungen aktivieren.";
+"PERMISSION_CAMERA_QR" = "BChat benötigt Kamerazugriff, um QR-Codes zu scannen.";
+"PERMISSION_CAMERA_ENABLE_HINT" = "Du kannst den Kamerazugriff in den Einstellungen deines Geräts aktivieren.";
+
+/* ===== Create / edit group ===== */
+"CREATE_GROUP_PLEASE_WAIT" = "Bitte warte, während die Gruppe erstellt wird...";
+"CREATE_GROUP_FAILED_TITLE" = "Gruppe konnte nicht erstellt werden";
+"EDIT_GROUP_FAILED_TITLE" = "Gruppe konnte nicht aktualisiert werden";
+"EDIT_GROUP_CANT_LEAVE_WHILE_EDITING" = "Du kannst die Gruppe nicht verlassen, während andere Mitglieder hinzugefügt oder entfernt werden.";
+
+/* ===== Link BNS ===== */
+"LINK_BNS_DECRYPT_FAILED" = "BNS-Name konnte nicht entschlüsselt werden";
+"LINK_BNS_VERIFIED" = "Verifiziert";
+
+/* ===== Media viewer ===== */
+"MEDIA_DOWNLOADED_SUCCESSFULLY" = "Erfolgreich heruntergeladen";
+"MEDIA_DOWNLOAD_COMPLETE_TITLE" = "Download abgeschlossen";
+"MEDIA_DOWNLOAD_COMPLETE_MESSAGE" = "Die Datei wurde heruntergeladen und in deinen Dokumenten gespeichert.";
+"GIF_PICKER_TITLE" = "GIF";
+
+/* ===== My account ===== */
+"MY_ACCOUNT_TITLE" = "Mein Konto";
+"MY_ACCOUNT_SETTINGS_TITLE" = "Kontoeinstellungen";
+"MY_ACCOUNT_CHOOSE_IMAGE" = "Bild auswählen";
+"MY_ACCOUNT_CHOOSE_PHOTO" = "Foto auswählen";
+"MY_ACCOUNT_MAX_FILE_SIZE_TITLE" = "Maximale Dateigröße überschritten";
+"MY_ACCOUNT_UPDATE_PROFILE_FAILED" = "Profil konnte nicht aktualisiert werden";
+"MY_ACCOUNT_SELECT_SMALLER_PHOTO" = "Bitte wähle ein kleineres Foto und versuche es erneut";
+"MY_ACCOUNT_PICK_PROFILE_PICTURE" = "Bitte wähle ein Profilbild";
+
+/* ===== Privacy, app and notification settings ===== */
+"PRIVACY_BLOCK_SCREENSHOTS" = "Screenshots in der App-Übersicht und innerhalb der App blockieren";
+"PRIVACY_DISABLE_PREVIEW_TITLE" = "Vorschau in der App-Übersicht deaktivieren";
+"PRIVACY_DISABLE_PREVIEW_FOOTER" = "Verhindert, dass BChat-Vorschauen in der App-Übersicht angezeigt werden.";
+"PRIVACY_SCREEN_LOCK_FOOTER" = "Touch ID, Face ID oder den Code deines Geräts zum Entsperren des BChat-Bildschirms verlangen. Du kannst weiterhin Benachrichtigungen erhalten, wenn die Bildschirmsperre aktiviert ist. Passe die in Benachrichtigungen angezeigten Informationen in den Benachrichtigungseinstellungen von BChat an.";
+"PRIVACY_TYPING_INDICATORS_FOOTER" = "Sieh und teile, wann Nachrichten getippt werden (gilt für alle BChats).";
+"NOTIF_SETTINGS_CONTENT" = "Inhalt";
+"NOTIF_SETTINGS_CONTENT_FOOTER" = "Die Informationen, die in Benachrichtigungen angezeigt werden, wenn dein Telefon gesperrt ist.";
+"DELETE_ACCOUNT_CONFIRM" = "Dadurch wird dein Konto dauerhaft gelöscht. Bist du sicher?";
+
+/* ===== PIN, restore seed, scan, search, side menu ===== */
+"PIN_SETUP_SUCCESS" = "Dein Passwort wurde erfolgreich eingerichtet!";
+"RESTORE_SEED_COPY_TOAST" = "Bitte kopiere die Seed-Phrase...";
+"RESTORE_SEED_COPIED_CONFIRM" = "Stelle sicher, dass du die Seed-Phrase kopiert hast!";
+"SCAN_TITLE" = "Scannen";
+"SEARCH_MEMBERS_PLACEHOLDER" = "Personen suchen";
+"SIDE_MENU_TITLE" = "Menü";
+"SIDE_MENU_VERSION_FORMAT" = "BChat %@";
+
+/* ===== Share extension ===== */
+"SHARE_EXT_CONTACT_BLOCKED" = "Dieser Kontakt ist blockiert. Wenn du eine Nachricht senden möchtest, hebe die Blockierung auf.";
+
+/* ===== Push notifications (Notification Service Extension – add to the extension target too) ===== */
+"PUSH_INCOMING_CALL" = "Eingehender Anruf...";
+"PUSH_NEW_MESSAGE" = "Du hast eine neue Nachricht erhalten";
+
+
+/* ===== App update alert ===== */
+"APP_UPDATE_REQUIRED_TITLE" = "Update erforderlich";
+"APP_UPDATE_REQUIRED_MESSAGE" = "Eine neue Version der App ist verfügbar. Bitte aktualisiere auf die neueste Version, um die App weiterhin zu nutzen.";
+"APP_UPDATE_BUTTON" = "Aktualisieren";
+
+/* ===== Kit / extension error + UI strings ===== */
+"ERROR_AN_ERROR_OCCURRED" = "Ein Fehler ist aufgetreten.";
+"ERROR_INVALID_URL" = "Ungültige URL.";
+"ERROR_INVALID_RESPONSE" = "Ungültige Antwort.";
+"ERROR_INVALID_JSON" = "Ungültiges JSON.";
+"ERROR_CLOCK_OUT_OF_SYNC" = "Die Uhr deines Geräts ist nicht mit dem Master-Node-Netzwerk synchronisiert. Bitte stelle sicher, dass die Uhrzeit deines Geräts auf automatisch eingestellt ist.";
+"ERROR_RATE_LIMITED" = "Anfragelimit erreicht.";
+"ERROR_MAX_FILE_SIZE_EXCEEDED" = "Maximale Dateigröße überschritten.";
+"ERROR_NO_SUCH_ATTACHMENT" = "Anhang nicht gefunden.";
+"ERROR_INVALID_FILE_URL" = "Ungültige Datei-URL.";
+"ERROR_AVATAR_WRITE_FAILED" = "Profilbild konnte nicht gespeichert werden.";
+"CALL_NOTIFICATION_FORMAT" = "%@ ruft an...";
+"SOCIAL_GROUP_INVITATION" = "Einladung zu einer sozialen Gruppe";
+"MNEMONIC_ERROR_GENERIC" = "Etwas ist schiefgelaufen. Bitte überprüfe deine Wiederherstellungsphrase und versuche es erneut.";
+"MNEMONIC_ERROR_INPUT_TOO_SHORT" = "Es sieht so aus, als hättest du nicht genug Wörter eingegeben. Bitte überprüfe deine Wiederherstellungsphrase und versuche es erneut.";
+"MNEMONIC_ERROR_MISSING_LAST_WORD" = "Es fehlt anscheinend das letzte Wort deiner Wiederherstellungsphrase. Bitte überprüfe deine Eingabe und versuche es erneut.";
+"MNEMONIC_ERROR_INVALID_WORD" = "Deine Wiederherstellungsphrase enthält anscheinend ein ungültiges Wort. Bitte überprüfe deine Eingabe und versuche es erneut.";
+"MNEMONIC_ERROR_VERIFICATION_FAILED" = "Deine Wiederherstellungsphrase konnte nicht verifiziert werden. Bitte überprüfe deine Eingabe und versuche es erneut.";
+"SCREEN_LOCK_UNLOCK_BCHAT" = "BChat entsperren";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_AVAILABLE" = "Touch ID/Face ID/Gerätecode sind auf diesem Gerät nicht verfügbar.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_ENROLLED" = "Touch ID/Face ID/Gerätecode ist auf diesem Gerät nicht eingerichtet.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_LOCKOUT" = "Touch ID/Face ID/Gerätecode ist auf diesem Gerät wegen fehlgeschlagener Authentifizierungen gesperrt.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_FAILED" = "Die Authentifizierung mit Touch ID/Face ID/Gerätecode ist fehlgeschlagen.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_PASSCODE_NOT_SET" = "Es ist kein Gerätecode festgelegt.";
+"SCREEN_LOCK_ENABLE_UNKNOWN_ERROR" = "Bei der Verwendung von Touch ID/Face ID/Gerätecode ist ein unbekannter Fehler aufgetreten.";
+"RETRY_BUTTON_TEXT" = "Erneut versuchen";
+"ERROR_DESCRIPTION_SERVER_FAILURE" = "Die Serverantwort konnte nicht verarbeitet werden.";
+
+/* ===== Final UI strings ===== */
+"COMMON_UNKNOWN" = "Unbekannt";
+"SIDE_MENU_ID_FORMAT" = "ID: %@";
+
+/* ===== Changelog + account strings ===== */
+"BELDEX_ADDRESS_COPIED_NEW" = "Ihre Beldex-Adresse wurde in die Zwischenablage kopiert";
+"CHANGELOG_ITEM_INITIAL_RELEASE" = "Erstveröffentlichung";
+"CHANGELOG_ITEM_ADDED_CHANGELOG" = "Änderungsprotokoll hinzugefügt";
+"CHANGELOG_ITEM_MESSAGE_REQUEST" = "Nachrichtenanfragen implementiert";
+"CHANGELOG_ITEM_LINK_PREVIEW_DEFAULT" = "Link-Vorschau ist standardmäßig aktiviert";
+"CHANGELOG_ITEM_SWIPE_IMAGES" = "Bilder für Wischaktionen hinzugefügt";
+"CHANGELOG_ITEM_CALL_FEATURE" = "Anruffunktion hinzugefügt";
+"CHANGELOG_ITEM_BLOCKED_CONTACTS_LIST" = "Liste blockierter Kontakte hinzugefügt";
+"CHANGELOG_ITEM_MINOR_BUG_FIXES" = "Kleinere Fehlerbehebungen";
+"CHANGELOG_ITEM_REPORT_ISSUE" = "Funktion „Problem melden“ eingeführt";
+"CHANGELOG_ITEM_INCHAT_PAYMENT_CARD" = "Unterstützung für Zahlungskarte im Chat hinzugefügt";
+"CHANGELOG_ITEM_FONT_SIZE" = "Schriftgröße für Chats anpassbar";
+"CHANGELOG_ITEM_FONT_OPEN_SANS" = "BChat-Schriftart auf allen Plattformen auf die Standardschrift „Open Sans“ umgestellt";
+"CHANGELOG_ITEM_NO_CALL_BLOCKED" = "Blockierte Kontakte können nicht mehr angerufen werden";
+"CHANGELOG_ITEM_FIX_BLOCK_POPUP" = "Block-Popup im Unterhaltungsbildschirm für nicht blockierte Nutzer behoben";
+"CHANGELOG_ITEM_SEED_VALIDATION" = "Seed-Validierung für den Wiederherstellungsprozess aktualisiert";
+"CHANGELOG_ITEM_WALLET_BETA" = "Beta-Veröffentlichung der Wallet-Integration";
+"CHANGELOG_ITEM_WALLET_ADDRESS_BOOK" = "Adressbuch für Kontakte in der Wallet eingeführt";
+"CHANGELOG_ITEM_IMPROVED_UI_CONTENT" = "Verbesserte Oberfläche und Inhalte";
+"CHANGELOG_ITEM_PAY_AS_YOU_CHAT" = "Funktion: Pay as you chat";
+"CHANGELOG_ITEM_FIX_WALLET_CRASH" = "Abstürze in der Wallet behoben";
+"CHANGELOG_ITEM_HARDFORK_18" = "Update für Hardfork 18";
+"CHANGELOG_ITEM_HARDFORK_20" = "Update für Hardfork 20";
+"CHANGELOG_ITEM_FIX_MESSAGE_DELAY" = "Problem mit verzögerten Nachrichten behoben";
+"CHANGELOG_ITEM_BNS_NEW_CHAT_FUNDS" = "BNS-Funktion zum Starten neuer Chats und Senden von Geldern eingeführt";
+"CHANGELOG_ITEM_FIX_PAYMENT_ID" = "Fehlende Zahlungs-ID-Details bei Transaktionen mit integrierter Adresse behoben";
+"CHANGELOG_ITEM_UPDATED_NODE_LIST" = "Knotenliste aktualisiert";
+"CHANGELOG_ITEM_NEW_DESIGN" = "Neues Design umgesetzt";
+"CHANGELOG_ITEM_REVAMPED_UX" = "Überarbeitete Benutzererfahrung";
+"CHANGELOG_ITEM_LINK_BNS_BADGE" = "Nutzer können ihren BNS-Namen verknüpfen und ein Verifizierungsabzeichen erhalten";
+"CHANGELOG_ITEM_NODE_CONNECTIVITY" = "Verbesserte Knotenverbindung für bessere Synchronisierung";
+"CHANGELOG_ITEM_OVERALL_PERFORMANCE" = "Gesamtleistung der App verbessert";
+"CHANGELOG_ITEM_FIX_SOCIAL_GROUP" = "Kleinere Probleme in Social Groups behoben";
+"CHANGELOG_ITEM_BNS_START_CHAT" = "BNS-Funktion zum Starten neuer Chats hinzugefügt";
+"CHANGELOG_ITEM_UPDATED_APP_CONTENT" = "App-Inhalte aktualisiert";
+"CHANGELOG_ITEM_NEW_DESIGN_REVAMP" = "Neues Design-Redesign";
+"CHANGELOG_ITEM_IMPROVED_SEARCH" = "Suchfunktion auf dem Startbildschirm verbessert";
+"CHANGELOG_ITEM_BLOCK_ON_REQUEST" = "Nutzer können in einer Nachrichtenanfrage blockiert werden";
+"CHANGELOG_ITEM_EMOJI_REACTION" = "Emoji-Reaktionen eingeführt";
+"CHANGELOG_ITEM_ARCHIVE" = "Funktion zum Archivieren und Wiederherstellen von Nachrichten hinzugefügt";
+"CHANGELOG_ITEM_SECRET_GROUP_INFO" = "Infos zur geheimen Gruppe aktualisiert";
+"CHANGELOG_ITEM_SWAP_VIDEOS" = "Videos in Videoanrufen können getauscht werden";
+"CHANGELOG_ITEM_FIX_CALL_CRASH" = "Abstürze bei Anrufen behoben";
+"CHANGELOG_ITEM_SHARE_MEDIA" = "Medien können jetzt aus jeder App mit BChat geteilt werden";
+"CHANGELOG_ITEM_GIF" = "GIF-Funktion eingeführt";
+"CHANGELOG_ITEM_FIX_REQUEST_FLOW" = "Fehler im Ablauf der Nachrichtenanfragen behoben";
+"CHANGELOG_ITEM_FIX_CHAT_SCREEN" = "Probleme im Chatbildschirm behoben";
+"CHANGELOG_ITEM_SHARE_CONTACT" = "Funktion zum Teilen von Kontakten eingeführt";
+"CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Funktion für Screenshot-Benachrichtigungen eingeführt";
+"CHANGELOG_ITEM_REMOVED_WALLET" = "Wallet-Funktion entfernt";

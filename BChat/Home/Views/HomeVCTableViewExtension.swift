@@ -69,8 +69,8 @@ extension HomeVC: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
         switch indexPath.section {
             case 0:
-                let hide = UIContextualAction(style: .destructive, title: "Hide", handler: { (action, view, success) in
-                    let alert = UIAlertController(title: "Hide Message request?", message: "Once they are hidden,you can access them from Settings > Message Requests.", preferredStyle: .alert)
+                let hide = UIContextualAction(style: .destructive, title: NSLocalizedString("TXT_HIDE_TITLE", comment: ""), handler: { (action, view, success) in
+                    let alert = UIAlertController(title: NSLocalizedString("HOME_HIDE_REQUEST_TITLE", comment: ""), message: NSLocalizedString("HOME_HIDE_REQUEST_MESSAGE", comment: ""), preferredStyle: .alert)
                     let ok = UIAlertAction(title: NSLocalizedString("NO", comment: ""), style: .default, handler: { action in
                     })
                     alert.addAction(ok)
@@ -90,11 +90,11 @@ extension HomeVC: UITableViewDataSource, UITableViewDelegate {
             default:
                 guard let thread = self.thread(at: indexPath.row) else { return UISwipeActionsConfiguration(actions: []) }
                 let delete = UIContextualAction(style: .destructive, title: NSLocalizedString("DELETE", comment: ""), handler: { (action, view, success) in
-                    var message = NSLocalizedString("This cannot be undone.", comment: "")
+                    var message = NSLocalizedString("COMMON_CANNOT_BE_UNDONE", comment: "")
                     if let thread = thread as? TSGroupThread, thread.isClosedGroup, thread.groupModel.groupAdminIds.contains(getUserHexEncodedPublicKey()) {
                         message = NSLocalizedString("admin_group_leave_warning", comment: "")
                     }
-                    let alert = UIAlertController(title: NSLocalizedString("Delete Conversation?", comment: ""), message: message, preferredStyle: .alert)
+                    let alert = UIAlertController(title: NSLocalizedString("HOME_DELETE_CONVERSATION_TITLE", comment: ""), message: message, preferredStyle: .alert)
                     alert.addAction(UIAlertAction(title: NSLocalizedString("DELETE", comment: ""), style: .destructive) { [weak self] _ in
                         guard let strongSelf = self else { return }
                         strongSelf.deleteThread(thread)
@@ -133,7 +133,7 @@ extension HomeVC: UITableViewDataSource, UITableViewDelegate {
                 
             // Archive
             let isArchived = thread.isArchived
-            let archive = UIContextualAction(style: .destructive, title: "Archive", handler: { (action, view, success) in
+            let archive = UIContextualAction(style: .destructive, title: NSLocalizedString("HOME_ARCHIVE", comment: ""), handler: { (action, view, success) in
                 thread.isArchived = true
                 thread.save()
                 self.threadViewModelCache.removeValue(forKey: thread.uniqueId!)

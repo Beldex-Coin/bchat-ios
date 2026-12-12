@@ -297,7 +297,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     
     private lazy var clearChatButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Delete Chat", for: .normal)
+        button.setTitle(NSLocalizedString("CONVERSATION_DELETE_CHAT_TITLE", comment: ""), for: .normal)
         button.setTitleColor(Colors.bothRedColor, for: .normal)
         button.layer.cornerRadius = 23.5
         button.translatesAutoresizingMaskIntoConstraints = false
@@ -471,15 +471,15 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         view.addSubview(messagesTableView)
         tableViewTopConstraint = messagesTableView.pin(.top, to: .top, of: view, withInset: 14)
         messagesTableView.pin(.bottom, to: .bottom, of: view, withInset: 0)
-        messagesTableView.pin(.left, to: .left, of: view, withInset: 0)
-        messagesTableView.pin(.right, to: .right, of: view, withInset: 0)
+        messagesTableView.pin(.leading, to: .leading, of: view, withInset: 0)
+        messagesTableView.pin(.trailing, to: .trailing, of: view, withInset: 0)
         messagesTableView.layer.cornerRadius = 20
         messagesTableView.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
         
         view.addSubview(callView)
         callView.pin(.top, to: .top, of: view, withInset: 14)
-        callView.pin(.left, to: .left, of: view, withInset: 0)
-        callView.pin(.right, to: .right, of: view, withInset: 0)
+        callView.pin(.leading, to: .leading, of: view, withInset: 0)
+        callView.pin(.trailing, to: .trailing, of: view, withInset: 0)
         callView.isHidden = true
         
         // Message requests view & scroll to bottom
@@ -494,9 +494,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         messageRequestView.addSubview(messageRequestDescriptionLabel)
         messageRequestView.addSubview(messageRequestAcceptButton)
         messageRequestView.addSubview(messageRequestDeleteButton)
-        scrollButton.pin(.right, to: .right, of: view, withInset: -20)
-        messageRequestView.pin(.left, to: .left, of: view, withInset: 14)
-        messageRequestView.pin(.right, to: .right, of: view, withInset: -14)
+        scrollButton.pin(.trailing, to: .trailing, of: view, withInset: -20)
+        messageRequestView.pin(.leading, to: .leading, of: view, withInset: 14)
+        messageRequestView.pin(.trailing, to: .trailing, of: view, withInset: -14)
         self.messageRequestsViewBotomConstraint = messageRequestView.pin(.bottom, to: .bottom, of: view, withInset: -10)
         self.scrollButtonBottomConstraint = scrollButton.pin(.bottom, to: .bottom, of: view, withInset: -16)
         self.scrollButtonBottomConstraint?.isActive = false // Note: Need to disable this to avoid a conflict with the other bottom constraint
@@ -505,18 +505,18 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         self.scrollButtonBottomConstraint?.isActive = !thread.isMessageRequest()
         
         messageRequestTitleLabel.pin(.top, to: .top, of: messageRequestView, withInset: 20)
-        messageRequestTitleLabel.pin(.left, to: .left, of: messageRequestView, withInset: 25)
-        messageRequestTitleLabel.pin(.right, to: .right, of: messageRequestView, withInset: -25)
+        messageRequestTitleLabel.pin(.leading, to: .leading, of: messageRequestView, withInset: 25)
+        messageRequestTitleLabel.pin(.trailing, to: .trailing, of: messageRequestView, withInset: -25)
         messageRequestDescriptionLabel.pin(.top, to: .bottom, of: messageRequestTitleLabel, withInset: 9)
-        messageRequestDescriptionLabel.pin(.left, to: .left, of: messageRequestView, withInset: 25)
-        messageRequestDescriptionLabel.pin(.right, to: .right, of: messageRequestView, withInset: -25)
+        messageRequestDescriptionLabel.pin(.leading, to: .leading, of: messageRequestView, withInset: 25)
+        messageRequestDescriptionLabel.pin(.trailing, to: .trailing, of: messageRequestView, withInset: -25)
         messageRequestDeleteButton.pin(.top, to: .bottom, of: messageRequestDescriptionLabel, withInset: 20)
-        messageRequestDeleteButton.pin(.left, to: .left, of: messageRequestView, withInset: 17)
+        messageRequestDeleteButton.pin(.leading, to: .leading, of: messageRequestView, withInset: 17)
         messageRequestDeleteButton.pin(.bottom, to: .bottom, of: messageRequestView, withInset: -13)
         messageRequestDeleteButton.set(.height, to: 52)
         messageRequestAcceptButton.pin(.top, to: .bottom, of: messageRequestDescriptionLabel, withInset: 20)
-        messageRequestAcceptButton.pin(.left, to: .right, of: messageRequestDeleteButton, withInset: UIDevice.current.isIPad ? Values.iPadButtonSpacing : 7)
-        messageRequestAcceptButton.pin(.right, to: .right, of: messageRequestView, withInset: -17)
+        messageRequestAcceptButton.pin(.leading, to: .trailing, of: messageRequestDeleteButton, withInset: UIDevice.current.isIPad ? Values.iPadButtonSpacing : 7)
+        messageRequestAcceptButton.pin(.trailing, to: .trailing, of: messageRequestView, withInset: -17)
         messageRequestAcceptButton.pin(.bottom, to: .bottom, of: messageRequestView, withInset: -13)
         messageRequestAcceptButton.set(.width, to: .width, of: messageRequestDeleteButton)
         messageRequestAcceptButton.set(.height, to: 52)
@@ -589,7 +589,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         super.viewWillAppear(animated)
             
         if !NetworkReachabilityStatus.isConnectedToNetworkSignal() {
-            self.showToast(message: "Please check your internet connection", seconds: 1.0)
+            self.showToast(message: NSLocalizedString("CHECK_INTERNET_CONNECTION", comment: ""), seconds: 1.0)
         }
 
         updateNavBarButtons()
@@ -809,8 +809,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
                 blockedBannerLabel.leadingAnchor.constraint(greaterThanOrEqualTo: blockedBannerView.leadingAnchor, constant: 12),
                 blockedBannerLabel.trailingAnchor.constraint(lessThanOrEqualTo: blockedBannerView.trailingAnchor, constant: -12),
             ])
-            let userName = Storage.shared.getContact(with: thread.contactBChatID())?.displayName(for: Contact.Context.regular) ?? "Anonymous"
-            blockedBannerLabel.text = "You Blocked \(userName)! Click here to Unblock."
+            let userName = Storage.shared.getContact(with: thread.contactBChatID())?.displayName(for: Contact.Context.regular) ?? NSLocalizedString("COMMON_ANONYMOUS", comment: "")
+            blockedBannerLabel.text = String(format: NSLocalizedString("CONVERSATION_YOU_BLOCKED_FORMAT", comment: ""), userName)
         }
     }
         
@@ -832,8 +832,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         let confirmationModal: ConfirmationModal = ConfirmationModal(
             info: ConfirmationModal.Info(
                 modalType: .clearChat,
-                title: "Delete Chat",
-                body: .text("Are you sure you want to delete this chat from this contact?"),
+                title: NSLocalizedString("CONVERSATION_DELETE_CHAT_TITLE", comment: ""),
+                body: .text(NSLocalizedString("CONVERSATION_DELETE_CHAT_CONFIRM", comment: "")),
                 showCondition: .disabled,
                 confirmTitle: "Delete",
                 onConfirm: { _ in

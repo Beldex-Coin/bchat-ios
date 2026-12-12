@@ -29,7 +29,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         NSLocalizedString("TYPING_INDICATORS", comment: ""),
         NSLocalizedString("SEND_LINK_PREVIEWS", comment: ""),
         NSLocalizedString("VOICE_VIDEO_CALLS", comment: ""),
-        "Keep chats archived",
+        NSLocalizedString("KEEP_CHATS_ARCHIVED", comment: ""),
         NSLocalizedString("CLEAR_CONVERSATION_HISTORY", comment: "")
     ]
     var communicationDescArray = [
@@ -37,7 +37,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         NSLocalizedString("TYPING_INDICATORS_DESCRIPTION", comment: ""),
         NSLocalizedString("LINK_PREVIEWS_DESCRIPTION", comment: ""),
         NSLocalizedString("VOICE_VIDEO_CALLS_DESCRIPTION", comment: ""),
-        "Archived chats will remain archived when you receive a new message",
+        NSLocalizedString("KEEP_CHATS_ARCHIVED_DESCRIPTION", comment: ""),
         ""
     ]
     
@@ -274,7 +274,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
             if indexPath.row == 5 { // Clear Conversation History
                 let alert = UIAlertController(
                     title: nil,
-                    message: NSLocalizedString("Are you sure? This cannot be undone.", comment: "Alert message before user confirms clearing history"),
+                    message: NSLocalizedString("CLEAR_CONVERSATION_HISTORY_CONFIRMATION", comment: "Alert message before user confirms clearing history"),
                     preferredStyle: .alert
                 )
                 alert.addAction(OWSAlerts.cancelAction)
@@ -559,7 +559,7 @@ class BChatSettingsTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -567,7 +567,7 @@ class BChatSettingsTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsDescriptionCellLabelColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -648,7 +648,7 @@ class BChatSettingsTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -657,7 +657,7 @@ class BChatSettingsTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -665,7 +665,7 @@ class BChatSettingsTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsDescriptionCellLabelColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -747,8 +747,8 @@ class ScreenLockTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
-        result.text = "Screen Lock Timeout"
+        result.textAlignment = .natural
+        result.text = NSLocalizedString("SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT", comment: "")
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -756,7 +756,7 @@ class ScreenLockTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()

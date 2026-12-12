@@ -126,7 +126,7 @@ class NewChatPopUpVC: BaseVC {
         ])
         
         chatIdTextView.delegate = self
-        chatIdTextView.textAlignment = .left
+        chatIdTextView.textAlignment = .natural
         chatIdTextView.returnKeyType = .done
         chatIdTextView.setPlaceholderChatNew()
         

@@ -244,8 +244,8 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
             let confirmationModal: ConfirmationModal = ConfirmationModal(
                 info: ConfirmationModal.Info(
                     modalType: .gifEnable,
-                    title: "Search GIF's",
-                    body: .text("You will not have full metadata protection when sending GIF's"),
+                    title: NSLocalizedString("CONVERSATION_SEARCH_GIF", comment: ""),
+                    body: .text(NSLocalizedString("CONVERSATION_GIF_METADATA_WARNING", comment: "")),
                     showCondition: .disabled,
                     confirmTitle: NSLocalizedString("OK", comment: ""),
                     onConfirm: { _ in
@@ -297,7 +297,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         do {
             urlResourceValues = try url.resourceValues(forKeys: [ .typeIdentifierKey, .isDirectoryKey, .nameKey ])
         } catch {
-            let alert = UIAlertController(title: "BChat", message: "An error occurred.", preferredStyle: .alert)
+            let alert = UIAlertController(title: "BChat", message: NSLocalizedString("COMMON_AN_ERROR_OCCURRED", comment: ""), preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
             return presentAlert(alert)
         }
@@ -405,7 +405,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
             
         } else {
             if text.count == 4096 || text.count > 4096 {
-                self.showToast(message: "Text limit exceed: Maximum limit of messages is 4096 characters", seconds: 1.5)
+                self.showToast(message: NSLocalizedString("CONVERSATION_TEXT_LIMIT_EXCEEDED", comment: ""), seconds: 1.5)
             } else {
                 let thread = self.thread
                 
@@ -505,7 +505,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                 
                 // Show an error indicating that approving the thread failed
                 promise.catch(on: DispatchQueue.main) { [weak self] _ in
-                    let alert = UIAlertController(title: "BChat", message: "An error occurred when trying to accept this message request", preferredStyle: .alert)
+                    let alert = UIAlertController(title: "BChat", message: NSLocalizedString("MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE", comment: ""), preferredStyle: .alert)
                     alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                     self?.present(alert, animated: true, completion: nil)
                 }
@@ -599,7 +599,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     
         // Show an error indicating that approving the thread failed
         promise.catch(on: DispatchQueue.main) { [weak self] _ in
-            let alert = UIAlertController(title: "BChat", message: "An error occurred when trying to accept this message request", preferredStyle: .alert)
+            let alert = UIAlertController(title: "BChat", message: NSLocalizedString("MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE", comment: ""), preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
             self?.present(alert, animated: true, completion: nil)
         }
@@ -1097,9 +1097,9 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                             info: ConfirmationModal.Info(
                                 modalType: .shareContact,
                                 title: title.capitalized,
-                                body: .text("Do you want to chat with this contact now?"),
+                                body: .text(NSLocalizedString("CONVERSATION_CHAT_WITH_CONTACT_NOW", comment: "")),
                                 showCondition: .disabled,
-                                confirmTitle: "Message",
+                                confirmTitle: NSLocalizedString("MESSAGE", comment: ""),
                                 onConfirm: { _ in
                                     CATransaction.begin()
                                     CATransaction.setCompletionBlock {
@@ -1144,7 +1144,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                 Storage.shared.cancelPendingMessageSendJobIfNeeded(for: tsMessage.timestamp, using: transaction)
             }
         }))
-        sheet.addAction(UIAlertAction(title: "Resend", style: .default, handler: { _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("COMMON_RESEND", comment: ""), style: .default, handler: { _ in
             let message = VisibleMessage.from(tsMessage)
             Storage.write { transaction in
                 var attachments: [TSAttachmentStream] = []
@@ -1164,7 +1164,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
             let rest = error.substring(from: prefix.count)
             if let index = rest.firstIndex(of: ")") {
                 let snodeAddress = String(rest[rest.startIndex..<index])
-                sheet.addAction(UIAlertAction(title: "Copy Master Node Info", style: .default, handler: { _ in
+                sheet.addAction(UIAlertAction(title: NSLocalizedString("CONVERSATION_COPY_MASTER_NODE_INFO", comment: ""), style: .default, handler: { _ in
                     UIPasteboard.general.string = snodeAddress
                 }))
             }
@@ -1281,12 +1281,12 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                 }
             }
             alertVC.addAction(deleteLocallyAction)
-            var title = NSLocalizedString("Report & Delete", comment: "")
+            var title = NSLocalizedString("CONVERSATION_REPORT_DELETE_TITLE", comment: "")
             if !viewItem.isGroupThread {
-                title = String(format: NSLocalizedString("Report & Delete", comment: ""), viewItem.interaction.thread.name())
+                title = String(format: NSLocalizedString("CONVERSATION_REPORT_DELETE_TITLE", comment: ""), viewItem.interaction.thread.name())
             }
             let deleteRemotelyAction = UIAlertAction.init(title: title, style: .destructive) { _ in
-                let uiAlert = UIAlertController(title: "Report & Delete", message: "This message will be forwarded to the BChat Team & will be deleted.", preferredStyle: UIAlertController.Style.alert)
+                let uiAlert = UIAlertController(title: NSLocalizedString("CONVERSATION_REPORT_DELETE_TITLE", comment: ""), message: NSLocalizedString("CONVERSATION_REPORT_DELETE_MESSAGE", comment: ""), preferredStyle: UIAlertController.Style.alert)
                 self.present(uiAlert, animated: true, completion: nil)
                 uiAlert.addAction(UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: .default, handler: { action in
                 }))
@@ -1310,7 +1310,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     }
     
     func report(_ viewItem: ConversationViewItem) {
-        let alert = UIAlertController(title: "Report", message: "This message will be Reported to the BChat Team.", preferredStyle: UIAlertController.Style.alert)
+        let alert = UIAlertController(title: NSLocalizedString("REPORT", comment: ""), message: NSLocalizedString("CONVERSATION_REPORT_MESSAGE", comment: ""), preferredStyle: UIAlertController.Style.alert)
         self.present(alert, animated: true, completion: nil)
         alert.addAction(UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: .default, handler: { action in
         }))
@@ -1364,8 +1364,8 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         let confirmationModal: ConfirmationModal = ConfirmationModal(
             info: ConfirmationModal.Info(
                 modalType: .mediaDownload,
-                title: "Save to Gallery?",
-                body: .text("Saving this media to your gallery will allow any other apps on your device to access it."),
+                title: NSLocalizedString("CONVERSATION_SAVE_TO_GALLERY_TITLE", comment: ""),
+                body: .text(NSLocalizedString("CONVERSATION_SAVE_TO_GALLERY_MESSAGE", comment: "")),
                 showCondition: .disabled,
                 confirmTitle: NSLocalizedString("YES", comment: ""),
                 cancelTitle: NSLocalizedString("NO", comment: ""),
@@ -1394,7 +1394,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     
     func ban(_ viewItem: ConversationViewItem) {
         guard let message = viewItem.interaction as? TSIncomingMessage, message.isOpenGroupMessage else { return }
-        let explanation = "This will ban the selected user from this room. It won't ban them from other rooms."
+        let explanation = NSLocalizedString("CONVERSATION_BAN_USER_MESSAGE", comment: "")
         let alert = UIAlertController(title: "BChat", message: explanation, preferredStyle: .alert)
         let threadID = thread.uniqueId!
         alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { _ in
@@ -1408,7 +1408,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     
     func banAndDeleteAllMessages(_ viewItem: ConversationViewItem) {
         guard let message = viewItem.interaction as? TSIncomingMessage, message.isOpenGroupMessage else { return }
-        let explanation = "This will ban the selected user from this room and delete all messages sent by them. It won't ban them from other rooms or delete the messages they sent there."
+        let explanation = NSLocalizedString("CONVERSATION_BAN_AND_DELETE_MESSAGE", comment: "")
         let alert = UIAlertController(title: "BChat", message: explanation, preferredStyle: .alert)
         let threadID = thread.uniqueId!
         alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { _ in
@@ -1422,8 +1422,8 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     
     func messageBanAction(_ viewItem: ConversationViewItem, isOnlyBan: Bool) {
         guard let conversationMessage = viewItem.interaction as? TSIncomingMessage, conversationMessage.isOpenGroupMessage else { return }
-        let message = isOnlyBan ? "This will ban the selected user from this room. It won't ban them from other rooms." :
-        "This will ban the selected user from this room and delete all messages sent by them. It won't ban them from other rooms or delete the messages they sent there."
+        let message = isOnlyBan ? NSLocalizedString("CONVERSATION_BAN_USER_MESSAGE", comment: "") :
+        NSLocalizedString("CONVERSATION_BAN_AND_DELETE_MESSAGE", comment: "")
         showBanAlertController(message: message) { _ in
             let publicKey = conversationMessage.authorId
             guard let threadID = self.thread.uniqueId else { return }
@@ -1902,7 +1902,7 @@ extension ConversationVC {
     
     @objc func deleteMessageRequest() {
         guard let uniqueId: String = thread.uniqueId else { return }
-        let alert = UIAlertController(title: "", message: "Declining this request will permanently block this user, are you sure?", preferredStyle: .alert)
+        let alert = UIAlertController(title: "", message: NSLocalizedString("CONVERSATION_DECLINE_REQUEST_CONFIRM", comment: ""), preferredStyle: .alert)
         let ok = UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: .default, handler: { action in
         })
         alert.addAction(ok)

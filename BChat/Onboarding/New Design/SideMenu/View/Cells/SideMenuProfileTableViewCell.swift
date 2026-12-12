@@ -42,7 +42,7 @@ class SideMenuProfileTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor3
         result.font = Fonts.boldOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -51,7 +51,7 @@ class SideMenuProfileTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()

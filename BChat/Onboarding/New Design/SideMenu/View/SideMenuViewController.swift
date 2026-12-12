@@ -45,7 +45,7 @@ class SideMenuViewController: BaseVC {
         result.font = Fonts.boldOpenSans(ofSize: 23)
         result.textAlignment = .right
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Menu"
+        result.text = NSLocalizedString("SIDE_MENU_TITLE", comment: "")
         return result
     }()
     
@@ -111,7 +111,7 @@ class SideMenuViewController: BaseVC {
         
         guard let version = Bundle.main.infoDictionary!["CFBundleShortVersionString"] else { return }
         guard let buildNumber = Bundle.main.infoDictionary!["CFBundleVersion"] else { return }
-        self.lblversion.text = "BChat \(version)"
+        self.lblversion.text = String(format: NSLocalizedString("SIDE_MENU_VERSION_FORMAT", comment: ""), "\(version)")
 
         view.addSubview(tableView)
         

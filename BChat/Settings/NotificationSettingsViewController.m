@@ -105,7 +105,7 @@
                                     [weakSelf.navigationController pushViewController:vc animated:YES];
                                 }]];
     backgroundSection.footerTitle
-        = NSLocalizedString(@"The information shown in notifications when your phone is locked.", @"");
+        = NSLocalizedString(@"NOTIF_SETTINGS_CONTENT_FOOTER", @"");
     [contents addSection:backgroundSection];
 
     self.contents = contents;

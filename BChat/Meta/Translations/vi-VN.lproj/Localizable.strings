@@ -1,456 +1,235 @@
-/* Label for the 'dismiss' button in the 'new app version available' alert. */
-"APP_UPDATE_NAG_ALERT_DISMISS_BUTTON" = "Không phải bây giờ";
-/* Message format for the 'new app version available' alert. Embeds: {{The latest app version number}} */
-"APP_UPDATE_NAG_ALERT_MESSAGE_FORMAT" = "Phiên bản %@ đã có trên App Store.";
-/* Title for the 'new app version available' alert. */
-"APP_UPDATE_NAG_ALERT_TITLE" = "Một phiên bản mới của BChat đã sẵn có để sử dụng";
-/* Label for the 'update' button in the 'new app version available' alert. */
+"APP_UPDATE_NAG_ALERT_DISMISS_BUTTON" = "Để sau";
+"APP_UPDATE_NAG_ALERT_MESSAGE_FORMAT" = "Phiên bản %@ hiện đã có trên App Store.";
+"APP_UPDATE_NAG_ALERT_TITLE" = "Đã có phiên bản mới của BChat";
 "APP_UPDATE_NAG_ALERT_UPDATE_BUTTON" = "Cập nhật";
-/* No comment provided by engineer. */
 "ATTACHMENT" = "Tệp đính kèm";
-/* One-line label indicating the user can add no more text to the attachment caption. */
-"ATTACHMENT_APPROVAL_CAPTION_LENGTH_LIMIT_REACHED" = "Đã đạt đến giới hạn.";
-/* placeholder text for an empty captioning field */
-"ATTACHMENT_APPROVAL_CAPTION_PLACEHOLDER" = "Thêm mô tả…";
-/* Title for 'caption' mode of the attachment approval view. */
-"ATTACHMENT_APPROVAL_CAPTION_TITLE" = "Mô tả";
-/* Format string for file extension label in call interstitial view */
-"ATTACHMENT_APPROVAL_FILE_EXTENSION_FORMAT" = "Loại tệp tin: %@";
-/* Format string for file size label in call interstitial view. Embeds: {{file size as 'N mb' or 'N kb'}}. */
-"ATTACHMENT_APPROVAL_FILE_SIZE_FORMAT" = "Dung lượng: %@";
-/* One-line label indicating the user can add no more text to the media message field. */
-"ATTACHMENT_APPROVAL_MESSAGE_LENGTH_LIMIT_REACHED" = "Đã đạt đến mức giới hạn ký tự";
-/* Label for 'send' button in the 'attachment approval' dialog. */
+"ATTACHMENT_APPROVAL_CAPTION_LENGTH_LIMIT_REACHED" = "Đã đạt giới hạn chú thích.";
+"ATTACHMENT_APPROVAL_CAPTION_PLACEHOLDER" = "Thêm chú thích…";
+"ATTACHMENT_APPROVAL_CAPTION_TITLE" = "Chú thích";
+"ATTACHMENT_APPROVAL_FILE_EXTENSION_FORMAT" = "Loại tệp: %@";
+"ATTACHMENT_APPROVAL_FILE_SIZE_FORMAT" = "Kích thước: %@";
+"ATTACHMENT_APPROVAL_MESSAGE_LENGTH_LIMIT_REACHED" = "Đã đạt giới hạn tin nhắn";
 "ATTACHMENT_APPROVAL_SEND_BUTTON" = "Gửi";
-/* Generic filename for an attachment with no known name */
 "ATTACHMENT_DEFAULT_FILENAME" = "Tệp đính kèm";
-/* The title of the 'attachment error' alert. */
-"ATTACHMENT_ERROR_ALERT_TITLE" = "Lỗi khi gửi tệp";
-/* Attachment error message for image attachments which could not be converted to JPEG */
-"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_JPEG" = "Unable to convert image.";
-/* Attachment error message for video attachments which could not be converted to MP4 */
-"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_MP4" = "Unable to process video.";
-/* Attachment error message for image attachments which cannot be parsed */
-"ATTACHMENT_ERROR_COULD_NOT_PARSE_IMAGE" = "Unable to parse image.";
-/* Attachment error message for image attachments in which metadata could not be removed */
-"ATTACHMENT_ERROR_COULD_NOT_REMOVE_METADATA" = "Unable to remove metadata from image.";
-/* Attachment error message for image attachments which could not be resized */
-"ATTACHMENT_ERROR_COULD_NOT_RESIZE_IMAGE" = "Unable to resize image.";
-/* Attachment error message for attachments whose data exceed file size limits */
-"ATTACHMENT_ERROR_FILE_SIZE_TOO_LARGE" = "Attachment is too large.";
-/* Attachment error message for attachments with invalid data */
-"ATTACHMENT_ERROR_INVALID_DATA" = "Attachment includes invalid content.";
-/* Attachment error message for attachments with an invalid file format */
-"ATTACHMENT_ERROR_INVALID_FILE_FORMAT" = "Attachment has an invalid file format.";
-/* Attachment error message for attachments without any data */
-"ATTACHMENT_ERROR_MISSING_DATA" = "Attachment is empty.";
-/* Alert title when picking a document fails for an unknown reason */
-"ATTACHMENT_PICKER_DOCUMENTS_FAILED_ALERT_TITLE" = "Không thể chọn tệp tin.";
-/* Alert body when picking a document fails because user picked a directory/bundle */
-"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_BODY" = "Không thể gửi thư mục. Hãy nén thư mục và gửi đi bằng tập tin nén đó.";
-/* Alert title when picking a document fails because user picked a directory/bundle */
-"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_TITLE" = "Tập tin không được hỗ trợ";
-/* Short text label for a voice message attachment, used for thread preview and on the lock screen */
+"ATTACHMENT_ERROR_ALERT_TITLE" = "Lỗi khi gửi tệp đính kèm";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_JPEG" = "Không thể chuyển đổi hình ảnh.";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_MP4" = "Không thể xử lý video.";
+"ATTACHMENT_ERROR_COULD_NOT_PARSE_IMAGE" = "Không thể phân tích hình ảnh.";
+"ATTACHMENT_ERROR_COULD_NOT_REMOVE_METADATA" = "Không thể xóa siêu dữ liệu khỏi hình ảnh.";
+"ATTACHMENT_ERROR_COULD_NOT_RESIZE_IMAGE" = "Không thể thay đổi kích thước hình ảnh.";
+"ATTACHMENT_ERROR_FILE_SIZE_TOO_LARGE" = "Tệp đính kèm quá lớn.";
+"ATTACHMENT_ERROR_INVALID_DATA" = "Tệp đính kèm chứa nội dung không hợp lệ.";
+"ATTACHMENT_ERROR_INVALID_FILE_FORMAT" = "Tệp đính kèm có định dạng không hợp lệ.";
+"ATTACHMENT_ERROR_MISSING_DATA" = "Tệp đính kèm trống.";
+"ATTACHMENT_PICKER_DOCUMENTS_FAILED_ALERT_TITLE" = "Không thể chọn tài liệu.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_BODY" = "Vui lòng tạo tệp nén của tệp hoặc thư mục này và thử gửi tệp nén đó.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_TITLE" = "Tệp không được hỗ trợ";
 "ATTACHMENT_TYPE_VOICE_MESSAGE" = "Tin nhắn thoại";
-/* Error indicating the backup export could not export the user's data. */
-"BACKUP_EXPORT_ERROR_COULD_NOT_EXPORT" = "Không thể trích xuất dữ liệu sao lưu.";
-/* Error indicating that the app received an invalid response from CloudKit. */
-"BACKUP_EXPORT_ERROR_INVALID_CLOUDKIT_RESPONSE" = "Phản hồi không hợp lệ";
-/* Indicates that the cloud is being cleaned up. */
+"BACKUP_EXPORT_ERROR_COULD_NOT_EXPORT" = "Không thể xuất dữ liệu sao lưu.";
+"BACKUP_EXPORT_ERROR_INVALID_CLOUDKIT_RESPONSE" = "Phản hồi dịch vụ không hợp lệ";
 "BACKUP_EXPORT_PHASE_CLEAN_UP" = "Đang dọn dẹp bản sao lưu";
-/* Indicates that the backup export is being configured. */
-"BACKUP_EXPORT_PHASE_CONFIGURATION" = "Đang bắt đầu sao lưu";
-/* Indicates that the database data is being exported. */
+"BACKUP_EXPORT_PHASE_CONFIGURATION" = "Đang khởi tạo bản sao lưu";
 "BACKUP_EXPORT_PHASE_DATABASE_EXPORT" = "Đang xuất dữ liệu";
-/* Indicates that the backup export data is being exported. */
 "BACKUP_EXPORT_PHASE_EXPORT" = "Đang xuất bản sao lưu";
-/* Indicates that the backup export data is being uploaded. */
-"BACKUP_EXPORT_PHASE_UPLOAD" = "Đang tải lên bản sao lưu";
-/* Error indicating the backup import could not import the user's data. */
+"BACKUP_EXPORT_PHASE_UPLOAD" = "Đang tải bản sao lưu lên";
 "BACKUP_IMPORT_ERROR_COULD_NOT_IMPORT" = "Không thể nhập bản sao lưu.";
-/* Indicates that the backup import is being configured. */
-"BACKUP_IMPORT_PHASE_CONFIGURATION" = "Tuỳ chỉnh sao lưu";
-/* Indicates that the backup import data is being downloaded. */
-"BACKUP_IMPORT_PHASE_DOWNLOAD" = "Tải xuống bản sao lưu";
-/* Indicates that the backup import data is being finalized. */
-"BACKUP_IMPORT_PHASE_FINALIZING" = "Quá trình sao lưu sắp hoàn tất";
-/* Indicates that the backup import data is being imported. */
+"BACKUP_IMPORT_PHASE_CONFIGURATION" = "Đang cấu hình bản sao lưu";
+"BACKUP_IMPORT_PHASE_DOWNLOAD" = "Đang tải xuống dữ liệu sao lưu";
+"BACKUP_IMPORT_PHASE_FINALIZING" = "Đang hoàn tất bản sao lưu";
 "BACKUP_IMPORT_PHASE_IMPORT" = "Đang nhập bản sao lưu.";
-/* Indicates that the backup database is being restored. */
 "BACKUP_IMPORT_PHASE_RESTORING_DATABASE" = "Đang khôi phục cơ sở dữ liệu";
-/* Indicates that the backup import data is being restored. */
-"BACKUP_IMPORT_PHASE_RESTORING_FILES" = "Đang khôi phục tập tin";
-/* Label for the backup restore decision section. */
-"BACKUP_RESTORE_DECISION_TITLE" = "Bản sao lưu khả dụng";
-/* Label for the backup restore description. */
+"BACKUP_IMPORT_PHASE_RESTORING_FILES" = "Đang khôi phục tệp";
+"BACKUP_RESTORE_DECISION_TITLE" = "Có bản sao lưu";
 "BACKUP_RESTORE_DESCRIPTION" = "Đang khôi phục bản sao lưu";
-/* Label for the backup restore progress. */
-"BACKUP_RESTORE_PROGRESS" = "Đang khôi phục";
-/* Label for the backup restore status. */
+"BACKUP_RESTORE_PROGRESS" = "Tiến độ";
 "BACKUP_RESTORE_STATUS" = "Trạng thái";
-/* Error shown when backup fails due to an unexpected error. */
-"BACKUP_UNEXPECTED_ERROR" = "Lỗi sao lưu";
-/* Button label for the 'block' button */
+"BACKUP_UNEXPECTED_ERROR" = "Lỗi sao lưu không mong muốn";
 "BLOCK_LIST_BLOCK_BUTTON" = "Chặn";
-/* A format for the 'block user' action sheet title. Embeds {{the blocked user's name or phone number}}. */
 "BLOCK_LIST_BLOCK_USER_TITLE_FORMAT" = "Chặn %@?";
-/* A format for the 'unblock user' action sheet title. Embeds {{the unblocked user's name or phone number}}. */
-"BLOCK_LIST_UNBLOCK_TITLE_FORMAT" = "Unblock %@?";
-/* Button label for the 'unblock' button */
+"BLOCK_LIST_UNBLOCK_TITLE_FORMAT" = "Bỏ chặn %@?";
 "BLOCK_LIST_UNBLOCK_BUTTON" = "Bỏ chặn";
-/* The message format of the 'conversation blocked' alert. Embeds the {{conversation title}}. */
-"BLOCK_LIST_VIEW_BLOCKED_ALERT_MESSAGE_FORMAT" = "Đã bỏ chặn %@.";
-/* The title of the 'user blocked' alert. */
-"BLOCK_LIST_VIEW_BLOCKED_ALERT_TITLE" = "Người dùng bị chặn";
-/* Alert title after unblocking a group or 1:1 chat. Embeds the {{conversation title}}. */
-"BLOCK_LIST_VIEW_UNBLOCKED_ALERT_TITLE_FORMAT" = "%@ has been unblocked.";
-/* Alert body after unblocking a group. */
-"BLOCK_LIST_VIEW_UNBLOCKED_GROUP_ALERT_BODY" = "Existing members can now add you to the group again.";
-/* An explanation of the consequences of blocking another user. */
-"BLOCK_USER_BEHAVIOR_EXPLANATION" = "Người dùng bị chặn sẽ không thể gọi hoặc gửi tin nhắn cho bạn.";
-/* Label for generic done button. */
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_MESSAGE_FORMAT" = "Đã chặn %@.";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_TITLE" = "Đã chặn người dùng";
+"BLOCK_LIST_VIEW_UNBLOCKED_ALERT_TITLE_FORMAT" = "Đã bỏ chặn %@.";
+"BLOCK_LIST_VIEW_UNBLOCKED_GROUP_ALERT_BODY" = "Các thành viên hiện tại giờ có thể thêm bạn vào nhóm lại.";
+"BLOCK_USER_BEHAVIOR_EXPLANATION" = "Người dùng bị chặn sẽ không thể gọi hoặc nhắn tin cho bạn.";
 "BUTTON_DONE" = "Xong";
-/* Button text to enable batch selection mode */
 "BUTTON_SELECT" = "Chọn";
-/* The label for the 'do not restore backup' button. */
 "CHECK_FOR_BACKUP_DO_NOT_RESTORE" = "Không khôi phục";
-/* The label for the 'restore backup' button. */
 "CHECK_FOR_BACKUP_RESTORE" = "Khôi phục";
-/* Error indicating that the app could not determine that user's iCloud account status */
-"CLOUDKIT_STATUS_COULD_NOT_DETERMINE" = "BChat không thể xác định trạng thái của tài khoản iCloud. Đăng nhập vào tài khoản iCloud trong phần cài đặt để sao lưu dữ liệu BChat.";
-/* Error indicating that user does not have an iCloud account. */
-"CLOUDKIT_STATUS_NO_ACCOUNT" = "Chưa đăng nhập tài khoản iCloud. Đăng nhập vào tài khoản iCloud trong phần cài đặt để sao lưu dữ liệu BChat.";
-/* Error indicating that the app was prevented from accessing the user's iCloud account. */
-"CLOUDKIT_STATUS_RESTRICTED" = "BChat không được quyền truy cập vào tài khoản iCloud. Hãy cấp quyền truy cập trong phần cài đặt để có thể sao lưu dữ liệu BChat.";
-/* Alert body */
+"CLOUDKIT_STATUS_COULD_NOT_DETERMINE" = "BChat không thể xác định trạng thái tài khoản iCloud của bạn. Hãy đăng nhập tài khoản iCloud trong ứng dụng Cài đặt iOS để sao lưu dữ liệu BChat.";
+"CLOUDKIT_STATUS_NO_ACCOUNT" = "Không có tài khoản iCloud. Hãy đăng nhập tài khoản iCloud trong ứng dụng Cài đặt iOS để sao lưu dữ liệu BChat.";
+"CLOUDKIT_STATUS_RESTRICTED" = "BChat bị từ chối truy cập tài khoản iCloud của bạn để sao lưu. Hãy cấp cho BChat quyền truy cập tài khoản iCloud trong ứng dụng Cài đặt iOS để sao lưu dữ liệu BChat.";
 "CONFIRM_LEAVE_GROUP_DESCRIPTION" = "Bạn sẽ không thể gửi hoặc nhận tin nhắn trong nhóm này nữa.";
-/* Alert title */
-"CONFIRM_LEAVE_GROUP_TITLE" = "Bạn thực sự muốn rời khỏi nhóm?";
-/* Message for the 'conversation delete confirmation' alert. */
-"CONVERSATION_DELETE_CONFIRMATION_ALERT_MESSAGE" = "Tác vụ này không thể hoàn tất.";
-/* Title for the 'conversation delete confirmation' alert. */
-"CONVERSATION_DELETE_CONFIRMATION_ALERT_TITLE" = "Xóa cuộc hội thoại?";
-/* keyboard toolbar label when no messages match the search string */
-"CONVERSATION_SEARCH_NO_RESULTS" = "Không trùng khớp";
-/* keyboard toolbar label when exactly 1 message matches the search string */
-"CONVERSATION_SEARCH_ONE_RESULT" = "Trùng khớp";
-/* keyboard toolbar label when more than 1 message matches the search string. Embeds {{number/position of the 'currently viewed' result}} and the {{total number of results}} */
-"CONVERSATION_SEARCH_RESULTS_FORMAT" = "%d trên %d phù hợp";
-/* title for conversation settings screen */
-"CONVERSATION_SETTINGS" = "Thiết đặt chuyện trò";
-/* table cell label in conversation settings */
-"CONVERSATION_SETTINGS_BLOCK_THIS_USER" = "Chặn Người dùng này";
-/* Title of the 'mute this thread' action sheet. */
-"CONVERSATION_SETTINGS_MUTE_ACTION_SHEET_TITLE" = "Mute";
-/* label for 'mute thread' cell in conversation settings */
-"CONVERSATION_SETTINGS_MUTE_LABEL" = "Mute";
-/* Indicates that the current thread is not muted. */
-"CONVERSATION_SETTINGS_MUTE_NOT_MUTED" = "Not muted";
-/* Label for button to mute a thread for a day. */
-"CONVERSATION_SETTINGS_MUTE_ONE_DAY_ACTION" = "Mute for one day";
-/* Label for button to mute a thread for a hour. */
-"CONVERSATION_SETTINGS_MUTE_ONE_HOUR_ACTION" = "Mute for one hour";
-/* Label for button to mute a thread for a minute. */
-"CONVERSATION_SETTINGS_MUTE_ONE_MINUTE_ACTION" = "Mute for one minute";
-/* Label for button to mute a thread for a week. */
-"CONVERSATION_SETTINGS_MUTE_ONE_WEEK_ACTION" = "Mute for one week";
-/* Label for button to mute a thread for a year. */
-"CONVERSATION_SETTINGS_MUTE_ONE_YEAR_ACTION" = "Mute for one year";
-/* Indicates that this thread is muted until a given date or time. Embeds {{The date or time which the thread is muted until}}. */
-"CONVERSATION_SETTINGS_MUTED_UNTIL_FORMAT" = "until %@";
-/* Table cell label in conversation settings which returns the user to the conversation with 'search mode' activated */
-"CONVERSATION_SETTINGS_SEARCH" = "Search Conversation";
-/* Label for button to unmute a thread. */
-"CONVERSATION_SETTINGS_UNMUTE_ACTION" = "Unmute";
-/* Title for the 'crop/scale image' dialog. */
-"CROP_SCALE_IMAGE_VIEW_TITLE" = "Move and Scale";
-/* Subtitle shown while the app is updating its database. */
-"DATABASE_VIEW_OVERLAY_SUBTITLE" = "This can take a few minutes.";
-/* Title shown while the app is updating its database. */
-"DATABASE_VIEW_OVERLAY_TITLE" = "Optimizing Database";
-/* Format string for a relative time, expressed as a certain number of hours in the past. Embeds {{The number of hours}}. */
-"DATE_HOURS_AGO_FORMAT" = "%@ Hr Ago";
-/* Format string for a relative time, expressed as a certain number of minutes in the past. Embeds {{The number of minutes}}. */
-"DATE_MINUTES_AGO_FORMAT" = "%@ Min Ago";
-/* The present; the current time. */
-"DATE_NOW" = "Now";
-/* The current day. */
-"DATE_TODAY" = "Today";
-/* The day before today. */
-"DATE_YESTERDAY" = "Yesterday";
-/* table cell label in conversation settings */
-//"DISAPPEARING_MESSAGES" = "Disappearing Messages";
-/* Info Message when added to a group which has enabled disappearing messages. Embeds {{time amount}} before messages disappear, see the *_TIME_AMOUNT strings for context. */
-"DISAPPEARING_MESSAGES_CONFIGURATION_GROUP_EXISTING_FORMAT" = "Messages in this conversation will disappear after %@.";
-/* table cell label in conversation settings */
-"EDIT_GROUP_ACTION" = "Edit Group";
-/* Label indicating media gallery is empty */
-"GALLERY_TILES_EMPTY_GALLERY" = "You don't have any media in this conversation.";
-/* Label indicating loading is in progress */
-"GALLERY_TILES_LOADING_MORE_RECENT_LABEL" = "Loading Newer Media…";
-/* Label indicating loading is in progress */
-"GALLERY_TILES_LOADING_OLDER_LABEL" = "Loading Older Media…";
-/* Error displayed when there is a failure fetching a GIF from the remote service. */
-"GIF_PICKER_ERROR_FETCH_FAILURE" = "Failed to fetch the requested GIF. Please verify you are online.";
-/* Generic error displayed when picking a GIF */
-"GIF_PICKER_ERROR_GENERIC" = "An unknown error occurred.";
-/* Shown when selected GIF couldn't be fetched */
-"GIF_PICKER_FAILURE_ALERT_TITLE" = "Unable to Choose GIF";
-/* Alert message shown when user tries to search for GIFs without entering any search terms. */
-"GIF_PICKER_VIEW_MISSING_QUERY" = "Please enter your search.";
-/* Indicates that an error occurred while searching. */
-"GIF_VIEW_SEARCH_ERROR" = "Error. Tap to Retry.";
-/* Indicates that the user's search had no results. */
-"GIF_VIEW_SEARCH_NO_RESULTS" = "No Results.";
-/* No comment provided by engineer. */
-"GROUP_CREATED" = "Group created";
-/* No comment provided by engineer. */
-"GROUP_MEMBER_JOINED" = " %@ joined the group. ";
-/* No comment provided by engineer. */
-"GROUP_MEMBER_LEFT" = " %@ left the group. ";
-/* No comment provided by engineer. */
-"GROUP_MEMBER_REMOVED" = " %@ was removed from the group. ";
-/* No comment provided by engineer. */
-"GROUP_MEMBERS_REMOVED" = " %@ were removed from the group. ";
-/* No comment provided by engineer. */
-"GROUP_TITLE_CHANGED" = "Title is now '%@'. ";
-/* No comment provided by engineer. */
-"GROUP_UPDATED" = "Group updated.";
-/* No comment provided by engineer. */
-"GROUP_YOU_LEFT" = "You have left the group.";
-/* No comment provided by engineer. */
-"YOU_WERE_REMOVED" = " You were removed from the group. ";
-/* Momentarily shown to the user when attempting to select more images than is allowed. Embeds {{max number of items}} that can be shared. */
-"IMAGE_PICKER_CAN_SELECT_NO_MORE_TOAST_FORMAT" = "You can't share more than %@ items.";
-/* alert title */
-"IMAGE_PICKER_FAILED_TO_PROCESS_ATTACHMENTS" = "Failed to select attachment.";
-/* Message for the alert indicating that an audio file is invalid. */
-"INVALID_AUDIO_FILE_ALERT_ERROR_MESSAGE" = "Invalid audio file.";
-/* Slider label when disappearing messages is off */
-"KEEP_MESSAGES_FOREVER" = "Messages do not disappear.";
-/* Confirmation button within contextual alert */
-"LEAVE_BUTTON_TITLE" = "Leave";
-/* table cell label in conversation settings */
-"LEAVE_GROUP_ACTION" = "Leave Group";
-/* Title for the 'long text message' view. */
-"LONG_TEXT_VIEW_TITLE" = "Message";
-/* nav bar button item */
-"MEDIA_DETAIL_VIEW_ALL_MEDIA_BUTTON" = "All Media";
-/* media picker option to choose from library */
-"MEDIA_FROM_LIBRARY_BUTTON" = "Photo Library";
-/* Confirmation button text to delete selected media from the gallery, embeds {{number of messages}} */
-"MEDIA_GALLERY_DELETE_MULTIPLE_MESSAGES_FORMAT" = "Delete %d Messages";
-/* Confirmation button text to delete selected media message from the gallery */
+"CONFIRM_LEAVE_GROUP_TITLE" = "Bạn có thực sự muốn rời đi không?";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_MESSAGE" = "Hành động này không thể hoàn tác.";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_TITLE" = "Xóa cuộc trò chuyện?";
+"CONVERSATION_SEARCH_NO_RESULTS" = "Không có kết quả khớp";
+"CONVERSATION_SEARCH_ONE_RESULT" = "1 kết quả khớp";
+"CONVERSATION_SEARCH_RESULTS_FORMAT" = "%d trên %d kết quả khớp";
+"CONVERSATION_SETTINGS" = "Cài đặt cuộc trò chuyện";
+"CONVERSATION_SETTINGS_BLOCK_THIS_USER" = "Chặn người dùng này";
+"CONVERSATION_SETTINGS_MUTE_ACTION_SHEET_TITLE" = "Tắt thông báo";
+"CONVERSATION_SETTINGS_MUTE_LABEL" = "Tắt thông báo";
+"CONVERSATION_SETTINGS_MUTE_NOT_MUTED" = "Chưa tắt thông báo";
+"CONVERSATION_SETTINGS_MUTE_ONE_DAY_ACTION" = "Tắt thông báo trong một ngày";
+"CONVERSATION_SETTINGS_MUTE_ONE_HOUR_ACTION" = "Tắt thông báo trong một giờ";
+"CONVERSATION_SETTINGS_MUTE_ONE_MINUTE_ACTION" = "Tắt thông báo trong một phút";
+"CONVERSATION_SETTINGS_MUTE_ONE_WEEK_ACTION" = "Tắt thông báo trong một tuần";
+"CONVERSATION_SETTINGS_MUTE_ONE_YEAR_ACTION" = "Tắt thông báo trong một năm";
+"CONVERSATION_SETTINGS_MUTED_UNTIL_FORMAT" = "đến %@";
+"CONVERSATION_SETTINGS_SEARCH" = "Tìm kiếm cuộc trò chuyện";
+"CONVERSATION_SETTINGS_UNMUTE_ACTION" = "Bật lại thông báo";
+"CROP_SCALE_IMAGE_VIEW_TITLE" = "Di chuyển và thu phóng";
+"DATABASE_VIEW_OVERLAY_SUBTITLE" = "Việc này có thể mất vài phút.";
+"DATABASE_VIEW_OVERLAY_TITLE" = "Đang tối ưu hóa cơ sở dữ liệu";
+"DATE_HOURS_AGO_FORMAT" = "%@ giờ trước";
+"DATE_MINUTES_AGO_FORMAT" = "%@ phút trước";
+"DATE_NOW" = "Vừa xong";
+"DATE_TODAY" = "Hôm nay";
+"DATE_YESTERDAY" = "Hôm qua";
+"DISAPPEARING_MESSAGES_CONFIGURATION_GROUP_EXISTING_FORMAT" = "Tin nhắn trong cuộc trò chuyện này sẽ biến mất sau %@.";
+"EDIT_GROUP_ACTION" = "Chỉnh sửa nhóm";
+"GALLERY_TILES_EMPTY_GALLERY" = "Bạn không có phương tiện nào trong cuộc trò chuyện này.";
+"GALLERY_TILES_LOADING_MORE_RECENT_LABEL" = "Đang tải phương tiện mới hơn…";
+"GALLERY_TILES_LOADING_OLDER_LABEL" = "Đang tải phương tiện cũ hơn…";
+"GIF_PICKER_ERROR_FETCH_FAILURE" = "Không thể lấy ảnh GIF được yêu cầu. Vui lòng kiểm tra kết nối mạng của bạn.";
+"GIF_PICKER_ERROR_GENERIC" = "Đã xảy ra lỗi không xác định.";
+"GIF_PICKER_FAILURE_ALERT_TITLE" = "Không thể chọn GIF";
+"GIF_PICKER_VIEW_MISSING_QUERY" = "Vui lòng nhập nội dung tìm kiếm.";
+"GIF_VIEW_SEARCH_ERROR" = "Lỗi. Nhấn để thử lại.";
+"GIF_VIEW_SEARCH_NO_RESULTS" = "Không có kết quả.";
+"GROUP_CREATED" = "Đã tạo nhóm";
+"GROUP_MEMBER_JOINED" = " %@ đã tham gia nhóm. ";
+"GROUP_MEMBER_LEFT" = " %@ đã rời nhóm. ";
+"GROUP_MEMBER_REMOVED" = " %@ đã bị xóa khỏi nhóm. ";
+"GROUP_MEMBERS_REMOVED" = " %@ đã bị xóa khỏi nhóm. ";
+"GROUP_TITLE_CHANGED" = "Tiêu đề giờ là '%@'. ";
+"GROUP_UPDATED" = "Nhóm đã được cập nhật.";
+"GROUP_YOU_LEFT" = "Bạn đã rời nhóm.";
+"YOU_WERE_REMOVED" = " Bạn đã bị xóa khỏi nhóm. ";
+"IMAGE_PICKER_CAN_SELECT_NO_MORE_TOAST_FORMAT" = "Bạn không thể chia sẻ quá %@ mục.";
+"IMAGE_PICKER_FAILED_TO_PROCESS_ATTACHMENTS" = "Không thể chọn tệp đính kèm.";
+"INVALID_AUDIO_FILE_ALERT_ERROR_MESSAGE" = "Tệp âm thanh không hợp lệ.";
+"KEEP_MESSAGES_FOREVER" = "Tin nhắn không biến mất.";
+"LEAVE_BUTTON_TITLE" = "Rời đi";
+"LEAVE_GROUP_ACTION" = "Rời nhóm";
+"LONG_TEXT_VIEW_TITLE" = "Tin nhắn";
+"MEDIA_DETAIL_VIEW_ALL_MEDIA_BUTTON" = "Tất cả phương tiện";
+"MEDIA_FROM_LIBRARY_BUTTON" = "Thư viện ảnh";
+"MEDIA_GALLERY_DELETE_MULTIPLE_MESSAGES_FORMAT" = "Xóa %d tin nhắn";
 "MEDIA_GALLERY_DELETE_SINGLE_MESSAGE" = "Xóa tin nhắn";
-/* embeds {{sender name}} and {{sent datetime}}, e.g. 'Sarah on 10/30/18, 3:29' */
-"MEDIA_GALLERY_LANDSCAPE_TITLE_FORMAT" = "%@ lúc %@";
-/* Format for the 'more items' indicator for media galleries. Embeds {{the number of additional items}}. */
-"MEDIA_GALLERY_MORE_ITEMS_FORMAT" = "+%@";
-/* Short sender label for media sent by you */
+"MEDIA_GALLERY_LANDSCAPE_TITLE_FORMAT" = "%@ vào %@";
 "MEDIA_GALLERY_SENDER_NAME_YOU" = "Bạn";
-/* Section header in media gallery collection view */
 "MEDIA_GALLERY_THIS_MONTH_HEADER" = "Tháng này";
-/* message status for message delivered to their recipient. */
-"MESSAGE_STATUS_DELIVERED" = "Đã gửi";
-/* status message for failed messages */
+"MESSAGE_STATUS_DELIVERED" = "Đã gửi đến";
 "MESSAGE_STATUS_FAILED" = "Gửi thất bại.";
-/* status message for failed messages */
-"MESSAGE_STATUS_FAILED_SHORT" = "Không thành công";
-/* status message for read messages */
+"MESSAGE_STATUS_FAILED_SHORT" = "Thất bại";
 "MESSAGE_STATUS_READ" = "Đã đọc";
-/* message status if message delivery to a recipient is skipped. We skip delivering group messages to users who have left the group or unregistered their BChat account. */
 "MESSAGE_STATUS_RECIPIENT_SKIPPED" = "Đã bỏ qua";
-/* message status while message is sending. */
 "MESSAGE_STATUS_SENDING" = "Đang gửi…";
-/* status message for sent messages */
 "MESSAGE_STATUS_SENT" = "Đã gửi";
-/* status message while attachment is uploading */
 "MESSAGE_STATUS_UPLOADING" = "Đang tải lên…";
-/* Alert body when user has previously denied media library access */
-"MISSING_MEDIA_LIBRARY_PERMISSION_MESSAGE" = "Bạn có thể cấp quyền truy cập trong phần cài đặt ứng dụng.";
-/* Alert title when user has previously denied media library access */
-"MISSING_MEDIA_LIBRARY_PERMISSION_TITLE" = "BChat yêu cầu quyền truy cập vào ảnh để sử dụng tính năng này.";
-/* An explanation of the consequences of muting a thread. */
-"MUTE_BEHAVIOR_EXPLANATION" = "Bạn sẽ không nhận được thông báo cho các cuộc hội thoại bị tắt tiếng.";
-/* notification title. Embeds {{author name}} and {{group name}} */
-"NEW_GROUP_MESSAGE_NOTIFICATION_TITLE" = "%@ đến %@";
-/* Label for 1:1 conversation with yourself. */
-//"NOTE_TO_SELF" = "Gửi lời nhắc cho chính mình";
-/* Lock screen notification text presented after user powers on their device without unlocking. Embeds {{device model}} (either 'iPad' or 'iPhone') */
-"NOTIFICATION_BODY_PHONE_LOCKED_FORMAT" = "Bạn có thể nhận được tin nhắn trong khi %@ của bạn đang được khởi động lại.";
-/* No comment provided by engineer. */
-"NOTIFICATIONS_FOOTER_WARNING" = "Due to known bugs in Apple's push framework, message previews will only be shown if the message is retrieved within 30 seconds after being sent. The application badge might be inaccurate as a result.";
-/* Table cell switch label. When disabled, BChat will not play notification sounds while the app is in the foreground. */
-"NOTIFICATIONS_SECTION_INAPP" = "Play While App is Open";
-/* Label for settings UI that allows user to change the notification sound. */
+"MISSING_MEDIA_LIBRARY_PERMISSION_MESSAGE" = "Bạn có thể bật quyền này trong ứng dụng Cài đặt iOS.";
+"MISSING_MEDIA_LIBRARY_PERMISSION_TITLE" = "BChat cần quyền truy cập ảnh của bạn để dùng tính năng này.";
+"MUTE_BEHAVIOR_EXPLANATION" = "Bạn sẽ không nhận được thông báo từ các cuộc trò chuyện đã tắt thông báo.";
+"NEW_GROUP_MESSAGE_NOTIFICATION_TITLE" = "%@ tới %@";
+"NOTIFICATION_BODY_PHONE_LOCKED_FORMAT" = "Bạn có thể đã nhận tin nhắn trong khi %@ của bạn đang khởi động lại.";
+"NOTIFICATIONS_FOOTER_WARNING" = "Do các lỗi đã biết trong khung thông báo đẩy của Apple, bản xem trước tin nhắn chỉ hiển thị nếu tin nhắn được lấy về trong vòng 30 giây sau khi gửi. Do đó, huy hiệu ứng dụng có thể không chính xác.";
+"NOTIFICATIONS_SECTION_INAPP" = "Phát khi ứng dụng đang mở";
 "NOTIFICATIONS_SECTION_SOUNDS" = "Âm thanh";
-/* No comment provided by engineer. */
-"NOTIFICATIONS_SENDER_AND_MESSAGE" = "Tên và Nội dung";
-/* No comment provided by engineer. */
-"NOTIFICATIONS_SENDER_ONLY" = "Chỉ tên người gửi";
-/* No comment provided by engineer. */
-"NOTIFICATIONS_NONE" = "Không hiện tên cũng như tin nhắn";
-/* No comment provided by engineer. */
+"NOTIFICATIONS_SENDER_AND_MESSAGE" = "Tên và nội dung";
+"NOTIFICATIONS_SENDER_ONLY" = "Chỉ tên";
+"NOTIFICATIONS_NONE" = "Không có tên và nội dung";
 "NOTIFICATIONS_SHOW" = "Hiển thị";
-/* No comment provided by engineer. */
 "BUTTON_OK" = "OK";
-/* Info Message when {{other user}} disables or doesn't support disappearing messages */
-"OTHER_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ đã vô hiệu hóa tin nhắn tự huỷ.";
-/* Info Message when {{other user}} updates message expiration to {{time amount}}, see the *_TIME_AMOUNT strings for context. */
-"OTHER_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ set disappearing message time to %@";
-/* alert title, generic error preventing user from capturing a photo */
-"PHOTO_CAPTURE_GENERIC_ERROR" = "Unable to capture image.";
-/* alert title */
-"PHOTO_CAPTURE_UNABLE_TO_CAPTURE_IMAGE" = "Unable to capture image.";
-/* alert title */
-"PHOTO_CAPTURE_UNABLE_TO_INITIALIZE_CAMERA" = "Failed to configure camera.";
-/* label for system photo collections which have no name. */
-"PHOTO_PICKER_UNNAMED_COLLECTION" = "Unnamed Album";
-/* Notification action button title */
-"PUSH_MANAGER_MARKREAD" = "Mark as Read";
-/* Notification action button title */
-"PUSH_MANAGER_REPLY" = "Reply";
-/* alert body during registration */
-"REGISTRATION_ERROR_BLANK_VERIFICATION_CODE" = "We can't activate your account until you verify the code we sent you.";
-/* Indicates a delay of zero seconds, and that 'screen lock activity' will timeout immediately. */
-"SCREEN_LOCK_ACTIVITY_TIMEOUT_NONE" = "Instant";
-/* Description of how and why BChat iOS uses Touch ID/Face ID/Phone Passcode to unlock 'screen lock'. */
-"SCREEN_LOCK_REASON_UNLOCK_SCREEN_LOCK" = "Authenticate to open BChat.";
-/* Title for alert indicating that screen lock could not be unlocked. */
-"SCREEN_LOCK_UNLOCK_FAILED" = "Authentication Failed";
-/* alert title when user attempts to leave the send media flow when they have an in-progress album */
-"SEND_MEDIA_ABANDON_TITLE" = "Discard Media?";
-/* alert action, confirming the user wants to exit the media flow and abandon any photos they've taken */
-"SEND_MEDIA_CONFIRM_ABANDON_ALBUM" = "Discard Media";
-/* alert action when the user decides not to cancel the media flow after all. */
-"SEND_MEDIA_RETURN_TO_CAMERA" = "Return to Camera";
-/* alert action when the user decides not to cancel the media flow after all. */
-"SEND_MEDIA_RETURN_TO_MEDIA_LIBRARY" = "Return to Media Library";
-/* Format string for the default 'Note' sound. Embeds the system {{sound name}}. */
-"SETTINGS_AUDIO_DEFAULT_TONE_LABEL_FORMAT" = "%@ (default)";
-/* Label for the backup view in app settings. */
-"SETTINGS_BACKUP" = "Backup";
-/* Label for 'backup now' button in the backup settings view. */
-"SETTINGS_BACKUP_BACKUP_NOW" = "Backup Now";
-/* Label for 'cancel backup' button in the backup settings view. */
-"SETTINGS_BACKUP_CANCEL_BACKUP" = "Cancel Backup";
-/* Label for switch in settings that controls whether or not backup is enabled. */
-"SETTINGS_BACKUP_ENABLING_SWITCH" = "Backup Enabled";
-/* Label for iCloud status row in the in the backup settings view. */
-"SETTINGS_BACKUP_ICLOUD_STATUS" = "iCloud Status";
-/* Indicates that the last backup restore failed. */
-"SETTINGS_BACKUP_IMPORT_STATUS_FAILED" = "Backup Restore Failed";
-/* Indicates that app is not restoring up. */
-"SETTINGS_BACKUP_IMPORT_STATUS_IDLE" = "Backup Restore Idle";
-/* Indicates that app is restoring up. */
-"SETTINGS_BACKUP_IMPORT_STATUS_IN_PROGRESS" = "Backup Restore In Progress";
-/* Indicates that the last backup restore succeeded. */
-"SETTINGS_BACKUP_IMPORT_STATUS_SUCCEEDED" = "Backup Restore Succeeded";
-/* Label for phase row in the in the backup settings view. */
-"SETTINGS_BACKUP_PHASE" = "Phase";
-/* Label for phase row in the in the backup settings view. */
-"SETTINGS_BACKUP_PROGRESS" = "Progress";
-/* Label for backup status row in the in the backup settings view. */
-"SETTINGS_BACKUP_STATUS" = "Status";
-/* Indicates that the last backup failed. */
-"SETTINGS_BACKUP_STATUS_FAILED" = "Backup Failed";
-/* Indicates that app is not backing up. */
-"SETTINGS_BACKUP_STATUS_IDLE" = "Waiting";
-/* Indicates that app is backing up. */
-"SETTINGS_BACKUP_STATUS_IN_PROGRESS" = "Backing Up";
-/* Indicates that the last backup succeeded. */
-"SETTINGS_BACKUP_STATUS_SUCCEEDED" = "Backup Successful";
-/* No comment provided by engineer. */
-"SETTINGS_CLEAR_HISTORY" = "Clear Conversation History";
-/* Confirmation text for button which deletes all message, calling, attachments, etc. */
-"SETTINGS_DELETE_HISTORYLOG_CONFIRMATION_BUTTON" = "Delete Everything";
-/* Section header */
-"SETTINGS_HISTORYLOG_TITLE" = "Clear Conversation History";
-/* Label for settings view that allows user to change the notification sound. */
-"SETTINGS_ITEM_NOTIFICATION_SOUND" = "Message Sound";
-/* Setting for enabling & disabling link previews. */
-"SETTINGS_LINK_PREVIEWS" = "Send Link Previews";
-/* Footer for setting for enabling & disabling link previews. */
-"SETTINGS_LINK_PREVIEWS_FOOTER" = "Previews are supported for most urls.";
-/* Header for setting for enabling & disabling link previews. */
-"SETTINGS_LINK_PREVIEWS_HEADER" = "Link Previews";
-/* Setting for enabling & disabling voice & video calls. */
-"SETTINGS_CALLS" = "Voice and video calls";
-/* Footer for setting for enabling & disabling voice & video calls. */
-"SETTINGS_CALLS_FOOTER" = "Allow access to accept voice and video calls from other users.";
-/* Header for setting for enabling & disabling voice & video calls. */
-"SETTINGS_CALLS_HEADER" = "Calls";
-/* table section header */
-"SETTINGS_NOTIFICATION_CONTENT_TITLE" = "Notification Content";
-/* Label for the 'read receipts' setting. */
-"SETTINGS_READ_RECEIPT" = "Read Receipts";
-/* An explanation of the 'read receipts' setting. */
-"SETTINGS_READ_RECEIPTS_SECTION_FOOTER" = "See and share when messages have been read. This setting is optional and applies to all conversations.";
-/* Label for the 'screen lock activity timeout' setting of the privacy settings. */
-"SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT" = "Screen Lock Timeout";
-/* Title for the 'screen lock' section of the privacy settings. */
-"SETTINGS_SCREEN_LOCK_SECTION_TITLE" = "Screen Lock";
-/* Label for the 'enable screen lock' switch of the privacy settings. */
-"SETTINGS_SCREEN_LOCK_SWITCH_LABEL" = "Screen Lock";
-/* Header Label for the sounds section of settings views. */
-"SETTINGS_SECTION_SOUNDS" = "Sounds";
-/* Section header */
-"SETTINGS_SECURITY_TITLE" = "Screen Security";
-/* Label for the 'typing indicators' setting. */
-"SETTINGS_TYPING_INDICATORS" = "Typing Indicators";
-/* Label for the 'no sound' option that allows users to disable sounds for notifications, etc. */
-"SOUNDS_NONE" = "None";
-/* {{number of days}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{5 days}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_DAYS" = "%@ days";
-/* Label text below navbar button, embeds {{number of days}}. Must be very short, like 1 or 2 characters, The space is intentionally omitted between the text and the embedded duration so that we get, e.g. '5d' not '5 d'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_DAYS_SHORT_FORMAT" = "%@d";
-/* {{number of hours}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{5 hours}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_HOURS" = "%@ hours";
-/* Label text below navbar button, embeds {{number of hours}}. Must be very short, like 1 or 2 characters, The space is intentionally omitted between the text and the embedded duration so that we get, e.g. '5h' not '5 h'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_HOURS_SHORT_FORMAT" = "%@h";
-/* {{number of minutes}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{5 minutes}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_MINUTES" = "%@ minutes";
-/* Label text below navbar button, embeds {{number of minutes}}. Must be very short, like 1 or 2 characters, The space is intentionally omitted between the text and the embedded duration so that we get, e.g. '5m' not '5 m'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_MINUTES_SHORT_FORMAT" = "%@m";
-/* {{number of seconds}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{5 seconds}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_SECONDS" = "%@ seconds";
-/* Label text below navbar button, embeds {{number of seconds}}. Must be very short, like 1 or 2 characters, The space is intentionally omitted between the text and the embedded duration so that we get, e.g. '5s' not '5 s'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_SECONDS_SHORT_FORMAT" = "%@s";
-/* {{1 day}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{1 day}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_SINGLE_DAY" = "%@ day";
-/* {{1 hour}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{1 hour}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_SINGLE_HOUR" = "%@ hour";
-/* {{1 minute}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{1 minute}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_SINGLE_MINUTE" = "%@ minute";
-/* {{1 week}} embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{1 week}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_SINGLE_WEEK" = "%@ week";
-/* {{number of weeks}}, embedded in strings, e.g. 'Alice updated disappearing messages expiration to {{5 weeks}}'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_WEEKS" = "%@ weeks";
-/* Label text below navbar button, embeds {{number of weeks}}. Must be very short, like 1 or 2 characters, The space is intentionally omitted between the text and the embedded duration so that we get, e.g. '5w' not '5 w'. See other *_TIME_AMOUNT strings */
-"TIME_AMOUNT_WEEKS_SHORT_FORMAT" = "%@w";
-/* Label for the cancel button in an alert or action sheet. */
-"TXT_CANCEL_TITLE" = "Cancel";
-/* No comment provided by engineer. */
-"TXT_DELETE_TITLE" = "Delete";
-/* Filename for voice messages. */
-"VOICE_MESSAGE_FILE_NAME" = "Voice Message";
-/* Message for the alert indicating the 'voice message' needs to be held to be held down to record. */
-"VOICE_MESSAGE_TOO_SHORT_ALERT_MESSAGE" = "Tap and hold to record a voice message.";
-/* Title for the alert indicating the 'voice message' needs to be held to be held down to record. */
-"VOICE_MESSAGE_TOO_SHORT_ALERT_TITLE" = "Voice Message";
-/* Info Message when you disable disappearing messages */
-"YOU_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "You disabled disappearing messages.";
-/* Info message embedding a {{time amount}}, see the *_TIME_AMOUNT strings for context. */
-"YOU_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "You set disappearing message time to %@";
+"OTHER_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ đã tắt tin nhắn tự hủy.";
+"OTHER_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ đã đặt thời gian tin nhắn tự hủy thành %@";
+"PHOTO_CAPTURE_GENERIC_ERROR" = "Không thể chụp ảnh.";
+"PHOTO_CAPTURE_UNABLE_TO_CAPTURE_IMAGE" = "Không thể chụp ảnh.";
+"PHOTO_CAPTURE_UNABLE_TO_INITIALIZE_CAMERA" = "Không thể cấu hình camera.";
+"PHOTO_PICKER_UNNAMED_COLLECTION" = "Album không tên";
+"PUSH_MANAGER_MARKREAD" = "Đánh dấu đã đọc";
+"PUSH_MANAGER_REPLY" = "Trả lời";
+"REGISTRATION_ERROR_BLANK_VERIFICATION_CODE" = "Chúng tôi không thể kích hoạt tài khoản của bạn cho đến khi bạn xác minh mã đã gửi cho bạn.";
+"SCREEN_LOCK_ACTIVITY_TIMEOUT_NONE" = "Ngay lập tức";
+"SCREEN_LOCK_REASON_UNLOCK_SCREEN_LOCK" = "Xác thực để mở BChat.";
+"SCREEN_LOCK_UNLOCK_FAILED" = "Xác thực thất bại";
+"SEND_MEDIA_ABANDON_TITLE" = "Hủy bỏ phương tiện?";
+"SEND_MEDIA_CONFIRM_ABANDON_ALBUM" = "Hủy bỏ phương tiện";
+"SEND_MEDIA_RETURN_TO_CAMERA" = "Quay lại camera";
+"SEND_MEDIA_RETURN_TO_MEDIA_LIBRARY" = "Quay lại thư viện phương tiện";
+"SETTINGS_AUDIO_DEFAULT_TONE_LABEL_FORMAT" = "%@ (mặc định)";
+"SETTINGS_BACKUP" = "Sao lưu";
+"SETTINGS_BACKUP_BACKUP_NOW" = "Sao lưu ngay";
+"SETTINGS_BACKUP_CANCEL_BACKUP" = "Hủy sao lưu";
+"SETTINGS_BACKUP_ENABLING_SWITCH" = "Đã bật sao lưu";
+"SETTINGS_BACKUP_ICLOUD_STATUS" = "Trạng thái iCloud";
+"SETTINGS_BACKUP_IMPORT_STATUS_FAILED" = "Khôi phục bản sao lưu thất bại";
+"SETTINGS_BACKUP_IMPORT_STATUS_IDLE" = "Khôi phục bản sao lưu đang chờ";
+"SETTINGS_BACKUP_IMPORT_STATUS_IN_PROGRESS" = "Đang khôi phục bản sao lưu";
+"SETTINGS_BACKUP_IMPORT_STATUS_SUCCEEDED" = "Khôi phục bản sao lưu thành công";
+"SETTINGS_BACKUP_PHASE" = "Giai đoạn";
+"SETTINGS_BACKUP_PROGRESS" = "Tiến độ";
+"SETTINGS_BACKUP_STATUS" = "Trạng thái";
+"SETTINGS_BACKUP_STATUS_FAILED" = "Sao lưu thất bại";
+"SETTINGS_BACKUP_STATUS_IDLE" = "Đang chờ";
+"SETTINGS_BACKUP_STATUS_IN_PROGRESS" = "Đang sao lưu";
+"SETTINGS_BACKUP_STATUS_SUCCEEDED" = "Sao lưu thành công";
+"SETTINGS_CLEAR_HISTORY" = "Xóa lịch sử trò chuyện";
+"SETTINGS_DELETE_HISTORYLOG_CONFIRMATION_BUTTON" = "Xóa tất cả";
+"SETTINGS_HISTORYLOG_TITLE" = "Xóa lịch sử trò chuyện";
+"SETTINGS_ITEM_NOTIFICATION_SOUND" = "Âm thanh tin nhắn";
+"SETTINGS_LINK_PREVIEWS" = "Gửi bản xem trước liên kết";
+"SETTINGS_LINK_PREVIEWS_FOOTER" = "Hầu hết các URL đều hỗ trợ bản xem trước.";
+"SETTINGS_LINK_PREVIEWS_HEADER" = "Bản xem trước liên kết";
+"SETTINGS_CALLS" = "Cuộc gọi thoại và video";
+"SETTINGS_WALLET" = "Khởi động ví";
+"SETTINGS_WALLET_PAY_AS_YOU_CHAT" = "Thanh toán khi trò chuyện";
+"SETTINGS_CALLS_FOOTER" = "Cho phép quyền truy cập để nhận cuộc gọi thoại và video từ người dùng khác.";
+"SETTINGS_WALLET_FOOTER" = "Bật ví sẽ cho phép bạn gửi và nhận BDX";
+"SETTINGS_WALLET_FOOTER_PAY_AS_YOU_CHAT" = "Bật 'Thanh toán khi trò chuyện' sẽ cho phép bạn gửi và nhận BDX ngay từ cửa sổ trò chuyện";
+"SETTINGS_CALLS_HEADER" = "Cuộc gọi";
+"SETTINGS_WALLET_HEADER" = "Ví (BETA)";
+"SETTINGS_WALLET_HEADER_PAY_AS_YOU_CHAT" = "THANH TOÁN KHI TRÒ CHUYỆN";
+"SETTINGS_NOTIFICATION_CONTENT_TITLE" = "Nội dung thông báo";
+"SETTINGS_READ_RECEIPT" = "Xác nhận đã đọc";
+"SETTINGS_READ_RECEIPTS_SECTION_FOOTER" = "Xem và chia sẻ khi tin nhắn đã được đọc. Cài đặt này là tùy chọn và áp dụng cho tất cả cuộc trò chuyện.";
+"SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT" = "Thời gian chờ khóa màn hình";
+"SETTINGS_SCREEN_LOCK_SECTION_TITLE" = "Khóa màn hình";
+"SETTINGS_SCREEN_LOCK_SWITCH_LABEL" = "Khóa màn hình";
+"SETTINGS_SECTION_SOUNDS" = "Âm thanh";
+"SETTINGS_SECURITY_TITLE" = "Bảo mật màn hình";
+"SETTINGS_TYPING_INDICATORS" = "Chỉ báo đang nhập";
+"SOUNDS_NONE" = "Không";
+"TIME_AMOUNT_DAYS" = "%@ ngày";
+"TIME_AMOUNT_DAYS_SHORT_FORMAT" = "%@ng";
+"TIME_AMOUNT_HOURS" = "%@ giờ";
+"TIME_AMOUNT_HOURS_SHORT_FORMAT" = "%@g";
+"TIME_AMOUNT_MINUTES" = "%@ phút";
+"TIME_AMOUNT_MINUTES_SHORT_FORMAT" = "%@p";
+"TIME_AMOUNT_SECONDS" = "%@ giây";
+"TIME_AMOUNT_SECONDS_SHORT_FORMAT" = "%@gi";
+"TIME_AMOUNT_SINGLE_DAY" = "%@ ngày";
+"TIME_AMOUNT_SINGLE_HOUR" = "%@ giờ";
+"TIME_AMOUNT_SINGLE_MINUTE" = "%@ phút";
+"TIME_AMOUNT_SINGLE_WEEK" = "%@ tuần";
+"TIME_AMOUNT_WEEKS" = "%@ tuần";
+"TIME_AMOUNT_WEEKS_SHORT_FORMAT" = "%@t";
+"TXT_CANCEL_TITLE" = "Hủy";
+"TXT_DELETE_TITLE" = "Xóa";
+"VOICE_MESSAGE_FILE_NAME" = "Tin nhắn thoại";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_MESSAGE" = "Nhấn và giữ để ghi âm tin nhắn thoại.";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_TITLE" = "Tin nhắn thoại";
+"YOU_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Bạn đã tắt tin nhắn tự hủy.";
+"YOU_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Bạn đã đặt thời gian tin nhắn tự hủy thành %@";
+
 // MARK: - BChat
 "continue_2" = "Tiếp tục";
 "copy" = "Sao chép";
-"invalid_url" = "URL không hợp lệ";
-"next" = "Tiếp";
 "share" = "Chia sẻ";
-"invalid_session_id" = "BChat ID không hợp lệ";
-"cancel" = "Huỷ";
-"your_session_id" = "BChat ID của bạn";
+//"invalid_session_id" = "BChat ID không hợp lệ";
+//"your_session_id" = "BChat ID của bạn";
 "vc_landing_title_2" = "BChat của bạn bắt đầu từ đây...";
 "vc_landing_register_button_title" = "Tạo BChat ID";
 "vc_landing_restore_button_title" = "Tiếp tục BChat của bạn";
@@ -491,7 +270,7 @@
 "vc_path_destination_row_title" = "Điểm đến";
 "vc_path_learn_more_button_title" = "Tìm hiểu thêm";
 "vc_create_private_chat_title" = "BChat mới";
-"vc_create_private_chat_enter_session_id_tab_title" = "Nhập BChat ID";
+//"vc_create_private_chat_enter_session_id_tab_title" = "Nhập BChat ID";
 "vc_create_private_chat_scan_qr_code_tab_title" = "Quét mã QR";
 "vc_create_private_chat_scan_qr_code_explanation" = "Quét mã QR của người dùng để bắt đầu BChat. Tìm mã QR bằng cách chạm vào biểu tượng mã QR trong mục cài đặt tài khoản.";
 "vc_enter_public_key_explanation" = "Người dùng có thể chia sẻ BChat ID của mình bằng cách tới mục cài đặt tài khoản và chạm vào “Chia sẻ BChat ID”, hoặc bằng cách chia sẻ mã QR của họ.";
@@ -524,150 +303,138 @@
 "modal_seed_explanation" = "Đây là cụm từ khôi phục của bạn. Bạn có thể dùng nó để khôi phục hoặc chuyển BChat ID của mình sang một thiết bị mới.";
 "modal_clear_all_data_title" = "Xóa tất cả dữ liệu";
 "modal_clear_all_data_explanation" = "Thao tác này sẽ xóa vĩnh viễn các tin nhắn, sessions, và danh bạ của bạn.";
-"modal_clear_all_data_explanation_2" = "Would you like to clear only this device, or delete your entire account?";
-"dialog_clear_all_data_deletion_failed_1" = "Data not deleted by 1 Service Node. Service Node ID: %@.";
-"dialog_clear_all_data_deletion_failed_2" = "Data not deleted by %@ Service Nodes. Service Node IDs: %@.";
-"modal_clear_all_data_device_only_button_title" = "Device Only";
-"modal_clear_all_data_entire_account_button_title" = "Entire Account";
+"modal_clear_all_data_explanation_2" = "Bạn muốn chỉ xóa dữ liệu trên thiết bị này, hay xóa toàn bộ tài khoản của mình?";
+"dialog_clear_all_data_deletion_failed_1" = "Dữ liệu chưa được xóa bởi 1 Service Node. ID Service Node: %@.";
+"dialog_clear_all_data_deletion_failed_2" = "Dữ liệu chưa được xóa bởi %@ Service Node. ID các Service Node: %@.";
+"modal_clear_all_data_device_only_button_title" = "Chỉ thiết bị này";
+"modal_clear_all_data_entire_account_button_title" = "Toàn bộ tài khoản";
 "vc_qr_code_title" = "Mã QR";
 "vc_qr_code_view_my_qr_code_tab_title" = "Xem mã QR của tôi";
 "vc_qr_code_view_scan_qr_code_tab_title" = "Quét mã QR";
 "vc_qr_code_view_scan_qr_code_explanation" = "Quét mã QR của ai đó để bắt đầu trò chuyện với họ";
 "vc_view_my_qr_code_explanation" = "Đây là mã QR của bạn. Những người dùng khác có thể quét mã này và bắt đầu BChat với bạn.";
 // MARK: - Not Yet Translated
-"fast_mode_explanation" = "You’ll be notified of new messages reliably and immediately using Apple’s notification servers.";
-"fast_mode" = "Fast Mode";
-"slow_mode_explanation" = "BChat will occasionally check for new messages in the background.";
-"slow_mode" = "Slow Mode";
-"vc_pn_mode_title" = "Message Notifications";
-"vc_notification_settings_notification_mode_title" = "Use Fast Mode";
-"vc_link_device_recovery_phrase_tab_title" = "Recovery Phrase";
-"vc_link_device_scan_qr_code_explanation" = "Navigate to Settings → Recovery Phrase on your other device to show your QR code.";
-"vc_enter_recovery_phrase_title" = "Recovery Phrase";
-"vc_enter_recovery_phrase_explanation" = "To link your device, enter the recovery phrase that was given to you when you signed up.";
-"vc_enter_public_key_text_field_hint" = "Enter BChat ID or ONS name";
-"vc_home_title" = "Messages";
-"admin_group_leave_warning" = "Because you are the creator of this group it will be deleted for everyone. This cannot be undone.";
-"vc_join_open_group_suggestions_title" = "Or join one of these...";
-"vc_settings_invite_a_friend_button_title" = "Invite a Friend";
-"vc_settings_help_us_translate_button_title" = "Help us Translate BChat";
-"copied" = "Copied";
-"vc_conversation_settings_copy_session_id_button_title" = "Copy BChat ID";
-"vc_conversation_input_prompt" = "Message";
-"vc_conversation_voice_message_cancel_message" = "Slide to Cancel";
-"modal_download_attachment_title" = "Trust %@?";
-"modal_download_attachment_explanation" = "Are you sure you want to download media sent by %@?";
-"modal_download_button_title" = "Download";
-"modal_open_url_title" = "Open URL?";
-"modal_open_url_explanation" = "Are you sure you want to open %@?";
-"modal_open_url_button_title" = "Open";
-"modal_copy_url_button_title" = "Copy Link";
-"modal_blocked_title" = "Unblock %@?";
-"modal_blocked_explanation" = "Are you sure you want to unblock %@?";
-"modal_blocked_button_title" = "Unblock";
-"modal_link_previews_title" = "Enable Link Previews?";
-"modal_link_previews_explanation" = "Enabling link previews will show previews for URLs you send and receive. This can be useful, but BChat will need to contact linked websites to generate previews. You can always disable link previews in BChat's settings.";
-"modal_link_previews_button_title" = "Enable";
-"modal_call_title" = "Voice / video calls";
-"modal_call_explanation" = "The current implementation of voice / video calls will expose your IP address to the Beldex Foundation servers and the calling / called user.";
-"modal_share_logs_title" = "Share Logs";
-"modal_share_logs_explanation" = "Would you like to export your application logs to be able to share for troubleshooting?";
-"vc_share_title" = "Share to BChat";
-"vc_share_loading_message" = "Preparing attachments...";
-"vc_share_sending_message" = "Sending...";
-"vc_share_link_previews_unsecure" = "Preview not loaded for unsecure link";
-"vc_share_link_previews_error" = "Unable to load preview";
-"vc_share_link_previews_disabled_title" = "Link Previews Disabled";
-"vc_share_link_previews_disabled_explanation" = "Enabling link previews will show previews for URLs you share. This can be useful, but BChat will need to contact linked websites to generate previews.\n\nYou can enable link previews in BChat's settings.";
-"view_open_group_invitation_description" = "Open group invitation";
-"vc_conversation_settings_invite_button_title" = "Add Members";
-"vc_settings_faq_button_title" = "FAQ";
-"vc_settings_survey_button_title" = "Feedback / Survey";
-"vc_settings_support_button_title" = "Debug Log";
-"modal_send_seed_title" = "Warning";
-"modal_send_seed_explanation" = "This is your recovery phrase. If you send it to someone they'll have full access to your account.";
-"modal_send_seed_send_button_title" = "Send";
-"vc_conversation_settings_notify_for_mentions_only_title" = "Notify for Mentions Only";
-"vc_conversation_settings_notify_for_mentions_only_explanation" = "When enabled, you'll only be notified for messages mentioning you.";
-"view_conversation_title_notify_for_mentions_only" = "Notifying for Mentions Only";
-"message_deleted" = "This message has been deleted";
-"delete_message_for_me" = "Delete just for me";
-"delete_message_for_everyone" = "Delete for everyone";
-"delete_message_for_me_and_recipient" = "Delete for me and %@";
-"context_menu_reply" = "Reply";
-"context_menu_save" = "Save";
-"context_menu_ban_user" = "Ban User";
-"context_menu_ban_and_delete_all" = "Ban and Delete All";
-"accessibility_expanding_attachments_button" = "Add attachments";
-"accessibility_gif_button" = "Gif";
-"accessibility_document_button" = "Document";
-"accessibility_library_button" = "Photo library";
-"accessibility_camera_button" = "Camera";
-"accessibility_main_button_collapse" = "Collapse attachment options";
-"invalid_recovery_phrase" = "Invalid Recovery Phrase";
-"invalid_recovery_phrase" = "Invalid Recovery Phrase";
-"DISMISS_BUTTON_TEXT" = "Dismiss";
+"fast_mode_explanation" = "Bạn sẽ được thông báo tin nhắn mới một cách đáng tin cậy và ngay lập tức thông qua máy chủ thông báo của Apple.";
+"fast_mode" = "Chế độ nhanh";
+"slow_mode_explanation" = "BChat sẽ thỉnh thoảng kiểm tra tin nhắn mới ở chế độ nền.";
+"slow_mode" = "Chế độ chậm";
+"vc_pn_mode_title" = "Thông báo tin nhắn";
+"vc_notification_settings_notification_mode_title" = "Dùng chế độ nhanh";
+"vc_link_device_recovery_phrase_tab_title" = "Cụm từ khôi phục";
+"vc_link_device_scan_qr_code_explanation" = "Vào Cài đặt → Cụm từ khôi phục trên thiết bị khác của bạn để hiển thị mã QR.";
+"vc_enter_recovery_phrase_title" = "Cụm từ khôi phục";
+"vc_enter_recovery_phrase_explanation" = "Để liên kết thiết bị, hãy nhập cụm từ khôi phục đã được cung cấp khi bạn đăng ký.";
+"vc_enter_public_key_text_field_hint" = "Nhập BChat ID hoặc tên ONS";
+"vc_home_title" = "Tin nhắn";
+"admin_group_leave_warning" = "Vì bạn là người tạo nhóm này nên nhóm sẽ bị xóa đối với tất cả mọi người. Hành động này không thể hoàn tác.";
+"vc_join_open_group_suggestions_title" = "Hoặc tham gia một trong các nhóm sau...";
+"vc_settings_invite_a_friend_button_title" = "Mời bạn bè";
+"vc_settings_help_us_translate_button_title" = "Giúp chúng tôi dịch BChat";
+"copied" = "Đã sao chép";
+//"vc_conversation_settings_copy_session_id_button_title" = "Sao chép BChat ID";
+"vc_conversation_input_prompt" = "Tin nhắn";
+"vc_conversation_voice_message_cancel_message" = "Trượt để hủy";
+"modal_download_attachment_title" = "Tin tưởng %@?";
+"modal_download_attachment_explanation" = "Bạn có chắc muốn tải xuống phương tiện do %@ gửi không?";
+"modal_download_button_title" = "Tải xuống";
+"modal_open_url_title" = "Mở URL?";
+"modal_open_url_explanation" = "Bạn có chắc muốn mở %@ không?";
+"modal_open_url_button_title" = "Mở";
+"modal_copy_url_button_title" = "Sao chép liên kết";
+"modal_blocked_title" = "Bỏ chặn %@?";
+"modal_blocked_explanation" = "Bạn có chắc muốn bỏ chặn %@ không?";
+"modal_blocked_button_title" = "Bỏ chặn";
+"modal_link_previews_title" = "Bật xem trước liên kết?";
+"modal_link_previews_explanation" = "Bật xem trước liên kết sẽ hiển thị bản xem trước cho các URL bạn gửi và nhận. Điều này có thể hữu ích, nhưng BChat sẽ cần kết nối tới các trang web được liên kết để tạo bản xem trước. Bạn luôn có thể tắt xem trước liên kết trong cài đặt của BChat.";
+"modal_link_previews_button_title" = "Bật";
+"modal_call_title" = "Cuộc gọi thoại / video";
+"modal_call_explanation" = "Triển khai hiện tại của cuộc gọi thoại / video sẽ để lộ địa chỉ IP của bạn cho các máy chủ của Beldex Foundation và người dùng gọi / được gọi.";
+"modal_share_logs_title" = "Chia sẻ nhật ký";
+"modal_share_logs_explanation" = "Bạn có muốn xuất nhật ký ứng dụng để chia sẻ phục vụ khắc phục sự cố không?";
+"vc_share_title" = "Chia sẻ tới BChat";
+"vc_share_loading_message" = "Đang chuẩn bị tệp đính kèm...";
+"vc_share_sending_message" = "Đang gửi...";
+"vc_share_link_previews_unsecure" = "Không tải bản xem trước cho liên kết không an toàn";
+"vc_share_link_previews_error" = "Không thể tải bản xem trước";
+"vc_share_link_previews_disabled_title" = "Đã tắt xem trước liên kết";
+"vc_share_link_previews_disabled_explanation" = "Bật xem trước liên kết sẽ hiển thị bản xem trước cho các URL bạn chia sẻ. Điều này có thể hữu ích, nhưng BChat sẽ cần kết nối tới các trang web được liên kết để tạo bản xem trước.\n\nBạn có thể bật xem trước liên kết trong cài đặt của BChat.";
+"view_open_group_invitation_description" = "Lời mời nhóm mở";
+"vc_conversation_settings_invite_button_title" = "Thêm thành viên";
+"vc_settings_faq_button_title" = "Câu hỏi thường gặp";
+"vc_settings_survey_button_title" = "Phản hồi / Khảo sát";
+"vc_settings_support_button_title" = "Nhật ký gỡ lỗi";
+"modal_send_seed_title" = "Cảnh báo";
+"modal_send_seed_explanation" = "Đây là cụm từ khôi phục của bạn. Nếu bạn gửi nó cho ai đó, họ sẽ có toàn quyền truy cập vào tài khoản của bạn.";
+"modal_send_seed_send_button_title" = "Gửi";
+"vc_conversation_settings_notify_for_mentions_only_title" = "Chỉ thông báo khi được nhắc đến";
+"vc_conversation_settings_notify_for_mentions_only_explanation" = "Khi được bật, bạn sẽ chỉ nhận được thông báo về những tin nhắn có nhắc đến bạn.";
+"view_conversation_title_notify_for_mentions_only" = "Chỉ thông báo khi được nhắc đến";
+"message_deleted" = "Tin nhắn này đã bị xóa";
+"delete_message_for_me" = "Chỉ xóa đối với tôi";
+"delete_message_for_everyone" = "Xóa đối với mọi người";
+"delete_message_for_me_and_recipient" = "Xóa đối với tôi và %@";
+"context_menu_reply" = "Trả lời";
+"context_menu_save" = "Lưu";
+"context_menu_ban_user" = "Cấm người dùng";
+"context_menu_ban_and_delete_all" = "Cấm và xóa tất cả";
+"accessibility_expanding_attachments_button" = "Thêm tệp đính kèm";
+"accessibility_gif_button" = "GIF";
+"accessibility_document_button" = "Tài liệu";
+"accessibility_library_button" = "Thư viện ảnh";
+"accessibility_camera_button" = "Máy ảnh";
+"accessibility_main_button_collapse" = "Thu gọn tùy chọn đính kèm";
+"invalid_recovery_phrase" = "Cụm từ khôi phục không hợp lệ";
+"DISMISS_BUTTON_TEXT" = "Bỏ qua";
 /* Button text which opens the settings app */
-"OPEN_SETTINGS_BUTTON" = "Settings";
-"call_outgoing" = "You called %@";
-"call_incoming" = "%@ called you";
-"call_missed" = "Missed Call from %@";
-"call_rejected" = "Rejected Call";
-"call_cancelled" = "Cancelled Call";
-"call_timeout" = "Unanswered Call";
-"voice_call" = "Voice Call";
-"video_call" = "Video Call";
-"APN_Message" = "You've got a new message.";
-"APN_Collapsed_Messages" = "You've got %@ new messages.";
-"system_mode_theme" = "System";
-"dark_mode_theme" = "Dark";
-"light_mode_theme" = "Light";
-"PIN_BUTTON_TEXT" = "Pin";
-"UNPIN_BUTTON_TEXT" = "Unpin";
-"modal_call_missed_tips_title" = "Call missed";
-"modal_call_missed_tips_explanation" = "Call missed from '%@' because you needed to enable the 'Voice and video calls' permission in the Privacy Settings.";
-"meida_saved" = "Media saved by %@.";
-"screenshot_taken" = "%@ took a screenshot.";
-"SEARCH_SECTION_CONTACTS" = "Contacts and Groups";
-"SEARCH_SECTION_MESSAGES" = "Messages";
-"SEARCH_SECTION_RECENT" = "Recent";
-"RECENT_SEARCH_LAST_MESSAGE_DATETIME" = "last message: %@";
-"MESSAGE_REQUESTS_TITLE" = "Message Requests";
-"MESSAGE_REQUESTS_EMPTY_TEXT" = "No pending message requests";
-"MESSAGE_REQUESTS_CLEAR_ALL" = "Clear All";
-"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_TITLE" = "Are you sure you want to clear all message requests?";
-"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_ACTON" = "Clear";
-"MESSAGE_REQUESTS_DELETE_CONFIRMATION_ACTON" = "Are you sure you want to delete this message request?";
-"MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE" = "An error occurred when trying to accept this message request";
-"MESSAGE_REQUESTS_INFO" = "Sending a message to this user will automatically accept their message request.";
-"MESSAGE_REQUESTS_ACCEPTED" = "Your message request has been accepted.";
-"MESSAGE_REQUESTS_NOTIFICATION" = "You have a new message request";
-"TXT_HIDE_TITLE" = "Hide";
-"TXT_DELETE_ACCEPT" = "Accept";
-"NEW_CONVERSATION_MENU_OPEN_GROUP" = "Open Group";
-"NEW_CONVERSATION_MENU_DIRECT_MESSAGE" = "Direct Message";
-"NEW_CONVERSATION_MENU_CLOSED_GROUP" = "Closed Group";
-"modal_call_permission_request_title" = "Call Permissions Required";
-"modal_call_permission_request_explanation" = "You can enable the 'Voice and video calls' permission in the Privacy Settings.";
-"DEFAULT_OPEN_GROUP_LOAD_ERROR_TITLE" = "Oops, an error occurred";
-"DEFAULT_OPEN_GROUP_LOAD_ERROR_SUBTITLE" = "Please try again later";
-
-
+"OPEN_SETTINGS_BUTTON" = "Cài đặt";
+"call_outgoing" = "Bạn đã gọi %@";
+"call_incoming" = "%@ đã gọi cho bạn";
+"call_missed" = "Cuộc gọi nhỡ từ %@";
+"call_rejected" = "Cuộc gọi bị từ chối";
+"call_cancelled" = "Cuộc gọi đã hủy";
+"call_timeout" = "Cuộc gọi không trả lời";
+"voice_call" = "Cuộc gọi thoại";
+"video_call" = "Cuộc gọi video";
+"APN_Message" = "Bạn có tin nhắn mới.";
+"APN_Collapsed_Messages" = "Bạn có %@ tin nhắn mới.";
+"system_mode_theme" = "Hệ thống";
+"dark_mode_theme" = "Tối";
+"light_mode_theme" = "Sáng";
+"PIN_BUTTON_TEXT" = "Ghim";
+"UNPIN_BUTTON_TEXT" = "Bỏ ghim";
+"modal_call_missed_tips_title" = "Cuộc gọi nhỡ";
+"modal_call_missed_tips_explanation" = "Cuộc gọi nhỡ từ '%@' vì bạn cần bật quyền 'Cuộc gọi thoại và video' trong Cài đặt quyền riêng tư.";
+"meida_saved" = "Phương tiện đã được %@ lưu.";
+"screenshot_taken" = "%@ đã chụp ảnh màn hình.";
+"SEARCH_SECTION_CONTACTS" = "Danh bạ và nhóm";
+"SEARCH_SECTION_MESSAGES" = "Tin nhắn";
+"SEARCH_SECTION_RECENT" = "Gần đây";
+"RECENT_SEARCH_LAST_MESSAGE_DATETIME" = "tin nhắn cuối: %@";
+"MESSAGE_REQUESTS_TITLE" = "Yêu cầu tin nhắn";
+"MESSAGE_REQUESTS_EMPTY_TEXT" = "Không có yêu cầu tin nhắn nào đang chờ";
+"MESSAGE_REQUESTS_CLEAR_ALL" = "Xóa tất cả";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_TITLE" = "Bạn có chắc muốn xóa tất cả yêu cầu tin nhắn không?";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_ACTON" = "Xóa";
+"MESSAGE_REQUESTS_DELETE_CONFIRMATION_ACTON" = "Bạn có chắc muốn xóa yêu cầu tin nhắn này không?";
+"MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE" = "Đã xảy ra lỗi khi cố gắng chấp nhận yêu cầu tin nhắn này";
+"MESSAGE_REQUESTS_INFO" = "Gửi tin nhắn cho người dùng này sẽ tự động chấp nhận yêu cầu tin nhắn của họ.";
+"MESSAGE_REQUESTS_ACCEPTED" = "Yêu cầu tin nhắn của bạn đã được chấp nhận.";
+"MESSAGE_REQUESTS_NOTIFICATION" = "Bạn có yêu cầu tin nhắn mới";
+"TXT_HIDE_TITLE" = "Ẩn";
+"TXT_DELETE_ACCEPT" = "Chấp nhận";
+"NEW_CONVERSATION_MENU_OPEN_GROUP" = "Nhóm mở";
+"NEW_CONVERSATION_MENU_DIRECT_MESSAGE" = "Tin nhắn trực tiếp";
+"NEW_CONVERSATION_MENU_CLOSED_GROUP" = "Nhóm kín";
+"modal_call_permission_request_title" = "Cần quyền gọi";
+"modal_call_permission_request_explanation" = "Bạn có thể bật quyền 'Cuộc gọi thoại và video' trong Cài đặt quyền riêng tư.";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_TITLE" = "Rất tiếc, đã xảy ra lỗi";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_SUBTITLE" = "Vui lòng thử lại sau";
 "MEDIA_GALLERY_MORE_ITEMS_FORMAT" = "+%@";
 
+
 // My Account language settings
-"MY_ACCOUNT_HOPS" = "Hops";
-"MY_ACCOUNT_CHANGE_PASSWORD" = "Đổi mật khẩu";
-"MY_ACCOUNT_BLOCKED_CONTACTS" = "Liên hệ bị chặn";
-"MY_ACCOUNT_CLEAR_DATA" = "Xóa dữ liệu";
-"MY_ACCOUNT_FEEDBACK" = "Phản hồi";
-"MY_ACCOUNT_FAQ" = "Câu hỏi thường gặp";
-"MY_ACCOUNT_CHANGELOG" = "Nhật ký thay đổi";
 "MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Chọn ngôn ngữ";
 "MY_ACCOUNT_BNS_VERIFIED" = "Đã xác minh BNS";
-"MY_ACCOUNT_SHOW_QR" = "Hiển thị QR";
-"MY_ACCOUNT_LINK_YOUR_BNS" = "Liên kết BNS của bạn";
-"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "Xem thêm về BNS";
 "MY_ACCOUNT_SCAN_QR_CODE" = "Quét mã QR";
 
 
@@ -714,7 +481,6 @@
 "BCHAT_ID_DESCRIPTION" = "ID BChat của bạn giống như tên người dùng. Bạn có thể chia sẻ nó với bạn bè để bắt đầu cuộc trò chuyện.";
 "BELDEX_ADDRESS" = "Địa chỉ Beldex";
 "BELDEX_ADDRESS_DESCRIPTION" = "Địa chỉ Beldex của bạn được kết nối với ID BChat. Bạn có thể sử dụng địa chỉ này để nhận BDX.";
-"CONTINUE" = "Tiếp tục";
 "REGISTER" = "Đăng ký";
 
 
@@ -724,7 +490,6 @@
 "RE_ENTER_PIN" = "Nhập lại PIN của bạn";
 "NEXT" = "Tiếp theo";
 "PASSWORD_CREATED_SUCCESSFULLY" = "Mật khẩu đã được tạo thành công.";
-"OK" = "OK";
 "PASSWORD_DOES_NOT_MATCH" = "Mật khẩu không khớp";
 
 
@@ -734,7 +499,6 @@
 "COPY_SEED" = "Sao chép Khóa";
 "SAVE" = "Lưu";
 "COPY_AND_SAVE_SEED_TO_CONTINUE" = "Sao chép và lưu khóa để tiếp tục";
-"CONTINUE" = "Tiếp tục";
 "COPIED_TO_CLIPBOARD" = "Đã sao chép vào bộ nhớ tạm";
 
 
@@ -743,15 +507,12 @@
 "ENTER_SEED" = "Nhập Khóa của bạn";
 "CLEAR" = "Xóa";
 "PASTE_SEED_TO_CONTINUE" = "Dán khóa để tiếp tục";
-"CONTINUE" = "Tiếp tục";
 "PLEASE_ENTER_VALID_SEED" = "Vui lòng nhập khóa hợp lệ";
 "SOMETHING_WENT_WRONG_CHECK_MNEMONIC" = "Đã xảy ra sự cố. Vui lòng kiểm tra cụm từ khôi phục và thử lại";
 
 
 // Restore from Seed:
 "RESTORE_FROM_SEED" = "Khôi phục từ Khóa";
-"DISPLAY_NAME" = "Tên hiển thị";
-"ENTER_NAME" = "Nhập tên";
 "PICK_RESTORE_HEIGHT" = "Chọn điểm khôi phục (restore height)";
 "ENTER_BLOCKHEIGHT_TO_RESTORE" = "Nhập Blockheight để khôi phục";
 "PICK_DATE" = "Chọn ngày";
@@ -760,9 +521,6 @@
 "RESTORE_FROM_HEIGHT" = "Khôi phục từ blockheight";
 "RESTORE" = "Khôi phục";
 "SETUP_SUCCESS" = "Yay! BChat của bạn đang được thiết lập!";
-"PLEASE_PICK_DISPLAY_NAME" = "Vui lòng chọn một tên hiển thị";
-"PLEASE_ENTER_VALID_NAME" = "Vui lòng nhập tên hợp lệ";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Vui lòng chọn một tên hiển thị ngắn hơn";
 "ENTER_VALID_BLOCKHEIGHT" = "Nhập blockheight hợp lệ";
 "ENTER_BLOCKHEIGHT_LESS_THAN_CURRENT" = "Nhập blockheight nhỏ hơn blockheight hiện tại";
 
@@ -771,8 +529,6 @@
 // Account Settings Screen:
 "EDIT" = "Chỉnh sửa";
 "DONE" = "Xong";
-"BELDEX_ADDRESS" = "Địa chỉ Beldex";
-"BCHAT_ID" = "ID BChat";
 "SHOW_QR" = "Hiển thị QR";
 "SCAN_QR_CODE" = "Quét mã QR";
 "SHARE" = "Chia sẻ";
@@ -789,9 +545,7 @@
 "PROFILE_PICTURE" = "Ảnh Hồ sơ";
 "UPLOAD" = "Tải lên";
 "REMOVE_PICTURE" = "Xóa Ảnh";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Vui lòng chọn tên hiển thị ngắn hơn";
 //"PLEASE_PICK_DISPLAY_NAME" = "Vui lòng chọn tên hiển thị";
-"PLEASE_ENTER_VALID_NAME" = "Vui lòng nhập tên hợp lệ";
 
 
 // Link BNS Screen:
@@ -805,7 +559,6 @@
 "LINK" = "Liên kết";
 "INVALID_BNS" = "BNS không hợp lệ";
 "BNS_LINKED_SUCCESSFULLY" = "Liên kết BNS thành công";
-"OK" = "OK";
 
 
 // Hops screen:
@@ -826,12 +579,9 @@
 "CHANGE_PASSWORD_SCREEN" = "Màn hình đổi mật khẩu";
 "ENTER_OLD_PIN" = "Nhập PIN cũ";
 "ENTER_NEW_PIN" = "Nhập PIN mới";
-"NEXT" = "Tiếp theo";
 "NEW_PASSWORD_NOT_SAME" = "Mật khẩu mới không được trùng với mật khẩu cũ";
 "INCORRECT_PASSWORD_ENTERED" = "Mật khẩu nhập không đúng";
-"PASSWORD_DOES_NOT_MATCH" = "Mật khẩu không khớp";
 "PASSWORD_CHANGED_SUCCESSFULLY" = "Đổi mật khẩu thành công";
-"OK" = "OK";
 
 
 // Screen Inactivity Timeout:
@@ -843,10 +593,8 @@
 "5_MINUTES" = "5 phút";
 "15_MINUTES" = "15 phút";
 "30_MINUTES" = "30 phút";
-"OK" = "OK";
 
 // Chat Settings:
-"CHAT_SETTINGS" = "Trò chuyện";
 "ENTER_KEY_SENDS" = "Nhấn Enter để gửi";
 "MESSAGE_TRIMMING" = "Cắt bớt tin nhắn";
 "DELETE_OLD_MESSAGES" = "Xóa tin nhắn cũ";
@@ -858,10 +606,8 @@
 "DELETE_ALL_OLD_MESSAGES_NOW" = "Xóa tất cả tin nhắn cũ ngay bây giờ?";
 "TRIM_CONFIRMATION" = "Thao tác này sẽ ngay lập tức cắt tất cả cuộc trò chuyện xuống còn 500 tin nhắn gần nhất";
 "DELETE" = "Xóa";
-"CANCEL" = "Hủy";
 
 // Blocked Contacts:
-"BLOCKED_CONTACTS" = "Danh bạ bị chặn";
 "NO_BLOCKED_CONTACT_YET" = "Chưa có liên hệ nào bị chặn";
 "UNBLOCK" = "Bỏ chặn";
 "UNBLOCK_SELECTED" = "Bỏ chặn đã chọn";
@@ -873,17 +619,12 @@
 "DELETE_DATA_ON_DEVICE" = "Xóa dữ liệu trên thiết bị này";
 "DELETE_ENTIRE_ACCOUNT" = "Xóa toàn bộ tài khoản";
 "DELETE_DATA_FROM_NETWORK" = "Xóa dữ liệu khỏi mạng";
-"OK" = "OK";
-"CANCEL" = "Hủy";
 
 // Clear all data confirmation
 "CLEAR_ALL_DATA_CONFIRMATION" = "Bạn có chắc chắn muốn xóa vĩnh viễn toàn bộ dữ liệu khỏi thiết bị này không?";
-"CLEAR" = "Xóa";
-"CANCEL" = "Hủy";
 
 // Delete entire account:
 "DELETE_ENTIRE_ACCOUNT_CONFIRMATION" = "Bạn có chắc chắn muốn xóa vĩnh viễn toàn bộ dữ liệu khỏi mạng Beldex không?";
-"DELETE" = "Xóa";
 "CANCEL_LOWERCASE" = "Hủy";
 
 
@@ -910,11 +651,12 @@
 "LINK_PREVIEWS_DESCRIPTION" = "Xem trước được hỗ trợ cho các liên kết Imgur, Instagram, Pinterest, Reddit và YouTube";
 "VOICE_VIDEO_CALLS" = "Cuộc gọi thoại và video";
 "VOICE_VIDEO_CALLS_DESCRIPTION" = "Cho phép truy cập để nhận các cuộc gọi thoại và video từ người dùng khác";
+"KEEP_CHATS_ARCHIVED" = "Giữ các cuộc trò chuyện trong kho lưu trữ";
+"KEEP_CHATS_ARCHIVED_DESCRIPTION" = "Các cuộc trò chuyện đã lưu trữ sẽ vẫn được lưu trữ khi bạn nhận được tin nhắn mới.";
 
 // Voice/video calls
 "VOICE_VIDEO_CALLS_WARNING" = "Việc triển khai hiện tại của cuộc gọi thoại có thể làm lộ địa chỉ IP của bạn cho các máy chủ Beldex và người gọi/người nhận cuộc gọi.";
 "ENABLE" = "Bật";
-"CANCEL" = "Hủy";
 
 
 
@@ -935,7 +677,6 @@
 "NAME_AND_CONTENT" = "Tên và nội dung";
 "NAME_ONLY" = "Chỉ hiển thị tên";
 "NO_NAME_OR_CONTENT" = "Không hiển thị tên hoặc nội dung";
-"CANCEL" = "Hủy";
 
 // Message Requests
 "MESSAGE_REQUESTS" = "Yêu cầu tin nhắn";
@@ -943,17 +684,14 @@
 "ACCEPT_REQUEST" = "Chấp nhận yêu cầu?";
 "ACCEPT_REQUEST_CONFIRMATION" = "Bạn có chắc chắn muốn chấp nhận yêu cầu này không?";
 "ACCEPT" = "Chấp nhận";
-"CANCEL" = "Hủy";
 "BLOCK_REQUEST" = "Chặn yêu cầu?";
 "BLOCK_REQUEST_CONFIRMATION" = "Bạn có chắc chắn muốn chặn yêu cầu này không?";
 "BLOCK" = "Chặn";
 "DELETE_REQUEST" = "Xóa yêu cầu?";
 "DELETE_REQUEST_CONFIRMATION" = "Bạn có chắc chắn muốn xóa yêu cầu này không?";
-"DELETE" = "Xóa";
 
 
 // Recovery Seed
-"RECOVERY_SEED" = "Seed khôi phục";
 "IMPORTANT" = "Quan trọng";
 "NEVER_SHARE_SEED" = "Không bao giờ chia sẻ seed của bạn với bất kỳ ai!";
 "SEED_WARNING" = "Seed của bạn có thể được sử dụng để khôi phục tài khoản. Không bao giờ chia sẻ seed này với bất kỳ ai hoặc lưu trữ bản sao kỹ thuật số của nó. Không bao giờ nhập seed của bạn vào bất kỳ trang web hoặc ứng dụng nào khác ngoài BChat hoặc ví chính thức của Beldex.";
@@ -971,7 +709,6 @@
 // Invite
 "INVITE" = "Mời";
 "SHARING_TEXT" = "Chia sẻ văn bản";
-"CANCEL" = "Hủy";
 "INVITE_MESSAGE" = "Xin chào, tôi đang sử dụng BChat để trò chuyện an toàn và bảo mật. Hãy tham gia cùng tôi! Tải xuống tại đây:";
 
 
@@ -989,9 +726,7 @@
 // New Chat
 "ENTER_CHAT_ID_OR_BNS_NAME" = "Nhập Chat ID hoặc tên BNS";
 "CHECK_BCHAT_ID_OR_BNS" = "Vui lòng kiểm tra BChat ID hoặc tên BNS và thử lại";
-"VERIFYING" = "Đang xác minh";
 "INVALID_QR_CODE" = "Không thể nhận diện mã hợp lệ từ hình ảnh đã tải lên";
-"CANCEL" = "Hủy";
 "LETS_BCHAT" = "Hãy bắt đầu BChat";
 "SCAN_QR" = "Quét QR";
 "UPLOAD_FROM_GALLERY" = "Tải lên từ thư viện";
@@ -1007,23 +742,17 @@
 
 
 // Social Group
-"SOCIAL_GROUP" = "Nhóm xã hội";
 "JOIN_SOCIAL_GROUP" = "Tham gia nhóm xã hội";
 "ENTER_SOCIAL_GROUP_URL" = "Nhập URL của nhóm xã hội";
-"NEXT" = "Tiếp theo";
 "OR_JOIN" = "Hoặc tham gia";
 "COULDNT_JOIN_GROUP" = "Không thể tham gia nhóm";
 "INVALID_URL" = "URL không hợp lệ";
 
 // Scan QR
-"SCAN_QR" = "Quét QR";
-"UPLOAD_FROM_GALLERY" = "Tải lên từ thư viện";
 "SCAN_SOCIAL_GROUP_QR_DESCRIPTION" = "Quét mã QR của nhóm xã hội để tham gia nhóm. Mã QR có thể được tìm thấy trên liên kết trang web của nhóm xã hội.";
 
 // Home Screen
-"HOME_SCREEN" = "Màn hình chính";
 "CHATS" = "Trò chuyện";
-"SEARCH_PEOPLE_AND_GROUPS" = "Tìm kiếm người và nhóm";
 "EMPTY_STATE_MESSAGE" = "Trống trơn. Thật tuyệt.";
 "INVITE_FRIENDS_MESSAGE" = "Hãy rủ thêm bạn bè đến BChat!";
 "HOP_CONNECTION_ERROR" = "Bạn chưa kết nối với hop. Vui lòng kiểm tra kết nối internet hoặc khởi động lại ứng dụng!";
@@ -1035,12 +764,9 @@
 "DETAILS" = "Chi tiết";
 "PIN" = "Ghim";
 "UNPIN" = "Bỏ ghim";
-"BLOCK" = "Chặn";
-"UNBLOCK" = "Bỏ chặn";
 "ARCHIVE_CHAT" = "Lưu trữ cuộc trò chuyện";
 "MUTE_NOTIFICATION" = "Tắt thông báo";
 "UNMUTE" = "Bật thông báo";
-"DELETE" = "Xóa";
 "NOTIFICATION_SETTINGS" = "Cài đặt thông báo";
 "MARK_ALL_AS_READ" = "Đánh dấu tất cả là đã đọc";
 
@@ -1048,7 +774,6 @@
 "WALLET_SYNCING" = "Đồng bộ ví";
 "WALLET_SYNCING_WARNING" = "Nếu bạn đóng ví, quá trình đồng bộ sẽ tạm dừng. Bạn có chắc chắn muốn thoát khỏi ví không?";
 "EXIT" = "Thoát";
-"CANCEL" = "Hủy";
 
 // Details
 "ENTER_NICKNAME" = "Nhập biệt danh";
@@ -1070,14 +795,11 @@
 
 // Block Contact
 "BLOCK_CONTACT" = "Chặn liên hệ";
-"BLOCK_CONTACT_CONFIRMATION" = "Bạn có chắc chắn muốn chặn liên hệ này không?";
 "YES" = "Có";
-"CANCEL" = "Hủy";
 
 // Unblock Contact
 "UNBLOCK_CONTACT" = "Bỏ chặn liên hệ";
 "UNBLOCK_CONTACT_CONFIRMATION" = "Bạn có chắc chắn muốn bỏ chặn liên hệ này không?";
-"UNBLOCK" = "Bỏ chặn";
 
 // Delete Conversation - Group Delete
 "DELETE_CONVERSATION" = "Xóa cuộc trò chuyện";
@@ -1091,10 +813,8 @@
 "DELETE_CONVERSATION_CONFIRMATION" = "Bạn có chắc chắn muốn xóa cuộc trò chuyện này không?";
 
 // Archived Chats
-"ARCHIVED_CHATS" = "Cuộc trò chuyện đã lưu trữ";
 "AUTO_UNARCHIVE_MESSAGE" = "Các cuộc trò chuyện sẽ tự động được bỏ lưu trữ khi có tin nhắn mới";
 "UNARCHIVE_CHAT" = "Bỏ lưu trữ cuộc trò chuyện";
-"MUTE_NOTIFICATION" = "Tắt thông báo";
 "UNMUTE_NOTIFICATION" = "Bật thông báo";
 
 
@@ -1102,7 +822,6 @@
 // Chats Screen
 "MESSAGE_REQUEST" = "Yêu cầu tin nhắn";
 "MESSAGE_REQUEST_INFO" = "Gửi tin nhắn cho người dùng này sẽ tự động chấp nhận yêu cầu tin nhắn của họ và hiển thị BChat ID của bạn";
-"ACCEPT" = "Chấp nhận";
 "DECLINE" = "Từ chối";
 
 // Permissions
@@ -1125,12 +844,10 @@
 "CALL_MISSED" = "Cuộc gọi nhỡ!";
 //"CALL_MISSED_PERMISSION" = "Bạn đã bỏ lỡ cuộc gọi từ “ ” vì bạn cần bật quyền cuộc gọi thoại và video trong cài đặt quyền riêng tư";
 "CALL_MISSED_PERMISSION" = "Bạn đã bỏ lỡ cuộc gọi từ “%@” vì bạn cần bật quyền cuộc gọi thoại và video trong cài đặt quyền riêng tư";
-"OK" = "OK";
 
 // Open URL
 "OPEN_URL" = "Mở URL?";
 "OPEN_URL_CONFIRMATION" = "Bạn có chắc chắn muốn mở";
-"COPY" = "Sao chép";
 "OPEN" = "Mở";
 
 // Reactions
@@ -1140,8 +857,6 @@
 // Delete Messages
 "DELETE_SELECTED_MESSAGE" = "Xóa tin nhắn đã chọn?";
 "DELETE_SELECTED_MESSAGE_INFO" = "Thao tác này sẽ xóa vĩnh viễn tin nhắn đã chọn";
-"DELETE" = "Xóa";
-"CANCEL" = "Hủy";
 
 "DELETE_MESSAGE" = "Xóa tin nhắn";
 "DELETE_JUST_FOR_ME" = "Chỉ xóa cho tôi";
@@ -1157,22 +872,17 @@
 "SEARCH" = "Tìm kiếm";
 "ADD_TO_HOME_SCREEN" = "Thêm vào màn hình chính";
 "DISAPPEARING_MESSAGES" = "Tin nhắn tự hủy";
-"BLOCK" = "Chặn";
-"MUTE_NOTIFICATION" = "Tắt thông báo";
 "MESSAGE_DETAILS" = "Chi tiết tin nhắn";
 "COPY_TEXT" = "Sao chép văn bản";
 
 // Chats Screen More Option
 "SELECT" = "Chọn";
 "REPLY" = "Trả lời";
-"COPY" = "Sao chép";
-"DELETE" = "Xóa";
 
 // Warning
 "WARNING" = "Cảnh báo";
 "RECOVERY_SEED_WARNING" = "Đây là seed khôi phục của bạn. Nếu bạn gửi nó cho người khác, họ sẽ có toàn quyền truy cập vào tài khoản của bạn.";
 "SEND" = "Gửi";
-"CANCEL" = "Hủy";
 
 // Chats Screen Control Messages
 "ACCEPTED_MESSAGE_REQUEST" = "Bạn đã chấp nhận yêu cầu tin nhắn từ";
@@ -1192,8 +902,6 @@
 // Call Permission Required
 "CALL_PERMISSION_REQUIRED" = "Yêu cầu quyền cuộc gọi";
 "ENABLE_VOICE_VIDEO_CALLS" = "Bạn có thể bật quyền cuộc gọi thoại và video trong cài đặt quyền riêng tư.";
-"SETTINGS" = "Cài đặt";
-"CANCEL" = "Hủy";
 
 // Record Permission Required
 "RECORD_PERMISSION_REQUIRED" = "Yêu cầu quyền ghi âm";
@@ -1202,24 +910,18 @@
 "DENY" = "Từ chối";
 
 // Pay As You Chat
-"PAY_AS_YOU_CHAT" = "Thanh toán khi trò chuyện";
 "ENABLE_PAY_AS_YOU_CHAT" = "Bật Thanh toán khi trò chuyện từ Cài đặt → Cài đặt ví → Thanh toán khi trò chuyện để sử dụng tùy chọn này.";
-"OK" = "OK";
-"CANCEL" = "Hủy";
 
 // Trust
 "TRUST" = "Tin cậy";
 "DOWNLOAD_MEDIA_CONFIRMATION" = "Bạn có chắc chắn muốn tải xuống phương tiện được gửi bởi";
 "DOWNLOAD" = "Tải xuống";
-"CANCEL" = "Hủy";
 
 
 
 // Save to Storage
 "SAVE_TO_STORAGE" = "Lưu vào bộ nhớ";
 "SAVE_TO_STORAGE_WARNING" = "Việc lưu phương tiện này vào bộ nhớ sẽ cho phép các ứng dụng khác trên thiết bị của bạn truy cập nó.";
-"YES" = "Có";
-"NO" = "Không";
 "PLEASE_WAIT_DOWNLOAD" = "Vui lòng chờ cho đến khi tệp đính kèm tải xuống hoàn tất";
 "SAVING_ATTACHMENT" = "Đang lưu tệp đính kèm";
 "SAVING_ATTACHMENT_TO_STORAGE" = "Đang lưu tệp đính kèm vào bộ nhớ";
@@ -1228,27 +930,21 @@
 // Clear Chat
 "CLEAR_CHAT" = "Xóa trò chuyện";
 "CLEAR_CHAT_CONFIRMATION" = "Bạn có chắc chắn muốn xóa toàn bộ cuộc trò chuyện với liên hệ này không?";
-"CLEAR" = "Xóa";
-"CANCEL" = "Hủy";
 
 // Message Details
-"MESSAGE_DETAILS" = "Chi tiết tin nhắn";
 "SENT" = "Đã gửi";
 
 // All Media
-"ALL_MEDIA" = "Tất cả phương tiện";
 "MEDIA" = "Phương tiện";
 "DOCUMENT" = "Tài liệu";
 "NO_MEDIA_ITEMS" = "Không có mục phương tiện nào để hiển thị";
 "NO_DOCUMENT_ITEMS" = "Không có tài liệu nào để hiển thị";
 
 // Search
-"SEARCH" = "Tìm kiếm";
 "NO_MATCHES_FOUND" = "Không tìm thấy kết quả phù hợp!";
 
 // Forward
 "FORWARD" = "Chuyển tiếp";
-"SEARCH_CONTACT" = "Tìm kiếm liên hệ";
 "SECRET_GROUPS" = "Nhóm bí mật";
 "SOCIAL_GROUPS" = "Nhóm xã hội";
 "CONTACTS" = "Liên hệ";
@@ -1257,24 +953,14 @@
 
 // Share Contacts
 "SHARE_CONTACTS" = "Chia sẻ liên hệ";
-"SEARCH_CONTACT" = "Tìm kiếm liên hệ";
 "NO_CONTACT_FOUND" = "Không tìm thấy liên hệ";
-"SEND" = "Gửi";
 
 // Group Chat More Option
 "GROUP_CHAT_MORE_OPTION" = "Tùy chọn thêm trong chat nhóm";
-"SELECT" = "Chọn";
-"REPLY" = "Trả lời";
-"COPY" = "Sao chép";
 "COPY_BCHAT_ID" = "Sao chép BChat ID";
-"DELETE" = "Xóa";
-"MESSAGE_DETAILS" = "Chi tiết tin nhắn";
-"COPY_TEXT" = "Sao chép văn bản";
 
 // Group Info
 "GROUP_INFO" = "Thông tin nhóm";
-"ALL_MEDIA" = "Tất cả phương tiện";
-"DISAPPEARING_MESSAGES" = "Tin nhắn tự hủy";
 "DISAPPEARING_MESSAGES_INFO" = "Khi được bật, tin nhắn giữa bạn và nhóm sẽ biến mất sau khi đã được xem";
 "EDIT_GROUP" = "Chỉnh sửa nhóm";
 "NOTIFY_FOR_MENTION_ONLY" = "Chỉ thông báo khi được nhắc đến";
@@ -1283,7 +969,6 @@
 "MEMBERS" = "Thành viên";
 "MESSAGE_TO" = "Nhắn tin tới";
 "SEARCH_MEMBERS" = "Tìm kiếm thành viên";
-"ENTER_NAME" = "Nhập tên";
 "NO_RECORDS_FOUND" = "Không tìm thấy bản ghi!";
 
 
@@ -1292,21 +977,13 @@
 "LEAVE_GROUP_CREATOR" = "Rời khỏi nhóm";
 "LEAVE_GROUP_CREATOR_WARNING" = "Vì bạn là người tạo nhóm này nên nhóm sẽ bị xóa đối với tất cả mọi người. Hành động này không thể hoàn tác.";
 "LEAVE" = "Rời khỏi";
-"CANCEL" = "Hủy";
 
 // Leave Group
-"LEAVE_GROUP" = "Rời khỏi nhóm";
-"LEAVE_GROUP_CONFIRMATION" = "Bạn có chắc chắn muốn rời khỏi nhóm này không?";
-"LEAVE" = "Rời khỏi";
-"CANCEL" = "Hủy";
 
 // Edit Group
-"EDIT_GROUP" = "Chỉnh sửa nhóm";
 "ENTER_NEW_GROUP_NAME" = "Nhập tên nhóm mới";
 "REMOVE_USER_FROM_GROUP" = "Xóa người dùng khỏi nhóm";
 "SELECT_CONTACTS" = "Chọn liên hệ";
-"SEARCH_CONTACT" = "Tìm kiếm liên hệ";
-"NO_CONTACT_FOUND" = "Không tìm thấy liên hệ";
 "ADD" = "Thêm";
 "GROUP_CANT_BE_EMPTY" = "Nhóm không thể để trống";
 "ENTER_DIFFERENT_NAME" = "Nhập tên khác";
@@ -1324,12 +1001,7 @@
 
 // Social Group Chat
 "SOCIAL_GROUP_CHAT" = "Trò chuyện nhóm xã hội";
-"ALL_MEDIA" = "Tất cả phương tiện";
-"SEARCH" = "Tìm kiếm";
-"ADD_TO_HOME_SCREEN" = "Thêm vào màn hình chính";
-"NOTIFICATION_SETTINGS" = "Cài đặt thông báo";
 "ADD_MEMBERS" = "Thêm thành viên";
-"SEARCH_CONTACT" = "Tìm kiếm liên hệ";
 "NO_CONTACTS_FOUND" = "Không tìm thấy liên hệ";
 "COMMUNITY_GUIDELINES" = "Quy tắc cộng đồng";
 "READ" = "Đọc";
@@ -1354,12 +1026,10 @@
 "SCAM_WARNING" = "Hãy cẩn thận với những kẻ lừa đảo. Quản trị viên sẽ không bao giờ nhắn tin riêng trước cho bạn.";
 
 // Toast Message
-"COPIED_TO_CLIPBOARD" = "Đã sao chép vào bộ nhớ tạm";
 
 // Verify Password
 "VERIFY_PASSWORD" = "Xác minh mật khẩu";
 "ENTER_BCHAT_PIN" = "Nhập mã PIN BChat gồm 4 chữ số của bạn";
-"INVALID_PASSWORD" = "Mật khẩu không hợp lệ";
 
 
 
@@ -1377,31 +1047,410 @@
 "CLEAR_CONVERSATION_HISTORY" = "Xóa lịch sử cuộc trò chuyện";
 "CLEAR_CONVERSATION_HISTORY_CONFIRMATION" = "Bạn có chắc chắn không? Thao tác này không thể hoàn tác.";
 "DELETE_EVERYTHING" = "Xóa tất cả";
-"CANCEL" = "Hủy";
 
 "NOTIFICATION_SOUNDS" = "Âm thanh thông báo";
 "MESSAGE_SOUND" = "Âm thanh tin nhắn";
 "PLAY_WHILE_OPEN" = "Phát khi ứng dụng đang mở";
+"NOTIFICATION CONTENT DESCRIPTION" = "Thông tin hiển thị trong thông báo khi điện thoại của bạn bị khóa.";
 
 "CONTACT_INFO" = "Thông tin liên hệ";
-"DISPLAY_NAME" = "Tên hiển thị";
-"DONE" = "Xong";
-"ALL_MEDIA" = "Tất cả phương tiện";
 "SEARCH_CONVERSATION" = "Tìm kiếm cuộc trò chuyện";
 
-"DISAPPEARING_MESSAGES" = "Tin nhắn tự hủy";
 "DISAPPEARING_MESSAGES_DESCRIPTION" = "Khi bật, tin nhắn giữa bạn và nhóm sẽ tự động biến mất sau khi đã được xem";
 
 "MUTE" = "Tắt tiếng";
 
 "BLOCK_THIS_USER" = "Chặn người dùng này";
-"BLOCK_CONTACT" = "Chặn liên hệ";
 "BLOCK_CONTACT_CONFIRMATION" = "Bạn có chắc chắn muốn chặn liên hệ này không?";
-"BLOCK" = "Chặn";
 
 "REPORT" = "Báo cáo";
 "REPORT_USER_DESCRIPTION" = "Người dùng này sẽ được báo cáo tới đội ngũ BChat";
 "OK" = "OK";
 
+// My Account language settings
+
+"MY_ACCOUNT_HOPS" = "Hops";
+
+"MY_ACCOUNT_CHANGE_PASSWORD" = "Đổi mật khẩu";
+
+"MY_ACCOUNT_BLOCKED_CONTACTS" = "Danh bạ bị chặn";
+
+"MY_ACCOUNT_CLEAR_DATA" = "Xóa dữ liệu";
+
+"MY_ACCOUNT_FEEDBACK" = "Phản hồi";
+
+"MY_ACCOUNT_FAQ" = "Câu hỏi thường gặp";
+
+"MY_ACCOUNT_CHANGELOG" = "Nhật ký thay đổi";
+
+"MY_ACCOUNT_SHOW_QR" = "Hiển thị mã QR";
+
+"MY_ACCOUNT_LINK_YOUR_BNS" = "Liên kết BNS của bạn";
+
+"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "Tìm hiểu thêm về BNS";
+
+// About BNS Screen.
+
+"MY_ACCOUNT_ABOUT_BNS" = "Giới thiệu về BNS";
+
+"MY_ACCOUNT_BNS_HEADLINE" = "BNS: Danh tính phi tập trung của bạn trong hệ sinh thái Beldex";
+
+"MY_ACCOUNT_BNS_HEADLINE_CONTENT" = "BNS (Beldex Name Service) là cánh cổng giúp bạn trải nghiệm hệ sinh thái Beldex một cách liền mạch. Với BNS, bạn có thể tạo một tên duy nhất, dễ nhớ và liên kết tên đó với các danh tính Beldex khác nhau của mình.";
+
+"MY_ACCOUNT_KEY_BENEFITS" = "Lợi ích chính";
+
+"MY_ACCOUNT_UNIFIED_IDENTITY" = "Danh tính hợp nhất";
+
+"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = "Liên kết BChat ID, địa chỉ ví Beldex và BelNet ID của bạn với một tên BNS duy nhất. Điều này giúp đơn giản hóa các tương tác của bạn trong hệ sinh thái Beldex.";
+
+"MY_ACCOUNT_EASE_OF_USE" = "Dễ sử dụng";
+
+"MY_ACCOUNT_EASE_OF_USE_CONTENT" = "Không còn phải ghi nhớ những chuỗi ký tự và số phức tạp. Với tên BNS, việc nhắn tin và thực hiện giao dịch trở nên đơn giản và thân thiện hơn.";
+
+"MY_ACCOUNT_BADGE" = "Huy hiệu tin cậy";
+
+"MY_ACCOUNT_BADGE_CONTENT" = "Liên kết BChat ID với tên BNS của bạn và hoàn tất quy trình xác minh để nhận huy hiệu BNS. Huy hiệu này giúp tăng mức độ tin cậy và sự công nhận của bạn trong cộng đồng.";
+
+"MY_ACCOUNT_PRICING" = "Giá cả";
+
+"MY_ACCOUNT_PRICING_1" = "Người dùng có thể đăng ký tên BNS trong thời hạn 1, 2, 5 và 10 năm với mức giá chỉ từ";
+
+"MY_ACCOUNT_PRICING_2" = "650 BDX, 1000 BDX, 2000 BDX và 4000 BDX";
+
+"MY_ACCOUNT_PRICING_3" = "tương ứng";
+
+"MY_ACCOUNT_USING_BNS_CONTENT" = "Sử dụng tên BNS giúp tăng cường quyền riêng tư, bảo mật và sự tiện lợi của bạn. Dù bạn gửi tin nhắn, thực hiện giao dịch hay sử dụng các dịch vụ phi tập trung, tên BNS luôn mang đến trải nghiệm nhất quán và đơn giản.";
+
+"MY_ACCOUNT_USING_GET_STARTED" = "Hãy bắt đầu sử dụng tên BNS ngay hôm nay và tận hưởng những lợi ích của danh tính phi tập trung trên tất cả các dịch vụ Beldex!";
+
+// Contact Info Screen
+
+"CONTACT_INFO_TITLE" = "Thông tin liên hệ";
+"CONTACT_INFO_ALL_MEDIA" = "Tất cả phương tiện";
+"CONTACT_INFO_SEARCH_CONVERSATION" = "Tìm kiếm cuộc trò chuyện";
+"CONTACT_INFO_DISAPPEARING_MESSAGES" = "Tin nhắn tự biến mất";
+"CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION" = "Khi được bật, tin nhắn giữa bạn và nhóm sẽ biến mất sau khi được xem.";
+"CONTACT_INFO_MESSAGE_SOUND" = "Âm thanh tin nhắn";
+"CONTACT_INFO_SOUND_NOTE" = "Nốt nhạc";
+"CONTACT_INFO_MUTE" = "Tắt tiếng";
+"CONTACT_INFO_BLOCK_USER" = "Chặn người dùng này";
+"CONTACT_INFO_REPORT_USER" = "Báo cáo";
+
+// Contact Info - Group Settings
+
+"CONTACT_INFO_ADD_MEMBERS" = "Thêm thành viên";
+"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "Chỉ thông báo khi được nhắc đến";
+"CONTACT_INFO_EDIT_GROUP" = "Chỉnh sửa nhóm";
+"CONTACT_INFO_LEAVE_GROUP" = "Rời khỏi nhóm";
+"CONTACT_INFO_UNBLOCK_THIS_USER" = "Bỏ chặn người dùng này";
+
+"APPLY CHANGES" = "Áp dụng thay đổi";
+"MEMBER" = "Thành viên";
+// Sound Selection Screen
+
+"SOUND_SCREEN_TITLE" = "Âm thanh";
+"SOUND_SECTION_TITLE" = "Âm thanh";
+"SOUND_OPTION_NONE" = "Không có";
+"SOUND_OPTION_NOTE_DEFAULT" = "Nốt nhạc (mặc định)";
 
 
+// Add missing keys.
+
+"next" = "Tiếp theo";
+"EMOJI_CATEGORY_RECENTS_NAME" = "Dùng gần đây";
+"EMOJI_CATEGORY_SMILEYSANDPEOPLE_NAME" = "Mặt cười và con người";
+"EMOJI_CATEGORY_ANIMALS_NAME" = "Động vật và thiên nhiên";
+"EMOJI_CATEGORY_FOOD_NAME" = "Đồ ăn và đồ uống";
+"EMOJI_CATEGORY_ACTIVITIES_NAME" = "Hoạt động";
+"EMOJI_CATEGORY_TRAVEL_NAME" = "Du lịch và địa điểm";
+"EMOJI_CATEGORY_OBJECTS_NAME" = "Đồ vật";
+"EMOJI_CATEGORY_SYMBOLS_NAME" = "Biểu tượng";
+"EMOJI_CATEGORY_FLAGS_NAME" = "Cờ";
+"vc_ok_title" = "OK";
+"CLEAR_BUTTON" = "Xóa";
+"DONE_BUTTON_NEW" = "Xong";
+"CANECEL_BUTTON_NEW" = "Hủy";
+"SHARE_OPTION_NEW" = "Chia sẻ";
+"SAVA_OPTION_NEW" = "Lưu";
+"Next_Button_New" = "Tiếp theo";
+"invalid_bchat_id" = "BChat ID không hợp lệ";
+"vc_conversation_settings_copy_bchat_id_button_title" = "Sao chép BChat ID";
+"BCHAT_ID_NEW" = "BChat ID";
+"BCHAT_ID_COPIED_NEW" = "BChat ID của bạn đã được sao chép vào bộ nhớ tạm";
+"INVALID_BCHAT_ID_NEW" = "BChat ID không hợp lệ";
+"ENTER_CHAT_ID_NEW" = "Nhập BChat ID hoặc tên BNS";
+"BCHAT_INFO_TITLE_LABEL" = "BChat ID giống như tên người dùng của bạn. Bạn có thể chia sẻ nó với bạn bè để bắt đầu cuộc trò chuyện.";
+"DISPLAY_NAME_NEW" = "Tên hiển thị";
+"ENTER_NAME_TITLE_NEW" = "Nhập tên";
+"NAME_TITLE_NEW" = "Tên hiển thị";
+"PROFILE_PICTURE_NEW" = "Ảnh đại diện";
+"REMOVE_PICTURE_ACTION_NEW" = "Xóa ảnh";
+"LETS_BCHAT_NEW" = "Cùng dùng BChat nào";
+"NEW_CHAT_NEW" = "Cuộc trò chuyện mới";
+"CREATE_GROUP" = "Tạo nhóm bí mật +";
+"SECRET_GROUP_TITLE" = "Nhóm bí mật";
+"Enter_Group_Url_New" = "Nhập URL nhóm";
+"SOCIAL_GROUP_TITLE" = "Nhóm xã hội";
+"SEARCH_CONTACT_NEW" = "Tìm liên hệ";
+"COULDN_NOT_JOIN" = "Không thể tham gia";
+"SCAN_SUB_TITLE_FOR_NEWCHAT" = "Quét mã QR của người dùng để bắt đầu BChat. Bạn có thể tìm thấy mã QR bằng cách nhấn vào biểu tượng mã QR trong cài đặt tài khoản";
+"VALID_URL_CHECKING" = "Vui lòng kiểm tra URL bạn đã nhập và thử lại.";
+"SCAN_SOCIAL_GROUP_MESSAGE" = "Quét mã QR của nhóm xã hội để tham gia nhóm đó. Bạn có thể tìm thấy mã QR trên liên kết trang web của nhóm xã hội.";
+"ERROR_MSG" = "Lỗi";
+"ERROR_SCANNING_PLS_TRY_AGAIN" = "Quét thất bại. Vui lòng thử lại";
+"shareExtensionDatabaseError" = "Có sự cố khi mở cơ sở dữ liệu. Vui lòng khởi động lại ứng dụng và thử lại.";
+"shareExtensionNoAccountError" = "Rất tiếc! Có vẻ bạn chưa có tài khoản BChat. Bạn cần tạo tài khoản trong ứng dụng BChat trước khi có thể chia sẻ.";
+"context_menu_message_detail" = "Chi tiết tin nhắn";
+"MESSAGE_REQUESTS_ACCEPTED_BY_YOU" = "Bạn đã chấp nhận yêu cầu tin nhắn";
+"EMOJI_REACTS_NOTIFICATION" = "đã bày tỏ cảm xúc với tin nhắn của bạn %@";
+
+"vc_create_private_chat_enter_bchat_id_tab_title" = "Nhập ID BChat";
+
+"YOUR_CHAT_ID_NEW" = "ID trò chuyện của bạn";
+
+// hardcoded keys
+/* ===== Common / shared ===== */
+"COMMON_ANONYMOUS" = "Ẩn danh";
+"COMMON_UNKNOWN_GROUP" = "Nhóm không xác định";
+"COMMON_AN_ERROR_OCCURRED" = "Đã xảy ra lỗi.";
+"COMMON_CHECK_INTERNET_AND_RETRY" = "Vui lòng kiểm tra kết nối internet và thử lại.";
+"COMMON_ARE_YOU_SURE_CANNOT_BE_UNDONE" = "Bạn có chắc không? Thao tác này không thể hoàn tác.";
+"COMMON_CANNOT_BE_UNDONE" = "Thao tác này không thể hoàn tác.";
+"COMMON_PRIVACY_SETTINGS" = "Cài đặt quyền riêng tư";
+"COMMON_RESEND" = "Gửi lại";
+"COMMON_BACK" = "Quay lại";
+"COMMON_REMOVE" = "Xóa";
+"COMMON_MUTED" = "Đã tắt tiếng";
+"COMMON_CHAT_ID" = "ID trò chuyện";
+"APPLICATION_NAME" = "BChat";
+"MESSAGE" = "Tin nhắn";
+"accessibility_share_contact_button" = "Chia sẻ liên hệ";
+
+/* ===== Language screen / My account (keys already used in code but missing in English) ===== */
+
+/* ===== Call screen (in-call) and call banner ===== */
+"CALL_END_TO_END_ENCRYPTED" = "Mã hóa đầu cuối";
+"CALL_CONNECTING" = "Đang kết nối...";
+"CALL_RECONNECTING" = "Đang kết nối lại...";
+"CALL_CALLING" = "Đang gọi...";
+"CALL_INCOMING" = "Cuộc gọi đến...";
+"CALL_ENDED" = "Cuộc gọi đã kết thúc";
+"CALL_PERSON" = "Người";
+"CALL_CANT_START" = "Không thể bắt đầu cuộc gọi.";
+"CALL_CANT_ANSWER" = "Không thể trả lời cuộc gọi.";
+"CALL_PREVIEW" = "Xem trước";
+"CALL_TAP_TO_RETURN" = "Chạm để quay lại cuộc gọi";
+"CALL_IN_PROGRESS" = "Cuộc gọi đang diễn ra";
+
+/* ===== Conversation – call message cells ===== */
+"CALL_MSG_TAP_TO_CALL_BACK" = "Chạm để gọi lại";
+"CALL_MSG_CALL" = "Cuộc gọi";
+"CALL_MSG_NO_ANSWER" = "Không trả lời";
+
+/* ===== Conversation (chat) screen ===== */
+"CONVERSATION_SEARCH_GIF" = "Tìm GIF";
+"CONVERSATION_GIF_METADATA_WARNING" = "Khi gửi GIF, bạn sẽ không được bảo vệ siêu dữ liệu đầy đủ";
+"CONVERSATION_TEXT_LIMIT_EXCEEDED" = "Vượt quá giới hạn văn bản: mỗi tin nhắn tối đa 4096 ký tự";
+"CONVERSATION_CHAT_WITH_CONTACT_NOW" = "Bạn có muốn trò chuyện với liên hệ này ngay bây giờ không?";
+"CONVERSATION_COPY_MASTER_NODE_INFO" = "Sao chép thông tin Master Node";
+"CONVERSATION_REPORT_DELETE_TITLE" = "Báo cáo và xóa";
+"CONVERSATION_REPORT_DELETE_MESSAGE" = "Tin nhắn này sẽ được chuyển tiếp đến đội ngũ BChat và sẽ bị xóa.";
+"CONVERSATION_REPORT_MESSAGE" = "Tin nhắn này sẽ được báo cáo cho đội ngũ BChat.";
+"CONVERSATION_SAVE_TO_GALLERY_TITLE" = "Lưu vào thư viện?";
+"CONVERSATION_SAVE_TO_GALLERY_MESSAGE" = "Lưu phương tiện này vào thư viện sẽ cho phép các ứng dụng khác trên thiết bị của bạn truy cập.";
+"CONVERSATION_BAN_USER_MESSAGE" = "Thao tác này sẽ cấm người dùng đã chọn khỏi phòng này. Họ sẽ không bị cấm khỏi các phòng khác.";
+"CONVERSATION_BAN_AND_DELETE_MESSAGE" = "Thao tác này sẽ cấm người dùng đã chọn khỏi phòng này và xóa tất cả tin nhắn họ đã gửi. Họ sẽ không bị cấm khỏi các phòng khác và tin nhắn họ gửi ở đó cũng không bị xóa.";
+"CONVERSATION_DECLINE_REQUEST_CONFIRM" = "Từ chối yêu cầu này sẽ chặn vĩnh viễn người dùng này. Bạn có chắc không?";
+"CONVERSATION_DELETE_CHAT_TITLE" = "Xóa cuộc trò chuyện";
+"CONVERSATION_DELETE_CHAT_CONFIRM" = "Bạn có chắc muốn xóa cuộc trò chuyện này với liên hệ này không?";
+"CONVERSATION_YOU_BLOCKED_FORMAT" = "Bạn đã chặn %@! Chạm vào đây để bỏ chặn.";
+"CONVERSATION_FILE" = "Tệp";
+"CONVERSATION_AUDIO" = "Âm thanh";
+"CONVERSATION_VIEW_ALL" = "Xem tất cả";
+"CONVERSATION_VIEW_CONTACTS" = "Xem danh bạ";
+"CONVERSATION_VOICE_PAUSE" = "Tạm dừng";
+
+/* ===== Message details ===== */
+"MSG_DETAILS_NO_NETWORK" = "Không có kết nối mạng";
+"MSG_DETAILS_SENDING" = "Đang gửi";
+
+/* ===== Conversation settings (old screen) ===== */
+"CONV_SETTINGS_ENTER_NAME" = "Nhập tên";
+"CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT" = "Biến mất sau %@";
+"CONV_SETTINGS_DISAPPEAR_EXPLANATION" = "Khi bật, tin nhắn giữa bạn và %@ sẽ biến mất sau khi được xem.";
+
+/* ===== Chat settings screen ===== */
+"CHAT_SETTINGS_CONTACT_BLOCKED" = "Liên hệ này đã bị chặn. Nếu muốn thay đổi, vui lòng bỏ chặn.";
+"CHAT_SETTINGS_DEFAULT" = "Mặc định";
+"CHAT_SETTINGS_DISAPPEAR" = "Biến mất";
+"CHAT_SETTINGS_AFTER_1_DAY" = "sau 1 ngày";
+"CHAT_SETTINGS_DELETE_GROUP_CREATOR" = "Vì bạn là người tạo nhóm này nên nhóm sẽ bị xóa với tất cả mọi người. Thao tác này không thể hoàn tác.";
+"CHAT_SETTINGS_REPORT_USER_FORMAT" = "Báo cáo %@";
+"CHAT_SETTINGS_REPORT_USER_MESSAGE" = "Người dùng này sẽ được báo cáo cho đội ngũ BChat.";
+
+/* ===== Home (chat list) ===== */
+"HOME_START_A_CHAT" = "Bắt đầu trò chuyện";
+"HOME_DELETE_CONVERSATION_TITLE" = "Xóa cuộc trò chuyện?";
+"HOME_HIDE_REQUEST_TITLE" = "Ẩn yêu cầu tin nhắn?";
+"HOME_HIDE_REQUEST_MESSAGE" = "Sau khi ẩn, bạn có thể truy cập chúng từ Cài đặt > Yêu cầu tin nhắn.";
+"HOME_ARCHIVE" = "Lưu trữ";
+"HOME_NAME_AND_OTHERS_FORMAT" = "%1$@ và %2$@ người khác";
+
+/* ===== Archived chats ===== */
+"ARCHIVE_SETTINGS_TITLE" = "Cài đặt lưu trữ";
+"ARCHIVE_INFO_FORMAT" = "Các cuộc trò chuyện này vẫn ở trạng thái %@ khi có tin nhắn mới. Chạm để thay đổi";
+"ARCHIVE_STATUS_ARCHIVED" = "đã lưu trữ";
+"ARCHIVE_STATUS_UNARCHIVED" = "chưa lưu trữ";
+"ARCHIVE_UNARCHIVE" = "Bỏ lưu trữ";
+
+/* ===== Join open group modal ===== */
+"JOIN_GROUP_TITLE_FORMAT" = "Tham gia %@?";
+"JOIN_GROUP_CONFIRM_FORMAT" = "Bạn có chắc muốn tham gia nhóm mở %@ không?";
+"JOIN_GROUP_BUTTON" = "Tham gia";
+
+/* ===== Permission modals and alerts ===== */
+"PERMISSION_ACCESS_REQUIRED_FORMAT" = "BChat cần quyền truy cập %@ để tiếp tục. Bạn có thể bật quyền truy cập trong cài đặt iOS.";
+"PERMISSION_CAMERA_QR" = "BChat cần quyền truy cập camera để quét mã QR.";
+"PERMISSION_CAMERA_ENABLE_HINT" = "Bạn có thể bật quyền truy cập camera trong cài đặt thiết bị.";
+
+/* ===== Create / edit group ===== */
+"CREATE_GROUP_PLEASE_WAIT" = "Vui lòng đợi trong khi nhóm đang được tạo...";
+"CREATE_GROUP_FAILED_TITLE" = "Không thể tạo nhóm";
+"EDIT_GROUP_FAILED_TITLE" = "Không thể cập nhật nhóm";
+"EDIT_GROUP_CANT_LEAVE_WHILE_EDITING" = "Không thể rời đi khi đang thêm hoặc xóa thành viên khác.";
+
+/* ===== Link BNS ===== */
+"LINK_BNS_DECRYPT_FAILED" = "Không thể giải mã tên BNS";
+"LINK_BNS_VERIFIED" = "Đã xác minh";
+
+/* ===== Media viewer ===== */
+"MEDIA_DOWNLOADED_SUCCESSFULLY" = "Đã tải xuống thành công";
+"MEDIA_DOWNLOAD_COMPLETE_TITLE" = "Tải xuống hoàn tất";
+"MEDIA_DOWNLOAD_COMPLETE_MESSAGE" = "Tệp đã được tải xuống và lưu vào tài liệu của bạn.";
+"GIF_PICKER_TITLE" = "GIF";
+
+/* ===== My account ===== */
+"MY_ACCOUNT_TITLE" = "Tài khoản của tôi";
+"MY_ACCOUNT_SETTINGS_TITLE" = "Cài đặt tài khoản";
+"MY_ACCOUNT_CHOOSE_IMAGE" = "Chọn hình ảnh";
+"MY_ACCOUNT_CHOOSE_PHOTO" = "Chọn ảnh";
+"MY_ACCOUNT_MAX_FILE_SIZE_TITLE" = "Vượt quá kích thước tệp tối đa";
+"MY_ACCOUNT_UPDATE_PROFILE_FAILED" = "Không thể cập nhật hồ sơ";
+"MY_ACCOUNT_SELECT_SMALLER_PHOTO" = "Vui lòng chọn ảnh nhỏ hơn và thử lại";
+"MY_ACCOUNT_PICK_PROFILE_PICTURE" = "Vui lòng chọn ảnh hồ sơ";
+
+/* ===== Privacy, app and notification settings ===== */
+"PRIVACY_BLOCK_SCREENSHOTS" = "Chặn ảnh chụp màn hình trong danh sách gần đây và trong ứng dụng";
+"PRIVACY_DISABLE_PREVIEW_TITLE" = "Tắt xem trước trong trình chuyển ứng dụng";
+"PRIVACY_DISABLE_PREVIEW_FOOTER" = "Ngăn bản xem trước của BChat xuất hiện trong trình chuyển ứng dụng.";
+"PRIVACY_SCREEN_LOCK_FOOTER" = "Yêu cầu Touch ID, Face ID hoặc mật mã thiết bị để mở khóa màn hình BChat. Bạn vẫn có thể nhận thông báo khi bật Khóa màn hình. Dùng cài đặt thông báo của BChat để tùy chỉnh thông tin hiển thị trong thông báo.";
+"PRIVACY_TYPING_INDICATORS_FOOTER" = "Xem và chia sẻ khi tin nhắn đang được nhập (áp dụng cho tất cả cuộc trò chuyện BChat).";
+"NOTIF_SETTINGS_CONTENT" = "Nội dung";
+"NOTIF_SETTINGS_CONTENT_FOOTER" = "Thông tin hiển thị trong thông báo khi điện thoại của bạn bị khóa.";
+"DELETE_ACCOUNT_CONFIRM" = "Thao tác này sẽ xóa vĩnh viễn tài khoản của bạn. Bạn có chắc không?";
+
+/* ===== PIN, restore seed, scan, search, side menu ===== */
+"PIN_SETUP_SUCCESS" = "Mật khẩu của bạn đã được thiết lập thành công!";
+"RESTORE_SEED_COPY_TOAST" = "Vui lòng sao chép cụm từ khôi phục...";
+"RESTORE_SEED_COPIED_CONFIRM" = "Hãy chắc chắn bạn đã sao chép cụm từ khôi phục!";
+"SCAN_TITLE" = "Quét";
+"SEARCH_MEMBERS_PLACEHOLDER" = "Tìm người";
+"SIDE_MENU_TITLE" = "Menu";
+"SIDE_MENU_VERSION_FORMAT" = "BChat %@";
+
+/* ===== Share extension ===== */
+"SHARE_EXT_CONTACT_BLOCKED" = "Liên hệ này đã bị chặn. Nếu muốn gửi tin nhắn, vui lòng bỏ chặn.";
+
+/* ===== Push notifications (Notification Service Extension – add to the extension target too) ===== */
+"PUSH_INCOMING_CALL" = "Cuộc gọi đến...";
+"PUSH_NEW_MESSAGE" = "Bạn có tin nhắn mới";
+
+
+/* ===== App update alert ===== */
+"APP_UPDATE_REQUIRED_TITLE" = "Cần cập nhật";
+"APP_UPDATE_REQUIRED_MESSAGE" = "Đã có phiên bản mới của ứng dụng. Vui lòng cập nhật lên phiên bản mới nhất để tiếp tục sử dụng ứng dụng.";
+"APP_UPDATE_BUTTON" = "Cập nhật";
+
+/* ===== Kit / extension error + UI strings ===== */
+"ERROR_AN_ERROR_OCCURRED" = "Đã xảy ra lỗi.";
+"ERROR_INVALID_URL" = "URL không hợp lệ.";
+"ERROR_INVALID_RESPONSE" = "Phản hồi không hợp lệ.";
+"ERROR_INVALID_JSON" = "JSON không hợp lệ.";
+"ERROR_CLOCK_OUT_OF_SYNC" = "Đồng hồ của thiết bị không đồng bộ với mạng Master Node. Vui lòng kiểm tra xem thời gian của thiết bị đã được đặt ở chế độ tự động chưa.";
+"ERROR_RATE_LIMITED" = "Đã đạt giới hạn yêu cầu.";
+"ERROR_MAX_FILE_SIZE_EXCEEDED" = "Đã vượt quá kích thước tệp tối đa.";
+"ERROR_NO_SUCH_ATTACHMENT" = "Không có tệp đính kèm này.";
+"ERROR_INVALID_FILE_URL" = "URL tệp không hợp lệ.";
+"ERROR_AVATAR_WRITE_FAILED" = "Lưu ảnh đại diện thất bại.";
+"CALL_NOTIFICATION_FORMAT" = "%@ đang gọi...";
+"SOCIAL_GROUP_INVITATION" = "Lời mời vào nhóm xã hội";
+"MNEMONIC_ERROR_GENERIC" = "Đã xảy ra sự cố. Vui lòng kiểm tra cụm từ khôi phục của bạn và thử lại.";
+"MNEMONIC_ERROR_INPUT_TOO_SHORT" = "Có vẻ bạn chưa nhập đủ số từ. Vui lòng kiểm tra cụm từ khôi phục của bạn và thử lại.";
+"MNEMONIC_ERROR_MISSING_LAST_WORD" = "Có vẻ cụm từ khôi phục của bạn thiếu từ cuối cùng. Vui lòng kiểm tra nội dung đã nhập và thử lại.";
+"MNEMONIC_ERROR_INVALID_WORD" = "Có vẻ cụm từ khôi phục của bạn có một từ không hợp lệ. Vui lòng kiểm tra nội dung đã nhập và thử lại.";
+"MNEMONIC_ERROR_VERIFICATION_FAILED" = "Không thể xác minh cụm từ khôi phục của bạn. Vui lòng kiểm tra nội dung đã nhập và thử lại.";
+"SCREEN_LOCK_UNLOCK_BCHAT" = "Mở khóa BChat";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_AVAILABLE" = "Touch ID/Face ID/Mật mã điện thoại không khả dụng trên thiết bị này.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_ENROLLED" = "Touch ID/Face ID/Mật mã điện thoại chưa được thiết lập trên thiết bị này.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_LOCKOUT" = "Touch ID/Face ID/Mật mã điện thoại đã bị khóa trên thiết bị này do xác thực thất bại.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_FAILED" = "Xác thực bằng Touch ID/Face ID/Mật mã điện thoại thất bại.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_PASSCODE_NOT_SET" = "Chưa đặt mật mã điện thoại.";
+"SCREEN_LOCK_ENABLE_UNKNOWN_ERROR" = "Đã xảy ra lỗi không xác định khi sử dụng Touch ID/Face ID/Mật mã điện thoại.";
+"RETRY_BUTTON_TEXT" = "Thử lại";
+"ERROR_DESCRIPTION_SERVER_FAILURE" = "Không thể xử lý phản hồi từ máy chủ.";
+
+/* ===== Final UI strings ===== */
+"COMMON_UNKNOWN" = "Không xác định";
+"SIDE_MENU_ID_FORMAT" = "ID: %@";
+
+/* ===== Changelog + account strings ===== */
+"BELDEX_ADDRESS_COPIED_NEW" = "Địa chỉ Beldex của bạn đã được sao chép vào bộ nhớ tạm";
+"CHANGELOG_ITEM_INITIAL_RELEASE" = "Phát hành đầu tiên";
+"CHANGELOG_ITEM_ADDED_CHANGELOG" = "Đã thêm nhật ký thay đổi";
+"CHANGELOG_ITEM_MESSAGE_REQUEST" = "Triển khai yêu cầu tin nhắn";
+"CHANGELOG_ITEM_LINK_PREVIEW_DEFAULT" = "Xem trước liên kết sẽ được bật theo mặc định";
+"CHANGELOG_ITEM_SWIPE_IMAGES" = "Đã thêm hình ảnh cho thao tác vuốt";
+"CHANGELOG_ITEM_CALL_FEATURE" = "Đã thêm tính năng gọi";
+"CHANGELOG_ITEM_BLOCKED_CONTACTS_LIST" = "Đã thêm danh sách liên hệ bị chặn";
+"CHANGELOG_ITEM_MINOR_BUG_FIXES" = "Sửa các lỗi nhỏ";
+"CHANGELOG_ITEM_REPORT_ISSUE" = "Giới thiệu tính năng báo cáo sự cố";
+"CHANGELOG_ITEM_INCHAT_PAYMENT_CARD" = "Đã hỗ trợ thẻ thanh toán trong cuộc trò chuyện";
+"CHANGELOG_ITEM_FONT_SIZE" = "Đã thêm tùy chỉnh cỡ chữ cho cuộc trò chuyện";
+"CHANGELOG_ITEM_FONT_OPEN_SANS" = "Phông chữ BChat được đổi sang phông chuẩn 'Open Sans' trên mọi nền tảng";
+"CHANGELOG_ITEM_NO_CALL_BLOCKED" = "Người dùng không thể gọi cho liên hệ bị chặn";
+"CHANGELOG_ITEM_FIX_BLOCK_POPUP" = "Đã sửa cửa sổ chặn trong màn hình trò chuyện đối với người dùng chưa bị chặn";
+"CHANGELOG_ITEM_SEED_VALIDATION" = "Đã cập nhật xác thực seed cho quá trình khôi phục";
+"CHANGELOG_ITEM_WALLET_BETA" = "Phát hành bản beta tích hợp ví";
+"CHANGELOG_ITEM_WALLET_ADDRESS_BOOK" = "Giới thiệu sổ địa chỉ liên hệ trong ví";
+"CHANGELOG_ITEM_IMPROVED_UI_CONTENT" = "Cải thiện giao diện và nội dung";
+"CHANGELOG_ITEM_PAY_AS_YOU_CHAT" = "Tính năng: Thanh toán khi trò chuyện";
+"CHANGELOG_ITEM_FIX_WALLET_CRASH" = "Đã sửa lỗi treo ứng dụng trong ví";
+"CHANGELOG_ITEM_HARDFORK_18" = "Cập nhật cho Hardfork 18";
+"CHANGELOG_ITEM_HARDFORK_20" = "Cập nhật cho Hardfork 20";
+"CHANGELOG_ITEM_FIX_MESSAGE_DELAY" = "Đã sửa lỗi tin nhắn bị chậm";
+"CHANGELOG_ITEM_BNS_NEW_CHAT_FUNDS" = "Giới thiệu tính năng BNS để bắt đầu trò chuyện mới và gửi tiền";
+"CHANGELOG_ITEM_FIX_PAYMENT_ID" = "Đã sửa lỗi thiếu chi tiết ID thanh toán cho giao dịch địa chỉ tích hợp";
+"CHANGELOG_ITEM_UPDATED_NODE_LIST" = "Đã cập nhật danh sách node";
+"CHANGELOG_ITEM_NEW_DESIGN" = "Đã triển khai thiết kế mới";
+"CHANGELOG_ITEM_REVAMPED_UX" = "Làm mới trải nghiệm người dùng";
+"CHANGELOG_ITEM_LINK_BNS_BADGE" = "Người dùng có thể liên kết tên BNS và nhận huy hiệu xác minh";
+"CHANGELOG_ITEM_NODE_CONNECTIVITY" = "Cải thiện kết nối node để đồng bộ tốt hơn";
+"CHANGELOG_ITEM_OVERALL_PERFORMANCE" = "Cải thiện hiệu suất tổng thể của ứng dụng";
+"CHANGELOG_ITEM_FIX_SOCIAL_GROUP" = "Đã sửa các lỗi nhỏ trong nhóm xã hội";
+"CHANGELOG_ITEM_BNS_START_CHAT" = "Đã thêm tính năng BNS để bắt đầu trò chuyện mới";
+"CHANGELOG_ITEM_UPDATED_APP_CONTENT" = "Đã cập nhật nội dung ứng dụng";
+"CHANGELOG_ITEM_NEW_DESIGN_REVAMP" = "Làm mới thiết kế";
+"CHANGELOG_ITEM_IMPROVED_SEARCH" = "Cải thiện chức năng tìm kiếm ở màn hình chính";
+"CHANGELOG_ITEM_BLOCK_ON_REQUEST" = "Có thể chặn người dùng ngay trong yêu cầu tin nhắn";
+"CHANGELOG_ITEM_EMOJI_REACTION" = "Giới thiệu tính năng thả cảm xúc bằng emoji";
+"CHANGELOG_ITEM_ARCHIVE" = "Đã thêm chức năng lưu trữ và bỏ lưu trữ tin nhắn";
+"CHANGELOG_ITEM_SECRET_GROUP_INFO" = "Đã cập nhật thông tin nhóm bí mật";
+"CHANGELOG_ITEM_SWAP_VIDEOS" = "Người dùng có thể hoán đổi video trong cuộc gọi video";
+"CHANGELOG_ITEM_FIX_CALL_CRASH" = "Đã sửa lỗi treo trong cuộc gọi";
+"CHANGELOG_ITEM_SHARE_MEDIA" = "Người dùng có thể chia sẻ phương tiện từ mọi ứng dụng sang BChat";
+"CHANGELOG_ITEM_GIF" = "Giới thiệu tính năng GIF";
+"CHANGELOG_ITEM_FIX_REQUEST_FLOW" = "Đã sửa lỗi trong luồng yêu cầu tin nhắn";
+"CHANGELOG_ITEM_FIX_CHAT_SCREEN" = "Đã sửa lỗi ở màn hình trò chuyện";
+"CHANGELOG_ITEM_SHARE_CONTACT" = "Giới thiệu tính năng chia sẻ liên hệ";
+"CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Giới thiệu tính năng thông báo chụp màn hình";
+"CHANGELOG_ITEM_REMOVED_WALLET" = "Đã gỡ bỏ tính năng ví";

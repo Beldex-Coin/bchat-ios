@@ -36,9 +36,9 @@ final class InfoMessageCell : MessageCell {
         iconImageViewWidthConstraint.isActive = true
         iconImageViewHeightConstraint.isActive = true
         addSubview(stackView)
-        stackView.pin(.left, to: .left, of: self, withInset: InfoMessageCell.inset)
+        stackView.pin(.leading, to: .leading, of: self, withInset: InfoMessageCell.inset)
         stackView.pin(.top, to: .top, of: self, withInset: InfoMessageCell.inset)
-        stackView.pin(.right, to: .right, of: self, withInset: -InfoMessageCell.inset)
+        stackView.pin(.trailing, to: .trailing, of: self, withInset: -InfoMessageCell.inset)
         stackView.pin(.bottom, to: .bottom, of: self, withInset: -InfoMessageCell.inset)
     }
     

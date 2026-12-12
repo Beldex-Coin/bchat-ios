@@ -30,13 +30,13 @@ final class JoinOpenGroupModal : Modal {
         let titleLabel = UILabel()
         titleLabel.textColor = Colors.text
         titleLabel.font = Fonts.boldOpenSans(ofSize: Values.mediumFontSize)
-        titleLabel.text = "Join \(name)?"
+        titleLabel.text = String(format: NSLocalizedString("JOIN_GROUP_TITLE_FORMAT", comment: ""), name)
         titleLabel.textAlignment = .center
         // Message
         let messageLabel = UILabel()
         messageLabel.textColor = Colors.text
         messageLabel.font = Fonts.regularOpenSans(ofSize: Values.smallFontSize)
-        let message = "Are you sure you want to join the \(name) open group?";
+        let message = String(format: NSLocalizedString("JOIN_GROUP_CONFIRM_FORMAT", comment: ""), name);
         let attributedMessage = NSMutableAttributedString(string: message)
         attributedMessage.addAttributes([ .font : Fonts.boldOpenSans(ofSize: Values.smallFontSize) ], range: (message as NSString).range(of: name))
         messageLabel.attributedText = attributedMessage
@@ -56,7 +56,7 @@ final class JoinOpenGroupModal : Modal {
         }
         
         joinButton.titleLabel!.font = Fonts.regularOpenSans(ofSize: Values.smallFontSize)
-        joinButton.setTitle("Join", for: UIControl.State.normal)
+        joinButton.setTitle(NSLocalizedString("JOIN_GROUP_BUTTON", comment: ""), for: UIControl.State.normal)
         joinButton.addTarget(self, action: #selector(joinOpenGroup), for: .touchUpInside)
         // Button stack view
         cancelButton.layer.cornerRadius = 17
@@ -83,7 +83,7 @@ final class JoinOpenGroupModal : Modal {
     // MARK: Interaction
     @objc private func joinOpenGroup() {
         guard let (room, server, publicKey) = OpenGroupManagerV2.parseV2OpenGroup(from: url) else {
-            let alert = UIAlertController(title: "Couldn't Join", message: nil, preferredStyle: .alert)
+            let alert = UIAlertController(title: NSLocalizedString("COULDN_NOT_JOIN", comment: ""), message: nil, preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
             return presentingViewController!.presentAlert(alert)
         }
@@ -95,7 +95,7 @@ final class JoinOpenGroupModal : Modal {
                 NotificationCenter.default.post(name: .joinedOpenGroup, object: nil)
             }
             .catch(on: DispatchQueue.main) { error in
-                let alert = UIAlertController(title: "Couldn't Join", message: error.localizedDescription, preferredStyle: .alert)
+                let alert = UIAlertController(title: NSLocalizedString("COULDN_NOT_JOIN", comment: ""), message: error.localizedDescription, preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                 presentingViewController.presentAlert(alert)
             }

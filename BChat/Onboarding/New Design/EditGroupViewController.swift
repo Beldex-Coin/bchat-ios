@@ -25,7 +25,7 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
             NSAttributedString.Key.foregroundColor: Colors.titleColor,
             NSAttributedString.Key.font: Fonts.regularOpenSans(ofSize: 16)
         ]
-        result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("Enter a group name", comment: ""), attributes: attributes)
+        result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("vc_create_closed_group_text_field_hint", comment: ""), attributes: attributes)
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = Fonts.boldOpenSans(ofSize: 18)
         result.backgroundColor = .clear
@@ -51,7 +51,7 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
     
     private lazy var applyChangesButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Apply Changes", for: .normal)
+        button.setTitle(NSLocalizedString("APPLY CHANGES", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.unlockButtonBackgroundColor
@@ -121,7 +121,7 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
             .font: Fonts.regularOpenSans(ofSize: 16),
             .foregroundColor: Colors.titleColor
         ]
-        let attributedPlaceholder = NSAttributedString(string: "Enter a group name", attributes: placeholderAttributes)
+        let attributedPlaceholder = NSAttributedString(string: NSLocalizedString("vc_create_closed_group_text_field_hint", comment: ""), attributes: placeholderAttributes)
         nameTextField.attributedPlaceholder = attributedPlaceholder
         nameTextField.font = Fonts.boldOpenSans(ofSize: 18)
         
@@ -129,9 +129,9 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
         let rightBarButtonItems = [rightBarItem]
         navigationItem.rightBarButtonItems = rightBarButtonItems
                 
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 14.0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14.0).isActive = true
         tableView.topAnchor.constraint(equalTo: displayNameLabel.bottomAnchor, constant: 25.0).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -14.0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14.0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: bottomButtonView.topAnchor, constant: 0).isActive = true
         tableView.contentInset = UIEdgeInsets(top: 20, left: 0, bottom: 0, right: 0)
         tableView.dataSource = self
@@ -150,9 +150,9 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
         profilePictureImageView.layer.cornerRadius = 43
         profilePictureImageView.update(for: self.thread)
         
-        displayNameLabel.text = (self.threadName()!.count > 0) ? self.threadName()! : "Anonymous"
+        displayNameLabel.text = (self.threadName()!.count > 0) ? self.threadName()! : NSLocalizedString("COMMON_ANONYMOUS", comment: "")
         displayNameLabel.isHidden = true
-        nameTextField.text = (self.threadName()!.count > 0) ? self.threadName()! : "Anonymous"
+        nameTextField.text = (self.threadName()!.count > 0) ? self.threadName()! : NSLocalizedString("COMMON_ANONYMOUS", comment: "")
         nameTextField.delegate = self
         
         NSLayoutConstraint.activate([
@@ -366,7 +366,7 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
         guard members != Set(thread.groupModel.groupMemberIds + zombies) || name != thread.groupModel.groupName else { return }
         if !members.contains(getUserHexEncodedPublicKey()) {
             guard Set(thread.groupModel.groupMemberIds).subtracting([ getUserHexEncodedPublicKey() ]) == members else {
-                return showError(title: "Couldn't Update Group", message: "Can't leave while adding or removing other members.")
+                return showError(title: NSLocalizedString("EDIT_GROUP_FAILED_TITLE", comment: ""), message: NSLocalizedString("EDIT_GROUP_CANT_LEAVE_WHILE_EDITING", comment: ""))
             }
         }
         guard members.count <= 100 else {
@@ -389,7 +389,7 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
                 }
                 promise.catch(on: DispatchQueue.main) { error in
                     self?.dismiss(animated: true, completion: nil) // Dismiss the loader
-                    self?.showError(title: "Couldn't Update Group", message: error.localizedDescription)
+                    self?.showError(title: NSLocalizedString("EDIT_GROUP_FAILED_TITLE", comment: ""), message: error.localizedDescription)
                 }
             })
         }

@@ -64,9 +64,9 @@ public final class FileServerAPIV2 : NSObject {
         
         public var errorDescription: String? {
             switch self {
-            case .parsingFailed: return "Invalid response."
-            case .invalidURL: return "Invalid URL."
-            case .maxFileSizeExceeded: return "Maximum file size exceeded."
+            case .parsingFailed: return NSLocalizedString("ERROR_INVALID_RESPONSE", comment: "")
+            case .invalidURL: return NSLocalizedString("ERROR_INVALID_URL", comment: "")
+            case .maxFileSizeExceeded: return NSLocalizedString("ERROR_MAX_FILE_SIZE_EXCEEDED", comment: "")
             }
         }
     }

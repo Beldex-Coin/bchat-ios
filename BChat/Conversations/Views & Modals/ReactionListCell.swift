@@ -16,7 +16,7 @@ final class ReactionListCell : UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result

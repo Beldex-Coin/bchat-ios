@@ -459,12 +459,11 @@
 // MARK: - BChat
 "continue_2" = "Continue";
 "copy" = "Copy";
-//"invalid_url" = "Invalid URL";
 "next" = "Next";
 "share" = "Share";
 "invalid_bchat_id" = "Invalid BChat ID";
-"cancel" = "Cancel";
-"your_bchat_id" = "Your BChat ID";
+//"your_bchat_id" = "Your BChat ID";
+
 "vc_landing_title_2" = "Your BChat begins here...";
 "vc_landing_register_button_title" = "Create BChat ID";
 "vc_landing_restore_button_title" = "Continue Your BChat";
@@ -565,7 +564,7 @@
 "vc_join_open_group_suggestions_title" = "Or join one of these...";
 "vc_settings_invite_a_friend_button_title" = "Invite a Friend";
 "vc_settings_help_us_translate_button_title" = "Help us Translate BChat";
-//"copied" = "Copied";
+"copied" = "Copied";
 "vc_conversation_settings_copy_bchat_id_button_title" = "Copy BChat ID";
 "vc_conversation_input_prompt" = "Message";
 "vc_conversation_voice_message_cancel_message" = "Slide to cancel";
@@ -622,7 +621,6 @@
 "accessibility_camera_button" = "Camera";
 "accessibility_main_button_collapse" = "Collapse attachment options";
 "invalid_recovery_phrase" = "Invalid Recovery Phrase";
-"invalid_recovery_phrase" = "Invalid Recovery Phrase";
 "DISMISS_BUTTON_TEXT" = "Dismiss";
 /* Button text which opens the settings app */
 "OPEN_SETTINGS_BUTTON" = "Settings";
@@ -668,6 +666,9 @@
 "modal_call_permission_request_explanation" = "You can enable the 'Voice and video calls' permission in the Privacy Settings.";
 "DEFAULT_OPEN_GROUP_LOAD_ERROR_TITLE" = "Oops, an error occurred";
 "DEFAULT_OPEN_GROUP_LOAD_ERROR_SUBTITLE" = "Please try again later";
+
+// Above not transulated keys are Not yet all transulated in all langues.
+// From here need to transulate.
 "modal_pay_as_you_chat_permission_request_title" = "Pay As You Chat";
 "modal_pay_as_you_chat_permission_request_explanation" = "To disable pay as you chat, go to Settings -> Wallet Settings -> Pay As You Chat to use this option";
 "vc_ok_title" = "Ok";
@@ -761,7 +762,6 @@
 //"UPLOAD_FROM_GALLERY" = "Upload from gallery";
 "SCAN_SUB_TITLE" = "Scan a receiver’s QR Code to send BDX. QR Codes can be found by clicking on receiver button in\n Wallet Dashboard.";
 "COULDN_NOT_JOIN" = "Couldn't Join";
-"INVALID_QR_CODE" = "invalid QR Code";// INVALID_QR_CODE same name exist
 "ERROR_MSG" = "Error";
 "ERROR_SCANNING_PLS_TRY_AGAIN" = "Scanning Failed. Please try again";
 "VALID_URL_CHECKING" = "Please check the URL you entered and try again.";
@@ -798,7 +798,7 @@
 "FEE_TITLE" = "Fee";
 
 /* HomeVC */
-"NEW_CHAT_PLUS" = "New Chat";
+//"NEW_CHAT_PLUS" = "New Chat";
 "SECRET_GROUP_TITLE" = "Secret Group";
 "SOCIAL_GROUP_TITLE" = "Social Group";
 
@@ -848,26 +848,6 @@
 /* The name for the emoji category 'Flags' */
 "EMOJI_CATEGORY_FLAGS_NAME" = "Flags";
 
-"MEDIA_GALLERY_MORE_ITEMS_FORMAT" = "+%@";
-
-
-// My Account language settings
-"MY_ACCOUNT_HOPS" = "Hops";
-"MY_ACCOUNT_CHANGE_PASSWORD" = "Change Password";
-"MY_ACCOUNT_BLOCKED_CONTACTS" = "Blocked Contacts";
-"MY_ACCOUNT_CLEAR_DATA" = "Clear Data";
-"MY_ACCOUNT_FEEDBACK" = "Feedback";
-"MY_ACCOUNT_FAQ" = "FAQ";
-"MY_ACCOUNT_CHANGELOG" = "Changelog";
-"MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Select Language";
-"MY_ACCOUNT_BNS_VERIFIED" = "BNS Verified";
-"MY_ACCOUNT_SHOW_QR" = "Show QR";
-"MY_ACCOUNT_LINK_YOUR_BNS" = "Link Your BNS";
-"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "Read more about BNS";
-"MY_ACCOUNT_SCAN_QR_CODE" = "Scan QR Code";
-
-
-
 // Side Menu
 "SIDE_MENU_SETTINGS" = "Settings";
 "SIDE_MENU_NOTIFICATION" = "Notification";
@@ -910,7 +890,6 @@
 "BCHAT_ID_DESCRIPTION" = "Your BChat ID is like your username. You can share it with your friends to begin a conversation.";
 "BELDEX_ADDRESS" = "Beldex Address";
 "BELDEX_ADDRESS_DESCRIPTION" = "Your Beldex address is connected to your BChat ID. You can use this address to receive BDX.";
-"CONTINUE" = "Continue";
 "REGISTER" = "Register";
 
 
@@ -920,7 +899,6 @@
 "RE_ENTER_PIN" = "Re-Enter your PIN";
 "NEXT" = "Next";
 "PASSWORD_CREATED_SUCCESSFULLY" = "Password Created successfully.";
-"OK" = "Ok";
 "PASSWORD_DOES_NOT_MATCH" = "Password does not match";
 
 
@@ -930,7 +908,6 @@
 "COPY_SEED" = "Copy Seed";
 "SAVE" = "Save";
 "COPY_AND_SAVE_SEED_TO_CONTINUE" = "Copy and save the seed to continue";
-"CONTINUE" = "Continue";
 "COPIED_TO_CLIPBOARD" = "Copied to clipboard";
 
 
@@ -940,15 +917,12 @@
 "ENTER_SEED" = "Enter your Seed";
 "CLEAR" = "Clear";
 "PASTE_SEED_TO_CONTINUE" = "Paste the seed to Continue";
-"CONTINUE" = "Continue";
 "PLEASE_ENTER_VALID_SEED" = "Please enter a valid seed";
 "SOMETHING_WENT_WRONG_CHECK_MNEMONIC" = "Something went wrong. Please check your mnemonic and try again";
 
 
 // Restore from Seed: // RestoreNameVC
 "RESTORE_FROM_SEED" = "Restore from Seed";
-"DISPLAY_NAME" = "Display Name";
-"ENTER_NAME" = "Enter Name";
 "PICK_RESTORE_HEIGHT" = "Pick a restore height";
 "ENTER_BLOCKHEIGHT_TO_RESTORE" = "Enter Blockheight to Restore";
 "PICK_DATE" = "Pick a Date";
@@ -957,9 +931,6 @@
 "RESTORE_FROM_HEIGHT" = "Restore from height";
 "RESTORE" = "Restore";
 "SETUP_SUCCESS" = "Yippie! Your BChat is being set up!";
-"PLEASE_PICK_DISPLAY_NAME" = "Please pick a display name";
-"PLEASE_ENTER_VALID_NAME" = "Please enter a valid name";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Please pick a shorter display name";
 "ENTER_VALID_BLOCKHEIGHT" = "Enter a valid blockheight";
 "ENTER_BLOCKHEIGHT_LESS_THAN_CURRENT" = "Enter blockheight less than current blockheight";
 
@@ -968,11 +939,10 @@
 // Account Settings Screen: // MyAccountBnsViewController
 "EDIT" = "Edit";
 "DONE" = "Done";
-"BELDEX_ADDRESS" = "Beldex Address";
-"BCHAT_ID" = "BChat ID";
 "SHOW_QR" = "Show QR";
 "SCAN_QR_CODE" = "Scan QR code";
 "SHARE" = "Share";
+
 //"LINK_BNS" = "Link Your BNS";
 "READ_MORE_BNS" = "Read more about BNS";
 "HOPS" = "Hops";
@@ -986,10 +956,6 @@
 "PROFILE_PICTURE" = "Profile Picture";
 "UPLOAD" = "Upload";
 "REMOVE_PICTURE" = "Remove Picture";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Please pick a shorter display name";
-//"PLEASE_PICK_DISPLAY_NAME" = "Please pick display name";
-"PLEASE_ENTER_VALID_NAME" = "Please enter a valid name";
-
 
 // Link BNS Screen: // LinkBNSVC
 "LINK_BNS" = "Link BNS";
@@ -1002,7 +968,6 @@
 "LINK" = "Link";
 "INVALID_BNS" = "Invalid BNS";
 "BNS_LINKED_SUCCESSFULLY" = "BNS Linked Successfully";
-"OK" = "ok";
 
 
 // Hops screen: // HopsViewController
@@ -1023,12 +988,9 @@
 "CHANGE_PASSWORD_SCREEN" = "Change Password screen";
 "ENTER_OLD_PIN" = "Enter Old PIN";
 "ENTER_NEW_PIN" = "Enter New PIN";
-"NEXT" = "Next";
 "NEW_PASSWORD_NOT_SAME" = "New Password Should not be same as old password";
 "INCORRECT_PASSWORD_ENTERED" = "Incorrect Password Entered";
-"PASSWORD_DOES_NOT_MATCH" = "Password does not match";
 "PASSWORD_CHANGED_SUCCESSFULLY" = "Password Changed successfully";
-"OK" = "Ok";
 
 
 // Screen Inactivity Timeout:
@@ -1040,10 +1002,8 @@
 "5_MINUTES" = "5 Minutes";
 "15_MINUTES" = "15 Minutes";
 "30_MINUTES" = "30 Minutes";
-"OK" = "Ok";
 
 // Chat Settings:
-"CHAT_SETTINGS" = "Chat";
 "ENTER_KEY_SENDS" = "Enter Key sends";
 "MESSAGE_TRIMMING" = "Message Trimming";
 "DELETE_OLD_MESSAGES" = "Delete old Messages";
@@ -1055,10 +1015,8 @@
 "DELETE_ALL_OLD_MESSAGES_NOW" = "Delete All Old Messages Now?";
 "TRIM_CONFIRMATION" = "This Will immediately trim all conversation to the 500 most recent messages";
 "DELETE" = "Delete";
-"CANCEL" = "Cancel";
 
 // Blocked Contacts: // NewBlockedContactVC
-"BLOCKED_CONTACTS" = "Blocked Contacts";
 "NO_BLOCKED_CONTACT_YET" = "No Blocked contact yet";
 "UNBLOCK" = "Unblock";
 "UNBLOCK_SELECTED" = "Unblock selected";
@@ -1070,17 +1028,12 @@
 "DELETE_DATA_ON_DEVICE" = "Delete data on this device";
 "DELETE_ENTIRE_ACCOUNT" = "Delete Entire Account";
 "DELETE_DATA_FROM_NETWORK" = "Delete data from the network";
-"OK" = "Ok";
-"CANCEL" = "Cancel";
 
 // Clear all data confirmation // NewClearDataVC
 "CLEAR_ALL_DATA_CONFIRMATION" = "Are you sure you want to permanently clear all data from this device?";
-"CLEAR" = "Clear";
-"CANCEL" = "Cancel";
 
 // Delete entire account // NewClearDataVC
 "DELETE_ENTIRE_ACCOUNT_CONFIRMATION" = "Are you sure you want to permanently clear all data from the Beldex Network?";
-"DELETE" = "Delete";
 "CANCEL_LOWERCASE" = "cancel";
 
 // Settings
@@ -1106,11 +1059,12 @@
 "LINK_PREVIEWS_DESCRIPTION" = "Previews are supported for Imgur, Instagram, Pinterest, Reddit and YouTube Links";
 "VOICE_VIDEO_CALLS" = "Voice and video calls";
 "VOICE_VIDEO_CALLS_DESCRIPTION" = "Allow access to accept voice and video calls from other users";
+"KEEP_CHATS_ARCHIVED" = "Keep chats archived";
+"KEEP_CHATS_ARCHIVED_DESCRIPTION" = "Archived chats will remain archived when you receive a new message.";
 
 // Voice/video calls
 "VOICE_VIDEO_CALLS_WARNING" = "The current implementation of voice calls will expose your IP address to the Beldex servers and the calling/called user";
 "ENABLE" = "Enable";
-"CANCEL" = "Cancel";
 
 // Notifications //
 "NOTIFICATIONS" = "Notifications";
@@ -1129,7 +1083,6 @@
 "NAME_AND_CONTENT" = "Name and Content";
 "NAME_ONLY" = "Name only";
 "NO_NAME_OR_CONTENT" = "No Name or Content";
-"CANCEL" = "Cancel";
 
 // Message Requests // NewMessageRequestVC
 "MESSAGE_REQUESTS" = "Message Requests";
@@ -1137,17 +1090,14 @@
 "ACCEPT_REQUEST" = "Accept Request?";
 "ACCEPT_REQUEST_CONFIRMATION" = "Are you sure you want to accept this request?";
 "ACCEPT" = "Accept";
-"CANCEL" = "Cancel";
 "BLOCK_REQUEST" = "Block Request?";
 "BLOCK_REQUEST_CONFIRMATION" = "Are you sure you want to block this request?";
 "BLOCK" = "Block";
 "DELETE_REQUEST" = "Delete Request?";
 "DELETE_REQUEST_CONFIRMATION" = "Are you sure you want to delete this request?";
-"DELETE" = "Delete";
 
 
 // Recovery Seed // NewAlertRecoverySeedVC
-"RECOVERY_SEED" = "Recovery Seed";
 "IMPORTANT" = "Important";
 "NEVER_SHARE_SEED" = "Never Share your seed with anyone!";
 "SEED_WARNING" = "Your seed can be used to restore your account. Never share it with anyone or store a digital copy of it. Never enter your seed in any other website or application other than BChat or the official Beldex wallet.";
@@ -1165,7 +1115,6 @@
 // Invite
 "INVITE" = "Invite";
 "SHARING_TEXT" = "Sharing text";
-"CANCEL" = "Cancel";
 "INVITE_MESSAGE" = "Hey, I’ve been using BChat to chat securely and confidentially. Come join me! Download it at";
 
 
@@ -1182,9 +1131,7 @@
 // New Chat //
 "ENTER_CHAT_ID_OR_BNS_NAME" = "Enter Chat ID or BNS Name";
 "CHECK_BCHAT_ID_OR_BNS" = "Please check the BChat ID or BNS name and try again";
-"VERIFYING" = "Verifying";
 "INVALID_QR_CODE" = "Unable to recognized a valid code from uploaded image";
-"CANCEL" = "Cancel";
 "LETS_BCHAT" = "Let’s Bchat";
 "SCAN_QR" = "Scan QR";
 "UPLOAD_FROM_GALLERY" = "Upload from gallery";
@@ -1200,22 +1147,17 @@
 
 
 // Social Group //
-"SOCIAL_GROUP" = "Social group";
 "JOIN_SOCIAL_GROUP" = "Join a Social Group";
 "ENTER_SOCIAL_GROUP_URL" = "Enter a social group URL";
-"NEXT" = "Next";
 "OR_JOIN" = "Or join";
 "COULDNT_JOIN_GROUP" = "Couldn’t join the group";
 "INVALID_URL" = "Invalid URL";
 
 // Scan QR //
-"SCAN_QR" = "Scan QR";
-"UPLOAD_FROM_GALLERY" = "Upload from gallery";
 "SCAN_SOCIAL_GROUP_QR_DESCRIPTION" = "Scan a social group’s QR code for joining a social group. QR Codes can be found on the social group website link";
 
 // Home Screen
 "CHATS" = "Chats";
-"SEARCH_PEOPLE_AND_GROUPS" = "Search people and groups";
 "EMPTY_STATE_MESSAGE" = "Much empty. Such wow.";
 "INVITE_FRIENDS_MESSAGE" = "Go get some friends to BChat!";
 "HOP_CONNECTION_ERROR" = "You are not connected to the hop. Check your internet connection or Restart the app!";
@@ -1228,12 +1170,9 @@
 "DETAILS" = "Details";
 "PIN" = "Pin";
 "UNPIN" = "Unpin";
-"BLOCK" = "Block";
-"UNBLOCK" = "Unblock";
 "ARCHIVE_CHAT" = "Archive Chat";
 "MUTE_NOTIFICATION" = "Mute Notification";
 "UNMUTE" = "Unmute";
-"DELETE" = "Delete";
 "NOTIFICATION_SETTINGS" = "Notification Settings";
 "MARK_ALL_AS_READ" = "Mark all as read";
 
@@ -1241,7 +1180,6 @@
 "WALLET_SYNCING" = "Wallet Syncing";
 "WALLET_SYNCING_WARNING" = "If you close the wallet, synchronization will be paused. Are you sure you want to exit the wallet";
 "EXIT" = "Exit";
-"CANCEL" = "Cancel";
 
 // Details
 "ENTER_NICKNAME" = "Enter a nickname";
@@ -1263,37 +1201,26 @@
 
 // Block Contact
 "BLOCK_CONTACT" = "Block contact";
-"BLOCK_CONTACT_CONFIRMATION" = "Are you sure you want to block this contact";
 "YES" = "Yes";
-"CANCEL" = "Cancel";
 
 // Unblock Contact
 "UNBLOCK_CONTACT" = "Unblock Contact";
 "UNBLOCK_CONTACT_CONFIRMATION" = "Are you sure you want to unblock this contact";
-"UNBLOCK" = "Unblock";
-"CANCEL_LOWERCASE" = "cancel";
 
 // Delete Conversation - Group Delete
 "DELETE_CONVERSATION" = "Delete Conversation";
 "DELETE_GROUP_CONFIRMATION" = "Because you are the creator this group it will be deleted for everyone this cannot be undone";
-"YES" = "Yes";
 "NO" = "No";
 
 // Delete Conversation - Leave Group
 "LEAVE_GROUP_CONFIRMATION" = "Are you sure you want to leave this group";
-"YES" = "Yes";
-"NO" = "No";
 
 // Delete Conversation - Delete Chat
 "DELETE_CONVERSATION_CONFIRMATION" = "Are you sure you want to delete this Conversation";
-"YES" = "Yes";
-"NO" = "No";
 
 // Archived Chats
-"ARCHIVED_CHATS" = "Archived Chats";
 "AUTO_UNARCHIVE_MESSAGE" = "Chats will automatically Unarchived when a new messages are received";
 "UNARCHIVE_CHAT" = "Unarchive chat";
-"MUTE_NOTIFICATION" = "Mute Notification";
 "UNMUTE_NOTIFICATION" = "Unmute Notification";
 
 
@@ -1301,7 +1228,6 @@
 // Chats Screen
 "MESSAGE_REQUEST" = "Message Request";
 "MESSAGE_REQUEST_INFO" = "Sending a message to this user will automatically accept their message request and reveal your BChat ID";
-"ACCEPT" = "Accept";
 "DECLINE" = "Decline";
 
 // Permissions
@@ -1324,12 +1250,10 @@
 "CALL_MISSED" = "Call Missed!";
 //"CALL_MISSED_PERMISSION" = "Call missed from “” because you needed to enable the ‘voice and video calls’ permission in the privacy settings";
 "CALL_MISSED_PERMISSION" = "Call missed from “%@” because you needed to enable the ‘voice and video calls’ permission in the privacy settings";
-"OK" = "ok";
 
 // Open URL
 "OPEN_URL" = "Open URL?";
 "OPEN_URL_CONFIRMATION" = "Are you sure you want to open";
-"COPY" = "Copy";
 "OPEN" = "Open";
 
 // Reactions
@@ -1339,8 +1263,6 @@
 // Delete Messages
 "DELETE_SELECTED_MESSAGE" = "Delete Selected message?";
 "DELETE_SELECTED_MESSAGE_INFO" = "This will permanently delete the selected message";
-"DELETE" = "Delete";
-"CANCEL" = "Cancel";
 
 "DELETE_MESSAGE" = "Delete Message";
 "DELETE_JUST_FOR_ME" = "Delete just for me";
@@ -1357,22 +1279,17 @@
 "SEARCH" = "Search";
 "ADD_TO_HOME_SCREEN" = "Add to home screen";
 "DISAPPEARING_MESSAGES" = "Disappearing messages";
-"BLOCK" = "Block";
-"MUTE_NOTIFICATION" = "Mute notification";
 "MESSAGE_DETAILS" = "Message details";
 "COPY_TEXT" = "Copy text";
 
 // Chats Screen More Option
 "SELECT" = "Select";
 "REPLY" = "Reply";
-"COPY" = "Copy";
-"DELETE" = "Delete";
 
 // Warning
 "WARNING" = "Warning";
 "RECOVERY_SEED_WARNING" = "This is your recovery seed. If you send it to someone they will have full access to your account";
 "SEND" = "Send";
-"CANCEL" = "Cancel";
 
 // Chats Screen Control Messages
 "ACCEPTED_MESSAGE_REQUEST" = "You have accepted the message request from";
@@ -1392,8 +1309,6 @@
 // Call Permission Required
 "CALL_PERMISSION_REQUIRED" = "Call permission Required";
 "ENABLE_VOICE_VIDEO_CALLS" = "You can enable the ‘voice and video calls’ permission in the privacy settings.";
-"SETTINGS" = "Settings";
-"CANCEL" = "Cancel";
 
 // Record Permission Required
 "RECORD_PERMISSION_REQUIRED" = "Record permission Required";
@@ -1402,23 +1317,17 @@
 "DENY" = "Deny";
 
 // Pay As You Chat
-"PAY_AS_YOU_CHAT" = "Pay as you chat";
 "ENABLE_PAY_AS_YOU_CHAT" = "Enable pay as you chat from settings → wallet Settings → Pay As You Chat to use this option";
-"OK" = "Ok";
-"CANCEL" = "Cancel";
 
 // Trust
 "TRUST" = "Trust";
 "DOWNLOAD_MEDIA_CONFIRMATION" = "Are you sure you want to download media sent by";
 "DOWNLOAD" = "Download";
-"CANCEL" = "Cancel";
 
 
 // Save to Storage
 "SAVE_TO_STORAGE" = "Save to Storage";
 "SAVE_TO_STORAGE_WARNING" = "Saving this media to storage will allow any other apps on your device to access it";
-"YES" = "Yes";
-"NO" = "No";
 "PLEASE_WAIT_DOWNLOAD" = "Please wait until attachment has finished downloading";
 "SAVING_ATTACHMENT" = "Saving attachment";
 "SAVING_ATTACHMENT_TO_STORAGE" = "Saving attachment to storage";
@@ -1427,27 +1336,21 @@
 // Clear Chat
 "CLEAR_CHAT" = "Clear chat";
 "CLEAR_CHAT_CONFIRMATION" = "Are you sure you want to clear all the chat from this contact";
-"CLEAR" = "Clear";
-"CANCEL" = "Cancel";
 
 // Message Details
-"MESSAGE_DETAILS" = "Message Details";
 "SENT" = "Sent";
 
 // All Media
-"ALL_MEDIA" = "All Media";
 "MEDIA" = "Media";
 "DOCUMENT" = "Document";
 "NO_MEDIA_ITEMS" = "No Media items to show";
 "NO_DOCUMENT_ITEMS" = "No document items to show";
 
 // Search
-"SEARCH" = "Search";
 "NO_MATCHES_FOUND" = "No matches found!";
 
 // Forward
 "FORWARD" = "Forward";
-"SEARCH_CONTACT" = "Search contact";
 "SECRET_GROUPS" = "Secret groups";
 "SOCIAL_GROUPS" = "Social groups";
 "CONTACTS" = "Contacts";
@@ -1457,24 +1360,14 @@
 
 // Share Contacts //
 "SHARE_CONTACTS" = "Share Contacts";
-"SEARCH_CONTACT" = "Search contact";
 "NO_CONTACT_FOUND" = "No Contact found";
-"SEND" = "Send";
 
 // Group Chat More Option //
 "GROUP_CHAT_MORE_OPTION" = "Group chat more option";
-"SELECT" = "Select";
-"REPLY" = "Reply";
-"COPY" = "Copy";
 "COPY_BCHAT_ID" = "Copy BChat ID";
-"DELETE" = "Delete";
-"MESSAGE_DETAILS" = "Message details";
-"COPY_TEXT" = "Copy text";
 
 // Group Info
 "GROUP_INFO" = "Group Info";
-"ALL_MEDIA" = "All media";
-"DISAPPEARING_MESSAGES" = "Disappearing messages";
 "DISAPPEARING_MESSAGES_INFO" = "When enabled, messages between you and the group will disappear after they have been seen";
 "EDIT_GROUP" = "Edit group";
 "NOTIFY_FOR_MENTION_ONLY" = "Notify for mention only";
@@ -1483,7 +1376,6 @@
 "MEMBERS" = "Members";
 "MESSAGE_TO" = "Message to";
 "SEARCH_MEMBERS" = "Search Members";
-"ENTER_NAME" = "Enter name";
 "NO_RECORDS_FOUND" = "No records found!";
 
 
@@ -1491,21 +1383,13 @@
 "LEAVE_GROUP_CREATOR" = "Leave group";
 "LEAVE_GROUP_CREATOR_WARNING" = "Because you are the creator of this group it will deleted by everyone. This cannot be undone";
 "LEAVE" = "Leave";
-"CANCEL" = "Cancel";
 
 // Leave Group
-"LEAVE_GROUP" = "Leave group";
-"LEAVE_GROUP_CONFIRMATION" = "Are you sure you want to leave this group";
-"LEAVE" = "Leave";
-"CANCEL" = "Cancel";
 
 // Edit Group //
-"EDIT_GROUP" = "Edit Group";
 "ENTER_NEW_GROUP_NAME" = "Enter a new group name";
 "REMOVE_USER_FROM_GROUP" = "Remove user from group";
 "SELECT_CONTACTS" = "Select contacts";
-"SEARCH_CONTACT" = "Search Contact";
-"NO_CONTACT_FOUND" = "No Contact found";
 "ADD" = "Add";
 "GROUP_CANT_BE_EMPTY" = "Group can't be empty";
 "ENTER_DIFFERENT_NAME" = "Enter a different name";
@@ -1523,12 +1407,7 @@
 
 // Social Group Chat
 "SOCIAL_GROUP_CHAT" = "Social group chat";
-"ALL_MEDIA" = "All Media";
-"SEARCH" = "Search";
-"ADD_TO_HOME_SCREEN" = "Add to Home screen";
-"NOTIFICATION_SETTINGS" = "Notification Settings";
 "ADD_MEMBERS" = "Add Members";
-"SEARCH_CONTACT" = "Search Contact";
 "NO_CONTACTS_FOUND" = "No Contacts Found";
 "COMMUNITY_GUIDELINES" = "Community Guidelines";
 "READ" = "Read";
@@ -1553,12 +1432,10 @@
 "SCAM_WARNING" = "Beware of scammers. Admins will not DM you first.";
 
 // Toast Message
-"COPIED_TO_CLIPBOARD" = "Copied to clipboard";
 
 // Verify Password
 "VERIFY_PASSWORD" = "Verify Password";
 "ENTER_BCHAT_PIN" = "Enter your 4 digit BChat PIN";
-"INVALID_PASSWORD" = "Invalid Password";
 
 
 "ABOUT_TITLE" = "About";
@@ -1575,28 +1452,336 @@
 "CLEAR_CONVERSATION_HISTORY" = "Clear Conversation History";
 "CLEAR_CONVERSATION_HISTORY_CONFIRMATION" = "Are you sure? This cannot be undone.";
 "DELETE_EVERYTHING" = "Delete Everything";
-"CANCEL" = "Cancel";
 
 "NOTIFICATION_SOUNDS" = "Notification Sounds";
 "MESSAGE_SOUND" = "Message Sound";
 "PLAY_WHILE_OPEN" = "Play While Open";
+"NOTIFICATION CONTENT DESCRIPTION" = "The information shown in notifications when your phone is locked.";
 
 "CONTACT_INFO" = "Contact Info";
-"DISPLAY_NAME" = "Display Name";
-"DONE" = "Done";
-"ALL_MEDIA" = "All Media";
 "SEARCH_CONVERSATION" = "Search Conversation";
 
-"DISAPPEARING_MESSAGES" = "Disappearing Messages";
 "DISAPPEARING_MESSAGES_DESCRIPTION" = "When enabled, messages between you and the group will disappear after they have been seen.";
 
 "MUTE" = "Mute";
 
 "BLOCK_THIS_USER" = "Block This User";
-"BLOCK_CONTACT" = "Block Contact";
 "BLOCK_CONTACT_CONFIRMATION" = "Are you sure you want to block this contact?";
-"BLOCK" = "Block";
 
 "REPORT" = "Report";
 "REPORT_USER_DESCRIPTION" = "This user will be reported to the BChat Team.";
 "OK" = "OK";
+
+"MY_ACCOUNT_SCAN_QR_CODE" = "Scan QR Code";   // Started Localization here.
+//"MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Select Language";
+"MY_ACCOUNT_BNS_VERIFIED" = "BNS Verified";
+
+// My Account language settings
+"MY_ACCOUNT_HOPS" = "Hops";
+"MY_ACCOUNT_CHANGE_PASSWORD" = "Change Password";
+"MY_ACCOUNT_BLOCKED_CONTACTS" = "Blocked Contacts";
+"MY_ACCOUNT_CLEAR_DATA" = "Clear Data";
+"MY_ACCOUNT_FEEDBACK" = "Feedback";
+"MY_ACCOUNT_FAQ" = "FAQ";
+"MY_ACCOUNT_CHANGELOG" = "Changelog";
+"MY_ACCOUNT_SHOW_QR" = "Show QR";
+"MY_ACCOUNT_LINK_YOUR_BNS" = "Link Your BNS";
+"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "Read more about BNS";
+
+// Newly added key.--About BNS Screen.
+"MY_ACCOUNT_ABOUT_BNS" = "About BNS";
+"MY_ACCOUNT_BNS_HEADLINE" = "BNS: Your Decentralized Identity in the Beldex Ecosystem";
+"MY_ACCOUNT_BNS_HEADLINE_CONTENT" = "BNS (Beldex Name Service) is your gateway to a seamless experience within the Beldex ecosystem. With BNS, you can create a unique, easy-to-remember name that links to your various Beldex identities";
+"MY_ACCOUNT_KEY_BENEFITS" = "Key Benefits";
+"MY_ACCOUNT_UNIFIED_IDENTITY" = "Unified Identity";
+"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = " Connect your BChat ID, Beldex Wallet Address, and BelNet ID to a single BNS name. This simplifies your interactions across the Beldex ecosystem";
+"MY_ACCOUNT_EASE_OF_USE" = "Ease of Use";
+"MY_ACCOUNT_EASE_OF_USE_CONTENT" = "Say goodbye to complicated alphanumeric strings. With your BNS name, messaging and transactions become straightforward and user-friendly";
+"MY_ACCOUNT_BADGE" = "Badge of Trust";
+"MY_ACCOUNT_BADGE_CONTENT" = "Link your BChat ID to your BNS name and complete the verification process to earn a BNS badge. This badge adds a layer of trust and recognition within the community";
+"MY_ACCOUNT_PRICING" = "Pricing";
+"MY_ACCOUNT_PRICING_1" = "Users can register their BNS names for 1, 2, 5, and 10 years for as low as";
+"MY_ACCOUNT_PRICING_2" = "650 BDX, 1000 BDX, 2000 BDX, and 4000 BDX";
+"MY_ACCOUNT_PRICING_3" = "respectively";
+"MY_ACCOUNT_USING_BNS_CONTENT" = "Using BNS names enhances your privacy, security, and convenience. Whether you're sending a message, making a transaction, or using decentralized services, your BNS name ensures a consistent and simplified experience";
+"MY_ACCOUNT_USING_GET_STARTED" = "Get started with your BNS name today and enjoy the benefits of a decentralized identity across all your Beldex services!";
+
+// Contact Info Screen
+
+"CONTACT_INFO_TITLE" = "Contact Info";
+"CONTACT_INFO_ALL_MEDIA" = "All Media";
+"CONTACT_INFO_SEARCH_CONVERSATION" = "Search Conversation";
+"CONTACT_INFO_DISAPPEARING_MESSAGES" = "Disappearing Messages";
+"CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION" = "When enabled, messages between you and the group will disappear after they have been seen.";
+"CONTACT_INFO_MESSAGE_SOUND" = "Message Sound";
+"CONTACT_INFO_SOUND_NOTE" = "Note";
+"CONTACT_INFO_MUTE" = "Mute";
+"CONTACT_INFO_BLOCK_USER" = "Block This User";
+"CONTACT_INFO_REPORT_USER" = "Report";
+
+// Contact Info - Group Settings
+
+"CONTACT_INFO_ADD_MEMBERS" = "Add Members";
+"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "Notify for Mentions Only"; 
+"CONTACT_INFO_EDIT_GROUP" = "Edit Group";
+"CONTACT_INFO_LEAVE_GROUP" = "Leave Group";
+"CONTACT_INFO_UNBLOCK_THIS_USER" = "Unblock This User";
+
+
+"APPLY CHANGES" = "Apply Changes";
+"MEMBER" = "Member";
+
+// Sound Selection Screen
+
+"SOUND_SCREEN_TITLE" = "Sound";
+"SOUND_SECTION_TITLE" = "Sound";
+"SOUND_OPTION_NONE" = "None";
+"SOUND_OPTION_NOTE_DEFAULT" = "Note (default)";
+
+
+// Remainiing hardcoded keys
+
+/* ===== Common / shared ===== */
+"COMMON_ANONYMOUS" = "Anonymous";
+"COMMON_UNKNOWN_GROUP" = "Unknown Group";
+"COMMON_AN_ERROR_OCCURRED" = "An error occurred.";
+"COMMON_CHECK_INTERNET_AND_RETRY" = "Please check your internet connection and try again.";
+"COMMON_ARE_YOU_SURE_CANNOT_BE_UNDONE" = "Are you sure? This cannot be undone.";
+"COMMON_CANNOT_BE_UNDONE" = "This cannot be undone.";
+"COMMON_PRIVACY_SETTINGS" = "Privacy Settings";
+"COMMON_RESEND" = "Resend";
+"COMMON_BACK" = "Back";
+"COMMON_REMOVE" = "Remove";
+"COMMON_MUTED" = "Muted";
+"COMMON_CHAT_ID" = "Chat ID";
+"APPLICATION_NAME" = "BChat";
+"MESSAGE" = "Message";
+"accessibility_share_contact_button" = "Share contact";
+
+/* ===== Language screen / My account (keys already used in code but missing in English) ===== */
+"MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Select Language";
+
+/* ===== Call screen (in-call) and call banner ===== */
+"CALL_END_TO_END_ENCRYPTED" = "End to End Encrypted";
+"CALL_CONNECTING" = "Connecting...";
+"CALL_RECONNECTING" = "Reconnecting...";
+"CALL_CALLING" = "Calling...";
+"CALL_INCOMING" = "Incoming Call...";
+"CALL_ENDED" = "Call Ended";
+"CALL_PERSON" = "Person";
+"CALL_CANT_START" = "Can't start a call.";
+"CALL_CANT_ANSWER" = "Can't answer the call.";
+"CALL_PREVIEW" = "Preview";
+"CALL_TAP_TO_RETURN" = "Tap to Return to the Call";
+"CALL_IN_PROGRESS" = "Call in progress";
+
+/* ===== Conversation – call message cells ===== */
+"CALL_MSG_TAP_TO_CALL_BACK" = "Tap to call back";
+"CALL_MSG_CALL" = "Call";
+"CALL_MSG_NO_ANSWER" = "No answer";
+
+/* ===== Conversation (chat) screen ===== */
+"CONVERSATION_SEARCH_GIF" = "Search GIFs";
+"CONVERSATION_GIF_METADATA_WARNING" = "You will not have full metadata protection when sending GIFs";
+"CONVERSATION_TEXT_LIMIT_EXCEEDED" = "Text limit exceeded: Maximum limit of messages is 4096 characters";
+"CONVERSATION_CHAT_WITH_CONTACT_NOW" = "Do you want to chat with this contact now?";
+"CONVERSATION_COPY_MASTER_NODE_INFO" = "Copy Master Node Info";
+"CONVERSATION_REPORT_DELETE_TITLE" = "Report & Delete";
+"CONVERSATION_REPORT_DELETE_MESSAGE" = "This message will be forwarded to the BChat Team & will be deleted.";
+"CONVERSATION_REPORT_MESSAGE" = "This message will be reported to the BChat Team.";
+"CONVERSATION_SAVE_TO_GALLERY_TITLE" = "Save to Gallery?";
+"CONVERSATION_SAVE_TO_GALLERY_MESSAGE" = "Saving this media to your gallery will allow any other apps on your device to access it.";
+"CONVERSATION_BAN_USER_MESSAGE" = "This will ban the selected user from this room. It won't ban them from other rooms.";
+"CONVERSATION_BAN_AND_DELETE_MESSAGE" = "This will ban the selected user from this room and delete all messages sent by them. It won't ban them from other rooms or delete the messages they sent there.";
+"CONVERSATION_DECLINE_REQUEST_CONFIRM" = "Declining this request will permanently block this user, are you sure?";
+"CONVERSATION_DELETE_CHAT_TITLE" = "Delete Chat";
+"CONVERSATION_DELETE_CHAT_CONFIRM" = "Are you sure you want to delete this chat from this contact?";
+"CONVERSATION_YOU_BLOCKED_FORMAT" = "You Blocked %@! Click here to Unblock.";
+"CONVERSATION_FILE" = "File";
+"CONVERSATION_AUDIO" = "Audio";
+"CONVERSATION_VIEW_ALL" = "View all";
+"CONVERSATION_VIEW_CONTACTS" = "View Contacts";
+"CONVERSATION_VOICE_PAUSE" = "Pause";
+
+/* ===== Message details ===== */
+"MSG_DETAILS_NO_NETWORK" = "No network connection";
+"MSG_DETAILS_SENDING" = "Sending";
+
+/* ===== Conversation settings (old screen) ===== */
+"CONV_SETTINGS_ENTER_NAME" = "Enter a name";
+"CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT" = "Disappear after %@";
+"CONV_SETTINGS_DISAPPEAR_EXPLANATION" = "When enabled, messages between you and %@ will disappear after they have been seen.";
+
+/* ===== Chat settings screen ===== */
+"CHAT_SETTINGS_CONTACT_BLOCKED" = "This contact is blocked. If you want to change this, please unblock them.";
+"CHAT_SETTINGS_DEFAULT" = "Default";
+"CHAT_SETTINGS_DISAPPEAR" = "Disappear";
+"CHAT_SETTINGS_AFTER_1_DAY" = "after 1 day";
+"CHAT_SETTINGS_DELETE_GROUP_CREATOR" = "Because you are the creator of this group it will be deleted for everyone. This cannot be undone.";
+"CHAT_SETTINGS_REPORT_USER_FORMAT" = "Report %@";
+"CHAT_SETTINGS_REPORT_USER_MESSAGE" = "This user will be reported to BChat Team.";
+
+/* ===== Home (chat list) ===== */
+"HOME_START_A_CHAT" = "Start a Chat";
+"HOME_DELETE_CONVERSATION_TITLE" = "Delete Conversation?";
+"HOME_HIDE_REQUEST_TITLE" = "Hide Message request?";
+"HOME_HIDE_REQUEST_MESSAGE" = "Once they are hidden, you can access them from Settings > Message Requests.";
+"HOME_ARCHIVE" = "Archive";
+"HOME_NAME_AND_OTHERS_FORMAT" = "%1$@ and %2$@ more";
+
+/* ===== Archived chats ===== */
+"ARCHIVE_SETTINGS_TITLE" = "Archive Settings";
+"ARCHIVE_INFO_FORMAT" = "These chats stay %@ when new messages are received. Tap to change";
+"ARCHIVE_STATUS_ARCHIVED" = "archived";
+"ARCHIVE_STATUS_UNARCHIVED" = "unarchived";
+"ARCHIVE_UNARCHIVE" = "Unarchive";
+
+/* ===== Join open group modal ===== */
+"JOIN_GROUP_TITLE_FORMAT" = "Join %@?";
+"JOIN_GROUP_CONFIRM_FORMAT" = "Are you sure you want to join the %@ open group?";
+"JOIN_GROUP_BUTTON" = "Join";
+
+/* ===== Permission modals and alerts ===== */
+"PERMISSION_ACCESS_REQUIRED_FORMAT" = "BChat needs %@ access to continue. You can enable access in the iOS settings.";
+"PERMISSION_CAMERA_QR" = "BChat needs camera access to scan QR codes.";
+"PERMISSION_CAMERA_ENABLE_HINT" = "You can enable camera access in your device settings.";
+
+/* ===== Create / edit group ===== */
+"CREATE_GROUP_PLEASE_WAIT" = "Please wait while the group is created...";
+"CREATE_GROUP_FAILED_TITLE" = "Couldn't Create Group";
+"EDIT_GROUP_FAILED_TITLE" = "Couldn't Update Group";
+"EDIT_GROUP_CANT_LEAVE_WHILE_EDITING" = "Can't leave while adding or removing other members.";
+
+/* ===== Link BNS ===== */
+"LINK_BNS_DECRYPT_FAILED" = "Couldn't decrypt BNS name";
+"LINK_BNS_VERIFIED" = "Verified";
+
+/* ===== Media viewer ===== */
+"MEDIA_DOWNLOADED_SUCCESSFULLY" = "Downloaded successfully";
+"MEDIA_DOWNLOAD_COMPLETE_TITLE" = "Download Complete";
+"MEDIA_DOWNLOAD_COMPLETE_MESSAGE" = "The file has been downloaded and saved to your documents.";
+"GIF_PICKER_TITLE" = "GIF";
+
+/* ===== My account ===== */
+"MY_ACCOUNT_TITLE" = "My Account";
+"MY_ACCOUNT_SETTINGS_TITLE" = "Account Settings";
+"MY_ACCOUNT_CHOOSE_IMAGE" = "Choose Image";
+"MY_ACCOUNT_CHOOSE_PHOTO" = "Choose Photo";
+"MY_ACCOUNT_MAX_FILE_SIZE_TITLE" = "Maximum File Size Exceeded";
+"MY_ACCOUNT_UPDATE_PROFILE_FAILED" = "Couldn't Update Profile";
+"MY_ACCOUNT_SELECT_SMALLER_PHOTO" = "Please select a smaller photo and try again";
+"MY_ACCOUNT_PICK_PROFILE_PICTURE" = "Please pick a profile picture";
+
+/* ===== Privacy, app and notification settings ===== */
+"PRIVACY_BLOCK_SCREENSHOTS" = "Block Screenshots in the recents list and inside the app";
+"PRIVACY_DISABLE_PREVIEW_TITLE" = "Disable Preview in App Switcher";
+"PRIVACY_DISABLE_PREVIEW_FOOTER" = "Prevent BChat previews from appearing in the app switcher.";
+"PRIVACY_SCREEN_LOCK_FOOTER" = "Require Touch ID, Face ID or your device passcode to unlock BChat’s screen. You can still receive notifications when Screen Lock is enabled. Use BChat’s notification settings to customise the information displayed in notifications.";
+"PRIVACY_TYPING_INDICATORS_FOOTER" = "See and share when messages are being typed (applies to all bchats).";
+"NOTIF_SETTINGS_CONTENT" = "Content";
+"NOTIF_SETTINGS_CONTENT_FOOTER" = "The information shown in notifications when your phone is locked.";
+"DELETE_ACCOUNT_CONFIRM" = "This will permanently delete your account. Are you sure?";
+
+/* ===== PIN, restore seed, scan, search, side menu ===== */
+"PIN_SETUP_SUCCESS" = "Your password has been set up successfully!";
+"RESTORE_SEED_COPY_TOAST" = "Please copy the Seed...";
+"RESTORE_SEED_COPIED_CONFIRM" = "Make sure you have copied the seed!";
+"SCAN_TITLE" = "Scan";
+"SEARCH_MEMBERS_PLACEHOLDER" = "Search people";
+"SIDE_MENU_TITLE" = "Menu";
+"SIDE_MENU_VERSION_FORMAT" = "BChat %@";
+
+/* ===== Share extension ===== */
+"SHARE_EXT_CONTACT_BLOCKED" = "This contact is blocked. If you want to send a message, please unblock them.";
+
+/* ===== Push notifications (Notification Service Extension – add to the extension target too) ===== */
+"PUSH_INCOMING_CALL" = "Incoming call...";
+"PUSH_NEW_MESSAGE" = "You've got a new message";
+
+/* ===== App update alert ===== */
+"APP_UPDATE_REQUIRED_TITLE" = "Update Required";
+"APP_UPDATE_REQUIRED_MESSAGE" = "A new version of the app is available. Please update to the latest version to continue using the app.";
+"APP_UPDATE_BUTTON" = "Update";
+
+/* ===== Kit / extension error + UI strings ===== */
+"ERROR_AN_ERROR_OCCURRED" = "An error occurred.";
+"ERROR_INVALID_URL" = "Invalid URL.";
+"ERROR_INVALID_RESPONSE" = "Invalid response.";
+"ERROR_INVALID_JSON" = "Invalid JSON.";
+"ERROR_CLOCK_OUT_OF_SYNC" = "Your clock is out of sync with the Master Node network. Please check that your device's clock is set to automatic time.";
+"ERROR_RATE_LIMITED" = "Rate limited.";
+"ERROR_MAX_FILE_SIZE_EXCEEDED" = "Maximum file size exceeded.";
+"ERROR_NO_SUCH_ATTACHMENT" = "No such attachment.";
+"ERROR_INVALID_FILE_URL" = "Invalid file URL.";
+"ERROR_AVATAR_WRITE_FAILED" = "Avatar write failed.";
+"CALL_NOTIFICATION_FORMAT" = "%@ is calling...";
+"SOCIAL_GROUP_INVITATION" = "Social group invitation";
+"MNEMONIC_ERROR_GENERIC" = "Something went wrong. Please check your recovery phrase and try again.";
+"MNEMONIC_ERROR_INPUT_TOO_SHORT" = "Looks like you didn't enter enough words. Please check your recovery phrase and try again.";
+"MNEMONIC_ERROR_MISSING_LAST_WORD" = "You seem to be missing the last word of your recovery phrase. Please check what you entered and try again.";
+"MNEMONIC_ERROR_INVALID_WORD" = "There appears to be an invalid word in your recovery phrase. Please check what you entered and try again.";
+"MNEMONIC_ERROR_VERIFICATION_FAILED" = "Your recovery phrase couldn't be verified. Please check what you entered and try again.";
+"SCREEN_LOCK_UNLOCK_BCHAT" = "Unlock BChat";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_AVAILABLE" = "Touch ID/Face ID/Phone Passcode are not available on this device.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_ENROLLED" = "Touch ID/Face ID/Phone Passcode is not configured on this device.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_LOCKOUT" = "Touch ID/Face ID/Phone Passcode is locked out on this device due to authentication failures.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_FAILED" = "Touch ID/Face ID/Phone Passcode authentication failed.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_PASSCODE_NOT_SET" = "Phone Passcode is not set.";
+"SCREEN_LOCK_ENABLE_UNKNOWN_ERROR" = "An unknown error occurred while using Touch ID/Face ID/Phone Passcode.";
+"RETRY_BUTTON_TEXT" = "Retry";
+"ERROR_DESCRIPTION_SERVER_FAILURE" = "Unable to process the server response.";
+
+/* ===== Final UI strings ===== */
+"COMMON_UNKNOWN" = "Unknown";
+"SIDE_MENU_ID_FORMAT" = "ID: %@";
+
+/* ===== Changelog + account strings ===== */
+"CHANGELOG_ITEM_INITIAL_RELEASE" = "Initial release";
+"CHANGELOG_ITEM_ADDED_CHANGELOG" = "Added changelog";
+"CHANGELOG_ITEM_MESSAGE_REQUEST" = "Message request implementation";
+"CHANGELOG_ITEM_LINK_PREVIEW_DEFAULT" = "Link Preview will be turned on by default";
+"CHANGELOG_ITEM_SWIPE_IMAGES" = "Added images for swipe actions";
+"CHANGELOG_ITEM_CALL_FEATURE" = "Call feature added";
+"CHANGELOG_ITEM_BLOCKED_CONTACTS_LIST" = "Blocked contacts list added";
+"CHANGELOG_ITEM_MINOR_BUG_FIXES" = "Minor bug fixes";
+"CHANGELOG_ITEM_REPORT_ISSUE" = "Introduced Report Issue feature";
+"CHANGELOG_ITEM_INCHAT_PAYMENT_CARD" = "Added support for in-chat payment card";
+"CHANGELOG_ITEM_FONT_SIZE" = "Added font size customization for chat";
+"CHANGELOG_ITEM_FONT_OPEN_SANS" = "BChat font changed to the standard font 'Open Sans' across all platforms";
+"CHANGELOG_ITEM_NO_CALL_BLOCKED" = "Users can no longer call blocked contacts";
+"CHANGELOG_ITEM_FIX_BLOCK_POPUP" = "Fixed the block pop-up in the conversation screen for unblocked users";
+"CHANGELOG_ITEM_SEED_VALIDATION" = "Updated seed validation for the restore process";
+"CHANGELOG_ITEM_WALLET_BETA" = "Wallet integration beta release";
+"CHANGELOG_ITEM_WALLET_ADDRESS_BOOK" = "Introduced address book of contacts in Wallet";
+"CHANGELOG_ITEM_IMPROVED_UI_CONTENT" = "Improved UI and content";
+"CHANGELOG_ITEM_PAY_AS_YOU_CHAT" = "Feature: Pay as you chat";
+"CHANGELOG_ITEM_FIX_WALLET_CRASH" = "Fixed crash issues in wallet";
+"CHANGELOG_ITEM_HARDFORK_18" = "Update for Hardfork 18";
+"CHANGELOG_ITEM_HARDFORK_20" = "Update for Hardfork 20";
+"CHANGELOG_ITEM_FIX_MESSAGE_DELAY" = "Fixed message delay issue";
+"CHANGELOG_ITEM_BNS_NEW_CHAT_FUNDS" = "Introduced BNS feature for starting new chats and sending funds";
+"CHANGELOG_ITEM_FIX_PAYMENT_ID" = "Fixed missing payment ID details for integrated address transactions";
+"CHANGELOG_ITEM_UPDATED_NODE_LIST" = "Updated node list";
+"CHANGELOG_ITEM_NEW_DESIGN" = "New design implemented";
+"CHANGELOG_ITEM_REVAMPED_UX" = "Revamped user experience";
+"CHANGELOG_ITEM_LINK_BNS_BADGE" = "Users can link their BNS name and get a verified badge";
+"CHANGELOG_ITEM_NODE_CONNECTIVITY" = "Improved node connectivity for better synchronization";
+"CHANGELOG_ITEM_OVERALL_PERFORMANCE" = "Improved overall performance of the app";
+"CHANGELOG_ITEM_FIX_SOCIAL_GROUP" = "Fixed minor issues in social group";
+"CHANGELOG_ITEM_BNS_START_CHAT" = "Added BNS feature to start new chats";
+"CHANGELOG_ITEM_UPDATED_APP_CONTENT" = "Updated app content";
+"CHANGELOG_ITEM_NEW_DESIGN_REVAMP" = "New design revamp";
+"CHANGELOG_ITEM_IMPROVED_SEARCH" = "Improved search functionality on the home screen";
+"CHANGELOG_ITEM_BLOCK_ON_REQUEST" = "Users can block a user from a message request";
+"CHANGELOG_ITEM_EMOJI_REACTION" = "Introduced emoji reaction feature";
+"CHANGELOG_ITEM_ARCHIVE" = "Added message archive and unarchive functionality";
+"CHANGELOG_ITEM_SECRET_GROUP_INFO" = "Updated secret group info";
+"CHANGELOG_ITEM_SWAP_VIDEOS" = "Users can swap the videos in video calls";
+"CHANGELOG_ITEM_FIX_CALL_CRASH" = "Fixed crashes in calls";
+"CHANGELOG_ITEM_SHARE_MEDIA" = "Users can now share media from any app to BChat";
+"CHANGELOG_ITEM_GIF" = "Introduced GIF feature";
+"CHANGELOG_ITEM_FIX_REQUEST_FLOW" = "Fixed bugs in the message request flow";
+"CHANGELOG_ITEM_FIX_CHAT_SCREEN" = "Fixed issues in chat screen";
+"CHANGELOG_ITEM_SHARE_CONTACT" = "Introduced share contact feature";
+"CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Introduced screenshot notification feature";
+"CHANGELOG_ITEM_REMOVED_WALLET" = "Removed Wallet feature";

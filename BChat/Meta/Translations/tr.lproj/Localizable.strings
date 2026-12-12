@@ -49,7 +49,6 @@
 "BCHAT_ID_DESCRIPTION" = "BChat ID’niz, kullanıcı adınız gibidir. Sohbete başlamak için bunu arkadaşlarınızla paylaşabilirsiniz.";
 "BELDEX_ADDRESS" = "Beldex Adresi";
 "BELDEX_ADDRESS_DESCRIPTION" = "Beldex adresiniz, BChat ID’nize bağlıdır. Bu adresi BDX almak için kullanabilirsiniz.";
-"CONTINUE" = "Devam Et";
 "REGISTER" = "Kayıt";
 
 
@@ -59,7 +58,6 @@
 "RE_ENTER_PIN" = "PIN’inizi tekrar girin";
 "NEXT" = "İleri (Next)";
 "PASSWORD_CREATED_SUCCESSFULLY" = "Şifre başarıyla oluşturuldu.";
-"OK" = "Tamam (OK)";
 "PASSWORD_DOES_NOT_MATCH" = "Şifreler eşleşmiyor";
 
 
@@ -69,7 +67,6 @@
 "COPY_SEED" = "Tohumu Kopyala";
 "SAVE" = "Kaydet";
 "COPY_AND_SAVE_SEED_TO_CONTINUE" = "Devam etmek için tohumu kopyalayıp kaydedin";
-"CONTINUE" = "Devam Et";
 "COPIED_TO_CLIPBOARD" = "Panoya kopyalandı";
 
 
@@ -78,7 +75,6 @@
 "ENTER_SEED" = "Tohumunuzu girin";
 "CLEAR" = "Temizle";
 "PASTE_SEED_TO_CONTINUE" = "Devam etmek için tohumu yapıştırın";
-"CONTINUE" = "Devam Et";
 "PLEASE_ENTER_VALID_SEED" = "Lütfen geçerli bir tohum girin";
 "SOMETHING_WENT_WRONG_CHECK_MNEMONIC" = "Bir şeyler ters gitti. Lütfen mnemonic ifadenizi kontrol edip tekrar deneyin.";
 
@@ -86,8 +82,6 @@
 
 // Restore from Seed:
 "RESTORE_FROM_SEED" = "Tohumdan Geri Yükleme";
-"DISPLAY_NAME" = "Görünen Ad (Display Name)";
-"ENTER_NAME" = "Ad girin";
 "PICK_RESTORE_HEIGHT" = "Geri yükleme yüksekliğini seçin (Pick a restore height)";
 "ENTER_BLOCKHEIGHT_TO_RESTORE" = "Geri yüklemek için blok yüksekliğini girin";
 "PICK_DATE" = "Tarih seçin (Pick a Date)";
@@ -96,9 +90,6 @@
 "RESTORE_FROM_HEIGHT" = "Blok yüksekliğine göre geri yükle (Restore from height)";
 "RESTORE" = "Geri Yükle (Restore)";
 "SETUP_SUCCESS" = "Yaşasın! BChat’iniz kuruluyor!";
-"PLEASE_PICK_DISPLAY_NAME" = "Lütfen bir görünen ad seçin";
-"PLEASE_ENTER_VALID_NAME" = "Lütfen geçerli bir ad girin";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Lütfen daha kısa bir görünen ad seçin";
 "ENTER_VALID_BLOCKHEIGHT" = "Geçerli bir blok yüksekliği girin";
 "ENTER_BLOCKHEIGHT_LESS_THAN_CURRENT" = "Mevcut blok yüksekliğinden daha küçük bir blok yüksekliği girin";
 
@@ -107,8 +98,6 @@
 // Account Settings Screen:
 "EDIT" = "Düzenle";
 "DONE" = "Bitti";
-"BELDEX_ADDRESS" = "Beldex Adresi";
-"BCHAT_ID" = "BChat ID";
 "SHOW_QR" = "QR Göster";
 "SCAN_QR_CODE" = "QR kodu tara";
 "SHARE" = "Paylaş";
@@ -125,9 +114,7 @@
 "PROFILE_PICTURE" = "Profil Resmi";
 "UPLOAD" = "Yükle";
 "REMOVE_PICTURE" = "Resmi Kaldır";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Lütfen daha kısa bir görünen ad seçin";
 //"PLEASE_PICK_DISPLAY_NAME" = "Lütfen bir görünen ad seçin";
-"PLEASE_ENTER_VALID_NAME" = "Lütfen geçerli bir ad girin";
 
 
 // Link BNS Screen:
@@ -141,7 +128,6 @@
 "LINK" = "Bağla";
 "INVALID_BNS" = "Geçersiz BNS";
 "BNS_LINKED_SUCCESSFULLY" = "BNS başarıyla bağlandı";
-"OK" = "Tamam";
 
 
 // Hops screen:
@@ -162,12 +148,9 @@
 "CHANGE_PASSWORD_SCREEN" = "Şifre Değiştir Ekranı";
 "ENTER_OLD_PIN" = "Eski PIN’i girin";
 "ENTER_NEW_PIN" = "Yeni PIN’i girin";
-"NEXT" = "İleri";
 "NEW_PASSWORD_NOT_SAME" = "Yeni şifre eski şifre ile aynı olmamalıdır";
 "INCORRECT_PASSWORD_ENTERED" = "Yanlış şifre girildi";
-"PASSWORD_DOES_NOT_MATCH" = "Şifreler eşleşmiyor";
 "PASSWORD_CHANGED_SUCCESSFULLY" = "Şifre başarıyla değiştirildi";
-"OK" = "Tamam";
 
 
 // Screen Inactivity Timeout:
@@ -179,10 +162,8 @@
 "5_MINUTES" = "5 Dakika";
 "15_MINUTES" = "15 Dakika";
 "30_MINUTES" = "30 Dakika";
-"OK" = "Tamam";
 
 // Chat Settings:
-"CHAT_SETTINGS" = "Sohbet";
 "ENTER_KEY_SENDS" = "Enter tuşu gönderir";
 "MESSAGE_TRIMMING" = "Mesaj Kırpma";
 "DELETE_OLD_MESSAGES" = "Eski Mesajları Sil";
@@ -194,10 +175,8 @@
 "DELETE_ALL_OLD_MESSAGES_NOW" = "Tüm eski mesajlar şimdi silinsin mi?";
 "TRIM_CONFIRMATION" = "Bu işlem, tüm konuşmaları hemen en son 500 mesaja düşürecektir.";
 "DELETE" = "Sil";
-"CANCEL" = "İptal";
 
 // Blocked Contacts:
-"BLOCKED_CONTACTS" = "Engellenen Kişiler";
 "NO_BLOCKED_CONTACT_YET" = "Henüz engellenmiş kişi yok";
 "UNBLOCK" = "Engeli Kaldır";
 "UNBLOCK_SELECTED" = "Seçilenlerin engelini kaldır";
@@ -209,17 +188,12 @@
 "DELETE_DATA_ON_DEVICE" = "Bu cihazdaki verileri sil";
 "DELETE_ENTIRE_ACCOUNT" = "Tüm Hesabı Sil";
 "DELETE_DATA_FROM_NETWORK" = "Ağ üzerindeki verileri sil";
-"OK" = "Tamam";
-"CANCEL" = "İptal";
 
 // Clear all data confirmation
 "CLEAR_ALL_DATA_CONFIRMATION" = "Bu cihazdaki tüm verileri kalıcı olarak silmek istediğinizden emin misiniz?";
-"CLEAR" = "Temizle";
-"CANCEL" = "İptal";
 
 // Delete entire account:
 "DELETE_ENTIRE_ACCOUNT_CONFIRMATION" = "Beldex Ağı üzerindeki tüm verileri kalıcı olarak silmek istediğinizden emin misiniz?";
-"DELETE" = "Sil";
 "CANCEL_LOWERCASE" = "İptal";
 
 
@@ -246,11 +220,11 @@
 "LINK_PREVIEWS_DESCRIPTION" = "Önizlemeler Imgur, Instagram, Pinterest, Reddit ve YouTube bağlantıları için desteklenmektedir.";
 "VOICE_VIDEO_CALLS" = "Sesli ve Görüntülü Aramalar";
 "VOICE_VIDEO_CALLS_DESCRIPTION" = "Diğer kullanıcılardan gelen sesli ve görüntülü arama isteklerini kabul etmek için erişime izin verin.";
-
+"KEEP_CHATS_ARCHIVED" = "Sohbetleri arşivlenmiş olarak tut";
+"KEEP_CHATS_ARCHIVED_DESCRIPTION" = "Yeni bir mesaj aldığınızda arşivlenmiş sohbetler arşivde kalır.";
 // Voice/video calls
 "VOICE_VIDEO_CALLS_WARNING" = "Sesli aramaların mevcut uygulaması, IP adresinizin Beldex sunucularına ve aramayı yapan / aranan kullanıcıya görünmesine neden olabilir.";
 "ENABLE" = "Etkinleştir";
-"CANCEL" = "İptal";
 
 
 // Notifications
@@ -270,7 +244,6 @@
 "NAME_AND_CONTENT" = "Ad ve İçerik";
 "NAME_ONLY" = "Yalnızca Ad";
 "NO_NAME_OR_CONTENT" = "Ad veya İçerik Gösterme";
-"CANCEL" = "İptal";
 
 // Message Requests
 "MESSAGE_REQUESTS" = "Mesaj İstekleri";
@@ -278,17 +251,14 @@
 "ACCEPT_REQUEST" = "İstek kabul edilsin mi?";
 "ACCEPT_REQUEST_CONFIRMATION" = "Bu isteği kabul etmek istediğinizden emin misiniz?";
 "ACCEPT" = "Kabul Et";
-"CANCEL" = "İptal";
 "BLOCK_REQUEST" = "İstek engellensin mi?";
 "BLOCK_REQUEST_CONFIRMATION" = "Bu isteği engellemek istediğinizden emin misiniz?";
 "BLOCK" = "Engelle";
 "DELETE_REQUEST" = "İstek silinsin mi?";
 "DELETE_REQUEST_CONFIRMATION" = "Bu isteği silmek istediğinizden emin misiniz?";
-"DELETE" = "Sil";
 
 
 // Recovery Seed
-"RECOVERY_SEED" = "Kurtarma Tohumu";
 "IMPORTANT" = "Önemli";
 "NEVER_SHARE_SEED" = "Seed ifadenizi asla kimseyle paylaşmayın!";
 "SEED_WARNING" = "Seed ifadeniz hesabınızı geri yüklemek için kullanılabilir. Bunu asla kimseyle paylaşmayın veya dijital bir kopyasını saklamayın. Seed ifadenizi BChat veya resmi Beldex cüzdanı dışında hiçbir web sitesine veya uygulamaya girmeyin.";
@@ -305,10 +275,9 @@
 
 
 // Invite
-"INVITE" = "Invite";
-"SHARING_TEXT" = "Sharing text";
-"CANCEL" = "Cancel";
-"INVITE_MESSAGE" = "Hey, I’ve been using BChat to chat securely and confidentially. Come join me! Download it at";
+"INVITE" = "Davet et";
+"SHARING_TEXT" = "Paylaşım metni";
+"INVITE_MESSAGE" = "Selam, BChat'i güvenli ve gizli bir şekilde sohbet etmek için kullanıyorum. Sen de katıl! Şuradan indir:";
 
 
 
@@ -325,9 +294,7 @@
 // New Chat
 "ENTER_CHAT_ID_OR_BNS_NAME" = "Sohbet ID veya BNS adı girin";
 "CHECK_BCHAT_ID_OR_BNS" = "Lütfen BChat ID veya BNS adını kontrol edip tekrar deneyin";
-"VERIFYING" = "Doğrulanıyor";
 "INVALID_QR_CODE" = "Yüklenen görüntüden geçerli bir kod tanınamadı";
-"CANCEL" = "İptal";
 "LETS_BCHAT" = "Haydi BChat";
 "SCAN_QR" = "QR tara";
 "UPLOAD_FROM_GALLERY" = "Galeriden yükle";
@@ -344,23 +311,17 @@
 
 
 // Social Group
-"SOCIAL_GROUP" = "Sosyal grup";
 "JOIN_SOCIAL_GROUP" = "Bir sosyal gruba katıl";
 "ENTER_SOCIAL_GROUP_URL" = "Sosyal grup URL’si girin";
-"NEXT" = "İleri";
 "OR_JOIN" = "Veya katıl";
 "COULDNT_JOIN_GROUP" = "Gruba katılamadı";
 "INVALID_URL" = "Geçersiz URL";
 
 // Scan QR
-"SCAN_QR" = "Scan QR";
-"UPLOAD_FROM_GALLERY" = "Upload from gallery";
-"SCAN_SOCIAL_GROUP_QR_DESCRIPTION" = "Scan a social group’s QR code for joining a social group. QR Codes can be found on the social group website link";
+"SCAN_SOCIAL_GROUP_QR_DESCRIPTION" = "Bir sosyal gruba katılmak için sosyal grubun QR kodunu tarayın. QR kodları sosyal grubun web sitesi bağlantısında bulunabilir";
 
 // Home Screen
-"HOME_SCREEN" = "Ana ekran";
 "CHATS" = "Sohbetler";
-"SEARCH_PEOPLE_AND_GROUPS" = "Kişileri ve grupları ara";
 "EMPTY_STATE_MESSAGE" = "Çok boş. Çok wow.";
 "INVITE_FRIENDS_MESSAGE" = "Git birkaç arkadaş bul ve BChat yap";
 "HOP_CONNECTION_ERROR" = "Hop’a bağlı değilsiniz. İnternet bağlantınızı kontrol edin veya uygulamayı yeniden başlatın";
@@ -372,12 +333,9 @@
 "DETAILS" = "Detaylar";
 "PIN" = "Sabitle";
 "UNPIN" = "Sabitlemeyi kaldır";
-"BLOCK" = "Engelle";
-"UNBLOCK" = "Engeli kaldır";
 "ARCHIVE_CHAT" = "Sohbeti arşivle";
 "MUTE_NOTIFICATION" = "Bildirimleri sessize al";
 "UNMUTE" = "Sessizi kaldır";
-"DELETE" = "Sil";
 "NOTIFICATION_SETTINGS" = "Bildirim ayarları";
 "MARK_ALL_AS_READ" = "Tümünü okundu olarak işaretle";
 
@@ -385,7 +343,6 @@
 "WALLET_SYNCING" = "Cüzdan senkronizasyonu";
 "WALLET_SYNCING_WARNING" = "Cüzdanı kapatırsanız senkronizasyon duraklatılır. Cüzdandan çıkmak istediğinizden emin misiniz";
 "EXIT" = "Çık";
-"CANCEL" = "İptal";
 
 // Details
 "ENTER_NICKNAME" = "Bir takma ad girin";
@@ -407,14 +364,11 @@
 
 // Block Contact
 "BLOCK_CONTACT" = "Kişiyi engelle";
-"BLOCK_CONTACT_CONFIRMATION" = "Bu kişiyi engellemek istediğinizden emin misiniz";
 "YES" = "Evet";
-"CANCEL" = "İptal";
 
 // Unblock Contact
 "UNBLOCK_CONTACT" = "Kişinin engelini kaldır";
 "UNBLOCK_CONTACT_CONFIRMATION" = "Bu kişinin engelini kaldırmak istediğinizden emin misiniz";
-"UNBLOCK" = "Engeli kaldır";
 
 // Delete Conversation - Group Delete
 "DELETE_CONVERSATION" = "Sohbeti sil";
@@ -428,10 +382,8 @@
 "DELETE_CONVERSATION_CONFIRMATION" = "Bu sohbeti silmek istediğinizden emin misiniz";
 
 // Archived Chats
-"ARCHIVED_CHATS" = "Arşivlenmiş sohbetler";
 "AUTO_UNARCHIVE_MESSAGE" = "Yeni mesaj alındığında sohbetler otomatik olarak arşivden çıkarılır";
 "UNARCHIVE_CHAT" = "Sohbeti arşivden çıkar";
-"MUTE_NOTIFICATION" = "Bildirimleri sessize al";
 "UNMUTE_NOTIFICATION" = "Bildirim sessizliğini kaldır";
 
 
@@ -439,7 +391,6 @@
 // Chats Screen
 "MESSAGE_REQUEST" = "Mesaj isteği";
 "MESSAGE_REQUEST_INFO" = "Bu kullanıcıya mesaj gönderirseniz mesaj isteği otomatik olarak kabul edilir ve BChat ID’niz görünür";
-"ACCEPT" = "Kabul et";
 "DECLINE" = "Reddet";
 
 // Permissions
@@ -462,12 +413,10 @@
 "CALL_MISSED" = "Cevapsız arama";
 //"CALL_MISSED_PERMISSION" = "Sesli ve görüntülü arama iznini gizlilik ayarlarında etkinleştirmeniz gerektiği için şu kişiden gelen aramayı kaçırdınız";
 "CALL_MISSED_PERMISSION" = "Sesli ve görüntülü arama iznini gizlilik ayarlarında etkinleştirmeniz gerektiği için %@ kişisinden gelen aramayı kaçırdınız";
-"OK" = "Tamam";
 
 // Open URL
 "OPEN_URL" = "URL açılsın mı";
 "OPEN_URL_CONFIRMATION" = "Açmak istediğinizden emin misiniz";
-"COPY" = "Kopyala";
 "OPEN" = "Aç";
 
 // Reactions
@@ -477,8 +426,6 @@
 // Delete Messages
 "DELETE_SELECTED_MESSAGE" = "Seçili mesaj silinsin mi";
 "DELETE_SELECTED_MESSAGE_INFO" = "Bu işlem seçili mesajı kalıcı olarak silecektir";
-"DELETE" = "Sil";
-"CANCEL" = "İptal";
 
 "DELETE_MESSAGE" = "Mesajı sil";
 "DELETE_JUST_FOR_ME" = "Sadece benim için sil";
@@ -494,22 +441,17 @@
 "SEARCH" = "Ara";
 "ADD_TO_HOME_SCREEN" = "Ana ekrana ekle";
 "DISAPPEARING_MESSAGES" = "Kaybolan mesajlar";
-"BLOCK" = "Engelle";
-"MUTE_NOTIFICATION" = "Bildirimleri sessize al";
 "MESSAGE_DETAILS" = "Mesaj detayları";
 "COPY_TEXT" = "Metni kopyala";
 
 // Chats Screen More Option
 "SELECT" = "Seç";
 "REPLY" = "Yanıtla";
-"COPY" = "Kopyala";
-"DELETE" = "Sil";
 
 // Warning
 "WARNING" = "Uyarı";
 "RECOVERY_SEED_WARNING" = "Bu sizin kurtarma seed’inizdir. Bunu birine gönderirseniz hesabınıza tam erişim sağlar";
 "SEND" = "Gönder";
-"CANCEL" = "İptal";
 
 // Chats Screen Control Messages
 "ACCEPTED_MESSAGE_REQUEST" = "Şu kişiden gelen mesaj isteğini kabul ettiniz";
@@ -529,8 +471,6 @@
 // Call Permission Required
 "CALL_PERMISSION_REQUIRED" = "Arama izni gerekli";
 "ENABLE_VOICE_VIDEO_CALLS" = "Sesli ve görüntülü arama iznini gizlilik ayarlarından etkinleştirebilirsiniz";
-"SETTINGS" = "Ayarlar";
-"CANCEL" = "İptal";
 
 // Record Permission Required
 "RECORD_PERMISSION_REQUIRED" = "Kayıt izni gerekli";
@@ -539,24 +479,18 @@
 "DENY" = "Reddet";
 
 // Pay As You Chat
-"PAY_AS_YOU_CHAT" = "Sohbet ederken öde";
 "ENABLE_PAY_AS_YOU_CHAT" = "Bu özelliği kullanmak için ayarlar → cüzdan ayarları → sohbet ederken öde seçeneğini etkinleştirin";
-"OK" = "Tamam";
-"CANCEL" = "İptal";
 
 // Trust
 "TRUST" = "Güven";
 "DOWNLOAD_MEDIA_CONFIRMATION" = "Şu kişi tarafından gönderilen medyayı indirmek istediğinizden emin misiniz";
 "DOWNLOAD" = "İndir";
-"CANCEL" = "İptal";
 
 
 
 // Save to Storage
 "SAVE_TO_STORAGE" = "Depolamaya kaydet";
 "SAVE_TO_STORAGE_WARNING" = "Bu medyayı depolamaya kaydetmek cihazınızdaki diğer uygulamaların da erişmesine izin verir";
-"YES" = "Evet";
-"NO" = "Hayır";
 "PLEASE_WAIT_DOWNLOAD" = "Ek indirimi tamamlanana kadar lütfen bekleyin";
 "SAVING_ATTACHMENT" = "Ek kaydediliyor";
 "SAVING_ATTACHMENT_TO_STORAGE" = "Ek depolamaya kaydediliyor";
@@ -565,27 +499,21 @@
 // Clear Chat
 "CLEAR_CHAT" = "Sohbeti temizle";
 "CLEAR_CHAT_CONFIRMATION" = "Bu kişiyle olan tüm sohbeti temizlemek istediğinizden emin misiniz";
-"CLEAR" = "Temizle";
-"CANCEL" = "İptal";
 
 // Message Details
-"MESSAGE_DETAILS" = "Mesaj detayları";
 "SENT" = "Gönderildi";
 
 // All Media
-"ALL_MEDIA" = "Tüm medya";
 "MEDIA" = "Medya";
 "DOCUMENT" = "Belge";
 "NO_MEDIA_ITEMS" = "Gösterilecek medya yok";
 "NO_DOCUMENT_ITEMS" = "Gösterilecek belge yok";
 
 // Search
-"SEARCH" = "Ara";
 "NO_MATCHES_FOUND" = "Eşleşme bulunamadı";
 
 // Forward
 "FORWARD" = "İlet";
-"SEARCH_CONTACT" = "Kişi ara";
 "SECRET_GROUPS" = "Gizli gruplar";
 "SOCIAL_GROUPS" = "Sosyal gruplar";
 "CONTACTS" = "Kişiler";
@@ -595,24 +523,14 @@
 
 // Share Contacts
 "SHARE_CONTACTS" = "Kişileri paylaş";
-"SEARCH_CONTACT" = "Kişi ara";
 "NO_CONTACT_FOUND" = "Kişi bulunamadı";
-"SEND" = "Gönder";
 
 // Group Chat More Option
 "GROUP_CHAT_MORE_OPTION" = "Grup sohbeti daha fazla seçenek";
-"SELECT" = "Seç";
-"REPLY" = "Yanıtla";
-"COPY" = "Kopyala";
 "COPY_BCHAT_ID" = "BChat ID kopyala";
-"DELETE" = "Sil";
-"MESSAGE_DETAILS" = "Mesaj detayları";
-"COPY_TEXT" = "Metni kopyala";
 
 // Group Info
 "GROUP_INFO" = "Grup bilgisi";
-"ALL_MEDIA" = "Tüm medya";
-"DISAPPEARING_MESSAGES" = "Kaybolan mesajlar";
 "DISAPPEARING_MESSAGES_INFO" = "Etkinleştirildiğinde sizin ve grubun arasındaki mesajlar görüldükten sonra kaybolur";
 "EDIT_GROUP" = "Grubu düzenle";
 "NOTIFY_FOR_MENTION_ONLY" = "Sadece bahsetmeler için bildirim al";
@@ -621,7 +539,6 @@
 "MEMBERS" = "Üyeler";
 "MESSAGE_TO" = "Mesaj gönder";
 "SEARCH_MEMBERS" = "Üyeleri ara";
-"ENTER_NAME" = "Ad girin";
 "NO_RECORDS_FOUND" = "Kayıt bulunamadı";
 
 
@@ -630,21 +547,13 @@
 "LEAVE_GROUP_CREATOR" = "Gruptan ayrıl";
 "LEAVE_GROUP_CREATOR_WARNING" = "Bu grubun oluşturucusu olduğunuz için grup herkes için silinecektir. Bu işlem geri alınamaz";
 "LEAVE" = "Ayrıl";
-"CANCEL" = "İptal";
 
 // Leave Group
-"LEAVE_GROUP" = "Gruptan ayrıl";
-"LEAVE_GROUP_CONFIRMATION" = "Bu gruptan ayrılmak istediğinizden emin misiniz";
-"LEAVE" = "Ayrıl";
-"CANCEL" = "İptal";
 
 // Edit Group
-"EDIT_GROUP" = "Grubu düzenle";
 "ENTER_NEW_GROUP_NAME" = "Yeni bir grup adı girin";
 "REMOVE_USER_FROM_GROUP" = "Kullanıcıyı gruptan kaldır";
 "SELECT_CONTACTS" = "Kişileri seç";
-"SEARCH_CONTACT" = "Kişi ara";
-"NO_CONTACT_FOUND" = "Kişi bulunamadı";
 "ADD" = "Ekle";
 "GROUP_CANT_BE_EMPTY" = "Grup boş olamaz";
 "ENTER_DIFFERENT_NAME" = "Farklı bir ad girin";
@@ -662,12 +571,7 @@
 
 // Social Group Chat
 "SOCIAL_GROUP_CHAT" = "Sosyal grup sohbeti";
-"ALL_MEDIA" = "Tüm medya";
-"SEARCH" = "Ara";
-"ADD_TO_HOME_SCREEN" = "Ana ekrana ekle";
-"NOTIFICATION_SETTINGS" = "Bildirim ayarları";
 "ADD_MEMBERS" = "Üye ekle";
-"SEARCH_CONTACT" = "Kişi ara";
 "NO_CONTACTS_FOUND" = "Kişi bulunamadı";
 "COMMUNITY_GUIDELINES" = "Topluluk kuralları";
 "READ" = "Oku";
@@ -692,12 +596,10 @@
 "SCAM_WARNING" = "Dolandırıcılara dikkat edin. Yöneticiler size ilk olarak özel mesaj göndermez.";
 
 // Toast Message
-"COPIED_TO_CLIPBOARD" = "Panoya kopyalandı";
 
 // Verify Password
 "VERIFY_PASSWORD" = "Şifre doğrulama";
 "ENTER_BCHAT_PIN" = "4 haneli BChat PIN’inizi girin";
-"INVALID_PASSWORD" = "Geçersiz şifre";
 
 
 
@@ -715,31 +617,842 @@
 "CLEAR_CONVERSATION_HISTORY" = "Sohbet geçmişini temizle";
 "CLEAR_CONVERSATION_HISTORY_CONFIRMATION" = "Emin misiniz? Bu işlem geri alınamaz.";
 "DELETE_EVERYTHING" = "Her Şeyi Sil";
-"CANCEL" = "İptal Et";
 
 "NOTIFICATION_SOUNDS" = "Bildirim Sesleri";
 "MESSAGE_SOUND" = "Mesaj Sesi";
 "PLAY_WHILE_OPEN" = "Uygulama açıkken çal";
+"NOTIFICATION CONTENT DESCRIPTION" = "Telefonunuz kilitliyken bildirimlerde gösterilen bilgiler.";
 
 "CONTACT_INFO" = "Kişi Bilgileri";
-"DISPLAY_NAME" = "Görünen Ad";
-"DONE" = "Tamam";
-"ALL_MEDIA" = "Tüm Medyalar";
 "SEARCH_CONVERSATION" = "Sohbeti Ara";
 
-"DISAPPEARING_MESSAGES" = "Kaybolan Mesajlar";
 "DISAPPEARING_MESSAGES_DESCRIPTION" = "Etkinleştirildiğinde, sizinle grup arasındaki mesajlar görüldükten sonra kaybolacaktır.";
 
 "MUTE" = "Sessize Al";
 
 "BLOCK_THIS_USER" = "Bu Kullanıcıyı Engelle";
-"BLOCK_CONTACT" = "Kişiyi Engelle";
 "BLOCK_CONTACT_CONFIRMATION" = "Bu kişiyi engellemek istediğinizden emin misiniz?";
-"BLOCK" = "Engelle";
 
 "REPORT" = "Bildir";
 "REPORT_USER_DESCRIPTION" = "Bu kullanıcı BChat Ekibine bildirilecektir.";
 "OK" = "Tamam";
+ // My Account language settings
+
+"MY_ACCOUNT_HOPS" = "Hops";
+
+"MY_ACCOUNT_CHANGE_PASSWORD" = "Şifreyi Değiştir";
+
+"MY_ACCOUNT_BLOCKED_CONTACTS" = "Engellenen Kişiler";
+
+"MY_ACCOUNT_CLEAR_DATA" = "Verileri Temizle";
+
+"MY_ACCOUNT_FEEDBACK" = "Geri Bildirim";
+
+"MY_ACCOUNT_FAQ" = "SSS";
+
+"MY_ACCOUNT_CHANGELOG" = "Değişiklik Günlüğü";
+
+"MY_ACCOUNT_SHOW_QR" = "QR Kodunu Göster";
+
+"MY_ACCOUNT_LINK_YOUR_BNS" = "BNS'nizi Bağlayın";
+
+"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "BNS Hakkında Daha Fazla Bilgi";
+
+// About BNS Screen.
+
+"MY_ACCOUNT_ABOUT_BNS" = "BNS Hakkında";
+
+"MY_ACCOUNT_BNS_HEADLINE" = "BNS: Beldex Ekosistemindeki Merkeziyetsiz Kimliğiniz";
+
+"MY_ACCOUNT_BNS_HEADLINE_CONTENT" = "BNS (Beldex Name Service), Beldex ekosisteminde sorunsuz bir deneyim yaşamanız için size bir geçit sunar. BNS sayesinde, çeşitli Beldex kimliklerinize bağlanan benzersiz ve kolay hatırlanabilir bir isim oluşturabilirsiniz.";
+
+"MY_ACCOUNT_KEY_BENEFITS" = "Temel Avantajlar";
+
+"MY_ACCOUNT_UNIFIED_IDENTITY" = "Birleşik Kimlik";
+
+"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = "BChat Kimliğinizi, Beldex Cüzdan Adresinizi ve BelNet Kimliğinizi tek bir BNS adına bağlayın. Bu, Beldex ekosistemindeki etkileşimlerinizi kolaylaştırır.";
+
+"MY_ACCOUNT_EASE_OF_USE" = "Kullanım Kolaylığı";
+
+"MY_ACCOUNT_EASE_OF_USE_CONTENT" = "Karmaşık alfanümerik dizilere veda edin. BNS adınız sayesinde mesajlaşma ve işlemler daha basit ve kullanıcı dostu hale gelir.";
+
+"MY_ACCOUNT_BADGE" = "Güven Rozeti";
+
+"MY_ACCOUNT_BADGE_CONTENT" = "BChat Kimliğinizi BNS adınıza bağlayın ve BNS rozeti kazanmak için doğrulama sürecini tamamlayın. Bu rozet, topluluk içinde güven ve tanınırlık sağlar.";
+
+"MY_ACCOUNT_PRICING" = "Fiyatlandırma";
+
+"MY_ACCOUNT_PRICING_1" = "Kullanıcılar BNS adlarını 1, 2, 5 ve 10 yıllığına şu fiyatlardan başlayan ücretlerle kaydedebilir:";
+
+"MY_ACCOUNT_PRICING_2" = "650 BDX, 1000 BDX, 2000 BDX ve 4000 BDX";
+
+"MY_ACCOUNT_PRICING_3" = "sırasıyla";
+
+"MY_ACCOUNT_USING_BNS_CONTENT" = "BNS adlarını kullanmak gizliliğinizi, güvenliğinizi ve kullanım kolaylığınızı artırır. İster mesaj gönderin, ister işlem yapın veya merkeziyetsiz hizmetleri kullanın, BNS adınız tutarlı ve basitleştirilmiş bir deneyim sunar.";
+
+"MY_ACCOUNT_USING_GET_STARTED" = "Bugün BNS adınızı oluşturmaya başlayın ve tüm Beldex hizmetlerinizde merkeziyetsiz kimliğin avantajlarından yararlanın!";
+
+// Contact Info Screen
+
+"CONTACT_INFO_TITLE" = "İletişim Bilgileri";
+"CONTACT_INFO_ALL_MEDIA" = "Tüm Medyalar";
+"CONTACT_INFO_SEARCH_CONVERSATION" = "Sohbette Ara";
+"CONTACT_INFO_DISAPPEARING_MESSAGES" = "Kaybolan Mesajlar";
+"CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION" = "Etkinleştirildiğinde, sizinle grup arasındaki mesajlar görüntülendikten sonra kaybolur.";
+"CONTACT_INFO_MESSAGE_SOUND" = "Mesaj Sesi";
+"CONTACT_INFO_SOUND_NOTE" = "Nota";
+"CONTACT_INFO_MUTE" = "Sessize Al";
+"CONTACT_INFO_BLOCK_USER" = "Bu Kullanıcıyı Engelle";
+"CONTACT_INFO_REPORT_USER" = "Kullanıcısını Bildir";
+
+// Contact Info - Group Settings
+
+"CONTACT_INFO_ADD_MEMBERS" = "Üye Ekle";
+"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "Yalnızca bahsetmelerde bildirim gönder";
+"CONTACT_INFO_EDIT_GROUP" = "Grubu Düzenle";
+"CONTACT_INFO_LEAVE_GROUP" = "Gruptan Ayrıl";
+"CONTACT_INFO_UNBLOCK_THIS_USER" = "Bu Kullanıcının Engelini Kaldır";
+
+"APPLY CHANGES" = "Değişiklikleri Uygula";
+"MEMBER" = "Üye";
+"vc_conversation_settings_notify_for_mentions_only_explanation" = "Etkinleştirildiğinde, yalnızca sizden bahsedilen mesajlar için bildirim alırsınız.";
+// Sound Selection Screen
+
+"SOUND_SCREEN_TITLE" = "Ses";
+"SOUND_SECTION_TITLE" = "Ses";
+"SOUND_OPTION_NONE" = "Yok";
+"SOUND_OPTION_NOTE_DEFAULT" = "Nota (varsayılan)";
+
+// Missing keys added.
+"fast_mode_explanation" = "Yeni mesajlardan Apple'ın bildirim sunucuları aracılığıyla güvenilir ve anında haberdar edileceksiniz.";
+"fast_mode" = "Hızlı Mod";
+"slow_mode_explanation" = "BChat, yeni mesajları arka planda ara sıra kontrol edecektir.";
+"slow_mode" = "Yavaş Mod";
+"vc_pn_mode_title" = "Mesaj Bildirimleri";
+"vc_notification_settings_notification_mode_title" = "Hızlı Modu Kullan";
+"vc_link_device_recovery_phrase_tab_title" = "Kurtarma İfadesi";
+"vc_link_device_scan_qr_code_explanation" = "QR kodunuzu göstermek için diğer cihazınızda Ayarlar → Kurtarma İfadesi bölümüne gidin.";
+"vc_enter_recovery_phrase_title" = "Kurtarma İfadesi";
+"vc_enter_recovery_phrase_explanation" = "Cihazınızı bağlamak için kayıt olurken size verilen kurtarma ifadesini girin.";
+"vc_enter_public_key_text_field_hint" = "BChat ID'sini veya ONS adını girin";
+"vc_home_title" = "Mesajlar";
+"admin_group_leave_warning" = "Bu grubun oluşturucusu olduğunuz için grup herkes için silinecektir. Bu işlem geri alınamaz.";
+"vc_join_open_group_suggestions_title" = "Veya bunlardan birine katılın...";
+"vc_settings_invite_a_friend_button_title" = "Bir Arkadaşını Davet Et";
+"vc_settings_help_us_translate_button_title" = "BChat'i Çevirmemize Yardım Edin";
+"copied" = "Kopyalandı";
+//"vc_conversation_settings_copy_session_id_button_title" = "BChat ID'sini Kopyala";
+"vc_conversation_input_prompt" = "Mesaj";
+"vc_conversation_voice_message_cancel_message" = "İptal için Kaydırın";
+"modal_download_attachment_title" = "%@ kişisine güvenilsin mi?";
+"modal_download_attachment_explanation" = "%@ tarafından gönderilen medyayı indirmek istediğinizden emin misiniz?";
+"modal_download_button_title" = "İndir";
+"modal_open_url_title" = "URL açılsın mı?";
+"modal_open_url_explanation" = "%@ adresini açmak istediğinizden emin misiniz?";
+"modal_open_url_button_title" = "Aç";
+"modal_copy_url_button_title" = "Bağlantıyı Kopyala";
+"modal_blocked_title" = "%@ engeli kaldırılsın mı?";
+"modal_blocked_explanation" = "%@ kişisinin engelini kaldırmak istediğinizden emin misiniz?";
+"modal_blocked_button_title" = "Engeli Kaldır";
+"modal_link_previews_title" = "Bağlantı Önizlemeleri Etkinleştirilsin mi?";
+"modal_link_previews_explanation" = "Bağlantı önizlemelerini etkinleştirmek, gönderdiğiniz ve aldığınız URL'ler için önizleme gösterecektir. Bu yararlı olabilir, ancak önizleme oluşturmak için BChat'in bağlantılı web sitelerine erişmesi gerekecektir. Bağlantı önizlemelerini BChat ayarlarından istediğiniz zaman devre dışı bırakabilirsiniz.";
+"modal_link_previews_button_title" = "Etkinleştir";
+"modal_call_title" = "Sesli / görüntülü aramalar";
+"modal_call_explanation" = "Sesli / görüntülü aramaların mevcut uygulaması, IP adresinizi Beldex Foundation sunucularına ve arayan / aranan kullanıcıya gösterecektir.";
+"modal_share_logs_title" = "Günlükleri Paylaş";
+"modal_share_logs_explanation" = "Sorun gidermek için paylaşabilmek amacıyla uygulama günlüklerinizi dışa aktarmak ister misiniz?";
+"vc_share_title" = "BChat'te Paylaş";
+"vc_share_loading_message" = "Ekler hazırlanıyor...";
+"vc_share_sending_message" = "Gönderiliyor...";
+"vc_share_link_previews_unsecure" = "Güvenli olmayan bağlantı için önizleme yüklenmedi";
+"vc_share_link_previews_error" = "Önizleme yüklenemiyor";
+"vc_share_link_previews_disabled_title" = "Bağlantı Önizlemeleri Devre Dışı";
+"vc_share_link_previews_disabled_explanation" = "Bağlantı önizlemelerini etkinleştirmek, paylaştığınız URL'ler için önizleme gösterecektir. Bu yararlı olabilir, ancak önizleme oluşturmak için BChat'in bağlantılı web sitelerine erişmesi gerekecektir.\n\nBağlantı önizlemelerini BChat ayarlarından etkinleştirebilirsiniz.";
+"view_open_group_invitation_description" = "Açık grup daveti";
+"vc_conversation_settings_invite_button_title" = "Üye Ekle";
+"vc_settings_faq_button_title" = "SSS";
+"vc_settings_survey_button_title" = "Geri Bildirim / Anket";
+"vc_settings_support_button_title" = "Hata Ayıklama Günlüğü";
+"modal_send_seed_title" = "Uyarı";
+"modal_send_seed_explanation" = "Bu sizin kurtarma ifadenizdir. Bunu birine gönderirseniz hesabınıza tam erişim elde edecektir.";
+"modal_send_seed_send_button_title" = "Gönder";
+"vc_conversation_settings_notify_for_mentions_only_title" = "Yalnızca Bahsetmelerde Bildir";
+"view_conversation_title_notify_for_mentions_only" = "Yalnızca Bahsetmeler için Bildiriliyor";
+"message_deleted" = "Bu mesaj silindi";
+"delete_message_for_me" = "Yalnızca benim için sil";
+"delete_message_for_everyone" = "Herkes için sil";
+"delete_message_for_me_and_recipient" = "Benim ve %@ için sil";
+"context_menu_reply" = "Yanıtla";
+"context_menu_save" = "Kaydet";
+"context_menu_ban_user" = "Kullanıcıyı Yasakla";
+"context_menu_ban_and_delete_all" = "Yasakla ve Tümünü Sil";
+"accessibility_expanding_attachments_button" = "Ek ekle";
+"accessibility_gif_button" = "GIF";
+"accessibility_document_button" = "Belge";
+"accessibility_library_button" = "Fotoğraf kitaplığı";
+"accessibility_camera_button" = "Kamera";
+"accessibility_main_button_collapse" = "Ek seçeneklerini daralt";
+"invalid_recovery_phrase" = "Geçersiz Kurtarma İfadesi";
+"DISMISS_BUTTON_TEXT" = "Kapat";
+/* Button text which opens the settings app */
+"OPEN_SETTINGS_BUTTON" = "Ayarlar";
+"call_outgoing" = "%@ kişisini aradınız";
+"call_incoming" = "%@ sizi aradı";
+"call_missed" = "%@ kişisinden Cevapsız Arama";
+"call_rejected" = "Reddedilen Arama";
+"call_cancelled" = "İptal Edilen Arama";
+"call_timeout" = "Yanıtsız Arama";
+"voice_call" = "Sesli Arama";
+"video_call" = "Görüntülü Arama";
+"APN_Message" = "Yeni bir mesajınız var.";
+"APN_Collapsed_Messages" = "%@ yeni mesajınız var.";
+"system_mode_theme" = "Sistem";
+"dark_mode_theme" = "Koyu";
+"light_mode_theme" = "Açık";
+"PIN_BUTTON_TEXT" = "Sabitle";
+"UNPIN_BUTTON_TEXT" = "Sabitlemeyi Kaldır";
+"modal_call_missed_tips_title" = "Cevapsız arama";
+"modal_call_missed_tips_explanation" = "Gizlilik Ayarları'nda 'Sesli ve görüntülü aramalar' iznini etkinleştirmeniz gerektiği için '%@' kişisinden gelen arama kaçırıldı.";
+"meida_saved" = "Medya %@ tarafından kaydedildi.";
+"screenshot_taken" = "%@ ekran görüntüsü aldı.";
+"SEARCH_SECTION_CONTACTS" = "Kişiler ve Gruplar";
+"SEARCH_SECTION_MESSAGES" = "Mesajlar";
+"SEARCH_SECTION_RECENT" = "Son Kullanılanlar";
+"RECENT_SEARCH_LAST_MESSAGE_DATETIME" = "son mesaj: %@";
+"MESSAGE_REQUESTS_TITLE" = "Mesaj İstekleri";
+"MESSAGE_REQUESTS_EMPTY_TEXT" = "Bekleyen mesaj isteği yok";
+"MESSAGE_REQUESTS_CLEAR_ALL" = "Tümünü Temizle";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_TITLE" = "Tüm mesaj isteklerini temizlemek istediğinizden emin misiniz?";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_ACTON" = "Temizle";
+"MESSAGE_REQUESTS_DELETE_CONFIRMATION_ACTON" = "Bu mesaj isteğini silmek istediğinizden emin misiniz?";
+"MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE" = "Bu mesaj isteği kabul edilirken bir hata oluştu";
+"MESSAGE_REQUESTS_INFO" = "Bu kullanıcıya mesaj göndermek, mesaj isteğini otomatik olarak kabul edecektir.";
+"MESSAGE_REQUESTS_ACCEPTED" = "Mesaj isteğiniz kabul edildi.";
+"MESSAGE_REQUESTS_NOTIFICATION" = "Yeni bir mesaj isteğiniz var";
+"TXT_HIDE_TITLE" = "Gizle";
+"TXT_DELETE_ACCEPT" = "Kabul Et";
+"NEW_CONVERSATION_MENU_OPEN_GROUP" = "Açık Grup";
+"NEW_CONVERSATION_MENU_DIRECT_MESSAGE" = "Doğrudan Mesaj";
+"NEW_CONVERSATION_MENU_CLOSED_GROUP" = "Kapalı Grup";
+"modal_call_permission_request_title" = "Arama İzinleri Gerekli";
+"modal_call_permission_request_explanation" = "Gizlilik Ayarları'nda 'Sesli ve görüntülü aramalar' iznini etkinleştirebilirsiniz.";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_TITLE" = "Hata! Bir sorun oluştu";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_SUBTITLE" = "Lütfen daha sonra tekrar deneyin";
+
+// New keys added.
+
+"APP_UPDATE_NAG_ALERT_DISMISS_BUTTON" = "Şimdi Değil";
+"APP_UPDATE_NAG_ALERT_MESSAGE_FORMAT" = "%@ sürümü artık App Store'da mevcut.";
+"APP_UPDATE_NAG_ALERT_TITLE" = "BChat'in Yeni Bir Sürümü Mevcut";
+"APP_UPDATE_NAG_ALERT_UPDATE_BUTTON" = "Güncelle";
+"ATTACHMENT" = "Ek";
+"ATTACHMENT_APPROVAL_CAPTION_LENGTH_LIMIT_REACHED" = "Alt yazı sınırına ulaşıldı.";
+"ATTACHMENT_APPROVAL_CAPTION_PLACEHOLDER" = "Alt yazı ekle…";
+"ATTACHMENT_APPROVAL_CAPTION_TITLE" = "Alt Yazı";
+"ATTACHMENT_APPROVAL_FILE_EXTENSION_FORMAT" = "Dosya türü: %@";
+"ATTACHMENT_APPROVAL_FILE_SIZE_FORMAT" = "Boyut: %@";
+"ATTACHMENT_APPROVAL_MESSAGE_LENGTH_LIMIT_REACHED" = "Mesaj sınırına ulaşıldı";
+"ATTACHMENT_APPROVAL_SEND_BUTTON" = "Gönder";
+"ATTACHMENT_DEFAULT_FILENAME" = "Ek";
+"ATTACHMENT_ERROR_ALERT_TITLE" = "Ek Gönderilirken Hata Oluştu";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_JPEG" = "Görsel dönüştürülemiyor.";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_MP4" = "Video işlenemiyor.";
+"ATTACHMENT_ERROR_COULD_NOT_PARSE_IMAGE" = "Görsel ayrıştırılamıyor.";
+"ATTACHMENT_ERROR_COULD_NOT_REMOVE_METADATA" = "Görselden meta veriler kaldırılamıyor.";
+"ATTACHMENT_ERROR_COULD_NOT_RESIZE_IMAGE" = "Görselin boyutu değiştirilemiyor.";
+"ATTACHMENT_ERROR_FILE_SIZE_TOO_LARGE" = "Ek çok büyük.";
+"ATTACHMENT_ERROR_INVALID_DATA" = "Ek geçersiz içerik barındırıyor.";
+"ATTACHMENT_ERROR_INVALID_FILE_FORMAT" = "Ekin dosya biçimi geçersiz.";
+"ATTACHMENT_ERROR_MISSING_DATA" = "Ek boş.";
+"ATTACHMENT_PICKER_DOCUMENTS_FAILED_ALERT_TITLE" = "Belge seçilemedi.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_BODY" = "Lütfen bu dosyanın veya klasörün sıkıştırılmış bir arşivini oluşturup onu göndermeyi deneyin.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_TITLE" = "Desteklenmeyen Dosya";
+"ATTACHMENT_TYPE_VOICE_MESSAGE" = "Sesli Mesaj";
+"BACKUP_EXPORT_ERROR_COULD_NOT_EXPORT" = "Yedek verileri dışa aktarılamadı.";
+"BACKUP_EXPORT_ERROR_INVALID_CLOUDKIT_RESPONSE" = "Geçersiz Hizmet Yanıtı";
+"BACKUP_EXPORT_PHASE_CLEAN_UP" = "Yedek Temizleniyor";
+"BACKUP_EXPORT_PHASE_CONFIGURATION" = "Yedek Başlatılıyor";
+"BACKUP_EXPORT_PHASE_DATABASE_EXPORT" = "Veriler Dışa Aktarılıyor";
+"BACKUP_EXPORT_PHASE_EXPORT" = "Yedek Dışa Aktarılıyor";
+"BACKUP_EXPORT_PHASE_UPLOAD" = "Yedek Yükleniyor";
+"BACKUP_IMPORT_ERROR_COULD_NOT_IMPORT" = "Yedek içe aktarılamadı.";
+"BACKUP_IMPORT_PHASE_CONFIGURATION" = "Yedek Yapılandırılıyor";
+"BACKUP_IMPORT_PHASE_DOWNLOAD" = "Yedek Verileri İndiriliyor";
+"BACKUP_IMPORT_PHASE_FINALIZING" = "Yedek Tamamlanıyor";
+"BACKUP_IMPORT_PHASE_IMPORT" = "Yedek içe aktarılıyor.";
+"BACKUP_IMPORT_PHASE_RESTORING_DATABASE" = "Veritabanı Geri Yükleniyor";
+"BACKUP_IMPORT_PHASE_RESTORING_FILES" = "Dosyalar Geri Yükleniyor";
+"BACKUP_RESTORE_DECISION_TITLE" = "Yedek Mevcut";
+"BACKUP_RESTORE_DESCRIPTION" = "Yedek Geri Yükleniyor";
+"BACKUP_RESTORE_PROGRESS" = "İlerleme";
+"BACKUP_RESTORE_STATUS" = "Durum";
+"BACKUP_UNEXPECTED_ERROR" = "Beklenmeyen Yedekleme Hatası";
+"BLOCK_LIST_BLOCK_BUTTON" = "Engelle";
+"BLOCK_LIST_BLOCK_USER_TITLE_FORMAT" = "%@ engellensin mi?";
+"BLOCK_LIST_UNBLOCK_TITLE_FORMAT" = "%@ engeli kaldırılsın mı?";
+"BLOCK_LIST_UNBLOCK_BUTTON" = "Engeli Kaldır";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_MESSAGE_FORMAT" = "%@ engellendi.";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_TITLE" = "Kullanıcı Engellendi";
+"BLOCK_LIST_VIEW_UNBLOCKED_ALERT_TITLE_FORMAT" = "%@ engeli kaldırıldı.";
+"BLOCK_LIST_VIEW_UNBLOCKED_GROUP_ALERT_BODY" = "Mevcut üyeler artık sizi gruba tekrar ekleyebilir.";
+"BLOCK_USER_BEHAVIOR_EXPLANATION" = "Engellenen kullanıcılar sizi arayamaz veya size mesaj gönderemez.";
+"BUTTON_DONE" = "Bitti";
+"BUTTON_SELECT" = "Seç";
+"CHECK_FOR_BACKUP_DO_NOT_RESTORE" = "Geri Yükleme";
+"CHECK_FOR_BACKUP_RESTORE" = "Geri Yükle";
+"CLOUDKIT_STATUS_COULD_NOT_DETERMINE" = "BChat, iCloud hesabınızın durumunu belirleyemedi. BChat verilerinizi yedeklemek için iOS Ayarlar uygulamasında iCloud hesabınızda oturum açın.";
+"CLOUDKIT_STATUS_NO_ACCOUNT" = "iCloud hesabı yok. BChat verilerinizi yedeklemek için iOS Ayarlar uygulamasında iCloud hesabınızda oturum açın.";
+"CLOUDKIT_STATUS_RESTRICTED" = "BChat'in yedekleme için iCloud hesabınıza erişimi reddedildi. BChat verilerinizi yedeklemek için iOS Ayarlar uygulamasında BChat'e iCloud hesabınıza erişim izni verin.";
+"CONFIRM_LEAVE_GROUP_DESCRIPTION" = "Bu grupta artık mesaj gönderemez veya alamazsınız.";
+"CONFIRM_LEAVE_GROUP_TITLE" = "Gerçekten ayrılmak istiyor musunuz?";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_MESSAGE" = "Bu işlem geri alınamaz.";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_TITLE" = "Sohbet Silinsin mi?";
+"CONVERSATION_SEARCH_NO_RESULTS" = "Eşleşme yok";
+"CONVERSATION_SEARCH_ONE_RESULT" = "1 eşleşme";
+"CONVERSATION_SEARCH_RESULTS_FORMAT" = "%d / %d eşleşme";
+"CONVERSATION_SETTINGS" = "Sohbet Ayarları";
+"CONVERSATION_SETTINGS_BLOCK_THIS_USER" = "Bu Kullanıcıyı Engelle";
+"CONVERSATION_SETTINGS_MUTE_ACTION_SHEET_TITLE" = "Sessize Al";
+"CONVERSATION_SETTINGS_MUTE_LABEL" = "Sessize Al";
+"CONVERSATION_SETTINGS_MUTE_NOT_MUTED" = "Sessize alınmadı";
+"CONVERSATION_SETTINGS_MUTE_ONE_DAY_ACTION" = "Bir gün sessize al";
+"CONVERSATION_SETTINGS_MUTE_ONE_HOUR_ACTION" = "Bir saat sessize al";
+"CONVERSATION_SETTINGS_MUTE_ONE_MINUTE_ACTION" = "Bir dakika sessize al";
+"CONVERSATION_SETTINGS_MUTE_ONE_WEEK_ACTION" = "Bir hafta sessize al";
+"CONVERSATION_SETTINGS_MUTE_ONE_YEAR_ACTION" = "Bir yıl sessize al";
+"CONVERSATION_SETTINGS_MUTED_UNTIL_FORMAT" = "%@ tarihine kadar";
+"CONVERSATION_SETTINGS_SEARCH" = "Sohbette Ara";
+"CONVERSATION_SETTINGS_UNMUTE_ACTION" = "Sessizden Çıkar";
+"CROP_SCALE_IMAGE_VIEW_TITLE" = "Taşı ve Ölçeklendir";
+"DATABASE_VIEW_OVERLAY_SUBTITLE" = "Bu birkaç dakika sürebilir.";
+"DATABASE_VIEW_OVERLAY_TITLE" = "Veritabanı Optimize Ediliyor";
+"DATE_HOURS_AGO_FORMAT" = "%@ sa önce";
+"DATE_MINUTES_AGO_FORMAT" = "%@ dk önce";
+"DATE_NOW" = "Şimdi";
+"DATE_TODAY" = "Bugün";
+"DATE_YESTERDAY" = "Dün";
+"DISAPPEARING_MESSAGES_CONFIGURATION_GROUP_EXISTING_FORMAT" = "Bu sohbetteki mesajlar %@ sonra kaybolacak.";
+"EDIT_GROUP_ACTION" = "Grubu Düzenle";
+"GALLERY_TILES_EMPTY_GALLERY" = "Bu sohbette hiç medyanız yok.";
+"GALLERY_TILES_LOADING_MORE_RECENT_LABEL" = "Daha Yeni Medya Yükleniyor…";
+"GALLERY_TILES_LOADING_OLDER_LABEL" = "Daha Eski Medya Yükleniyor…";
+"GIF_PICKER_ERROR_FETCH_FAILURE" = "İstenen GIF alınamadı. Lütfen çevrimiçi olduğunuzdan emin olun.";
+"GIF_PICKER_ERROR_GENERIC" = "Bilinmeyen bir hata oluştu.";
+"GIF_PICKER_FAILURE_ALERT_TITLE" = "GIF Seçilemiyor";
+"GIF_PICKER_VIEW_MISSING_QUERY" = "Lütfen aramanızı girin.";
+"GIF_VIEW_SEARCH_ERROR" = "Hata. Yeniden denemek için dokunun.";
+"GIF_VIEW_SEARCH_NO_RESULTS" = "Sonuç yok.";
+"GROUP_CREATED" = "Grup oluşturuldu";
+"GROUP_MEMBER_JOINED" = " %@ gruba katıldı. ";
+"GROUP_MEMBER_LEFT" = " %@ gruptan ayrıldı. ";
+"GROUP_MEMBER_REMOVED" = " %@ gruptan çıkarıldı. ";
+"GROUP_MEMBERS_REMOVED" = " %@ gruptan çıkarıldı. ";
+"GROUP_TITLE_CHANGED" = "Başlık artık '%@'. ";
+"GROUP_UPDATED" = "Grup güncellendi.";
+"GROUP_YOU_LEFT" = "Gruptan ayrıldınız.";
+"YOU_WERE_REMOVED" = " Gruptan çıkarıldınız. ";
+"IMAGE_PICKER_CAN_SELECT_NO_MORE_TOAST_FORMAT" = "%@ öğeden fazlasını paylaşamazsınız.";
+"IMAGE_PICKER_FAILED_TO_PROCESS_ATTACHMENTS" = "Ek seçilemedi.";
+"INVALID_AUDIO_FILE_ALERT_ERROR_MESSAGE" = "Geçersiz ses dosyası.";
+"KEEP_MESSAGES_FOREVER" = "Mesajlar kaybolmaz.";
+"LEAVE_BUTTON_TITLE" = "Ayrıl";
+"LEAVE_GROUP_ACTION" = "Gruptan Ayrıl";
+"LONG_TEXT_VIEW_TITLE" = "Mesaj";
+"MEDIA_DETAIL_VIEW_ALL_MEDIA_BUTTON" = "Tüm Medya";
+"MEDIA_FROM_LIBRARY_BUTTON" = "Fotoğraf Kitaplığı";
+"MEDIA_GALLERY_DELETE_MULTIPLE_MESSAGES_FORMAT" = "%d Mesajı Sil";
+"MEDIA_GALLERY_DELETE_SINGLE_MESSAGE" = "Mesajı Sil";
+"MEDIA_GALLERY_LANDSCAPE_TITLE_FORMAT" = "%@, %@";
+"MEDIA_GALLERY_SENDER_NAME_YOU" = "Siz";
+"MEDIA_GALLERY_THIS_MONTH_HEADER" = "Bu Ay";
+"MESSAGE_STATUS_DELIVERED" = "İletildi";
+"MESSAGE_STATUS_FAILED" = "Gönderim başarısız.";
+"MESSAGE_STATUS_FAILED_SHORT" = "Başarısız";
+"MESSAGE_STATUS_READ" = "Okundu";
+"MESSAGE_STATUS_RECIPIENT_SKIPPED" = "Atlandı";
+"MESSAGE_STATUS_SENDING" = "Gönderiliyor…";
+"MESSAGE_STATUS_SENT" = "Gönderildi";
+"MESSAGE_STATUS_UPLOADING" = "Yükleniyor…";
+"MISSING_MEDIA_LIBRARY_PERMISSION_MESSAGE" = "Bu izni iOS Ayarlar uygulamasında etkinleştirebilirsiniz.";
+"MISSING_MEDIA_LIBRARY_PERMISSION_TITLE" = "BChat'in bu özellik için fotoğraflarınıza erişmesi gerekiyor.";
+"MUTE_BEHAVIOR_EXPLANATION" = "Sessize alınan sohbetler için bildirim almazsınız.";
+"NEW_GROUP_MESSAGE_NOTIFICATION_TITLE" = "%@ → %@";
+"NOTIFICATION_BODY_PHONE_LOCKED_FORMAT" = "%@ cihazınız yeniden başlatılırken mesaj almış olabilirsiniz.";
+"NOTIFICATIONS_FOOTER_WARNING" = "Apple'ın push çerçevesindeki bilinen hatalar nedeniyle, mesaj önizlemeleri yalnızca mesaj gönderildikten sonraki 30 saniye içinde alınırsa gösterilir. Bunun sonucunda uygulama rozeti hatalı olabilir.";
+"NOTIFICATIONS_SECTION_INAPP" = "Uygulama Açıkken Çal";
+"NOTIFICATIONS_SECTION_SOUNDS" = "Sesler";
+"NOTIFICATIONS_SENDER_AND_MESSAGE" = "Ad ve İçerik";
+"NOTIFICATIONS_SENDER_ONLY" = "Yalnızca Ad";
+"NOTIFICATIONS_NONE" = "Ad veya İçerik Yok";
+"NOTIFICATIONS_SHOW" = "Göster";
+"BUTTON_OK" = "Tamam";
+"OTHER_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ kaybolan mesajları devre dışı bıraktı.";
+"OTHER_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ kaybolan mesaj süresini %@ olarak ayarladı";
+"PHOTO_CAPTURE_GENERIC_ERROR" = "Görüntü yakalanamıyor.";
+"PHOTO_CAPTURE_UNABLE_TO_CAPTURE_IMAGE" = "Görüntü yakalanamıyor.";
+"PHOTO_CAPTURE_UNABLE_TO_INITIALIZE_CAMERA" = "Kamera yapılandırılamadı.";
+"PHOTO_PICKER_UNNAMED_COLLECTION" = "Adsız Albüm";
+"PUSH_MANAGER_MARKREAD" = "Okundu Olarak İşaretle";
+"PUSH_MANAGER_REPLY" = "Yanıtla";
+"REGISTRATION_ERROR_BLANK_VERIFICATION_CODE" = "Size gönderdiğimiz kodu doğrulayana kadar hesabınızı etkinleştiremeyiz.";
+"SCREEN_LOCK_ACTIVITY_TIMEOUT_NONE" = "Anında";
+"SCREEN_LOCK_REASON_UNLOCK_SCREEN_LOCK" = "BChat'i açmak için kimliğinizi doğrulayın.";
+"SCREEN_LOCK_UNLOCK_FAILED" = "Kimlik Doğrulama Başarısız";
+"SEND_MEDIA_ABANDON_TITLE" = "Medya Silinsin mi?";
+"SEND_MEDIA_CONFIRM_ABANDON_ALBUM" = "Medyayı Sil";
+"SEND_MEDIA_RETURN_TO_CAMERA" = "Kameraya Dön";
+"SEND_MEDIA_RETURN_TO_MEDIA_LIBRARY" = "Medya Kitaplığına Dön";
+"SETTINGS_AUDIO_DEFAULT_TONE_LABEL_FORMAT" = "%@ (varsayılan)";
+"SETTINGS_BACKUP" = "Yedekleme";
+"SETTINGS_BACKUP_BACKUP_NOW" = "Şimdi Yedekle";
+"SETTINGS_BACKUP_CANCEL_BACKUP" = "Yedeklemeyi İptal Et";
+"SETTINGS_BACKUP_ENABLING_SWITCH" = "Yedekleme Etkin";
+"SETTINGS_BACKUP_ICLOUD_STATUS" = "iCloud Durumu";
+"SETTINGS_BACKUP_IMPORT_STATUS_FAILED" = "Yedek Geri Yükleme Başarısız";
+"SETTINGS_BACKUP_IMPORT_STATUS_IDLE" = "Yedek Geri Yükleme Beklemede";
+"SETTINGS_BACKUP_IMPORT_STATUS_IN_PROGRESS" = "Yedek Geri Yükleme Devam Ediyor";
+"SETTINGS_BACKUP_IMPORT_STATUS_SUCCEEDED" = "Yedek Geri Yükleme Başarılı";
+"SETTINGS_BACKUP_PHASE" = "Aşama";
+"SETTINGS_BACKUP_PROGRESS" = "İlerleme";
+"SETTINGS_BACKUP_STATUS" = "Durum";
+"SETTINGS_BACKUP_STATUS_FAILED" = "Yedekleme Başarısız";
+"SETTINGS_BACKUP_STATUS_IDLE" = "Bekliyor";
+"SETTINGS_BACKUP_STATUS_IN_PROGRESS" = "Yedekleniyor";
+"SETTINGS_BACKUP_STATUS_SUCCEEDED" = "Yedekleme Başarılı";
+"SETTINGS_CLEAR_HISTORY" = "Sohbet Geçmişini Temizle";
+"SETTINGS_DELETE_HISTORYLOG_CONFIRMATION_BUTTON" = "Her Şeyi Sil";
+"SETTINGS_HISTORYLOG_TITLE" = "Sohbet Geçmişini Temizle";
+"SETTINGS_ITEM_NOTIFICATION_SOUND" = "Mesaj Sesi";
+"SETTINGS_LINK_PREVIEWS" = "Bağlantı Önizlemeleri Gönder";
+"SETTINGS_LINK_PREVIEWS_FOOTER" = "Önizlemeler çoğu URL için desteklenir.";
+"SETTINGS_LINK_PREVIEWS_HEADER" = "Bağlantı Önizlemeleri";
+"SETTINGS_CALLS" = "Sesli ve görüntülü aramalar";
+"SETTINGS_WALLET" = "Cüzdanı Başlat";
+"SETTINGS_WALLET_PAY_AS_YOU_CHAT" = "Sohbet ederken öde";
+"SETTINGS_CALLS_FOOTER" = "Diğer kullanıcılardan gelen sesli ve görüntülü aramaları kabul etmek için erişime izin verin.";
+"SETTINGS_WALLET_FOOTER" = "Cüzdanı etkinleştirmek BDX göndermenize ve almanıza olanak tanır";
+"SETTINGS_WALLET_FOOTER_PAY_AS_YOU_CHAT" = "'Sohbet ederken öde' özelliğini etkinleştirmek, BDX'i doğrudan sohbet penceresinden göndermenize ve almanıza olanak tanır";
+"SETTINGS_CALLS_HEADER" = "Aramalar";
+"SETTINGS_WALLET_HEADER" = "Cüzdan (BETA)";
+"SETTINGS_WALLET_HEADER_PAY_AS_YOU_CHAT" = "SOHBET EDERKEN ÖDE";
+"SETTINGS_NOTIFICATION_CONTENT_TITLE" = "Bildirim İçeriği";
+"SETTINGS_READ_RECEIPT" = "Okundu Bilgisi";
+"SETTINGS_READ_RECEIPTS_SECTION_FOOTER" = "Mesajların ne zaman okunduğunu görün ve paylaşın. Bu ayar isteğe bağlıdır ve tüm sohbetler için geçerlidir.";
+"SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT" = "Ekran Kilidi Zaman Aşımı";
+"SETTINGS_SCREEN_LOCK_SECTION_TITLE" = "Ekran Kilidi";
+"SETTINGS_SCREEN_LOCK_SWITCH_LABEL" = "Ekran Kilidi";
+"SETTINGS_SECTION_SOUNDS" = "Sesler";
+"SETTINGS_SECURITY_TITLE" = "Ekran Güvenliği";
+"SETTINGS_TYPING_INDICATORS" = "Yazıyor Göstergeleri";
+"SOUNDS_NONE" = "Yok";
+"TIME_AMOUNT_DAYS" = "%@ gün";
+"TIME_AMOUNT_DAYS_SHORT_FORMAT" = "%@g";
+"TIME_AMOUNT_HOURS" = "%@ saat";
+"TIME_AMOUNT_HOURS_SHORT_FORMAT" = "%@sa";
+"TIME_AMOUNT_MINUTES" = "%@ dakika";
+"TIME_AMOUNT_MINUTES_SHORT_FORMAT" = "%@dk";
+"TIME_AMOUNT_SECONDS" = "%@ saniye";
+"TIME_AMOUNT_SECONDS_SHORT_FORMAT" = "%@sn";
+"TIME_AMOUNT_SINGLE_DAY" = "%@ gün";
+"TIME_AMOUNT_SINGLE_HOUR" = "%@ saat";
+"TIME_AMOUNT_SINGLE_MINUTE" = "%@ dakika";
+"TIME_AMOUNT_SINGLE_WEEK" = "%@ hafta";
+"TIME_AMOUNT_WEEKS" = "%@ hafta";
+"TIME_AMOUNT_WEEKS_SHORT_FORMAT" = "%@h";
+"TXT_CANCEL_TITLE" = "İptal";
+"TXT_DELETE_TITLE" = "Sil";
+"VOICE_MESSAGE_FILE_NAME" = "Sesli Mesaj";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_MESSAGE" = "Sesli mesaj kaydetmek için basılı tutun.";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_TITLE" = "Sesli Mesaj";
+"YOU_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Kaybolan mesajları devre dışı bıraktınız.";
+"YOU_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Kaybolan mesaj süresini %@ olarak ayarladınız";
+
+// New keys added
+"vc_landing_title_2" = "BChat'iniz burada başlıyor...";
+"vc_landing_register_button_title" = "BChat ID Oluştur";
+"vc_landing_restore_button_title" = "BChat'inize Devam Edin";
+"vc_landing_link_button_title" = "Cihaz Bağla";
+"view_fake_chat_bubble_1" = "BChat nedir?";
+"view_fake_chat_bubble_2" = "Merkeziyetsiz, şifreli bir mesajlaşma uygulaması";
+"view_fake_chat_bubble_3" = "Yani kişisel bilgilerimi veya konuşma meta verilerimi toplamıyor mu? Nasıl çalışıyor?";
+"view_fake_chat_bubble_4" = "Gelişmiş anonim yönlendirme ve uçtan uca şifreleme teknolojilerinin bir birleşimini kullanarak.";
+"view_fake_chat_bubble_5" = "Arkadaşlar, arkadaşlarının güvenliği ihlal edilmiş mesajlaşma uygulamalarını kullanmasına izin vermez. Rica ederim.";
+"vc_register_title" = "BChat ID'nize merhaba deyin";
+"vc_register_explanation" = "BChat ID'niz, insanların BChat'te size ulaşmak için kullanabileceği benzersiz adrestir. Gerçek kimliğinizle hiçbir bağlantısı olmayan BChat ID'niz, tasarımı gereği tamamen anonim ve gizlidir.";
+"vc_restore_title" = "Hesabınızı geri yükleyin";
+"vc_restore_explanation" = "Hesabınızı geri yüklemek için kayıt olurken size verilen kurtarma ifadesini girin.";
+"vc_restore_seed_text_field_hint" = "Kurtarma ifadenizi girin";
+"vc_link_device_title" = "Cihaz Bağla";
+"vc_link_device_scan_qr_code_tab_title" = "QR Kodu Tara";
+"vc_display_name_title_2" = "Görünen adınızı seçin";
+"vc_display_name_explanation" = "BChat'i kullanırken adınız bu olacak. Gerçek adınız, takma adınız veya istediğiniz başka bir şey olabilir.";
+"vc_display_name_text_field_hint" = "Bir görünen ad girin";
+"vc_display_name_display_name_missing_error" = "Lütfen bir görünen ad seçin";
+"vc_display_name_display_name_too_long_error" = "Lütfen daha kısa bir görünen ad seçin";
+"vc_pn_mode_recommended_option_tag" = "Önerilen";
+"vc_pn_mode_no_option_picked_modal_title" = "Lütfen Bir Seçenek Seçin";
+"vc_home_empty_state_message" = "Henüz hiç kişiniz yok";
+"vc_home_empty_state_button_title" = "BChat Başlat";
+"vc_seed_title" = "Kurtarma İfadeniz";
+"vc_seed_title_2" = "Kurtarma ifadenizle tanışın";
+"vc_seed_explanation" = "Kurtarma ifadeniz, BChat ID'nizin ana anahtarıdır — cihazınıza erişimi kaybederseniz BChat ID'nizi geri yüklemek için kullanabilirsiniz. Kurtarma ifadenizi güvenli bir yerde saklayın ve kimseyle paylaşmayın.";
+"vc_seed_reveal_button_title" = "Göstermek için basılı tutun";
+"view_seed_reminder_subtitle_1" = "Kurtarma ifadenizi kaydederek hesabınızı güvene alın";
+"view_seed_reminder_subtitle_2" = "Kurtarma ifadenizi göstermek için gizlenmiş kelimelere basılı tutun, ardından BChat ID'nizi korumak için güvenle saklayın.";
+"view_seed_reminder_subtitle_3" = "Kurtarma ifadenizi güvenli bir yerde sakladığınızdan emin olun";
+"vc_path_title" = "Yol";
+"vc_path_explanation" = "BChat, mesajlarınızı BChat'in merkeziyetsiz ağındaki birden çok Hizmet Düğümü üzerinden yönlendirerek IP adresinizi gizler. Bağlantınızın şu anda yönlendirildiği ülkeler şunlardır:";
+"vc_path_device_row_title" = "Siz";
+"vc_path_guard_node_row_title" = "Giriş Düğümü";
+"vc_path_service_node_row_title" = "Hizmet Düğümü";
+"vc_path_destination_row_title" = "Hedef";
+"vc_path_learn_more_button_title" = "Daha Fazla Bilgi";
+"vc_create_private_chat_title" = "Yeni BChat";
+"vc_create_private_chat_enter_bchat_id_tab_title" = "BChat ID Girin";
+"vc_create_private_chat_scan_qr_code_tab_title" = "QR Kodu Tara";
+"vc_create_private_chat_scan_qr_code_explanation" = "Bir BChat başlatmak için bir kullanıcının QR kodunu tarayın. QR kodlarını, hesap ayarlarındaki QR kodu simgesine dokunarak bulabilirsiniz.";
+"vc_enter_public_key_explanation" = "Kullanıcılar, hesap ayarlarına gidip \"BChat ID'sini Paylaş\" seçeneğine dokunarak veya QR kodlarını paylaşarak BChat ID'lerini paylaşabilir.";
+"vc_scan_qr_code_camera_access_explanation" = "BChat'in QR kodlarını taraması için kamera erişimine ihtiyacı var";
+"vc_scan_qr_code_grant_camera_access_button_title" = "Kamera Erişimi Ver";
+"vc_create_closed_group_title" = "Yeni Kapalı Grup";
+"vc_create_closed_group_text_field_hint" = "Bir grup adı girin";
+"vc_create_closed_group_empty_state_message" = "Henüz hiç kişiniz yok";
+"vc_create_closed_group_empty_state_button_title" = "BChat Başlat";
+"vc_create_closed_group_group_name_missing_error" = "Lütfen bir grup adı girin";
+"vc_create_closed_group_group_name_too_long_error" = "Lütfen daha kısa bir grup adı girin";
+"vc_create_closed_group_too_many_group_members_error" = "Kapalı bir grubun 100'den fazla üyesi olamaz";
+"vc_join_public_chat_title" = "Açık Gruba Katıl";
+"vc_join_public_chat_enter_group_url_tab_title" = "Açık Grup URL'si";
+"vc_join_public_chat_scan_qr_code_tab_title" = "QR Kodu Tara";
+"vc_join_public_chat_scan_qr_code_explanation" = "Katılmak istediğiniz açık grubun QR kodunu tarayın";
+"vc_enter_chat_url_text_field_hint" = "Bir açık grup URL'si girin";
+"vc_settings_title" = "Ayarlar";
+"vc_settings_display_name_text_field_hint" = "Bir görünen ad girin";
+"vc_settings_display_name_missing_error" = "Lütfen bir görünen ad seçin";
+"vc_settings_display_name_too_long_error" = "Lütfen daha kısa bir görünen ad seçin";
+"vc_settings_privacy_button_title" = "Ayarlar";
+"vc_settings_notifications_button_title" = "Bildirimler";
+"vc_settings_recovery_phrase_button_title" = "Kurtarma İfadesi";
+"vc_settings_clear_all_data_button_title" = "Verileri Temizle";
+"vc_notification_settings_title" = "Bildirimler";
+"vc_privacy_settings_title" = "Ayarlar";
+"preferences_notifications_strategy_category_title" = "Bildirim Stratejisi";
+"modal_seed_title" = "Kurtarma İfadeniz";
+"modal_seed_explanation" = "Bu sizin kurtarma ifadenizdir. Bununla BChat ID'nizi yeni bir cihaza geri yükleyebilir veya taşıyabilirsiniz.";
+"modal_clear_all_data_title" = "Tüm Verileri Temizle";
+"modal_clear_all_data_explanation" = "Bu işlem mesajlarınızı, BChat'lerinizi ve kişilerinizi kalıcı olarak silecektir.";
+"modal_clear_all_data_explanation_2" = "Yalnızca bu cihazı mı temizlemek istersiniz, yoksa tüm hesabınızı mı silmek istersiniz?";
+"dialog_clear_all_data_deletion_failed_1" = "Veriler 1 Hizmet Düğümü tarafından silinmedi. Hizmet Düğümü ID'si: %@.";
+"dialog_clear_all_data_deletion_failed_2" = "Veriler %@ Hizmet Düğümü tarafından silinmedi. Hizmet Düğümü ID'leri: %@.";
+"modal_clear_all_data_device_only_button_title" = "Yalnızca Cihaz";
+"modal_clear_all_data_entire_account_button_title" = "Tüm Hesap";
+"vc_qr_code_title" = "QR Kodu";
+"vc_qr_code_view_my_qr_code_tab_title" = "QR Kodumu Görüntüle";
+"vc_qr_code_view_scan_qr_code_tab_title" = "QR Kodu Tara";
+"vc_qr_code_view_scan_qr_code_explanation" = "Biriyle sohbet başlatmak için onun QR kodunu tarayın";
+"vc_view_my_qr_code_explanation" = "Bu sizin QR kodunuzdur. Diğer kullanıcılar bunu tarayarak sizinle bir BChat başlatabilir.";
+
+// Add Missing keys
+
+"continue_2" = "Devam";
+"copy" = "Kopyala";
+"next" = "İleri";
+"share" = "Paylaş";
+"EMOJI_CATEGORY_RECENTS_NAME" = "Son Kullanılanlar";
+"EMOJI_CATEGORY_SMILEYSANDPEOPLE_NAME" = "Gülen Yüzler ve İnsanlar";
+"EMOJI_CATEGORY_ANIMALS_NAME" = "Hayvanlar ve Doğa";
+"EMOJI_CATEGORY_FOOD_NAME" = "Yiyecek ve İçecek";
+"EMOJI_CATEGORY_ACTIVITIES_NAME" = "Etkinlikler";
+"EMOJI_CATEGORY_TRAVEL_NAME" = "Seyahat ve Yerler";
+"EMOJI_CATEGORY_OBJECTS_NAME" = "Nesneler";
+"EMOJI_CATEGORY_SYMBOLS_NAME" = "Semboller";
+"EMOJI_CATEGORY_FLAGS_NAME" = "Bayraklar";
+"vc_ok_title" = "Tamam";
+"CLEAR_BUTTON" = "Temizle";
+"DONE_BUTTON_NEW" = "Bitti";
+"CANECEL_BUTTON_NEW" = "İptal";
+"SHARE_OPTION_NEW" = "Paylaş";
+"SAVA_OPTION_NEW" = "Kaydet";
+"Next_Button_New" = "İleri";
+"invalid_bchat_id" = "Geçersiz BChat ID";
+"vc_conversation_settings_copy_bchat_id_button_title" = "BChat ID'sini Kopyala";
+"BCHAT_ID_NEW" = "BChat ID";
+"BCHAT_ID_COPIED_NEW" = "BChat ID'niz panoya kopyalandı";
+"INVALID_BCHAT_ID_NEW" = "Geçersiz BChat ID";
+"ENTER_CHAT_ID_NEW" = "BChat ID veya BNS adını girin";
+"BCHAT_INFO_TITLE_LABEL" = "BChat ID'niz kullanıcı adınız gibidir. Bir sohbet başlatmak için arkadaşlarınızla paylaşabilirsiniz.";
+"DISPLAY_NAME_NEW" = "Görünen Ad";
+"ENTER_NAME_TITLE_NEW" = "Ad Girin";
+"NAME_TITLE_NEW" = "Görünen ad";
+"PROFILE_PICTURE_NEW" = "Profil Fotoğrafı";
+"REMOVE_PICTURE_ACTION_NEW" = "Fotoğrafı Kaldır";
+"LETS_BCHAT_NEW" = "BChat'e Başlayalım";
+"NEW_CHAT_NEW" = "Yeni Sohbet";
+"CREATE_GROUP" = "Gizli Grup Oluştur +";
+"SECRET_GROUP_TITLE" = "Gizli Grup";
+"Enter_Group_Url_New" = "Grup URL'sini Girin";
+"SOCIAL_GROUP_TITLE" = "Sosyal Grup";
+"SEARCH_CONTACT_NEW" = "Kişi Ara";
+"COULDN_NOT_JOIN" = "Katılınamadı";
+"SCAN_SUB_TITLE_FOR_NEWCHAT" = "Bir BChat başlatmak için bir kullanıcının QR kodunu tarayın. QR kodunu, hesap ayarlarındaki QR kodu simgesine dokunarak bulabilirsiniz";
+"VALID_URL_CHECKING" = "Lütfen girdiğiniz URL'yi kontrol edip tekrar deneyin.";
+"SCAN_SOCIAL_GROUP_MESSAGE" = "Bir sosyal gruba katılmak için o grubun QR kodunu tarayın. QR kodları sosyal grubun web sitesi bağlantısında bulunabilir.";
+"ERROR_MSG" = "Hata";
+"ERROR_SCANNING_PLS_TRY_AGAIN" = "Tarama başarısız oldu. Lütfen tekrar deneyin";
+"shareExtensionDatabaseError" = "Veritabanı açılırken bir sorun oluştu. Lütfen uygulamayı yeniden başlatıp tekrar deneyin.";
+"shareExtensionNoAccountError" = "Eyvah! Henüz bir BChat hesabınız yok gibi görünüyor. Paylaşım yapabilmek için önce BChat uygulamasında bir hesap oluşturmanız gerekir.";
+"context_menu_message_detail" = "Mesaj ayrıntısı";
+"MESSAGE_REQUESTS_ACCEPTED_BY_YOU" = "Mesaj isteğini kabul ettiniz";
+"EMOJI_REACTS_NOTIFICATION" = "mesajınıza tepki verdi %@";
+
+"YOUR_CHAT_ID_NEW" = "Sohbet ID’niz";
+
+"MY_ACCOUNT_BNS_VERIFIED" = "BNS Doğrulandı";
+"MY_ACCOUNT_SCAN_QR_CODE" = "QR Kodunu Tara";
+
+// Hardcoded keys.
+/* ===== Common / shared ===== */
+"COMMON_ANONYMOUS" = "Anonim";
+"COMMON_UNKNOWN_GROUP" = "Bilinmeyen Grup";
+"COMMON_AN_ERROR_OCCURRED" = "Bir hata oluştu.";
+"COMMON_CHECK_INTERNET_AND_RETRY" = "Lütfen internet bağlantınızı kontrol edip tekrar deneyin.";
+"COMMON_ARE_YOU_SURE_CANNOT_BE_UNDONE" = "Emin misiniz? Bu işlem geri alınamaz.";
+"COMMON_CANNOT_BE_UNDONE" = "Bu işlem geri alınamaz.";
+"COMMON_PRIVACY_SETTINGS" = "Gizlilik Ayarları";
+"COMMON_RESEND" = "Yeniden gönder";
+"COMMON_BACK" = "Geri";
+"COMMON_REMOVE" = "Kaldır";
+"COMMON_MUTED" = "Sessize alındı";
+"COMMON_CHAT_ID" = "Sohbet ID’si";
+"APPLICATION_NAME" = "BChat";
+"MESSAGE" = "Mesaj";
+"accessibility_share_contact_button" = "Kişiyi paylaş";
+
+/* ===== Language screen / My account (keys already used in code but missing in English) ===== */
+
+/* ===== Call screen (in-call) and call banner ===== */
+"CALL_END_TO_END_ENCRYPTED" = "Uçtan uca şifreli";
+"CALL_CONNECTING" = "Bağlanıyor...";
+"CALL_RECONNECTING" = "Yeniden bağlanıyor...";
+"CALL_CALLING" = "Aranıyor...";
+"CALL_INCOMING" = "Gelen Arama...";
+"CALL_ENDED" = "Arama Sona Erdi";
+"CALL_PERSON" = "Kişi";
+"CALL_CANT_START" = "Arama başlatılamıyor.";
+"CALL_CANT_ANSWER" = "Arama yanıtlanamıyor.";
+"CALL_PREVIEW" = "Önizleme";
+"CALL_TAP_TO_RETURN" = "Aramaya dönmek için dokunun";
+"CALL_IN_PROGRESS" = "Arama devam ediyor";
+
+/* ===== Conversation – call message cells ===== */
+"CALL_MSG_TAP_TO_CALL_BACK" = "Geri aramak için dokunun";
+"CALL_MSG_CALL" = "Arama";
+"CALL_MSG_NO_ANSWER" = "Yanıt yok";
+
+/* ===== Conversation (chat) screen ===== */
+"CONVERSATION_SEARCH_GIF" = "GIF ara";
+"CONVERSATION_GIF_METADATA_WARNING" = "GIF gönderirken meta veri korumanız tam olmayacaktır";
+"CONVERSATION_TEXT_LIMIT_EXCEEDED" = "Metin sınırı aşıldı: Mesajlar en fazla 4096 karakter olabilir";
+"CONVERSATION_CHAT_WITH_CONTACT_NOW" = "Bu kişiyle şimdi sohbet etmek istiyor musunuz?";
+"CONVERSATION_COPY_MASTER_NODE_INFO" = "Ana düğüm bilgilerini kopyala";
+"CONVERSATION_REPORT_DELETE_TITLE" = "Bildir ve Sil";
+"CONVERSATION_REPORT_DELETE_MESSAGE" = "Bu mesaj BChat Ekibine iletilecek ve silinecek.";
+"CONVERSATION_REPORT_MESSAGE" = "Bu mesaj BChat Ekibine bildirilecek.";
+"CONVERSATION_SAVE_TO_GALLERY_TITLE" = "Galeriye kaydedilsin mi?";
+"CONVERSATION_SAVE_TO_GALLERY_MESSAGE" = "Bu medyayı galeriye kaydetmek, cihazınızdaki diğer uygulamaların ona erişmesine izin verir.";
+"CONVERSATION_BAN_USER_MESSAGE" = "Bu işlem seçilen kullanıcıyı bu odadan yasaklar. Diğer odalardan yasaklamaz.";
+"CONVERSATION_BAN_AND_DELETE_MESSAGE" = "Bu işlem seçilen kullanıcıyı bu odadan yasaklar ve gönderdiği tüm mesajları siler. Diğer odalardan yasaklamaz ve orada gönderdiği mesajları silmez.";
+"CONVERSATION_DECLINE_REQUEST_CONFIRM" = "Bu isteği reddetmek bu kullanıcıyı kalıcı olarak engeller. Emin misiniz?";
+"CONVERSATION_DELETE_CHAT_TITLE" = "Sohbeti Sil";
+"CONVERSATION_DELETE_CHAT_CONFIRM" = "Bu sohbeti bu kişiden silmek istediğinizden emin misiniz?";
+"CONVERSATION_YOU_BLOCKED_FORMAT" = "%@ kişisini engellediniz! Engeli kaldırmak için buraya dokunun.";
+"CONVERSATION_FILE" = "Dosya";
+"CONVERSATION_AUDIO" = "Ses";
+"CONVERSATION_VIEW_ALL" = "Tümünü gör";
+"CONVERSATION_VIEW_CONTACTS" = "Kişileri Görüntüle";
+"CONVERSATION_VOICE_PAUSE" = "Duraklat";
+
+/* ===== Message details ===== */
+"MSG_DETAILS_NO_NETWORK" = "Ağ bağlantısı yok";
+"MSG_DETAILS_SENDING" = "Gönderiliyor";
+
+/* ===== Conversation settings (old screen) ===== */
+"CONV_SETTINGS_ENTER_NAME" = "Bir ad girin";
+"CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT" = "%@ sonra kaybolur";
+"CONV_SETTINGS_DISAPPEAR_EXPLANATION" = "Etkinleştirildiğinde, sizinle %@ arasındaki mesajlar görüldükten sonra kaybolur.";
+
+/* ===== Chat settings screen ===== */
+"CHAT_SETTINGS_CONTACT_BLOCKED" = "Bu kişi engellendi. Bunu değiştirmek istiyorsanız lütfen engeli kaldırın.";
+"CHAT_SETTINGS_DEFAULT" = "Varsayılan";
+"CHAT_SETTINGS_DISAPPEAR" = "Kaybolsun";
+"CHAT_SETTINGS_AFTER_1_DAY" = "1 gün sonra";
+"CHAT_SETTINGS_DELETE_GROUP_CREATOR" = "Bu grubun oluşturucusu olduğunuz için grup herkes için silinecek. Bu işlem geri alınamaz.";
+"CHAT_SETTINGS_REPORT_USER_FORMAT" = "%@ kişisini bildir";
+"CHAT_SETTINGS_REPORT_USER_MESSAGE" = "Bu kullanıcı BChat Ekibine bildirilecek.";
+
+/* ===== Home (chat list) ===== */
+"HOME_START_A_CHAT" = "Sohbet Başlat";
+"HOME_DELETE_CONVERSATION_TITLE" = "Sohbet Silinsin mi?";
+"HOME_HIDE_REQUEST_TITLE" = "Mesaj isteği gizlensin mi?";
+"HOME_HIDE_REQUEST_MESSAGE" = "Gizlendikten sonra bunlara Ayarlar > Mesaj İstekleri bölümünden ulaşabilirsiniz.";
+"HOME_ARCHIVE" = "Arşivle";
+"HOME_NAME_AND_OTHERS_FORMAT" = "%1$@ ve %2$@ kişi daha";
+
+/* ===== Archived chats ===== */
+"ARCHIVE_SETTINGS_TITLE" = "Arşiv Ayarları";
+"ARCHIVE_INFO_FORMAT" = "Yeni mesajlar alındığında bu sohbetler %@ kalır. Değiştirmek için dokunun";
+"ARCHIVE_STATUS_ARCHIVED" = "arşivde";
+"ARCHIVE_STATUS_UNARCHIVED" = "arşivde değil";
+"ARCHIVE_UNARCHIVE" = "Arşivden çıkar";
+
+/* ===== Join open group modal ===== */
+"JOIN_GROUP_TITLE_FORMAT" = "%@ grubuna katılınsın mı?";
+"JOIN_GROUP_CONFIRM_FORMAT" = "%@ açık grubuna katılmak istediğinizden emin misiniz?";
+"JOIN_GROUP_BUTTON" = "Katıl";
+
+/* ===== Permission modals and alerts ===== */
+"PERMISSION_ACCESS_REQUIRED_FORMAT" = "BChat’in devam edebilmesi için %@ erişimine ihtiyacı var. Erişimi iOS ayarlarından etkinleştirebilirsiniz.";
+"PERMISSION_CAMERA_QR" = "BChat’in QR kodlarını tarayabilmesi için kamera erişimine ihtiyacı var.";
+"PERMISSION_CAMERA_ENABLE_HINT" = "Kamera erişimini cihaz ayarlarınızdan etkinleştirebilirsiniz.";
+
+/* ===== Create / edit group ===== */
+"CREATE_GROUP_PLEASE_WAIT" = "Grup oluşturulurken lütfen bekleyin...";
+"CREATE_GROUP_FAILED_TITLE" = "Grup Oluşturulamadı";
+"EDIT_GROUP_FAILED_TITLE" = "Grup Güncellenemedi";
+"EDIT_GROUP_CANT_LEAVE_WHILE_EDITING" = "Diğer üyeler eklenirken veya çıkarılırken ayrılamazsınız.";
+
+/* ===== Link BNS ===== */
+"LINK_BNS_DECRYPT_FAILED" = "BNS adının şifresi çözülemedi";
+"LINK_BNS_VERIFIED" = "Doğrulandı";
+
+/* ===== Media viewer ===== */
+"MEDIA_DOWNLOADED_SUCCESSFULLY" = "Başarıyla indirildi";
+"MEDIA_DOWNLOAD_COMPLETE_TITLE" = "İndirme Tamamlandı";
+"MEDIA_DOWNLOAD_COMPLETE_MESSAGE" = "Dosya indirildi ve belgelerinize kaydedildi.";
+"GIF_PICKER_TITLE" = "GIF";
+
+/* ===== My account ===== */
+"MY_ACCOUNT_TITLE" = "Hesabım";
+"MY_ACCOUNT_SETTINGS_TITLE" = "Hesap Ayarları";
+"MY_ACCOUNT_CHOOSE_IMAGE" = "Görsel Seç";
+"MY_ACCOUNT_CHOOSE_PHOTO" = "Fotoğraf Seç";
+"MY_ACCOUNT_MAX_FILE_SIZE_TITLE" = "Maksimum Dosya Boyutu Aşıldı";
+"MY_ACCOUNT_UPDATE_PROFILE_FAILED" = "Profil Güncellenemedi";
+"MY_ACCOUNT_SELECT_SMALLER_PHOTO" = "Lütfen daha küçük bir fotoğraf seçip tekrar deneyin";
+"MY_ACCOUNT_PICK_PROFILE_PICTURE" = "Lütfen bir profil fotoğrafı seçin";
+
+/* ===== Privacy, app and notification settings ===== */
+"PRIVACY_BLOCK_SCREENSHOTS" = "Son kullanılanlar listesinde ve uygulama içinde ekran görüntülerini engelle";
+"PRIVACY_DISABLE_PREVIEW_TITLE" = "Uygulama Değiştiricide Önizlemeyi Devre Dışı Bırak";
+"PRIVACY_DISABLE_PREVIEW_FOOTER" = "BChat önizlemelerinin uygulama değiştiricide görünmesini engeller.";
+"PRIVACY_SCREEN_LOCK_FOOTER" = "BChat ekranının kilidini açmak için Touch ID, Face ID veya cihaz parolası gerekir. Ekran Kilidi etkinken de bildirim alabilirsiniz. Bildirimlerde görüntülenen bilgileri özelleştirmek için BChat’in bildirim ayarlarını kullanın.";
+"PRIVACY_TYPING_INDICATORS_FOOTER" = "Mesajların ne zaman yazıldığını görün ve paylaşın (tüm BChat’ler için geçerlidir).";
+"NOTIF_SETTINGS_CONTENT" = "İçerik";
+"NOTIF_SETTINGS_CONTENT_FOOTER" = "Telefonunuz kilitliyken bildirimlerde gösterilen bilgiler.";
+"DELETE_ACCOUNT_CONFIRM" = "Bu işlem hesabınızı kalıcı olarak silecek. Emin misiniz?";
+
+/* ===== PIN, restore seed, scan, search, side menu ===== */
+"PIN_SETUP_SUCCESS" = "Parolanız başarıyla ayarlandı!";
+"RESTORE_SEED_COPY_TOAST" = "Lütfen kurtarma ifadesini kopyalayın...";
+"RESTORE_SEED_COPIED_CONFIRM" = "Kurtarma ifadesini kopyaladığınızdan emin olun!";
+"SCAN_TITLE" = "Tara";
+"SEARCH_MEMBERS_PLACEHOLDER" = "Kişi ara";
+"SIDE_MENU_TITLE" = "Menü";
+"SIDE_MENU_VERSION_FORMAT" = "BChat %@";
+
+/* ===== Share extension ===== */
+"SHARE_EXT_CONTACT_BLOCKED" = "Bu kişi engellendi. Mesaj göndermek istiyorsanız lütfen engeli kaldırın.";
+
+/* ===== Push notifications (Notification Service Extension – add to the extension target too) ===== */
+"PUSH_INCOMING_CALL" = "Gelen arama...";
+"PUSH_NEW_MESSAGE" = "Yeni bir mesajınız var";
 
 
+/* ===== App update alert ===== */
+"APP_UPDATE_REQUIRED_TITLE" = "Güncelleme Gerekli";
+"APP_UPDATE_REQUIRED_MESSAGE" = "Uygulamanın yeni bir sürümü mevcut. Uygulamayı kullanmaya devam etmek için lütfen en son sürüme güncelleyin.";
+"APP_UPDATE_BUTTON" = "Güncelle";
 
+/* ===== Kit / extension error + UI strings ===== */
+"ERROR_AN_ERROR_OCCURRED" = "Bir hata oluştu.";
+"ERROR_INVALID_URL" = "Geçersiz URL.";
+"ERROR_INVALID_RESPONSE" = "Geçersiz yanıt.";
+"ERROR_INVALID_JSON" = "Geçersiz JSON.";
+"ERROR_CLOCK_OUT_OF_SYNC" = "Cihazınızın saati Master Node ağıyla senkronize değil. Lütfen cihaz saatinin otomatik olarak ayarlandığını kontrol edin.";
+"ERROR_RATE_LIMITED" = "İstek sınırına ulaşıldı.";
+"ERROR_MAX_FILE_SIZE_EXCEEDED" = "Maksimum dosya boyutu aşıldı.";
+"ERROR_NO_SUCH_ATTACHMENT" = "Böyle bir ek yok.";
+"ERROR_INVALID_FILE_URL" = "Geçersiz dosya URL'si.";
+"ERROR_AVATAR_WRITE_FAILED" = "Avatar kaydedilemedi.";
+"CALL_NOTIFICATION_FORMAT" = "%@ arıyor...";
+"SOCIAL_GROUP_INVITATION" = "Sosyal grup daveti";
+"MNEMONIC_ERROR_GENERIC" = "Bir şeyler ters gitti. Lütfen kurtarma ifadenizi kontrol edip tekrar deneyin.";
+"MNEMONIC_ERROR_INPUT_TOO_SHORT" = "Yeterli sayıda kelime girmemişsiniz gibi görünüyor. Lütfen kurtarma ifadenizi kontrol edip tekrar deneyin.";
+"MNEMONIC_ERROR_MISSING_LAST_WORD" = "Kurtarma ifadenizin son kelimesi eksik görünüyor. Lütfen girdiğiniz bilgileri kontrol edip tekrar deneyin.";
+"MNEMONIC_ERROR_INVALID_WORD" = "Kurtarma ifadenizde geçersiz bir kelime var gibi görünüyor. Lütfen girdiğiniz bilgileri kontrol edip tekrar deneyin.";
+"MNEMONIC_ERROR_VERIFICATION_FAILED" = "Kurtarma ifadeniz doğrulanamadı. Lütfen girdiğiniz bilgileri kontrol edip tekrar deneyin.";
+"SCREEN_LOCK_UNLOCK_BCHAT" = "BChat Kilidini Aç";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_AVAILABLE" = "Touch ID/Face ID/Telefon Parolası bu cihazda kullanılamıyor.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_ENROLLED" = "Touch ID/Face ID/Telefon Parolası bu cihazda ayarlanmamış.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_LOCKOUT" = "Kimlik doğrulama hataları nedeniyle Touch ID/Face ID/Telefon Parolası bu cihazda kilitlendi.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_FAILED" = "Touch ID/Face ID/Telefon Parolası ile kimlik doğrulama başarısız oldu.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_PASSCODE_NOT_SET" = "Telefon Parolası ayarlanmamış.";
+"SCREEN_LOCK_ENABLE_UNKNOWN_ERROR" = "Touch ID/Face ID/Telefon Parolası kullanılırken bilinmeyen bir hata oluştu.";
+"RETRY_BUTTON_TEXT" = "Tekrar Dene";
+"ERROR_DESCRIPTION_SERVER_FAILURE" = "Sunucu yanıtı işlenemedi.";
+
+/* ===== Final UI strings ===== */
+"COMMON_UNKNOWN" = "Bilinmiyor";
+"SIDE_MENU_ID_FORMAT" = "ID: %@";
+
+/* ===== Changelog + account strings ===== */
+"BELDEX_ADDRESS_COPIED_NEW" = "Beldex Adresiniz panoya kopyalandı";
+"CHANGELOG_ITEM_INITIAL_RELEASE" = "İlk sürüm";
+"CHANGELOG_ITEM_ADDED_CHANGELOG" = "Değişiklik günlüğü eklendi";
+"CHANGELOG_ITEM_MESSAGE_REQUEST" = "Mesaj isteği özelliği eklendi";
+"CHANGELOG_ITEM_LINK_PREVIEW_DEFAULT" = "Bağlantı önizlemesi varsayılan olarak açık olacak";
+"CHANGELOG_ITEM_SWIPE_IMAGES" = "Kaydırma eylemleri için görseller eklendi";
+"CHANGELOG_ITEM_CALL_FEATURE" = "Arama özelliği eklendi";
+"CHANGELOG_ITEM_BLOCKED_CONTACTS_LIST" = "Engellenen kişiler listesi eklendi";
+"CHANGELOG_ITEM_MINOR_BUG_FIXES" = "Küçük hata düzeltmeleri";
+"CHANGELOG_ITEM_REPORT_ISSUE" = "Sorun bildirme özelliği eklendi";
+"CHANGELOG_ITEM_INCHAT_PAYMENT_CARD" = "Sohbet içi ödeme kartı desteği eklendi";
+"CHANGELOG_ITEM_FONT_SIZE" = "Sohbet için yazı tipi boyutu özelleştirmesi eklendi";
+"CHANGELOG_ITEM_FONT_OPEN_SANS" = "BChat yazı tipi tüm platformlarda standart 'Open Sans' olarak değiştirildi";
+"CHANGELOG_ITEM_NO_CALL_BLOCKED" = "Engellenen kişiler artık aranamaz";
+"CHANGELOG_ITEM_FIX_BLOCK_POPUP" = "Engellenmemiş kullanıcılar için sohbet ekranındaki engelleme penceresi düzeltildi";
+"CHANGELOG_ITEM_SEED_VALIDATION" = "Geri yükleme sürecinde seed doğrulaması güncellendi";
+"CHANGELOG_ITEM_WALLET_BETA" = "Cüzdan entegrasyonu beta sürümü";
+"CHANGELOG_ITEM_WALLET_ADDRESS_BOOK" = "Cüzdanda kişiler için adres defteri eklendi";
+"CHANGELOG_ITEM_IMPROVED_UI_CONTENT" = "Arayüz ve içerik iyileştirildi";
+"CHANGELOG_ITEM_PAY_AS_YOU_CHAT" = "Özellik: Sohbet ederken öde";
+"CHANGELOG_ITEM_FIX_WALLET_CRASH" = "Cüzdandaki çökme sorunları düzeltildi";
+"CHANGELOG_ITEM_HARDFORK_18" = "Hardfork 18 güncellemesi";
+"CHANGELOG_ITEM_HARDFORK_20" = "Hardfork 20 güncellemesi";
+"CHANGELOG_ITEM_FIX_MESSAGE_DELAY" = "Mesaj gecikmesi sorunu düzeltildi";
+"CHANGELOG_ITEM_BNS_NEW_CHAT_FUNDS" = "Yeni sohbet başlatmak ve para göndermek için BNS özelliği eklendi";
+"CHANGELOG_ITEM_FIX_PAYMENT_ID" = "Entegre adres işlemlerinde eksik ödeme kimliği ayrıntıları düzeltildi";
+"CHANGELOG_ITEM_UPDATED_NODE_LIST" = "Düğüm listesi güncellendi";
+"CHANGELOG_ITEM_NEW_DESIGN" = "Yeni tasarım uygulandı";
+"CHANGELOG_ITEM_REVAMPED_UX" = "Kullanıcı deneyimi yenilendi";
+"CHANGELOG_ITEM_LINK_BNS_BADGE" = "Kullanıcılar BNS adlarını bağlayıp doğrulama rozeti alabilir";
+"CHANGELOG_ITEM_NODE_CONNECTIVITY" = "Daha iyi senkronizasyon için düğüm bağlantısı iyileştirildi";
+"CHANGELOG_ITEM_OVERALL_PERFORMANCE" = "Uygulamanın genel performansı iyileştirildi";
+"CHANGELOG_ITEM_FIX_SOCIAL_GROUP" = "Sosyal grupta küçük sorunlar düzeltildi";
+"CHANGELOG_ITEM_BNS_START_CHAT" = "Yeni sohbet başlatmak için BNS özelliği eklendi";
+"CHANGELOG_ITEM_UPDATED_APP_CONTENT" = "Uygulama içeriği güncellendi";
+"CHANGELOG_ITEM_NEW_DESIGN_REVAMP" = "Yeni tasarım yenilemesi";
+"CHANGELOG_ITEM_IMPROVED_SEARCH" = "Ana ekrandaki arama işlevi iyileştirildi";
+"CHANGELOG_ITEM_BLOCK_ON_REQUEST" = "Mesaj isteğinde kullanıcı engellenebilir";
+"CHANGELOG_ITEM_EMOJI_REACTION" = "Emoji tepki özelliği eklendi";
+"CHANGELOG_ITEM_ARCHIVE" = "Mesaj arşivleme ve arşivden çıkarma işlevi eklendi";
+"CHANGELOG_ITEM_SECRET_GROUP_INFO" = "Gizli grup bilgisi güncellendi";
+"CHANGELOG_ITEM_SWAP_VIDEOS" = "Görüntülü aramalarda videolar değiştirilebilir";
+"CHANGELOG_ITEM_FIX_CALL_CRASH" = "Aramalardaki çökmeler düzeltildi";
+"CHANGELOG_ITEM_SHARE_MEDIA" = "Artık herhangi bir uygulamadan BChat'e medya paylaşılabilir";
+"CHANGELOG_ITEM_GIF" = "GIF özelliği eklendi";
+"CHANGELOG_ITEM_FIX_REQUEST_FLOW" = "Mesaj isteği akışındaki hatalar düzeltildi";
+"CHANGELOG_ITEM_FIX_CHAT_SCREEN" = "Sohbet ekranındaki sorunlar düzeltildi";
+"CHANGELOG_ITEM_SHARE_CONTACT" = "Kişi paylaşma özelliği eklendi";
+"CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Ekran görüntüsü bildirimi özelliği eklendi";
+"CHANGELOG_ITEM_REMOVED_WALLET" = "Cüzdan özelliği kaldırıldı";

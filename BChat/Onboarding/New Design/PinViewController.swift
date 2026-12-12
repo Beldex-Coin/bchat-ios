@@ -361,7 +361,7 @@ class PinViewController: BaseVC {
 
         if currentPin == firstPin {
             SaveUserDefaultsData.BChatPassword = currentPin
-            showConfirmationModal("Your password has been set up successfully!")
+            showConfirmationModal(NSLocalizedString("PIN_SETUP_SUCCESS", comment: ""))
 
             switch createPinDestination {
             case .restoreSeed:

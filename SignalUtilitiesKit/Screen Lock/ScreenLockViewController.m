@@ -65,7 +65,7 @@ NSString *NSStringForScreenLockUIState(ScreenLockUIState value)
 
     const CGFloat kButtonHeight = 40.f;
     OWSFlatButton *button =
-        [OWSFlatButton buttonWithTitle:NSLocalizedString(@"Unlock BChat", @"")
+        [OWSFlatButton buttonWithTitle:NSLocalizedString(@"SCREEN_LOCK_UNLOCK_BCHAT", @"")
                                   font:[UIFont boldSystemFontOfSize:LKValues.mediumFontSize]
                             titleColor:LKAppModeUtilities.isLightMode ? UIColor.blackColor : UIColor.whiteColor
                        backgroundColor:UIColor.clearColor

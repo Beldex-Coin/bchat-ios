@@ -26,7 +26,7 @@ class NewChatVC: BaseVC, UITextFieldDelegate {
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 0
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 17 + 16 + 10, height: 16))

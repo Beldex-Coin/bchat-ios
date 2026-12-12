@@ -55,7 +55,7 @@ final class SettingsViewController: BaseVC {
     private func clearConversations() {
         let alert = UIAlertController(
             title: nil,
-            message: NSLocalizedString("Are you sure? This cannot be undone.", comment: "Alert message before user confirms clearing history"),
+            message: NSLocalizedString("CLEAR_CONVERSATION_HISTORY_CONFIRMATION", comment: "Alert message before user confirms clearing history"),
             preferredStyle: .alert
         )
         alert.addAction(OWSAlerts.cancelAction)

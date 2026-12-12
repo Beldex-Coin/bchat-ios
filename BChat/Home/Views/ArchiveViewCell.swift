@@ -51,7 +51,7 @@ class ArchiveViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor3
         result.font = Fonts.semiOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.text = NSLocalizedString("ARCHIVED_CHATS", comment: "")
         return result

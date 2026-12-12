@@ -91,7 +91,7 @@ final class HomeVC : BaseVC {
         explanationLabel2.textAlignment = .center
         explanationLabel2.text = NSLocalizedString("INVITE_FRIENDS_MESSAGE", comment: "")
         let createNewPrivateChatButton = Button(style: .prominentFilled2, size: .large)
-        createNewPrivateChatButton.setTitle(NSLocalizedString("Start a Chat", comment: ""), for: .normal)
+        createNewPrivateChatButton.setTitle(NSLocalizedString("HOME_START_A_CHAT", comment: ""), for: .normal)
         createNewPrivateChatButton.addTarget(self, action: #selector(createNewDM), for: .touchUpInside)
         createNewPrivateChatButton.set(.width, to: 196)
         let result = UIStackView(arrangedSubviews: [ explanationLabel ,explanationLabel2])
@@ -248,7 +248,7 @@ final class HomeVC : BaseVC {
         let result = UILabel()
         result.textColor = Colors.titleColor3
         result.font = Fonts.boldOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.text = NSLocalizedString("MESSAGE_REQUEST", comment: "")
         return result
@@ -306,7 +306,7 @@ final class HomeVC : BaseVC {
         result.font = Fonts.regularOpenSans(ofSize: 10)
         result.text = NSLocalizedString("HOP_CONNECTION_ERROR", comment: "")
         result.textColor = Colors.noInternetTitleColor
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.numberOfLines = 0
         return result
     }()
@@ -509,8 +509,8 @@ final class HomeVC : BaseVC {
         
         view.addSubview(callView)
         callView.pin(.top, to: .top, of: view, withInset: 14)
-        callView.pin(.left, to: .left, of: view, withInset: 0)
-        callView.pin(.right, to: .right, of: view, withInset: 0)
+        callView.pin(.leading, to: .leading, of: view, withInset: 0)
+        callView.pin(.trailing, to: .trailing, of: view, withInset: 0)
         callView.isHidden = true
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(self.callViewTapped(_:)))

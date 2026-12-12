@@ -198,8 +198,8 @@ final class QuoteView : UIView {
         // Content view
         let contentView = UIView()
         addSubview(contentView)
-        contentView.pin([ UIView.HorizontalEdge.left, UIView.VerticalEdge.top, UIView.VerticalEdge.bottom ], to: self)
-        contentView.rightAnchor.constraint(lessThanOrEqualTo: self.rightAnchor).isActive = true
+        contentView.pin([ UIView.HorizontalEdge.leading, UIView.VerticalEdge.top, UIView.VerticalEdge.bottom ], to: self)
+        contentView.trailingAnchor.constraint(lessThanOrEqualTo: self.trailingAnchor).isActive = true
         // Line view
         let lineView = UIView()
         lineView.backgroundColor = .clear
@@ -212,7 +212,7 @@ final class QuoteView : UIView {
             let isImage = MIMETypeUtil.isImage(attachments.first!.contentType ?? "")
             let isVideo = MIMETypeUtil.isVideo(attachments.first!.contentType ?? "")
             if (body ?? "").isEmpty {
-                body = (thumbnail != nil) ? "Image" : (isAudio ? "Audio" : (isImage ? "Image" : (isVideo ? "Video" : NSLocalizedString("DOCUMENT", comment: ""))))
+                body = (thumbnail != nil) ? "Image" : (isAudio ? NSLocalizedString("CONVERSATION_AUDIO", comment: "") : (isImage ? "Image" : (isVideo ? "Video" : NSLocalizedString("DOCUMENT", comment: ""))))
                 if thumbnailType?.lowercased().range(of:"video") != nil {
                     body = "Video"
                 }
@@ -279,7 +279,7 @@ final class QuoteView : UIView {
                 attributedString: given(text) {
                     MentionUtilities.highlightMentions(in: $0, isOutgoingMessage: isOutgoing, threadID: thread.uniqueId!, attributes: baseAttributes)
                 } ?? given(attachments.first?.contentType) {
-                    NSAttributedString(string: MIMETypeUtil.isAudio($0) ? "Audio" : "Document", attributes: baseAttributes)
+                    NSAttributedString(string: MIMETypeUtil.isAudio($0) ? NSLocalizedString("CONVERSATION_AUDIO", comment: "") : "Document", attributes: baseAttributes)
                 } ?? NSAttributedString(string: "Document", attributes: baseAttributes)
             )
             attributedText.addAttributesPreservingColor(clearText: true)
@@ -417,7 +417,7 @@ final class QuoteView : UIView {
             addSubview(cancelBackgroundView)
             addSubview(cancelButton)
             cancelButton.pin(.top, to: .top, of: self, withInset: -5)
-            cancelButton.pin(.right, to: .right, of: self, withInset: 5)
+            cancelButton.pin(.trailing, to: .trailing, of: self, withInset: 5)
             cancelBackgroundView.center(in: cancelButton)
         }
         NSLayoutConstraint.activate([

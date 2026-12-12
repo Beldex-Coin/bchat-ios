@@ -34,7 +34,7 @@ final class DocumentView : UIView {
         // Body label
         let titleLabel = UILabel()
         titleLabel.lineBreakMode = .byTruncatingTail
-        titleLabel.text = attachment.sourceFilename ?? "File"
+        titleLabel.text = attachment.sourceFilename ?? NSLocalizedString("CONVERSATION_FILE", comment: "")
         titleLabel.textColor = textColor
         titleLabel.font = .systemFont(ofSize: Values.smallFontSize, weight: .light)
         // Size label

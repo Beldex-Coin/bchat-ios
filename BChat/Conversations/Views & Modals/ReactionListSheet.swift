@@ -73,7 +73,7 @@ final class ReactionListSheet : BaseVC {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.boldOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.text = NSLocalizedString("REACTIONS", comment: "")
         return result
@@ -83,7 +83,7 @@ final class ReactionListSheet : BaseVC {
         let result = UILabel()
         result.textColor = Colors.noDataLabelColor
         result.font = Fonts.boldOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()

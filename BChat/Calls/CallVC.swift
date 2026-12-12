@@ -163,7 +163,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 12)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "End to End Encrypted"
+        result.text = NSLocalizedString("CALL_END_TO_END_ENCRYPTED", comment: "")
         return result
     }()
     
@@ -172,7 +172,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 18)
         result.translatesAutoresizingMaskIntoConstraints = false
-        if bChatCall.hasStartedConnecting { result.text = "Connecting..." }
+        if bChatCall.hasStartedConnecting { result.text = NSLocalizedString("CALL_CONNECTING", comment: "") }
         return result
     }()
     
@@ -244,7 +244,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
     private lazy var backButton: UIButton = {
         let result = UIButton(type: .custom)
         result.isHidden = bChatCall.hasConnected
-        let image = UIImage(named: "NavBarBack")!.withTint(isLightMode ? .black : .white)
+        let image = UIImage(named: "NavBarBack")!.withTint(isLightMode ? .black : .white).bchatFlippedIfRTL()
         result.setImage(image, for: .normal)
         result.set(.width, to: 60)
         result.set(.height, to: 60)
@@ -257,7 +257,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         result.textColor = Colors.titleColor3
         result.font = Fonts.semiOpenSans(ofSize: 30)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Person"
+        result.text = NSLocalizedString("CALL_PERSON", comment: "")
         return result
     }()
     
@@ -477,7 +477,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         
         view.addSubview(backButton)
         backButton.translatesAutoresizingMaskIntoConstraints = false
-        backButton.pin(.left, to: .left, of: view)
+        backButton.pin(.leading, to: .leading, of: view)
         backButton.pin(.top, to: .top, of: view, withInset: 55)
         
         NSLayoutConstraint.activate([
@@ -541,10 +541,10 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         AppEnvironment.shared.callManager.startCall(bChatCall) { error in
             DispatchQueue.main.async {
                 if let _ = error {
-                    self.incomingCallLabel.text = "Can't start a call."
+                    self.incomingCallLabel.text = NSLocalizedString("CALL_CANT_START", comment: "")
                     self.endCall()
                 } else {
-                    self.callDurationLabel.text = "Calling..."
+                    self.callDurationLabel.text = NSLocalizedString("CALL_CALLING", comment: "")
                 }
             }
         }
@@ -555,7 +555,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
      
         // For Incoming Call
         if !isCallOutgoing() {
-            self.incomingCallLabel.text = "Incoming Call.."
+            self.incomingCallLabel.text = NSLocalizedString("CALL_INCOMING", comment: "")
             self.incomingCallLabel.isHidden = false
             self.buttonStackView.isHidden = false
             self.hangUpButtonSecond.isHidden = true
@@ -710,7 +710,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         self.bChatCall.remoteAudioMuted = { isMuted in
             DispatchQueue.main.async {
                 self.muteCallLabel.isHidden = !isMuted
-                self.muteCallLabel.text = isMuted ? "Muted" : ""
+                self.muteCallLabel.text = isMuted ? NSLocalizedString("COMMON_MUTED", comment: "") : ""
             }
         }
         
@@ -724,14 +724,14 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
                     
                 if self.incomingCallLabel.alpha < 0.5 {
                     UIView.animate(withDuration: 0.25) {
-                        self.callDurationLabel.text = "Connecting..."
+                        self.callDurationLabel.text = NSLocalizedString("CALL_CONNECTING", comment: "")
                     }
                 }
             }
         }
         self.bChatCall.hasStartedConnectingDidChange = {
             DispatchQueue.main.async {
-                self.callDurationLabel.text = "Connecting..."
+                self.callDurationLabel.text = NSLocalizedString("CALL_CONNECTING", comment: "")
                 self.setAudioOutputToBluetoothOrSpeaker()
                 NotificationCenter.default.post(name: .callConnectingTapNotification, object: nil)
                 UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 1, initialSpringVelocity: 1, options: .curveEaseIn, animations: {
@@ -766,7 +766,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
             DispatchQueue.main.async {
                 self.incomingCallLabel.isHidden = false
                 self.callDurationLabel.isHidden = true
-                self.callDurationLabel.text = "Reconnecting..."
+                self.callDurationLabel.text = NSLocalizedString("CALL_RECONNECTING", comment: "")
             }
         }
         self.bChatCall.hasReconnected = {
@@ -851,7 +851,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
     
     // MARK: Call signalling
     func handleAnswerMessage(_ message: CallMessage) {
-        callDurationLabel.text = "Connecting..."
+        callDurationLabel.text = NSLocalizedString("CALL_CONNECTING", comment: "")
     }
     
     func handleEndCallMessage() {
@@ -859,7 +859,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         SNLog("[Calls] Ending call.")
         self.incomingCallLabel.isHidden = true
         self.callDurationLabel.isHidden = true
-        callDurationLabel.text = "Call Ended"
+        callDurationLabel.text = NSLocalizedString("CALL_ENDED", comment: "")
         self.alertOnCallEnding()
         durationTimer?.invalidate()
         durationTimer = nil
@@ -888,7 +888,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         AppEnvironment.shared.callManager.answerCall(bChatCall) { error in
             DispatchQueue.main.async {
                 if let _ = error {
-                    self.callDurationLabel.text = "Can't answer the call."
+                    self.callDurationLabel.text = NSLocalizedString("CALL_CANT_ANSWER", comment: "")
                     self.endCall()
                 }
             }

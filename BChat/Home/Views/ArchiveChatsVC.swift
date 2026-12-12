@@ -88,8 +88,8 @@ class ArchiveChatsVC: BaseVC {
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        let status = SSKPreferences.keepChatArchive ? "archived" : "unarchived"
-        infoLabel.text = "These chats stay \(status) when new messages are received. Tap to change"
+        let status = SSKPreferences.keepChatArchive ? NSLocalizedString("ARCHIVE_STATUS_ARCHIVED", comment: "") : NSLocalizedString("ARCHIVE_STATUS_UNARCHIVED", comment: "")
+        infoLabel.text = String(format: NSLocalizedString("ARCHIVE_INFO_FORMAT", comment: ""), status)
         reload()
     }
     
@@ -189,7 +189,7 @@ extension ArchiveChatsVC: UITableViewDataSource, UITableViewDelegate {
         
         // UnArchive
         let isArchived = thread.isArchived
-        let unarchive = UIContextualAction(style: .destructive, title: "UnArchive", handler: { (action, view, success) in
+        let unarchive = UIContextualAction(style: .destructive, title: NSLocalizedString("ARCHIVE_UNARCHIVE", comment: ""), handler: { (action, view, success) in
             thread.isArchived = false
             thread.save()
             self.threadViewModelCache.removeValue(forKey: thread.uniqueId!)

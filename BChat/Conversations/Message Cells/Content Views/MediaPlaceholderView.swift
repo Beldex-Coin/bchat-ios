@@ -30,11 +30,11 @@ final class MediaPlaceholderView : UIView {
             Storage.read { transaction in
                 attachments = message.attachments(with: transaction)
             }
-            guard let contentType = attachments.first?.contentType else { return ("ic_DocumentAttachment", "File") } // Should never occur
-            if MIMETypeUtil.isAudio(contentType) { return ("ic_AudioAttachment", "Audio") }
+            guard let contentType = attachments.first?.contentType else { return ("ic_DocumentAttachment", NSLocalizedString("CONVERSATION_FILE", comment: "")) } // Should never occur
+            if MIMETypeUtil.isAudio(contentType) { return ("ic_AudioAttachment", NSLocalizedString("CONVERSATION_AUDIO", comment: "")) }
             if MIMETypeUtil.isImage(contentType) { return ("ic_imageAttachment", "Image") }
             if MIMETypeUtil.isVideo(contentType) { return ("ic_videoImage", "Video") }
-            return ("ic_DocumentAttachment", "File")
+            return ("ic_DocumentAttachment", NSLocalizedString("CONVERSATION_FILE", comment: ""))
         }()
         // Image view
         let iconSize = CGFloat(18)//MediaPlaceholderView.iconSize

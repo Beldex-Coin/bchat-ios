@@ -53,12 +53,12 @@ public enum OnionRequestAPI {
             switch self {
                 case .httpRequestFailedAtDestination(let statusCode, _, let destination):
                     if statusCode == 429 {
-                        return "Rate limited."
+                        return NSLocalizedString("ERROR_RATE_LIMITED", comment: "")
                     } else {
                         return "HTTP request failed at destination (\(destination)) with status code: \(statusCode)."
                     }
                 case .insufficientSnodes: return "Couldn't find enough Master Nodes to build a path."
-                case .invalidURL: return "Invalid URL"
+                case .invalidURL: return NSLocalizedString("ERROR_INVALID_URL", comment: "")
                 case .missingSnodeVersion: return "Missing Master Node version."
                 case .snodePublicKeySetMissing: return "Missing Master Node public key set."
                 case .unsupportedSnodeVersion(let version): return "Unsupported Master Node version: \(version)."

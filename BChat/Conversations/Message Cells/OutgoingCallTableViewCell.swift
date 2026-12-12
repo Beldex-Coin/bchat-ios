@@ -97,7 +97,7 @@ final class OutgoingCallTableViewCell: UITableViewCell {
         result.textColor = Colors.callCellTitle
         result.font = Fonts.regularOpenSans(ofSize: 10)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "No answer"
+        result.text = NSLocalizedString("CALL_MSG_NO_ANSWER", comment: "")
         return result
     }()
     
@@ -170,7 +170,7 @@ final class OutgoingCallTableViewCell: UITableViewCell {
             timeLabel.trailingAnchor.constraint(equalTo: mainContainerView.trailingAnchor, constant: -16),
             timeLabel.bottomAnchor.constraint(equalTo: mainContainerView.bottomAnchor, constant: -7),
         ])
-        messageTailRightView.pin(.right, to: .right, of: mainContainerView, withInset: 0)
+        messageTailRightView.pin(.trailing, to: .trailing, of: mainContainerView, withInset: 0)
         messageTailRightView.pin(.top, to: .bottom, of: mainContainerView, withInset: 0)
     }
     
@@ -196,7 +196,7 @@ final class OutgoingCallTableViewCell: UITableViewCell {
             containerView.widthAnchor.constraint(equalToConstant: 112).isActive = true
             titleLabel.widthAnchor.constraint(equalToConstant: 21).isActive = true
             
-            titleLabel.text = "Call"
+            titleLabel.text = NSLocalizedString("CALL_MSG_CALL", comment: "")
             icon = UIImage(named: "call_outgoing")
         }
         messageTailRightView.backgroundColor = (message.callState == .incoming) ? Colors.incomingMessageColor : Colors.bothGreenColor

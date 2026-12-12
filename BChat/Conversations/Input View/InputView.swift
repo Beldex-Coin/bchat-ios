@@ -46,7 +46,7 @@ final class InputView : UIView, InputViewButtonDelegate, InputTextViewDelegate, 
     
     override var intrinsicContentSize: CGSize { CGSize.zero }
     var lastSearchedText: String? { nil }
-    private lazy var quoteViewRightConstraint = additionalContentContainerOuterView.pin(.right, to: .right, of: additionalContentContainer, withInset: -52.5)
+    private lazy var quoteViewRightConstraint = additionalContentContainerOuterView.pin(.trailing, to: .trailing, of: additionalContentContainer, withInset: -52.5)
     
     // MARK: UI Components
     
@@ -187,13 +187,13 @@ final class InputView : UIView, InputViewButtonDelegate, InputTextViewDelegate, 
         addSubview(disabledInputLabel)
         
         disabledInputLabel.pin(.top, to: .top, of: mainStackView)
-        disabledInputLabel.pin(.left, to: .left, of: mainStackView)
-        disabledInputLabel.pin(.right, to: .right, of: mainStackView)
+        disabledInputLabel.pin(.leading, to: .leading, of: mainStackView)
+        disabledInputLabel.pin(.trailing, to: .trailing, of: mainStackView)
         disabledInputLabel.set(.height, to: InputViewButton.expandedSize)
         
         // Mentions
         insertSubview(mentionsViewContainer, belowSubview: mainStackView)
-        mentionsViewContainer.pin([ UIView.HorizontalEdge.left, UIView.HorizontalEdge.right ], to: self)
+        mentionsViewContainer.pin([ UIView.HorizontalEdge.leading, UIView.HorizontalEdge.trailing ], to: self)
         mentionsViewContainer.pin(.bottom, to: .top, of: self)
         mentionsViewContainer.addSubview(mentionsView)
         mentionsView.pin(to: mentionsViewContainer)
@@ -246,12 +246,12 @@ final class InputView : UIView, InputViewButtonDelegate, InputTextViewDelegate, 
         additionalContentContainerOuterView.layer.cornerRadius = 16
         additionalContentContainerOuterView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         
-        quoteView.pin(.left, to: .left, of: additionalContentContainerOuterView, withInset: 10)
+        quoteView.pin(.leading, to: .leading, of: additionalContentContainerOuterView, withInset: 10)
         quoteView.pin(.top, to: .top, of: additionalContentContainerOuterView, withInset: 12)
-        quoteView.pin(.right, to: .right, of: additionalContentContainerOuterView, withInset: -10)
+        quoteView.pin(.trailing, to: .trailing, of: additionalContentContainerOuterView, withInset: -10)
         quoteView.pin(.bottom, to: .bottom, of: additionalContentContainerOuterView, withInset: -20)
         
-        additionalContentContainerOuterView.pin(.left, to: .left, of: additionalContentContainer, withInset: 0.5)
+        additionalContentContainerOuterView.pin(.leading, to: .leading, of: additionalContentContainer, withInset: 0.5)
         additionalContentContainerOuterView.pin(.top, to: .top, of: additionalContentContainer, withInset: 12)
         quoteViewRightConstraint.isActive = true
         if isAudioRecording {
@@ -297,9 +297,9 @@ final class InputView : UIView, InputViewButtonDelegate, InputTextViewDelegate, 
         linkPreviewView.linkPreviewState = LinkPreviewLoading()
         // Add the link preview view
         additionalContentContainer.addSubview(linkPreviewView)
-        linkPreviewView.pin(.left, to: .left, of: additionalContentContainer, withInset: InputView.linkPreviewViewInset)
+        linkPreviewView.pin(.leading, to: .leading, of: additionalContentContainer, withInset: InputView.linkPreviewViewInset)
         linkPreviewView.pin(.top, to: .top, of: additionalContentContainer, withInset: 10)
-        linkPreviewView.pin(.right, to: .right, of: additionalContentContainer)
+        linkPreviewView.pin(.trailing, to: .trailing, of: additionalContentContainer)
         linkPreviewView.pin(.bottom, to: .bottom, of: additionalContentContainer, withInset: -4)
         // Build the link preview
         OWSLinkPreview.tryToBuildPreviewInfo(previewUrl: linkPreviewURL).done { [weak self] draft in

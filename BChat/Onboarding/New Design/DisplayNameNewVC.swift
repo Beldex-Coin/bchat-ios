@@ -11,7 +11,7 @@ class DisplayNameNewVC: BaseVC, UITextFieldDelegate {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 20)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -20,7 +20,7 @@ class DisplayNameNewVC: BaseVC, UITextFieldDelegate {
         let result = UILabel()
         result.textColor = Colors.titleColor5
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -41,7 +41,7 @@ class DisplayNameNewVC: BaseVC, UITextFieldDelegate {
         let result = UITextField()
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("ENTER_NAME", comment: ""), attributes:[NSAttributedString.Key.foregroundColor: Colors.noDataLabelColor])
         result.backgroundColor = Colors.cellGroundColor2

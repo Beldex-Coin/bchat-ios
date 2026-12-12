@@ -12,7 +12,7 @@ class RegisterVC: BaseVC {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 20)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -42,7 +42,7 @@ class RegisterVC: BaseVC {
         result.text = NSLocalizedString("BCHAT_ID", comment: "")
         result.textColor = Colors.bothGreenColor
         result.font = Fonts.boldOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -52,7 +52,7 @@ class RegisterVC: BaseVC {
         result.text = ""
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -63,7 +63,7 @@ class RegisterVC: BaseVC {
         result.text = NSLocalizedString("BCHAT_ID_DESCRIPTION", comment: "")
         result.textColor = Colors.titleColor5
         result.font = Fonts.lightOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -82,7 +82,7 @@ class RegisterVC: BaseVC {
         result.text = NSLocalizedString("BELDEX_ADDRESS", comment: "")
         result.textColor = Colors.bothBlueColor
         result.font = Fonts.boldOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -92,7 +92,7 @@ class RegisterVC: BaseVC {
         result.text = ""
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -103,7 +103,7 @@ class RegisterVC: BaseVC {
         result.text = NSLocalizedString("BELDEX_ADDRESS_DESCRIPTION", comment: "")
         result.textColor = Colors.titleColor5
         result.font = Fonts.lightOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result

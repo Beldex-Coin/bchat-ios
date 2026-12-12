@@ -20,15 +20,15 @@ class NotificationsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         return result
     }()
     
-    let sectionNames = [NSLocalizedString("NOTIFICATION_STRATEGY", comment: ""), "Notification Sounds", NSLocalizedString("NOTIFICATION_CONTENT", comment: "")]
+    let sectionNames = [NSLocalizedString("NOTIFICATION_STRATEGY", comment: ""), NSLocalizedString("NOTIFICATION_SOUNDS", comment: ""), NSLocalizedString("NOTIFICATION_CONTENT", comment: "")]
     
     var notificationStrategyTitleArray = [NSLocalizedString("USE_FAST_MODE", comment: "")]
     var notificationStrategyDescArray = [NSLocalizedString("FAST_MODE_DESCRIPTION", comment: "")]
     
-    var notificationSoundsTitleArray = ["Message Sound","Play while App is open"]
+    var notificationSoundsTitleArray = [NSLocalizedString("MESSAGE_SOUND", comment: ""), NSLocalizedString("PLAY_WHILE_OPEN", comment: "")]
     
     var notificationContentTitleArray = [NSLocalizedString("SHOW", comment: "")]
-    var notificationContentDescArray = ["The information shown in notifications when your phone is locked."]
+    var notificationContentDescArray = [NSLocalizedString("NOTIFICATION CONTENT DESCRIPTION", comment: "")]
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -232,7 +232,7 @@ class NotificationTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -248,7 +248,7 @@ class NotificationTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -320,7 +320,7 @@ class NotificationTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -328,7 +328,7 @@ class NotificationTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -336,7 +336,7 @@ class NotificationTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsDescriptionCellLabelColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result

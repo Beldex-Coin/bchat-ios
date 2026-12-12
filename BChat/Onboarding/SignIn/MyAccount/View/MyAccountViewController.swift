@@ -124,7 +124,7 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
         result.text = NSLocalizedString("BELDEX_ADDRESS_TITLE_NEW", comment: "")
         result.textColor = Colors.blueColor
         result.font = UIDevice.current.isIPad ? Fonts.semiOpenSans(ofSize: 14) : Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -133,7 +133,7 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
         let result = UILabel()
         result.textColor = Colors.textColor
         result.font = UIDevice.current.isIPad ? Fonts.regularOpenSans(ofSize: 14) : Fonts.regularOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.numberOfLines = 0
         result.lineBreakMode = .byCharWrapping
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -172,7 +172,7 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
         result.text = NSLocalizedString("BCHAT_ID", comment: "")
         result.textColor = Colors.bothGreenColor
         result.font = UIDevice.current.isIPad ? Fonts.semiOpenSans(ofSize: 14) : Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -181,7 +181,7 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
         let result = UILabel()
         result.textColor = Colors.textColor
         result.font = UIDevice.current.isIPad ? Fonts.regularOpenSans(ofSize: 14) : Fonts.regularOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.numberOfLines = 0
         result.lineBreakMode = .byCharWrapping
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -277,7 +277,7 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
         result.text = NSLocalizedString("PROFILE_PICTURE_NEW", comment: "")
         result.textColor = Colors.bothGreenColor
         result.font = UIDevice.current.isIPad ? Fonts.boldOpenSans(ofSize: 20) : Fonts.boldOpenSans(ofSize: 18)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -351,7 +351,7 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
         view.backgroundColor = Colors.viewBackgroundColorNew
         
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "My Account"
+        self.title = NSLocalizedString("MY_ACCOUNT_TITLE", comment: "")
         
         // Do any additional setup after loading the view.
         let backGroundViewTopAnchor: CGFloat = 32
@@ -636,12 +636,12 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
     }
     
     @objc func innerProfileImageTapped() {
-        let alert:UIAlertController=UIAlertController(title: "Choose Image", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
-        let cameraAction = UIAlertAction(title: "Camera", style: UIAlertAction.Style.default) {
+        let alert:UIAlertController=UIAlertController(title: NSLocalizedString("MY_ACCOUNT_CHOOSE_IMAGE", comment: ""), message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+        let cameraAction = UIAlertAction(title: NSLocalizedString("accessibility_camera_button", comment: ""), style: UIAlertAction.Style.default) {
             UIAlertAction in
             self.openCamera(UIImagePickerController.SourceType.camera)
         }
-        let gallaryAction = UIAlertAction(title: "Choose Photo", style: UIAlertAction.Style.default) {
+        let gallaryAction = UIAlertAction(title: NSLocalizedString("MY_ACCOUNT_CHOOSE_PHOTO", comment: ""), style: UIAlertAction.Style.default) {
             UIAlertAction in
             self.openCamera(UIImagePickerController.SourceType.photoLibrary)
         }
@@ -758,8 +758,8 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
                         if let error = error as? FileServerAPIV2.Error {
                             isMaxFileSizeExceeded = (error == .maxFileSizeExceeded)
                         }
-                        let title = isMaxFileSizeExceeded ? "Maximum File Size Exceeded" : "Couldn't Update Profile"
-                        let message = isMaxFileSizeExceeded ? "Please select a smaller photo and try again" : "Please check your internet connection and try again"
+                        let title = isMaxFileSizeExceeded ? NSLocalizedString("MY_ACCOUNT_MAX_FILE_SIZE_TITLE", comment: "") : NSLocalizedString("MY_ACCOUNT_UPDATE_PROFILE_FAILED", comment: "")
+                        let message = isMaxFileSizeExceeded ? NSLocalizedString("MY_ACCOUNT_SELECT_SMALLER_PHOTO", comment: "") : NSLocalizedString("COMMON_CHECK_INTERNET_AND_RETRY", comment: "")
                         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
                         alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
                         self?.present(alert, animated: true, completion: nil)
@@ -788,7 +788,7 @@ class MyAccountViewController: BaseVC, UITextFieldDelegate, UIImagePickerControl
             self.outerProfileView.isHidden = true
             updateProfile(isUpdatingDisplayName: false, isUpdatingProfilePicture: true)
         } else {
-            let alert = UIAlertController(title: "Please pick a profile picture", message: "", preferredStyle: .alert)
+            let alert = UIAlertController(title: NSLocalizedString("MY_ACCOUNT_PICK_PROFILE_PICTURE", comment: ""), message: "", preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
             self.present(alert, animated: true, completion: nil)
         }

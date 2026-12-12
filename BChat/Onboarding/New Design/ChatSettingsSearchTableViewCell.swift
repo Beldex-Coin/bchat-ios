@@ -41,7 +41,7 @@ class ChatSettingsSearchTableViewCell: UITableViewCell, UITextFieldDelegate {
        let result = UILabel()
         result.textColor = Colors.textFieldPlaceHolderColor
        result.font = Fonts.regularOpenSans(ofSize: 14)
-       result.textAlignment = .left
+       result.textAlignment = .natural
        result.translatesAutoresizingMaskIntoConstraints = false
        return result
    }()

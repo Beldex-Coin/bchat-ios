@@ -18,8 +18,8 @@ public final class AttachmentDownloadJob : NSObject, Job, NSCoding { // NSObject
 
         public var errorDescription: String? {
             switch self {
-            case .noAttachment: return "No such attachment."
-            case .invalidURL: return "Invalid file URL."
+            case .noAttachment: return NSLocalizedString("ERROR_NO_SUCH_ATTACHMENT", comment: "")
+            case .invalidURL: return NSLocalizedString("ERROR_INVALID_FILE_URL", comment: "")
             }
         }
     }

@@ -62,9 +62,9 @@ class NewBlockedContactVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         bottomButtonView.addSubview(unblockButton)
         view.addSubview(noContactsTitleLabel)
             
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 14.0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14.0).isActive = true
         tableView.topAnchor.constraint(equalTo: view.topAnchor, constant: 20.0).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -14.0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14.0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: bottomButtonView.topAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self

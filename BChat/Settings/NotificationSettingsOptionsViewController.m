@@ -16,7 +16,7 @@
     
     [self updateTableContents];
 
-    [LKViewControllerUtilities setUpDefaultBChatStyleForVC:self withTitle:NSLocalizedString(@"Content", @"") customBackButton:NO];
+    [LKViewControllerUtilities setUpDefaultBChatStyleForVC:self withTitle:NSLocalizedString(@"NOTIF_SETTINGS_CONTENT", @"") customBackButton:NO];
     self.tableView.backgroundColor = UIColor.clearColor;
 }
 

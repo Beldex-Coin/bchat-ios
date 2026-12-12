@@ -101,7 +101,7 @@ final class CallTableViewCell: UITableViewCell {
         result.textColor = Colors.noDataLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 10)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Tap to call back"
+        result.text = NSLocalizedString("CALL_MSG_TAP_TO_CALL_BACK", comment: "")
         return result
     }()
     
@@ -187,7 +187,7 @@ final class CallTableViewCell: UITableViewCell {
             timeLabel.trailingAnchor.constraint(equalTo: mainContainerView.trailingAnchor, constant: -16),
             timeLabel.bottomAnchor.constraint(equalTo: mainContainerView.bottomAnchor, constant: -7),
         ])
-        messageTailLeftView.pin(.left, to: .left, of: mainContainerView, withInset: 0)
+        messageTailLeftView.pin(.leading, to: .leading, of: mainContainerView, withInset: 0)
         messageTailLeftView.pin(.top, to: .bottom, of: mainContainerView, withInset: 0)
     }
     
@@ -256,7 +256,7 @@ final class CallTableViewCell: UITableViewCell {
         
         timeLabel.textColor = UIColor(hex: 0xA7A7BA)
         titleLabel.textColor = Colors.messageTimeLabelColor
-        self.titleLabel.text = "Call"
+        self.titleLabel.text = NSLocalizedString("CALL_MSG_CALL", comment: "")
     }
     
     /// Missed Call View

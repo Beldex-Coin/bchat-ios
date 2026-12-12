@@ -371,7 +371,7 @@ const NSUInteger kOversizeTextMessageSizeThreshold = 2 * 1024;
     } else if (attachmentDescription.length > 0) {
         return attachmentDescription;
     } else if (self.openGroupInvitationName != nil) {
-        return @"Social group invitation";
+        return NSLocalizedString(@"SOCIAL_GROUP_INVITATION", @"");
     } else if (self.paymentTxnid != nil) {
         if (self.paymentAmount != nil) {
             NSString *str = self.paymentAmount;

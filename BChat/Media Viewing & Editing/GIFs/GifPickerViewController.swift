@@ -117,7 +117,7 @@ class GifPickerViewController: OWSViewController, UISearchBarDelegate, UICollect
         
         // Beldex: Customize title
         let titleLabel = UILabel()
-        titleLabel.text = NSLocalizedString("GIF", comment: "")
+        titleLabel.text = NSLocalizedString("GIF_PICKER_TITLE", comment: "")
         titleLabel.textColor = Colors.text
         titleLabel.font = Fonts.boldOpenSans(ofSize: Values.veryLargeFontSize)
         navigationItem.titleView = titleLabel

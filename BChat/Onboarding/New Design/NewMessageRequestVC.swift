@@ -73,9 +73,9 @@ class NewMessageRequestVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         
         view.addSubview(tableView)
         
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 14.0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14.0).isActive = true
         tableView.topAnchor.constraint(equalTo: view.topAnchor, constant: 22.0).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -14.0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14.0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 20).isActive = true
         tableView.dataSource = self
         tableView.delegate = self
@@ -180,6 +180,8 @@ class NewMessageRequestVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
     func showConfirmationModal(_ modalType: ConfirmationModalType) {
         let actionType = modalType == .acceptMsgRequest ? NSLocalizedString("ACCEPT_REQUEST_CONFIRMATION", comment: "") :
                         modalType == .deleteMsgRequest ? NSLocalizedString("DELETE_REQUEST_CONFIRMATION", comment: "") : NSLocalizedString("BLOCK_REQUEST_CONFIRMATION", comment: "")
+        let confirmButtonTitle = modalType == .acceptMsgRequest ? NSLocalizedString("ACCEPT", comment: "") :
+                                 modalType == .deleteMsgRequest ? NSLocalizedString("DELETE", comment: "") : NSLocalizedString("BLOCK", comment: "")
         // show confirmation modal
         let confirmationModal: ConfirmationModal = ConfirmationModal(
             info: ConfirmationModal.Info(
@@ -187,7 +189,7 @@ class NewMessageRequestVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
                 title: NSLocalizedString("MESSAGE_REQUEST", comment: ""),
                 body: .text(actionType),
                 showCondition: .disabled,
-                confirmTitle: actionType.capitalized,
+                confirmTitle: confirmButtonTitle,
                 onConfirm: { _ in
                     switch modalType {
                         case .acceptMsgRequest:

@@ -10,7 +10,7 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         let result = UITextField()
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         result.translatesAutoresizingMaskIntoConstraints = false
         result.backgroundColor = Colors.cellGroundColor3
         result.layer.cornerRadius = Values.buttonRadius
@@ -42,7 +42,7 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 1
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 23, height: result.frame.size.height))
@@ -133,9 +133,9 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         groupNameTextField.delegate = self
         searchTextField.delegate = self
         
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 14.0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14.0).isActive = true
         tableView.topAnchor.constraint(equalTo: searchTextField.bottomAnchor, constant: 12.0).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -14.0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14.0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: bottomButtonView.topAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self
@@ -422,7 +422,7 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
             return showError(title: NSLocalizedString("vc_create_closed_group_too_many_group_members_error", comment: ""))
         }
         let selectedContacts = self.selectedContacts
-        let message: String? = (selectedContacts.count > 20) ? "Please wait while the group is created..." : nil
+        let message: String? = (selectedContacts.count > 20) ? NSLocalizedString("CREATE_GROUP_PLEASE_WAIT", comment: "") : nil
         var promise: Promise<TSGroupThread>!
         ModalActivityIndicatorViewController.present(fromViewController: navigationController!, message: message) { [weak self] _ in
             Storage.write(with: { transaction in
@@ -435,8 +435,8 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
                 }
                 promise.catch(on: DispatchQueue.main) { error in
                     self?.dismiss(animated: true, completion: nil) // Dismiss the loader
-                    let title = "Couldn't Create Group"
-                    let message = "Please check your internet connection and try again."
+                    let title = NSLocalizedString("CREATE_GROUP_FAILED_TITLE", comment: "")
+                    let message = NSLocalizedString("COMMON_CHECK_INTERNET_AND_RETRY", comment: "")
                     let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
                     alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                     self?.presentAlert(alert)

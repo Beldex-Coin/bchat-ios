@@ -23,7 +23,7 @@ final class NukeDataModal : Modal {
         let result = UILabel()
         result.textColor = Colors.bothGreenColor
         result.font = Fonts.boldOpenSans(ofSize: Values.smallFontSize)
-        result.text = NSLocalizedString("Chat ID", comment: "")
+        result.text = NSLocalizedString("COMMON_CHAT_ID", comment: "")
         result.numberOfLines = 0
         result.lineBreakMode = .byWordWrapping
         result.textAlignment = .center

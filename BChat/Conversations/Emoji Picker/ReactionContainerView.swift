@@ -82,7 +82,7 @@ final class ReactionContainerView : UIView {
         stackView.spacing = 2
         stackView.alignment = .center
         if isOutgoingMessage {
-            stackView.semanticContentAttribute = .forceRightToLeft
+            stackView.semanticContentAttribute = AppLanguage.manager.current.isRTL ? .forceLeftToRight : .forceRightToLeft
             reactionContainerView.semanticContentAttribute = .forceRightToLeft
         } else {
             stackView.semanticContentAttribute = .unspecified

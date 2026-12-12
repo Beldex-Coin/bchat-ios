@@ -66,7 +66,7 @@ class ScanNewVC: BaseVC, AVCaptureMetadataOutputObjectsDelegate, UIImagePickerCo
         // Do any additional setup after loading the view.
         view.backgroundColor = Colors.viewBackgroundColorSocialGroup
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Scan"
+        self.title = NSLocalizedString("SCAN_TITLE", comment: "")
         
         view.addSubViews(scannerView)
         view.addSubview(uploadFromGalleryButton)

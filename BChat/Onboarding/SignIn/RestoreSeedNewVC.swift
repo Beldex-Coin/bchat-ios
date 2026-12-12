@@ -174,7 +174,7 @@ class RestoreSeedNewVC: BaseVC {
     
     /// PlaceHolder Seed Label
     func placeHolderSeedLabel(){
-        mnemonicTextView.textAlignment = .left
+        mnemonicTextView.textAlignment = .natural
         mnemonicTextView.delegate = self
         placeholderLabel = UILabel()
         placeholderLabel.text = NSLocalizedString("ENTER_SEED", comment: "")
@@ -208,7 +208,7 @@ class RestoreSeedNewVC: BaseVC {
             }
             mnemonicTextView.insertText(myString)
         } else {
-            showToast(message: NSLocalizedString("Make sure you have copied the seed!", comment: ""), seconds: 1.0)
+            showToast(message: NSLocalizedString("RESTORE_SEED_COPIED_CONFIRM", comment: ""), seconds: 1.0)
         }
     }
     

@@ -11,22 +11,22 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
     // Constraints
     private lazy var headerViewTopConstraint = headerView.pin(.top, to: .top, of: self, withInset: 1)
     private lazy var authorLabelHeightConstraint = authorLabel.set(.height, to: 0)
-    private lazy var profilePictureViewLeftConstraint = profilePictureView.pin(.left, to: .left, of: self, withInset: VisibleMessageCell.groupThreadHSpacing)
+    private lazy var profilePictureViewLeftConstraint = profilePictureView.pin(.leading, to: .leading, of: self, withInset: VisibleMessageCell.groupThreadHSpacing)
     private lazy var profilePictureViewWidthConstraint = profilePictureView.set(.width, to: Values.verySmallProfilePictureSize)
-    private lazy var bubbleViewLeftConstraint1 = bubbleView.pin(.left, to: .right, of: profilePictureView, withInset: VisibleMessageCell.groupThreadHSpacing)
-    private lazy var bubbleViewLeftConstraint2 = bubbleView.leftAnchor.constraint(greaterThanOrEqualTo: leftAnchor, constant: VisibleMessageCell.gutterSize)
+    private lazy var bubbleViewLeftConstraint1 = bubbleView.pin(.leading, to: .trailing, of: profilePictureView, withInset: VisibleMessageCell.groupThreadHSpacing)
+    private lazy var bubbleViewLeftConstraint2 = bubbleView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: VisibleMessageCell.gutterSize)
     private lazy var bubbleViewTopConstraint = bubbleView.pin(.top, to: .bottom, of: authorLabel, withInset: VisibleMessageCell.authorLabelBottomSpacing)
-    private lazy var bubbleViewRightConstraint1 = bubbleView.pin(.right, to: .right, of: self, withInset: -VisibleMessageCell.contactThreadHSpacing)
-    private lazy var bubbleViewRightConstraint2 = bubbleView.rightAnchor.constraint(lessThanOrEqualTo: rightAnchor, constant: -VisibleMessageCell.gutterSize)
+    private lazy var bubbleViewRightConstraint1 = bubbleView.pin(.trailing, to: .trailing, of: self, withInset: -VisibleMessageCell.contactThreadHSpacing)
+    private lazy var bubbleViewRightConstraint2 = bubbleView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -VisibleMessageCell.gutterSize)
     
-    private lazy var reactionContainerViewLeftConstraint = reactionContainerView.pin(.left, to: .left, of: bubbleView, withInset: 4)
-    private lazy var reactionContainerViewRightConstraint = reactionContainerView.pin(.right, to: .right, of: bubbleView, withInset: -4)
+    private lazy var reactionContainerViewLeftConstraint = reactionContainerView.pin(.leading, to: .leading, of: bubbleView, withInset: 4)
+    private lazy var reactionContainerViewRightConstraint = reactionContainerView.pin(.trailing, to: .trailing, of: bubbleView, withInset: -4)
     
     private lazy var messageStatusImageViewTopConstraint = messageStatusImageView.pin(.top, to: .bottom, of: bubbleView, withInset: 0)
     private lazy var messageStatusImageViewWidthConstraint = messageStatusImageView.set(.width, to: VisibleMessageCell.messageStatusImageViewSize)
     private lazy var messageStatusImageViewHeightConstraint = messageStatusImageView.set(.height, to: VisibleMessageCell.messageStatusImageViewSize)
-    private lazy var timerViewOutgoingMessageConstraint = timerView.pin(.left, to: .left, of: self, withInset: VisibleMessageCell.contactThreadHSpacing)
-    private lazy var timerViewIncomingMessageConstraint = timerView.pin(.right, to: .right, of: self, withInset: -VisibleMessageCell.contactThreadHSpacing)
+    private lazy var timerViewOutgoingMessageConstraint = timerView.pin(.leading, to: .leading, of: self, withInset: VisibleMessageCell.contactThreadHSpacing)
+    private lazy var timerViewIncomingMessageConstraint = timerView.pin(.trailing, to: .trailing, of: self, withInset: -VisibleMessageCell.contactThreadHSpacing)
 
     private lazy var panGestureRecognizer: UIPanGestureRecognizer = {
         let result = UIPanGestureRecognizer(target: self, action: #selector(handlePan))
@@ -70,11 +70,11 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
     
     private lazy var moderatorIconImageView = UIImageView(image: #imageLiteral(resourceName: "Crown"))
     
-    private lazy var messageTimeLableIncoming = messageTimeLabel.pin(.left, to: .right, of: messageStatusImageViewNew, withInset: 7)
-    private lazy var messageTimeLableOutgoing = messageTimeLabel.pin(.right, to: .left, of: messageStatusImageViewNew, withInset: -7)
+    private lazy var messageTimeLableIncoming = messageTimeLabel.pin(.leading, to: .trailing, of: messageStatusImageViewNew, withInset: 7)
+    private lazy var messageTimeLableOutgoing = messageTimeLabel.pin(.trailing, to: .leading, of: messageStatusImageViewNew, withInset: -7)
     
-    private lazy var statusImageIncoming = messageStatusImageViewNew.pin(.left, to: .right, of: bubbleView, withInset: 7)
-    private lazy var statusImageOutgoing = messageStatusImageViewNew.pin(.right, to: .left, of: bubbleView, withInset: -7)
+    private lazy var statusImageIncoming = messageStatusImageViewNew.pin(.leading, to: .trailing, of: bubbleView, withInset: 7)
+    private lazy var statusImageOutgoing = messageStatusImageViewNew.pin(.trailing, to: .leading, of: bubbleView, withInset: -7)
     
     private lazy var bubbleViewBottomConstraint = snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: -20)
     
@@ -107,7 +107,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
         let result = UILabel()
         result.font = Fonts.regularOpenSans(ofSize: 9)
         result.textColor = UIColor(hex: 0xEBEBEB)
-        result.textAlignment = .right
+        result.textAlignment = AppLocalization.isRTL ? .left : .right
         return result
     }()
     
@@ -115,7 +115,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
         let result = UILabel()
         result.font = Fonts.regularOpenSans(ofSize: 9)
         result.textColor = UIColor(hex: 0xEBEBEB)
-        result.textAlignment = .right
+        result.textAlignment = AppLocalization.isRTL ? .left : .right
         return result
     }()
     
@@ -231,7 +231,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
         // Header view
         addSubview(headerView)
         headerViewTopConstraint.isActive = true
-        headerView.pin([ UIView.HorizontalEdge.left, UIView.HorizontalEdge.right ], to: self)
+        headerView.pin([ UIView.HorizontalEdge.leading, UIView.HorizontalEdge.trailing ], to: self)
         // Author label
         addSubview(authorLabel)
         authorLabelHeightConstraint.isActive = true
@@ -265,14 +265,14 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
         timerViewOutgoingMessageConstraint.isActive = true
         bubbleView.addSubview(snContentView)
         bubbleView.addSubview(messageTimeBottomLabel)
-        snContentView.pin(.right, to: .right, of: bubbleView, withInset: -5)
-        snContentView.pin(.left, to: .left, of: bubbleView, withInset: 5)
+        snContentView.pin(.trailing, to: .trailing, of: bubbleView, withInset: -5)
+        snContentView.pin(.leading, to: .leading, of: bubbleView, withInset: 5)
         snContentView.pin(.top, to: .top, of: bubbleView, withInset: 5)
-        messageTimeBottomLabel.pin(.right, to: .right, of: bubbleView, withInset: -10)
+        messageTimeBottomLabel.pin(.trailing, to: .trailing, of: bubbleView, withInset: -10)
         messageTimeBottomLabel.pin(.bottom, to: .bottom, of: bubbleView, withInset: -5)
         addSubview(messageStatusImageView)
         messageStatusImageViewTopConstraint.isActive = true
-        messageStatusImageView.pin(.right, to: .right, of: bubbleView, withInset: -5)
+        messageStatusImageView.pin(.trailing, to: .trailing, of: bubbleView, withInset: -5)
         messageStatusImageView.pin(.bottom, to: .bottom, of: self, withInset: -5)
         messageStatusImageViewWidthConstraint.isActive = true
         messageStatusImageViewHeightConstraint.isActive = true
@@ -280,10 +280,10 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
         addSubview(replyButton)
         replyButton.addSubview(replyIconImageView)
         replyIconImageView.center(in: replyButton)
-        replyButton.pin(.right, to: .left, of: bubbleView, withInset: -5)
+        replyButton.pin(.trailing, to: .leading, of: bubbleView, withInset: -5)
         replyButton.center(.vertical, in: bubbleView)
         addSubview(messageStatusImageViewNew)
-        authorLabel.pin(.left, to: .left, of: bubbleView, withInset: VisibleMessageCell.authorLabelInset)
+        authorLabel.pin(.leading, to: .leading, of: bubbleView, withInset: VisibleMessageCell.authorLabelInset)
         statusImageIncoming.isActive = true
         statusImageOutgoing.isActive = true
         messageStatusImageViewNew.center(.vertical, in: bubbleView)
@@ -297,9 +297,9 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
         reactionContainerViewLeftConstraint.isActive = true
         reactionContainerViewHeightConstraint.isActive = true
         
-        messageTailRightView.pin(.right, to: .right, of: bubbleView, withInset: 0)
+        messageTailRightView.pin(.trailing, to: .trailing, of: bubbleView, withInset: 0)
         messageTailRightView.pin(.top, to: .bottom, of: bubbleView, withInset: 0)
-        messageTailLeftView.pin(.left, to: .left, of: bubbleView, withInset: 0)
+        messageTailLeftView.pin(.leading, to: .leading, of: bubbleView, withInset: 0)
         messageTailLeftView.pin(.top, to: .bottom, of: bubbleView, withInset: 0)
     }
     
@@ -435,6 +435,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
     
     func formatDate(_ date: Date) -> String {
         let dateFormatter = DateFormatter()
+        dateFormatter.locale = AppLocalization.currentLocale
         dateFormatter.dateFormat = "d MMMM yyyy, h:mm a"
         return dateFormatter.string(from: date)
     }
@@ -604,7 +605,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                             backgroundView.addSubview(bodyTextView)
                             backgroundView.addSubview(messageTimeRightLabel)
                             bodyTextView.pin(to: backgroundView)
-                            messageTimeRightLabel.pin(.right, to: .right, of: backgroundView, withInset: -2)
+                            messageTimeRightLabel.pin(.trailing, to: .trailing, of: backgroundView, withInset: -2)
                             messageTimeRightLabel.pin(.bottom, to: .bottom, of: backgroundView, withInset: 0)
                             stackView.addArrangedSubview(backgroundView)
                         }
@@ -628,8 +629,8 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                         stackView.addArrangedSubview(stackViewForSpacerAndbodyTextView)
                         snContentView.addSubview(stackView)
                         stackView.pin(.top, to: .top, of: snContentView, withInset: 2)
-                        stackView.pin(.left, to: .left, of: snContentView, withInset: 0)
-                        stackView.pin(.right, to: .right, of: snContentView, withInset: -2)
+                        stackView.pin(.leading, to: .leading, of: snContentView, withInset: 0)
+                        stackView.pin(.trailing, to: .trailing, of: snContentView, withInset: -2)
                         if message.body?.widthOfString(usingFont: Fonts.regularOpenSans(ofSize: VisibleMessageCell.getFontSize(for: viewItem))) ?? 0 > 100 {
                             stackView.pin(.bottom, to: .bottom, of: snContentView, withInset: -12)
                         } else {
@@ -804,7 +805,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                 if firstName.count == 66 {
                     firstName = firstName.truncateMiddle(with: 4, suffixLength: 3)
                 }
-                stringToShowAsName = "\(firstName) and \(countOfNames - 1) \(other)"
+                stringToShowAsName = String(format: NSLocalizedString("HOME_NAME_AND_OTHERS_FORMAT", comment: ""), firstName, "\(countOfNames - 1)")
             }
             
             let contactView = ContactView(bChatID: sharedContactMessage.address?.toStringArrayFromJSON()?.first ?? "", isOutgoing: isOutgoing, contactName: stringToShowAsName.firstCharacterUpperCase() ?? "", searchString: lastSearchedText ?? "", contactCount: countOfNames, bChatIDs: sharedContactMessage.address?.toStringArrayFromJSON() ?? [String]())
@@ -815,7 +816,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                 timeLabel.font = Fonts.regularOpenSans(ofSize: 9)
                 timeLabel.textColor = isLightMode ? Colors.noDataLabelColor : UIColor(hex: 0xEBEBEB)
                 timeLabel.text = description
-                timeLabel.textAlignment = .right
+                timeLabel.textAlignment = AppLocalization.isRTL ? .left : .right
                 stackView.addArrangedSubview(timeLabel)
             
                 let separatorView = UIView.spacer(withHeight: 0.5)
@@ -827,9 +828,9 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                 bottomDiscriptionLabel.textColor = bodyLabelTextColor
                 bottomDiscriptionLabel.textAlignment = .center
                 if countOfNames <= 1 {
-                    bottomDiscriptionLabel.text = "Message"
+                    bottomDiscriptionLabel.text = NSLocalizedString("MESSAGE", comment: "")
                 } else {
-                    bottomDiscriptionLabel.text = "View all"
+                    bottomDiscriptionLabel.text = NSLocalizedString("CONVERSATION_VIEW_ALL", comment: "")
                 }
                 stackView.addArrangedSubview(bottomDiscriptionLabel)
             
@@ -910,8 +911,9 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
     override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         if gestureRecognizer == panGestureRecognizer {
             let translation = panGestureRecognizer.translation(in: self)
-            // Only allow swipes from left to right
-            return translation.x > 0 && abs(translation.x) > abs(translation.y)
+            // Only allow swipes towards the trailing edge (left to right, or right to left in RTL languages)
+            let directedX = AppLocalization.isRTL ? -translation.x : translation.x
+            return directedX > 0 && abs(translation.x) > abs(translation.y)
         } else {
             return true
         }
@@ -995,14 +997,15 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
             }
         }
         let viewsToMove = [ bubbleView, profilePictureView, replyButton, timerView, messageStatusImageViewNew, verifiedImageView, messageTailRightView, messageTailLeftView, reactionContainerView ]
-        let translationX = gestureRecognizer.translation(in: self).x.clamp(0, CGFloat.greatestFiniteMagnitude)
+        let directionSign: CGFloat = AppLocalization.isRTL ? -1 : 1
+        let translationX = (gestureRecognizer.translation(in: self).x * directionSign).clamp(0, CGFloat.greatestFiniteMagnitude)
         switch gestureRecognizer.state {
             case .began:
                 delegate?.handleViewItemSwiped(viewItem, state: .began)
             case .changed:
                 // The idea here is to asymptotically approach a maximum drag distance
                 let damping: CGFloat = 20
-                let sign: CGFloat = 1
+                let sign: CGFloat = directionSign
                 let x = (damping * (sqrt(abs(translationX)) / sqrt(damping))) * sign
                 viewsToMove.forEach { $0.transform = CGAffineTransform(translationX: x, y: 0) }
                 if timerView.isHidden {

@@ -85,9 +85,9 @@ final class OpenGroupInvitationView : UIView {
         }
         
         addSubview(groupNameView)
-        groupNameView.pin(.right, to: .right, of: self, withInset: -6)
+        groupNameView.pin(.trailing, to: .trailing, of: self, withInset: -6)
         groupNameView.pin(.top, to: .top, of: self, withInset: 5)
-        groupNameView.pin(.left, to: .left, of: self, withInset: 6)
+        groupNameView.pin(.leading, to: .leading, of: self, withInset: 6)
         
         
         let linkImageView = UIImageView(image: UIImage(named: "linkImage"))
@@ -98,23 +98,23 @@ final class OpenGroupInvitationView : UIView {
         
         groupNameView.addSubViews([iconImageView, subtitleLabel, linkImageView, titleLabel])
         iconImageView.pin(.top, to: .top, of: groupNameView, withInset: 7)
-        iconImageView.pin(.right, to: .right, of: groupNameView, withInset: -7)
+        iconImageView.pin(.trailing, to: .trailing, of: groupNameView, withInset: -7)
         iconImageView.pin(.bottom, to: .bottom, of: groupNameView, withInset: -7)
         
         subtitleLabel.pin(.top, to: .top, of: groupNameView, withInset: 11)
-        subtitleLabel.pin(.left, to: .left, of: groupNameView, withInset: 14)
-        subtitleLabel.pin(.right, to: .left, of: iconImageView, withInset: -30)
+        subtitleLabel.pin(.leading, to: .leading, of: groupNameView, withInset: 14)
+        subtitleLabel.pin(.trailing, to: .leading, of: iconImageView, withInset: -30)
         
         linkImageView.pin(.top, to: .bottom, of: subtitleLabel, withInset: 8.92)
-        linkImageView.pin(.left, to: .left, of: groupNameView, withInset: 14.42)
+        linkImageView.pin(.leading, to: .leading, of: groupNameView, withInset: 14.42)
         
         titleLabel.pin(.top, to: .bottom, of: subtitleLabel, withInset: 3)
-        titleLabel.pin(.left, to: .right, of: linkImageView, withInset: 4.42)
+        titleLabel.pin(.leading, to: .trailing, of: linkImageView, withInset: 4.42)
         titleLabel.pin(.bottom, to: .bottom, of: groupNameView, withInset: -10)
         
         addSubview(urlLabel)
         urlLabel.pin(.top, to: .bottom, of: groupNameView, withInset: 5)
-        urlLabel.pin(.left, to: .left, of: self, withInset: 14)
+        urlLabel.pin(.leading, to: .leading, of: self, withInset: 14)
         urlLabel.pin(.bottom, to: .bottom, of: self, withInset: -10)
         
     }

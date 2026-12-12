@@ -110,7 +110,7 @@ static NSString *const kSealedSenderInfoURL = @"https://signal.org/blog/sealed-s
     OWSTableSection *typingIndicatorsSection = [OWSTableSection new];
     typingIndicatorsSection.headerTitle
         = NSLocalizedString(@"SETTINGS_TYPING_INDICATORS", @"Label for the 'typing indicators' setting.");
-    typingIndicatorsSection.footerTitle = NSLocalizedString(@"See and share when messages are being typed (applies to all bchats).", @"");
+    typingIndicatorsSection.footerTitle = NSLocalizedString(@"PRIVACY_TYPING_INDICATORS_FOOTER", @"");
     [typingIndicatorsSection
         addItem:[OWSTableItem switchItemWithText:NSLocalizedString(@"SETTINGS_TYPING_INDICATORS",
                                                      @"Label for the 'typing indicators' setting.")
@@ -128,7 +128,7 @@ static NSString *const kSealedSenderInfoURL = @"https://signal.org/blog/sealed-s
     OWSTableSection *screenLockSection = [OWSTableSection new];
     screenLockSection.headerTitle = NSLocalizedString(
         @"SETTINGS_SCREEN_LOCK_SECTION_TITLE", @"Title for the 'screen lock' section of the privacy settings.");
-    screenLockSection.footerTitle = NSLocalizedString(@"Require Touch ID, Face ID or your device passcode to unlock BChat’s screen. You can still receive notifications when Screen Lock is enabled. Use BChat’s notification settings to customise the information displayed in notifications.", @"");
+    screenLockSection.footerTitle = NSLocalizedString(@"PRIVACY_SCREEN_LOCK_FOOTER", @"");
     [screenLockSection
         addItem:[OWSTableItem
                     switchItemWithText:NSLocalizedString(@"SETTINGS_SCREEN_LOCK_SWITCH_LABEL",
@@ -164,9 +164,9 @@ static NSString *const kSealedSenderInfoURL = @"https://signal.org/blog/sealed-s
 
     OWSTableSection *screenSecuritySection = [OWSTableSection new];
     screenSecuritySection.headerTitle = NSLocalizedString(@"SETTINGS_SECURITY_TITLE", @"Section header");
-    screenSecuritySection.footerTitle = NSLocalizedString(@"Prevent BChat previews from appearing in the app switcher.", nil);
+    screenSecuritySection.footerTitle = NSLocalizedString(@"PRIVACY_DISABLE_PREVIEW_FOOTER", nil);
     [screenSecuritySection
-        addItem:[OWSTableItem switchItemWithText:NSLocalizedString(@"Disable Preview in App Switcher", @"")
+        addItem:[OWSTableItem switchItemWithText:NSLocalizedString(@"PRIVACY_DISABLE_PREVIEW_TITLE", @"")
                     accessibilityIdentifier:[NSString stringWithFormat:@"settings.privacy.%@", @"screen_security"]
                     isOnBlock:^{
                         return [Environment.shared.preferences screenSecurityIsEnabled];
@@ -233,7 +233,7 @@ static NSString *const kSealedSenderInfoURL = @"https://signal.org/blog/sealed-s
 {
     UIAlertController *alert =
         [UIAlertController alertControllerWithTitle:nil
-                                            message:NSLocalizedString(@"Are you sure? This cannot be undone.",
+                                            message:NSLocalizedString(@"CLEAR_CONVERSATION_HISTORY_CONFIRMATION",
                                                         @"Alert message before user confirms clearing history")
                                      preferredStyle:UIAlertControllerStyleAlert];
 

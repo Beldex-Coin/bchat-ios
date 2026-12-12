@@ -56,7 +56,7 @@ class VideoPreviewVC: UIViewController, CameraManagerDelegate {
     
     private lazy var titleLabel: UILabel = {
         let result = UILabel()
-        result.text = "Preview"
+        result.text = NSLocalizedString("CALL_PREVIEW", comment: "")
         result.textColor = .white
         result.font = Fonts.boldOpenSans(ofSize: Values.veryLargeFontSize)
         result.textAlignment = .center
@@ -79,16 +79,16 @@ class VideoPreviewVC: UIViewController, CameraManagerDelegate {
         // Fade view
         view.addSubview(fadeView)
         fadeView.translatesAutoresizingMaskIntoConstraints = false
-        fadeView.pin([ UIView.HorizontalEdge.left, UIView.VerticalEdge.top, UIView.HorizontalEdge.right ], to: view)
+        fadeView.pin([ UIView.HorizontalEdge.leading, UIView.VerticalEdge.top, UIView.HorizontalEdge.trailing ], to: view)
         // Close button
         view.addSubview(closeButton)
         closeButton.translatesAutoresizingMaskIntoConstraints = false
-        closeButton.pin(.left, to: .left, of: view)
+        closeButton.pin(.leading, to: .leading, of: view)
         closeButton.center(.vertical, in: fadeView)
         // Confirm button
         view.addSubview(confirmButton)
         confirmButton.translatesAutoresizingMaskIntoConstraints = false
-        confirmButton.pin(.right, to: .right, of: view)
+        confirmButton.pin(.trailing, to: .trailing, of: view)
         confirmButton.center(.vertical, in: fadeView)
         // Title label
         view.addSubview(titleLabel)

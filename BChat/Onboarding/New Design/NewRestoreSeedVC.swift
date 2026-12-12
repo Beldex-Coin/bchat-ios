@@ -75,7 +75,7 @@ class NewRestoreSeedVC: BaseVC, UITextFieldDelegate, OptionViewDelegate {
         let image = UIImage(named: "ic_copySeed")?.scaled(to: CGSize(width: 12.0, height: 12.0))
         button.setImage(image, for: .normal)
         button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 0)
-        button.semanticContentAttribute = .forceRightToLeft
+        button.semanticContentAttribute = AppLanguage.manager.current.isRTL ? .forceLeftToRight : .forceRightToLeft
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.layer.borderWidth = 0.5
@@ -122,14 +122,14 @@ class NewRestoreSeedVC: BaseVC, UITextFieldDelegate, OptionViewDelegate {
     // MARK: Components
     private lazy var apnsOptionView: OptionView = {
         let explanation = NSLocalizedString("fast_mode_explanation", comment: "")
-        let result = OptionView(title: "Fast Mode", explanation: explanation, delegate: self, isRecommended: true)
+        let result = OptionView(title: NSLocalizedString("fast_mode", comment: ""), explanation: explanation, delegate: self, isRecommended: true)
         result.accessibilityLabel = "Fast mode option"
         return result
     }()
     
     private lazy var backgroundPollingOptionView: OptionView = {
         let explanation = NSLocalizedString("slow_mode_explanation", comment: "")
-        let result = OptionView(title: "Slow Mode", explanation: explanation, delegate: self)
+        let result = OptionView(title: NSLocalizedString("slow_mode", comment: ""), explanation: explanation, delegate: self)
         result.accessibilityLabel = "Slow mode option"
         return result
     }()
@@ -214,7 +214,7 @@ class NewRestoreSeedVC: BaseVC, UITextFieldDelegate, OptionViewDelegate {
             syncTokensJob.uploadOnlyIfStale = false
             let _: Promise<Void> = syncTokensJob.run()
         } else {
-            self.showToast(message: "Please copy the Seed...", seconds: 1.0)
+            self.showToast(message: NSLocalizedString("RESTORE_SEED_COPY_TOAST", comment: ""), seconds: 1.0)
         }
     }
     

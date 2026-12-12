@@ -20,7 +20,7 @@ final class DeleteAccountModel : Modal {
         let result = UILabel()
         result.textColor = Colors.bothGreenColor
         result.font = Fonts.boldOpenSans(ofSize: Values.smallFontSize)
-        result.text = NSLocalizedString("Chat ID", comment: "")
+        result.text = NSLocalizedString("COMMON_CHAT_ID", comment: "")
         result.numberOfLines = 0
         result.lineBreakMode = .byWordWrapping
         result.textAlignment = .center
@@ -131,7 +131,7 @@ final class DeleteAccountModel : Modal {
             self.buttonStackView2.alpha = 1
         }
         UIView.transition(with: explanationLabel, duration: 0.25, options: .transitionCrossDissolve, animations: {
-            self.explanationLabel.text = NSLocalizedString("This will permanently Delete your account, are you sure?", comment: "")
+            self.explanationLabel.text = NSLocalizedString("DELETE_ACCOUNT_CONFIRM", comment: "")
         }, completion: nil)
     }
     
@@ -158,13 +158,13 @@ final class DeleteAccountModel : Modal {
                     } else {
                         message = String(format: NSLocalizedString("dialog_clear_all_data_deletion_failed_2", comment: ""), String(potentiallyMaliciousSnodes.count), potentiallyMaliciousSnodes.joined(separator: ", "))
                     }
-                    let alert = UIAlertController(title: "Error", message: message, preferredStyle: .alert)
+                    let alert = UIAlertController(title: NSLocalizedString("ERROR_MSG", comment: ""), message: message, preferredStyle: .alert)
                     alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                     self?.presentAlert(alert)
                 }
             }.catch(on: DispatchQueue.main) { error in
                 self?.dismiss(animated: true, completion: nil) // Dismiss the loader
-                let alert = UIAlertController(title: "Error", message: error.localizedDescription, preferredStyle: .alert)
+                let alert = UIAlertController(title: NSLocalizedString("ERROR_MSG", comment: ""), message: error.localizedDescription, preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                 self?.presentAlert(alert)
             }

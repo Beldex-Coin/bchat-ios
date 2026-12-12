@@ -51,7 +51,7 @@ extension ContextMenuVC {
         }
         
         static func report(_ viewItem: ConversationViewItem, _ delegate: ContextMenuActionDelegate?) -> Action {
-              let title = NSLocalizedString("Report", comment: "")
+              let title = NSLocalizedString("REPORT", comment: "")
               return Action(icon: UIImage(named: "about987"), title: title) { delegate?.report(viewItem) }
             }
 

@@ -241,9 +241,9 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
         
         if let sender = callMessage.sender, let contact = Storage.shared.getContact(with: sender, using: transaction) {
             let senderDisplayName = contact.displayName(for: .regular) ?? sender
-            notificationContent.body = "\(senderDisplayName) is calling..."
+            notificationContent.body = String(format: NSLocalizedString("CALL_NOTIFICATION_FORMAT", comment: ""), senderDisplayName)
         } else {
-            notificationContent.body = "Incoming call..."
+            notificationContent.body = NSLocalizedString("PUSH_INCOMING_CALL", comment: "")
         }
         let identifier = self.request?.identifier ?? UUID().uuidString
         let request = UNNotificationRequest(identifier: identifier, content: notificationContent, trigger: nil)
@@ -263,7 +263,7 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
     }
 
     private func handleFailure(for content: UNMutableNotificationContent) {
-        content.body = "You've got a new message"
+        content.body = NSLocalizedString("PUSH_NEW_MESSAGE", comment: "")
         content.title = "BChat"
         let userInfo: [String:Any] = [ NotificationServiceExtension.isFromRemoteKey : true ]
         content.userInfo = userInfo

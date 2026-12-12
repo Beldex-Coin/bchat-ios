@@ -11,7 +11,7 @@ class SocialGroupNewVC: BaseVC,UITextFieldDelegate, UICollectionViewDataSource, 
         let result = UILabel()
         result.textColor = Colors.textFieldPlaceHolderColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -31,7 +31,7 @@ class SocialGroupNewVC: BaseVC,UITextFieldDelegate, UICollectionViewDataSource, 
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 14)
         result.setLeftPaddingPoints(8)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("ENTER_SOCIAL_GROUP_URL", comment: ""), attributes:[NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor])
         result.backgroundColor = .clear
@@ -74,7 +74,7 @@ class SocialGroupNewVC: BaseVC,UITextFieldDelegate, UICollectionViewDataSource, 
         let result = UILabel()
         result.textColor = Colors.titleColor5
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -238,7 +238,7 @@ class SocialGroupNewVC: BaseVC,UITextFieldDelegate, UICollectionViewDataSource, 
             joinV2OpenGroup(room: room, server: server, publicKey: publicKey)
         } else {
             let title = NSLocalizedString("INVALID_URL", comment: "")
-            let message = "Please check the URL you entered and try again."
+            let message = NSLocalizedString("VALID_URL_CHECKING", comment: "")
             showError(title: title, message: message)
         }
     }

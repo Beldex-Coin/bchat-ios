@@ -154,7 +154,7 @@ class LandingNewVC: BaseVC {
         explanationLabel.font = Fonts.lightOpenSans(ofSize: 14)
         explanationLabel.text = NSLocalizedString("WELCOME_DESCRIPTION", comment: "")
         explanationLabel.numberOfLines = 0
-        explanationLabel.textAlignment = .left
+        explanationLabel.textAlignment = .natural
         
         view.addSubViews(titleLabel0)
         view.addSubViews(imageLogo)

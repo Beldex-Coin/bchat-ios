@@ -126,7 +126,7 @@ class UserInfoPopUp: BaseVC {
     
     @objc private func copyButtonTapped(_ sender: UIButton) {
         UIPasteboard.general.string = thread!.contactBChatID()
-        let toast = UIAlertController(title: nil, message: "Your BChat ID copied to clipboard", preferredStyle: .alert)
+        let toast = UIAlertController(title: nil, message: NSLocalizedString("BCHAT_ID_COPIED_NEW", comment: ""), preferredStyle: .alert)
         present(toast, animated: true)
         
         let duration = Int(1.0)

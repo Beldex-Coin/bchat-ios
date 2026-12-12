@@ -206,7 +206,7 @@ final class PaymentView : UIView {
         addSubview(mainStackView)
         addSubview(timeLabel)
         mainStackView.pin(to: self, withInset: Values.mediumSpacing)
-        timeLabel.pin(.right, to: .right, of: self, withInset: -15)
+        timeLabel.pin(.trailing, to: .trailing, of: self, withInset: -15)
         timeLabel.pin(.bottom, to: .bottom, of: self, withInset: -9)
         NSLayoutConstraint.activate([
             timeLabel.leadingAnchor.constraint(greaterThanOrEqualTo: tickMarkImageView.trailingAnchor, constant: 4)
@@ -214,9 +214,9 @@ final class PaymentView : UIView {
         addSubview(messageTailRightView)
         addSubview(messageTailLeftView)
         
-        messageTailRightView.pin(.right, to: .right, of: self, withInset: 0)
+        messageTailRightView.pin(.trailing, to: .trailing, of: self, withInset: 0)
         messageTailRightView.pin(.top, to: .bottom, of: self, withInset: 0)
-        messageTailLeftView.pin(.left, to: .left, of: self, withInset: 0)
+        messageTailLeftView.pin(.leading, to: .leading, of: self, withInset: 0)
         messageTailLeftView.pin(.top, to: .bottom, of: self, withInset: 0)
         
         messageTailRightView.backgroundColor = !isOutgoing ? Colors.incomingMessageColor : Colors.bothGreenColor

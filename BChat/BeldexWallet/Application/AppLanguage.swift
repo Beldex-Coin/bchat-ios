@@ -20,6 +20,17 @@ final class AppLocalization: NSObject {
         guard !didBootstrap else { return }
         didBootstrap = true
         Bundle.swizzleAppLocalization()
+        AppLanguage.manager.applyLayoutDirection()
+    }
+    
+    /// True when the language chosen inside the app is right -to left (e.g . Arabic)
+    static var isRTL: Bool {
+        return AppLanguage.manager.current.isRTL
+    }
+
+    /// Locale of the language chosen inside the app (used by date formatters)
+    static var currentLocale: Locale {
+        return Locale(identifier: AppLanguage.manager.current.bundleIdentifier)
     }
 }
 
@@ -72,6 +83,10 @@ final class AppLanguage: NSObject {
         var bundleIdentifier: String {
             rawValue
         }
+        
+        var isRTL: Bool {
+            return Locale.characterDirection(forLanguage: bundleIdentifier) == .rightToLeft
+        }
 
         static func language(for identifier: String) -> Lang? {
             let normalized = identifier.lowercased()
@@ -103,6 +118,7 @@ final class AppLanguage: NSObject {
             guard newValue != current else { return }
             lang.value = newValue
             UserDefaults.standard.set(newValue.bundleIdentifier, forKey: AppLanguage.PreferredLanguageKey)
+            applyLayoutDirection()
             NotificationCenter.default.post(name: .appLanguageDidChange, object: nil)
         }
     }
@@ -120,6 +136,17 @@ final class AppLanguage: NSObject {
             return nil
         }
         return Bundle(path: path)
+    }
+    
+    // Flips the layout of every view created after this call. The root view controller is rebuilt right after change (reloadRootViewController), so all screens pick this up.
+    func applyLayoutDirection() {
+        let attribute: UISemanticContentAttribute = current.isRTL ? .forceRightToLeft : .forceLeftToRight
+        UIView.appearance().semanticContentAttribute = attribute
+        UINavigationBar.appearance().semanticContentAttribute = attribute
+        UITabBar.appearance().semanticContentAttribute = attribute
+        UISearchBar.appearance().semanticContentAttribute = attribute
+        UITextField.appearance().semanticContentAttribute = attribute
+        UITextView.appearance().semanticContentAttribute = attribute
     }
 }
 
@@ -166,5 +193,13 @@ extension Bundle {
         }
 
         return value ?? key
+    }
+}
+
+extension UIImage {
+    /// Flips the image horizontally when the in-app language is right-to-left.
+    /// (`imageFlippedForRightToLeftLayoutDirection()` follows the device language, not the in-app one.)
+    func bchatFlippedIfRTL() -> UIImage {
+        return AppLocalization.isRTL ? withHorizontallyFlippedOrientation() : self
     }
 }

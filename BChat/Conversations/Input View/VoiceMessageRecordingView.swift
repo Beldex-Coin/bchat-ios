@@ -98,7 +98,7 @@ final class VoiceMessageRecordingView : UIView {
     
     private lazy var pauseButton: UIButton = {
         let result = UIButton()
-        result.setTitle("Pause", for: .normal)
+        result.setTitle(NSLocalizedString("CONVERSATION_VOICE_PAUSE", comment: ""), for: .normal)
         result.titleLabel!.font = Fonts.boldOpenSans(ofSize: Values.smallFontSize)
         result.setTitleColor(Colors.text, for: .normal)
         result.addTarget(self, action: #selector(handlePauseButtonTapped), for: .touchUpInside)

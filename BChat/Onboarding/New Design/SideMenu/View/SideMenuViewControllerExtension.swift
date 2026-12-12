@@ -32,7 +32,7 @@ extension SideMenuViewController: UITableViewDelegate, UITableViewDataSource {
             cell.contentView.backgroundColor = Colors.cancelButtonBackgroundColor
             cell.backGroundView.backgroundColor = Colors.cellGroundColor3
             cell.titleLabel.text = Storage.shared.getUser()?.name ?? UserDefaults.standard.string(forKey: "WalletName")?.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
-            cell.subTitleLabel.text = "ID: \(getUserHexEncodedPublicKey())"
+            cell.subTitleLabel.text = String(format: NSLocalizedString("SIDE_MENU_ID_FORMAT", comment: ""), getUserHexEncodedPublicKey())
             cell.titleLabel.textColor = Colors.titleColor
             cell.subTitleLabel.textColor = Colors.noDataLabelColor
             cell.subTitleLabel.isHidden = true

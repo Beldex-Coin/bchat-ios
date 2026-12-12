@@ -442,7 +442,7 @@ class MediaPageViewController: UIPageViewController, UIPageViewControllerDataSou
         saveVideoToAlbum(originalMediaURL, isVideo: currentViewController.galleryItem.attachmentStream.isVideo) { (error) in
             DispatchQueue.main.async {
                 // Optionally, show a success message to the user
-                let alert = UIAlertController(title: "Downloaded successfully", message: "", preferredStyle: .alert)
+                let alert = UIAlertController(title: NSLocalizedString("MEDIA_DOWNLOADED_SUCCESSFULLY", comment: ""), message: "", preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                 self.present(alert, animated: true, completion: nil)
             }
@@ -518,7 +518,7 @@ class MediaPageViewController: UIPageViewController, UIPageViewControllerDataSou
                 
                 DispatchQueue.main.async {
                     // Optionally, show a success message to the user
-                    let alert = UIAlertController(title: "Download Complete", message: "The file has been downloaded and saved to your documents.", preferredStyle: .alert)
+                    let alert = UIAlertController(title: NSLocalizedString("MEDIA_DOWNLOAD_COMPLETE_TITLE", comment: ""), message: NSLocalizedString("MEDIA_DOWNLOAD_COMPLETE_MESSAGE", comment: ""), preferredStyle: .alert)
                     alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                     self.present(alert, animated: true, completion: nil)
                 }

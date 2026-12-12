@@ -116,14 +116,14 @@ final class ContextMenuVC : UIViewController {
         }
         if snapshot.height > 440 {
             if frame.origin.x < 30 {
-                snapshot.pin(.left, to: .left, of: view, withInset: frame.origin.x)
+                snapshot.pin(.leading, to: .leading, of: view, withInset: frame.origin.x)
             } else {
-                snapshot.pin(.left, to: .left, of: view, withInset: (UIScreen.main.bounds.width/2) - 16)
+                snapshot.pin(.leading, to: .leading, of: view, withInset: (UIScreen.main.bounds.width/2) - 16)
             }
             snapshot.set(.width, to: UIScreen.main.bounds.width/2)
             snapshot.set(.height, to: 440)
         } else {
-            snapshot.pin(.left, to: .left, of: view, withInset: frame.origin.x)
+            snapshot.pin(.leading, to: .leading, of: view, withInset: frame.origin.x)
             snapshot.set(.width, to: frame.width)
             snapshot.set(.height, to: frame.height)
         }
@@ -132,9 +132,9 @@ final class ContextMenuVC : UIViewController {
         timestampLabel.center(.vertical, in: snapshot)
         let isOutgoing = (viewItem.interaction.interactionType() == .outgoingMessage)
         if isOutgoing {
-            timestampLabel.pin(.right, to: .left, of: snapshot, withInset: -Values.smallSpacing)
+            timestampLabel.pin(.trailing, to: .leading, of: snapshot, withInset: -Values.smallSpacing)
         } else {
-            timestampLabel.pin(.left, to: .right, of: snapshot, withInset: Values.smallSpacing)
+            timestampLabel.pin(.leading, to: .trailing, of: snapshot, withInset: Values.smallSpacing)
         }
         timestampLabel.alpha = 0
         // Menu
@@ -170,11 +170,11 @@ final class ContextMenuVC : UIViewController {
         }
         switch viewItem.interaction.interactionType() {
             case .outgoingMessage:
-                menuView.pin(.right, to: .right, of: snapshot)
-                emojiBarView.pin(.right, to: .right, of: snapshot)
+                menuView.pin(.trailing, to: .trailing, of: snapshot)
+                emojiBarView.pin(.trailing, to: .trailing, of: snapshot)
             case .incomingMessage:
-                menuView.pin(.left, to: .left, of: snapshot)
-                emojiBarView.pin(.left, to: .left, of: snapshot)
+                menuView.pin(.leading, to: .leading, of: snapshot)
+                emojiBarView.pin(.leading, to: .leading, of: snapshot)
             default: break // Should never occur
         }
         
@@ -187,7 +187,7 @@ final class ContextMenuVC : UIViewController {
         emojiPlusButton.set(.width, to: 40)
         emojiPlusButton.set(.height, to: 40)
         emojiBarView.addSubview(emojiPlusButton)
-        emojiPlusButton.pin(.right, to: .right, of: emojiBarView)
+        emojiPlusButton.pin(.trailing, to: .trailing, of: emojiBarView)
         
         let emojiLabels = recentEmoji.map { emoji -> EmojiReactsView in
             EmojiReactsView(for: emoji, dismiss: snDismiss) {
@@ -201,8 +201,8 @@ final class ContextMenuVC : UIViewController {
         emojiBarStackView.layoutMargins = UIEdgeInsets(top: 0, left: Values.smallSpacing, bottom: 0, right: 0)
         emojiBarStackView.isLayoutMarginsRelativeArrangement = true
         emojiBarView.addSubview(emojiBarStackView)
-        emojiBarStackView.pin([ UIView.HorizontalEdge.left, UIView.VerticalEdge.top, UIView.VerticalEdge.bottom ], to: emojiBarView)
-        emojiBarStackView.pin(.right, to: .left, of: emojiPlusButton)
+        emojiBarStackView.pin([ UIView.HorizontalEdge.leading, UIView.VerticalEdge.top, UIView.VerticalEdge.bottom ], to: emojiBarView)
+        emojiBarStackView.pin(.trailing, to: .leading, of: emojiPlusButton)
         if let groupThread = viewItem.interaction.thread as? TSGroupThread {
             if groupThread.isOpenGroup {
                 emojiBarView.isHidden = true

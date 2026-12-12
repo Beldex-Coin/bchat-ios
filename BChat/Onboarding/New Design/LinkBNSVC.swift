@@ -68,7 +68,7 @@ class LinkBNSVC: BaseVC {
         let result = UITextField()
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.placeholder = NSLocalizedString("ENTER_BNS_NAME", comment: "")
         result.backgroundColor = Colors.cancelButtonBackgroundColor2
@@ -249,7 +249,7 @@ class LinkBNSVC: BaseVC {
             self.bnsNameTextField.layer.borderWidth = 1
             self.bnsNameTextField.layer.borderColor = Colors.bothRedColor.cgColor
             
-            let alert = UIAlertController(title: "Couldn’t decrypt bns name", message: "", preferredStyle: .alert)
+            let alert = UIAlertController(title: NSLocalizedString("LINK_BNS_DECRYPT_FAILED", comment: ""), message: "", preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
             self.presentAlert(alert)
             
@@ -286,11 +286,11 @@ class LinkBNSVC: BaseVC {
             
             // Verify Button Image & Green Title
             verifyButton.setTitleColor(Colors.bothGreenColor, for: .normal)
-            verifyButton.setTitle("Verified", for: .normal)
+            verifyButton.setTitle(NSLocalizedString("LINK_BNS_VERIFIED", comment: ""), for: .normal)
             let image = UIImage(named: "ic_verified_new")?.scaled(to: CGSize(width: 14.42, height: 13.93))
             verifyButton.setImage(image, for: .normal)
             verifyButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: 7, bottom: 0, right: 0)
-            verifyButton.semanticContentAttribute = .forceRightToLeft
+            verifyButton.semanticContentAttribute = AppLanguage.manager.current.isRTL ? .forceLeftToRight : .forceRightToLeft
             
             bnsNameTextField.textColor = Colors.bothGreenColor
             // Green

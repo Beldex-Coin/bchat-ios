@@ -22,7 +22,7 @@ class AboutNewVC: BaseVC {
         result.attributedText = attributedString
         result.textColor = Colors.aboutContentLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.backgroundColor = .clear
         result.isEditable = false

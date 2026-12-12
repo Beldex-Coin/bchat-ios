@@ -177,7 +177,7 @@ class AttachmentTextToolbar: UIView, UITextViewDelegate {
         let placeholderTextView = buildTextView()
 
         placeholderTextView.textColor = Colors.text
-        placeholderTextView.text = NSLocalizedString("Message", comment: "")
+        placeholderTextView.text = NSLocalizedString("MESSAGE", comment: "")
         placeholderTextView.isEditable = false
 
         return placeholderTextView

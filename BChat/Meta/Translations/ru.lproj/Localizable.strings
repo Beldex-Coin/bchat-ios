@@ -30,7 +30,6 @@
 "RESTORE_ACCOUNT" = "Восстановить аккаунт";
 "TERMS_AND_CONDITIONS" = "Условия и положения";
 
-
 // Display Name screen:
 "DISPLAY_NAME" = "Имя для отображения";
 "SET_YOUR_DISPLAY_NAME" = "Установите имя для отображения";
@@ -47,8 +46,6 @@
 "BCHAT_ID" = "BChat ID";
 "BCHAT_ID_DESCRIPTION" = "Ваш BChat ID — это как ваше имя пользователя. Вы можете делиться им с друзьями, чтобы начать переписку.";
 "BELDEX_ADDRESS" = "Адрес Beldex";
-"BCHAT_ID_DESCRIPTION" = "Ваш адрес Beldex связан с вашим BChat ID. Вы можете использовать этот адрес для получения BDX.";
-"CONTINUE" = "Продолжить";
 "REGISTER" = "Регистрация";
 
 
@@ -58,7 +55,6 @@
 "RE_ENTER_PIN" = "Введите PIN ещё раз";
 "NEXT" = "Далее";
 "PASSWORD_CREATED_SUCCESSFULLY" = "Пароль успешно создан";
-"OK" = "Ок";
 "PASSWORD_DOES_NOT_MATCH" = "Пароли не совпадают";
 
 
@@ -68,7 +64,6 @@
 "COPY_SEED" = "Скопировать Seed";
 "SAVE" = "Сохранить";
 "COPY_AND_SAVE_SEED_TO_CONTINUE" = "Скопируйте и сохраните seed, чтобы продолжить";
-"CONTINUE" = "Продолжить";
 "COPIED_TO_CLIPBOARD" = "Скопировано в буфер обмена";
 
 
@@ -77,7 +72,6 @@
 "ENTER_SEED" = "Введите ваш Seed";
 "CLEAR" = "Очистить";
 "PASTE_SEED_TO_CONTINUE" = "Вставьте seed, чтобы продолжить";
-"CONTINUE" = "Продолжить";
 "PLEASE_ENTER_VALID_SEED" = "Пожалуйста, введите корректный seed";
 "SOMETHING_WENT_WRONG_CHECK_MNEMONIC" = "Что-то пошло не так. Проверьте вашу мнемонику и попробуйте снова";
 
@@ -85,8 +79,6 @@
 
 // Restore from Seed:
 "RESTORE_FROM_SEED" = "Восстановление из Seed";
-"DISPLAY_NAME" = "Имя для отображения";
-"ENTER_NAME" = "Введите имя";
 "PICK_RESTORE_HEIGHT" = "Выберите высоту восстановления (Restore Height)";
 "ENTER_BLOCKHEIGHT_TO_RESTORE" = "Введите блокчейн высоту для восстановления";
 "PICK_DATE" = "Выберите дату";
@@ -95,9 +87,6 @@
 "RESTORE_FROM_HEIGHT" = "Восстановить по высоте";
 "RESTORE" = "Восстановить";
 "SETUP_SUCCESS" = "Ура! Ваш BChat настраивается!";
-"PLEASE_PICK_DISPLAY_NAME" = "Пожалуйста, выберите имя для отображения";
-"PLEASE_ENTER_VALID_NAME" = "Пожалуйста, введите корректное имя";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Пожалуйста, выберите более короткое имя для отображения";
 "ENTER_VALID_BLOCKHEIGHT" = "Введите корректную высоту блока";
 "ENTER_BLOCKHEIGHT_LESS_THAN_CURRENT" = "Введите высоту блока меньше текущей высоты";
 
@@ -106,8 +95,6 @@
 // Account Settings Screen:
 "EDIT" = "Редактировать";
 "DONE" = "Готово";
-"BELDEX_ADDRESS" = "Адрес Beldex";
-"BCHAT_ID" = "BChat ID";
 "SHOW_QR" = "Показать QR";
 "SCAN_QR_CODE" = "Сканировать QR-код";
 "SHARE" = "Поделиться";
@@ -124,9 +111,7 @@
 "PROFILE_PICTURE" = "Фото профиля";
 "UPLOAD" = "Загрузить";
 "REMOVE_PICTURE" = "Удалить фото";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "Пожалуйста, выберите более короткое имя для отображения";
 //"PLEASE_PICK_DISPLAY_NAME" = "Пожалуйста, выберите имя для отображения";
-"PLEASE_ENTER_VALID_NAME" = "Пожалуйста, введите корректное имя";
 
 
 // Link BNS Screen:
@@ -140,7 +125,6 @@
 "LINK" = "Привязать";
 "INVALID_BNS" = "Неверный BNS";
 "BNS_LINKED_SUCCESSFULLY" = "BNS успешно привязан";
-"OK" = "Ок";
 
 
 // Hops screen:
@@ -161,12 +145,9 @@
 "CHANGE_PASSWORD_SCREEN" = "Экран изменения пароля";
 "ENTER_OLD_PIN" = "Введите старый PIN";
 "ENTER_NEW_PIN" = "Введите новый PIN";
-"NEXT" = "Далее";
 "NEW_PASSWORD_NOT_SAME" = "Новый пароль не должен совпадать со старым";
 "INCORRECT_PASSWORD_ENTERED" = "Введён неверный пароль";
-"PASSWORD_DOES_NOT_MATCH" = "Пароли не совпадают";
 "PASSWORD_CHANGED_SUCCESSFULLY" = "Пароль успешно изменён";
-"OK" = "Ок";
 
 
 // Screen Inactivity Timeout:
@@ -178,10 +159,8 @@
 "5_MINUTES" = "5 минут";
 "15_MINUTES" = "15 минут";
 "30_MINUTES" = "30 минут";
-"OK" = "Ок";
 
 // Chat Settings:
-"CHAT_SETTINGS" = "Настройки чата";
 "ENTER_KEY_SENDS" = "Нажатие Enter отправляет";
 "MESSAGE_TRIMMING" = "Обрезка сообщений";
 "DELETE_OLD_MESSAGES" = "Удалять старые сообщения";
@@ -193,10 +172,8 @@
 "DELETE_ALL_OLD_MESSAGES_NOW" = "Удалить все старые сообщения сейчас?";
 "TRIM_CONFIRMATION" = "Это немедленно обрежет все переписки до 500 последних сообщений";
 "DELETE" = "Удалить";
-"CANCEL" = "Отмена";
 
 // Blocked Contacts:
-"BLOCKED_CONTACTS" = "Заблокированные контакты";
 "NO_BLOCKED_CONTACT_YET" = "Пока нет заблокированных контактов";
 "UNBLOCK" = "Разблокировать";
 "UNBLOCK_SELECTED" = "Разблокировать выбранные";
@@ -208,17 +185,12 @@
 "DELETE_DATA_ON_DEVICE" = "Удалить данные на этом устройстве";
 "DELETE_ENTIRE_ACCOUNT" = "Удалить весь аккаунт";
 "DELETE_DATA_FROM_NETWORK" = "Удалить данные из сети";
-"OK" = "Ок";
-"CANCEL" = "Отмена";
 
 // Clear all data confirmation
 "CLEAR_ALL_DATA_CONFIRMATION" = "Вы уверены, что хотите безвозвратно очистить все данные на этом устройстве?";
-"CLEAR" = "Очистить";
-"CANCEL" = "Отмена";
 
 // Delete entire account:
 "DELETE_ENTIRE_ACCOUNT_CONFIRMATION" = "Вы уверены, что хотите безвозвратно удалить все данные из сети Beldex?";
-"DELETE" = "Удалить";
 "CANCEL_LOWERCASE" = "Отмена";
 
 
@@ -245,11 +217,12 @@
 "LINK_PREVIEWS_DESCRIPTION" = "Предварительный просмотр поддерживается для ссылок Imgur, Instagram, Pinterest, Reddit и YouTube.";
 "VOICE_VIDEO_CALLS" = "Голосовые и видеозвонки";
 "VOICE_VIDEO_CALLS_DESCRIPTION" = "Разрешить доступ для приема голосовых и видеозвонков от других пользователей";
+"KEEP_CHATS_ARCHIVED" = "Оставлять чаты в архиве";
+"KEEP_CHATS_ARCHIVED_DESCRIPTION" = "Архивированные чаты останутся в архиве, когда вы получите новое сообщение.";
 
 // Voice/video calls
 "VOICE_VIDEO_CALLS_WARNING" = "Текущая реализация голосовых звонков может раскрыть ваш IP-адрес серверам Beldex и другому участнику.";
 "ENABLE" = "Включить";
-"CANCEL" = "Отмена";
 
 // Notifications
 "NOTIFICATIONS" = "Уведомления";
@@ -268,7 +241,6 @@
 "NAME_AND_CONTENT" = "Имя и содержимое";
 "NAME_ONLY" = "Только имя";
 "NO_NAME_OR_CONTENT" = "Без имени и содержимого";
-"CANCEL" = "Отмена";
 
 // Message Requests
 "MESSAGE_REQUESTS" = "Запросы сообщений";
@@ -276,17 +248,14 @@
 "ACCEPT_REQUEST" = "Принять запрос?";
 "ACCEPT_REQUEST_CONFIRMATION" = "Вы уверены, что хотите принять этот запрос?";
 "ACCEPT" = "Принять";
-"CANCEL" = "Отмена";
 "BLOCK_REQUEST" = "Заблокировать запрос?";
 "BLOCK_REQUEST_CONFIRMATION" = "Вы уверены, что хотите заблокировать этот запрос?";
 "BLOCK" = "Заблокировать";
 "DELETE_REQUEST" = "Удалить запрос?";
 "DELETE_REQUEST_CONFIRMATION" = "Вы уверены, что хотите удалить этот запрос?";
-"DELETE" = "Удалить";
 
 
 // Recovery Seed
-"RECOVERY_SEED" = "Восстановление через Seed";
 "IMPORTANT" = "Важно";
 "NEVER_SHARE_SEED" = "Никогда не делитесь своим seed с кем-либо!";
 "SEED_WARNING" = "Ваш seed используется для восстановления аккаунта. Не храните его в цифровом виде и не вводите его на других сайтах или приложениях, кроме BChat или официального кошелька Beldex.";
@@ -304,7 +273,6 @@
 // Invite
 "INVITE" = "Пригласить";
 "SHARING_TEXT" = "Текст для обмена";
-"CANCEL" = "Отмена";
 "INVITE_MESSAGE" = "Привет, я использую BChat для безопасного и конфиденциального общения. Присоединяйся ко мне! Скачать можно по ссылке";
 
 
@@ -322,9 +290,7 @@
 // New Chat
 "ENTER_CHAT_ID_OR_BNS_NAME" = "Введите Chat ID или имя BNS";
 "CHECK_BCHAT_ID_OR_BNS" = "Пожалуйста, проверьте Chat ID или имя BNS и попробуйте снова";
-"VERIFYING" = "Проверка";
 "INVALID_QR_CODE" = "Не удалось распознать действительный код на загруженном изображении";
-"CANCEL" = "Отмена";
 "LETS_BCHAT" = "Давайте BChat";
 "SCAN_QR" = "Сканировать QR";
 "UPLOAD_FROM_GALLERY" = "Загрузить из галереи";
@@ -340,22 +306,17 @@
 
 
 // Social Group
-"SOCIAL_GROUP" = "Социальная группа";
 "JOIN_SOCIAL_GROUP" = "Присоединиться к социальной группе";
 "ENTER_SOCIAL_GROUP_URL" = "Введите URL социальной группы";
-"NEXT" = "Далее";
 "OR_JOIN" = "Или присоединиться";
 "COULDNT_JOIN_GROUP" = "Не удалось присоединиться к группе";
 "INVALID_URL" = "Неверный URL";
 
 // Scan QR
-"SCAN_QR" = "Сканирование QR-кода";
-"UPLOAD_FROM_GALLERY" = "Загрузка из галереи";
 "SCAN_SOCIAL_GROUP_QR_DESCRIPTION" = "Отсканируйте QR-код социальной группы, чтобы присоединиться к ней. QR-коды можно найти по ссылке на веб-сайте социальной группы.";
 
 // Home Screen
 "CHATS" = "Чаты";
-"SEARCH_PEOPLE_AND_GROUPS" = "Поиск людей и групп";
 "EMPTY_STATE_MESSAGE" = "Очень пусто. Вот это да!";
 "INVITE_FRIENDS_MESSAGE" = "Идите и найдите друзей для BChat!";
 "HOP_CONNECTION_ERROR" = "Вы не подключены к чату. Проверьте подключение к интернету или перезапустите приложение!";
@@ -367,12 +328,9 @@
 "DETAILS" = "Подробности";
 "PIN" = "Закрепить";
 "UNPIN" = "Открепить";
-"BLOCK" = "Заблокировать";
-"UNBLOCK" = "Разблокировать";
 "ARCHIVE_CHAT" = "Архивировать чат";
 "MUTE_NOTIFICATION" = "Отключить уведомления";
 "UNMUTE" = "Включить уведомления";
-"DELETE" = "Удалить";
 "NOTIFICATION_SETTINGS" = "Настройки уведомлений";
 "MARK_ALL_AS_READ" = "Отметить все как прочитанные";
 
@@ -380,7 +338,6 @@
 "WALLET_SYNCING" = "Синхронизация кошелька";
 "WALLET_SYNCING_WARNING" = "Если вы закроете кошелек, синхронизация будет приостановлена. Вы уверены, что хотите выйти из кошелька?";
 "EXIT" = "Выход";
-"CANCEL" = "Отмена";
 
 // Details
 "ENTER_NICKNAME" = "Введите никнейм";
@@ -402,14 +359,11 @@
 
 // Block Contact
 "BLOCK_CONTACT" = "Заблокировать контакт";
-"BLOCK_CONTACT_CONFIRMATION" = "Вы уверены, что хотите заблокировать этот контакт?";
 "YES" = "Да";
-"CANCEL" = "Отмена";
 
 // Unblock Contact
 "UNBLOCK_CONTACT" = "Разблокировать контакт";
 "UNBLOCK_CONTACT_CONFIRMATION" = "Вы уверены, что хотите разблокировать этот контакт?";
-"UNBLOCK" = "Разблокировать";
 
 // Delete Conversation - Group Delete
 "DELETE_CONVERSATION" = "Удалить беседу";
@@ -423,10 +377,8 @@
 "DELETE_CONVERSATION_CONFIRMATION" = "Вы уверены, что хотите удалить эту переписку?";
 
 // Archived Chats
-"ARCHIVED_CHATS" = "Архив чатов";
 "AUTO_UNARCHIVE_MESSAGE" = "Чаты будут автоматически разархивированы при получении новых сообщений.";
 "UNARCHIVE_CHAT" = "Разархивировать чат";
-"MUTE_NOTIFICATION" = "Отключить уведомления";
 "UNMUTE_NOTIFICATION" = "Включить уведомления";
 
 
@@ -434,7 +386,6 @@
 // Chats Screen
 "MESSAGE_REQUEST" = "Запрос сообщения";
 "MESSAGE_REQUEST_INFO" = "Отправка сообщения этому пользователю автоматически примет его запрос и покажет ваш BChat ID.";
-"ACCEPT" = "Принять";
 "DECLINE" = "Отклонить";
 
 // Permissions
@@ -457,12 +408,10 @@
 "CALL_MISSED" = "Вызов пропущен!";
 //"CALL_MISSED_PERMISSION" = "Вызов пропущен от \"\", потому что вам нужно было включить разрешение «голосовые и видеозвонки» в настройках конфиденциальности.";
 "CALL_MISSED_PERMISSION" = "Вызов пропущен от \"%@\", потому что вам нужно было включить разрешение «голосовые и видеозвонки» в настройках конфиденциальности.";
-"OK" = "ок";
 
 // Open URL
 "OPEN_URL" = "Открыть URL?";
 "OPEN_URL_CONFIRMATION" = "Вы уверены, что хотите открыть?";
-"COPY" = "Копировать";
 "OPEN" = "Открыть";
 
 // Reactions
@@ -472,8 +421,6 @@
 // Delete Messages
 "DELETE_SELECTED_MESSAGE" = "Удалить выбранное сообщение?";
 "DELETE_SELECTED_MESSAGE_INFO" = "Это навсегда удалит выбранное сообщение";
-"DELETE" = "Удалить";
-"CANCEL" = "Отмена";
 
 "DELETE_MESSAGE" = "Удалить сообщение";
 "DELETE_JUST_FOR_ME" = "Удалить только для меня";
@@ -489,22 +436,17 @@
 "SEARCH" = "Поиск";
 "ADD_TO_HOME_SCREEN" = "Добавить на главный экран";
 "DISAPPEARING_MESSAGES" = "Исчезающие сообщения";
-"BLOCK" = "Заблокировать";
-"MUTE_NOTIFICATION" = "Отключить уведомления";
 "MESSAGE_DETAILS" = "Подробности сообщения";
 "COPY_TEXT" = "Скопировать текст";
 
 // Chats Screen More Option
 "SELECT" = "Выбрать";
 "REPLY" = "Ответить";
-"COPY" = "Скопировать";
-"DELETE" = "Удалить";
 
 // Warning
 "WARNING" = "Предупреждение";
 "RECOVERY_SEED_WARNING" = "Это ваш сид восстановления. Если вы отправите это кому-то, у него будет полный доступ к вашему аккаунту.";
 "SEND" = "Отправить";
-"CANCEL" = "Отменить";
 
 // Chats Screen Control Messages
 "ACCEPTED_MESSAGE_REQUEST" = "Вы приняли запрос на сообщение от";
@@ -525,8 +467,6 @@
 // Call Permission Required
 "CALL_PERMISSION_REQUIRED" = "Требуется разрешение на звонки";
 "ENABLE_VOICE_VIDEO_CALLS" = "Вы можете включить разрешение на «голосовые и видеозвонки» в настройках конфиденциальности.";
-"SETTINGS" = "Настройки";
-"CANCEL" = "Отменить";
 
 // Record Permission Required
 "RECORD_PERMISSION_REQUIRED" = "Требуется разрешение на запись";
@@ -535,24 +475,18 @@
 "DENY" = "Запретить";
 
 // Pay As You Chat
-"PAY_AS_YOU_CHAT" = "Оплата по факту использования";
 "ENABLE_PAY_AS_YOU_CHAT" = "Включите оплату по факту использования в настройках → Настройки кошелька → Оплата по факту использования, чтобы использовать эту опцию";
-"OK" = "ОК";
-"CANCEL" = "Отмена";
 
 // Trust
 "TRUST" = "Доверие";
 "DOWNLOAD_MEDIA_CONFIRMATION" = "Вы уверены, что хотите загрузить медиафайлы, отправленные пользователем?";
 "DOWNLOAD" = "Загрузить";
-"CANCEL" = "Отмена";
 
 
 
 // Save to Storage
 "SAVE_TO_STORAGE" = "Сохранить в хранилище";
 "SAVE_TO_STORAGE_WARNING" = "Сохранение этих медиафайлов в хранилище позволит другим приложениям на вашем устройстве получить к ним доступ";
-"YES" = "Да";
-"NO" = "Нет";
 "PLEASE_WAIT_DOWNLOAD" = "Пожалуйста, подождите, пока завершится загрузка вложения";
 "SAVING_ATTACHMENT" = "Сохранение вложения";
 "SAVING_ATTACHMENT_TO_STORAGE" = "Сохранение вложения в хранилище";
@@ -561,27 +495,21 @@
 // Clear Chat
 "CLEAR_CHAT" = "Очистить чат";
 "CLEAR_CHAT_CONFIRMATION" = "Вы уверены, что хотите очистить весь чат этого контакта?";
-"CLEAR" = "Очистить";
-"CANCEL" = "Отмена";
 
 // Message Details
-"MESSAGE_DETAILS" = "Подробности сообщения";
 "SENT" = "Отправлено";
 
 // All Media
-"ALL_MEDIA" = "Все медиафайлы";
 "MEDIA" = "Медиафайлы";
 "DOCUMENT" = "Документ";
 "NO_MEDIA_ITEMS" = "Нет элементов медиафайлов для отображения";
 "NO_DOCUMENT_ITEMS" = "Нет элементов документа для отображения";
 
 // Search
-"SEARCH" = "Поиск";
 "NO_MATCHES_FOUND" = "Совпадений не найдено!";
 
 // Forward
 "FORWARD" = "Переслать";
-"SEARCH_CONTACT" = "Поиск контакта";
 "SECRET_GROUPS" = "Секретные группы";
 "SOCIAL_GROUPS" = "Социальные группы";
 "CONTACTS" = "Контакты";
@@ -590,24 +518,14 @@
 
 // Share Contacts
 "SHARE_CONTACTS" = "Поделиться контактами";
-"SEARCH_CONTACT" = "Поиск контакта";
 "NO_CONTACT_FOUND" = "Контакт не найден";
-"SEND" = "Отправить";
 
 // Group Chat More Option
 "GROUP_CHAT_MORE_OPTION" = "Дополнительные параметры группового чата";
-"SELECT" = "Выбрать";
-"REPLY" = "Ответить";
-"COPY" = "Копировать";
 "COPY_BCHAT_ID" = "Скопировать ID BChat";
-"DELETE" = "Удалить";
-"MESSAGE_DETAILS" = "Подробности сообщения";
-"COPY_TEXT" = "Скопировать текст";
 
 // Group Info
 "GROUP_INFO" = "Информация о группе";
-"ALL_MEDIA" = "Все медиафайлы";
-"DISAPPEARING_MESSAGES" = "Исчезающие сообщения";
 "DISAPPEARING_MESSAGES_INFO" = "Если включено, сообщения между вами и группой будут исчезать после просмотра";
 "EDIT_GROUP" = "Редактировать группу";
 "NOTIFY_FOR_MENTION_ONLY" = "Уведомлять только о упоминании";
@@ -616,7 +534,6 @@
 "MEMBERS" = "Участники";
 "MESSAGE_TO" = "Отправить сообщение";
 "SEARCH_MEMBERS" = "Поиск участников";
-"ENTER_NAME" = "Ввести имя";
 "NO_RECORDS_FOUND" = "Записи не найдены!";
 
 
@@ -625,21 +542,13 @@
 "LEAVE_GROUP_CREATOR" = "Покинуть группу";
 "LEAVE_GROUP_CREATOR_WARNING" = "Поскольку вы являетесь создателем этой группы, она будет удалена для всех. Это действие нельзя отменить.";
 "LEAVE" = "Покинуть";
-"CANCEL" = "Отмена";
 
 // Leave Group
-"LEAVE_GROUP" = "Покинуть группу";
-"LEAVE_GROUP_CONFIRMATION" = "Вы уверены, что хотите покинуть эту группу?";
-"LEAVE" = "Покинуть";
-"CANCEL" = "Отмена";
 
 // Edit Group
-"EDIT_GROUP" = "Редактировать группу";
 "ENTER_NEW_GROUP_NAME" = "Введите новое название группы";
 "REMOVE_USER_FROM_GROUP" = "Удалить пользователя из группы";
 "SELECT_CONTACTS" = "Выбрать контакты";
-"SEARCH_CONTACT" = "Поиск контакта";
-"NO_CONTACT_FOUND" = "Контакты не найдены";
 "ADD" = "Добавить";
 "GROUP_CANT_BE_EMPTY" = "Группа не может быть пустой";
 "ENTER_DIFFERENT_NAME" = "Введите другое название";
@@ -658,12 +567,7 @@
 
 // Social Group Chat
 "SOCIAL_GROUP_CHAT" = "Социальный групповой чат";
-"ALL_MEDIA" = "Все медиа";
-"SEARCH" = "Поиск";
-"ADD_TO_HOME_SCREEN" = "Добавить на главный экран";
-"NOTIFICATION_SETTINGS" = "Настройки уведомлений";
 "ADD_MEMBERS" = "Добавить участников";
-"SEARCH_CONTACT" = "Поиск контактов";
 "NO_CONTACTS_FOUND" = "Контакты не найдены";
 "COMMUNITY_GUIDELINES" = "Правила сообщества";
 "READ" = "Читать";
@@ -688,12 +592,10 @@
 "SCAM_WARNING" = "Остерегайтесь мошенников. Администраторы не будут писать вам в личные сообщения первыми.";
 
 // Toast Message
-"COPIED_TO_CLIPBOARD" = "Скопировано в буфер обмена";
 
 // Verify Password
 "VERIFY_PASSWORD" = "Проверка пароля";
 "ENTER_BCHAT_PIN" = "Введите ваш 4-значный PIN BChat";
-"INVALID_PASSWORD" = "Неверный пароль";
 
 
 
@@ -713,30 +615,822 @@
 "CLEAR_CONVERSATION_HISTORY" = "Очистить историю переписки";
 "CLEAR_CONVERSATION_HISTORY_CONFIRMATION" = "Вы уверены? Это действие нельзя отменить.";
 "DELETE_EVERYTHING" = "Удалить всё";
-"CANCEL" = "Отмена";
 
 "NOTIFICATION_SOUNDS" = "Звуки уведомлений";
 "MESSAGE_SOUND" = "Звук сообщения";
 "PLAY_WHILE_OPEN" = "Воспроизводить, когда приложение открыто";
+"NOTIFICATION CONTENT DESCRIPTION" = "Информация, отображаемая в уведомлениях, когда ваш телефон заблокирован.";
 
 "CONTACT_INFO" = "Информация о контакте";
-"DISPLAY_NAME" = "Отображаемое имя";
-"DONE" = "Готово";
-"ALL_MEDIA" = "Все медиафайлы";
 "SEARCH_CONVERSATION" = "Поиск в переписке";
 
-"DISAPPEARING_MESSAGES" = "Исчезающие сообщения";
 "DISAPPEARING_MESSAGES_DESCRIPTION" = "Если функция включена, сообщения между вами и группой будут исчезать после просмотра.";
 
 "MUTE" = "Без звука";
 
 "BLOCK_THIS_USER" = "Заблокировать этого пользователя";
-"BLOCK_CONTACT" = "Заблокировать контакт";
 "BLOCK_CONTACT_CONFIRMATION" = "Вы уверены, что хотите заблокировать этот контакт?";
-"BLOCK" = "Заблокировать";
 
 "REPORT" = "Пожаловаться";
 "REPORT_USER_DESCRIPTION" = "Этот пользователь будет отправлен на рассмотрение команде BChat";
 "OK" = "ОК";
 
+// My Account Settings . About BNS screens.
+"MY_ACCOUNT_HOPS" = "Хопы (Hops)";
+"MY_ACCOUNT_CHANGE_PASSWORD" = "Изменить пароль";
+"MY_ACCOUNT_BLOCKED_CONTACTS" = "Заблокированные контакты";
+"MY_ACCOUNT_CLEAR_DATA" = "Очистить данные";
+"MY_ACCOUNT_FEEDBACK" = "Обратная связь";
+"MY_ACCOUNT_FAQ" = "Часто задаваемые вопросы";
+"MY_ACCOUNT_CHANGELOG" = "Список изменений";
+"MY_ACCOUNT_SHOW_QR" = "Показать QR-код";
+"MY_ACCOUNT_LINK_YOUR_BNS" = "Привяжите свой BNS";
+"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "Узнайте больше о BNS";
 
+// About BNS Screen.
+"MY_ACCOUNT_ABOUT_BNS" = "О компании BNS";
+"MY_ACCOUNT_BNS_HEADLINE" = "BNS: ваша децентрализованная идентификация в экосистеме Beldex";
+"MY_ACCOUNT_BNS_HEADLINE_CONTENT" = "BNS (Beldex Name Service) — это ваш путь к комфортному использованию экосистемы Beldex. С помощью BNS вы можете создать уникальное, легко запоминающееся имя, которое будет привязано к вашим различным идентификаторам в Beldex.";
+"MY_ACCOUNT_KEY_BENEFITS" = "Основные преимущества";
+"MY_ACCOUNT_UNIFIED_IDENTITY" = "Единая идентичность";
+"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = "Привяжите свой BChat ID, адрес кошелька Beldex и BelNet ID к единому имени BNS. Это упростит ваше взаимодействие в рамках экосистемы Beldex."; "MY_ACCOUNT_EASE_OF_USE" = "Простота использования";
+"MY_ACCOUNT_EASE_OF_USE_CONTENT" = "Забудьте о сложных буквенно-цифровых строках. С вашим именем BNS обмен сообщениями и проведение транзакций становятся простыми и удобными.";
+"MY_ACCOUNT_BADGE" = "Знак доверия";
+"MY_ACCOUNT_BADGE_CONTENT" = "Привяжите свой BChat ID к имени BNS и пройдите процедуру верификации, чтобы получить значок BNS. Этот значок повышает уровень доверия и узнаваемости в сообществе.";
+"MY_ACCOUNT_PRICING" = "Ценообразование";
+"MY_ACCOUNT_PRICING_1" = "Пользователи могут зарегистрировать свои имена BNS на 1, 2, 5 и 10 лет всего за небольшую сумму.";
+"MY_ACCOUNT_PRICING_2" = "650 BDX, 1000 BDX, 2000 BDX и 4000 BDX";
+"MY_ACCOUNT_PRICING_3" = "соответственно";
+"MY_ACCOUNT_USING_BNS_CONTENT" = "Использование имен BNS повышает уровень вашей конфиденциальности, безопасности и удобства. Отправляете ли вы сообщение, совершаете транзакцию или пользуетесь децентрализованными сервисами — имя BNS обеспечивает стабильный и упрощенный пользовательский опыт.";
+"MY_ACCOUNT_USING_GET_STARTED" = "Начните пользоваться своим именем BNS уже сегодня и оцените преимущества децентрализованной идентификации во всех сервисах Beldex!";
+
+// Contact Info Screen
+
+"CONTACT_INFO_TITLE" = "Информация о контакте";
+"CONTACT_INFO_ALL_MEDIA" = "Все медиафайлы";
+"CONTACT_INFO_SEARCH_CONVERSATION" = "Поиск в переписке";
+"CONTACT_INFO_DISAPPEARING_MESSAGES" = "Исчезающие сообщения";
+"CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION" = "Если функция включена, сообщения между вами и группой будут исчезать после просмотра.";
+"CONTACT_INFO_MESSAGE_SOUND" = "Звук сообщения";
+"CONTACT_INFO_SOUND_NOTE" = "Нота";
+"CONTACT_INFO_MUTE" = "Без звука";
+"CONTACT_INFO_BLOCK_USER" = "Заблокировать пользователя";
+"CONTACT_INFO_REPORT_USER" = "Пожаловаться на";
+
+// Contact Info - Group Settings
+
+"CONTACT_INFO_ADD_MEMBERS" = "Добавить участников";
+"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "Уведомлять только об упоминаниях";
+"CONTACT_INFO_EDIT_GROUP" = "Редактировать группу";
+"CONTACT_INFO_LEAVE_GROUP" = "Покинуть группу";
+"CONTACT_INFO_UNBLOCK_THIS_USER" = "Разблокировать этого пользователя";
+
+"APPLY CHANGES" = "Применить изменения";
+"MEMBER" = "Участник";
+"vc_conversation_settings_notify_for_mentions_only_explanation" = "Если эта функция включена, вы будете получать уведомления только о сообщениях, в которых вас упоминают.";
+// Sound Selection Screen
+
+"SOUND_SCREEN_TITLE" = "Звук";
+"SOUND_SECTION_TITLE" = "Звук";
+"SOUND_OPTION_NONE" = "Нет";
+"SOUND_OPTION_NOTE_DEFAULT" = "Нота (по умолчанию)";
+
+// Missing keys added.
+"fast_mode_explanation" = "Вы будете получать уведомления о новых сообщениях надёжно и мгновенно через серверы уведомлений Apple.";
+"fast_mode" = "Быстрый режим";
+"slow_mode_explanation" = "BChat будет периодически проверять наличие новых сообщений в фоновом режиме.";
+"slow_mode" = "Медленный режим";
+"vc_pn_mode_title" = "Уведомления о сообщениях";
+"vc_notification_settings_notification_mode_title" = "Использовать быстрый режим";
+"vc_link_device_recovery_phrase_tab_title" = "Фраза восстановления";
+"vc_link_device_scan_qr_code_explanation" = "Откройте «Настройки» → «Фраза восстановления» на другом устройстве, чтобы показать свой QR-код.";
+"vc_enter_recovery_phrase_title" = "Фраза восстановления";
+"vc_enter_recovery_phrase_explanation" = "Чтобы привязать устройство, введите фразу восстановления, полученную при регистрации.";
+"vc_enter_public_key_text_field_hint" = "Введите BChat ID или имя ONS";
+"vc_home_title" = "Сообщения";
+"admin_group_leave_warning" = "Поскольку вы создатель этой группы, она будет удалена для всех. Это действие нельзя отменить.";
+"vc_join_open_group_suggestions_title" = "Или присоединитесь к одной из этих...";
+"vc_settings_invite_a_friend_button_title" = "Пригласить друга";
+"vc_settings_help_us_translate_button_title" = "Помогите перевести BChat";
+"copied" = "Скопировано";
+//"vc_conversation_settings_copy_session_id_button_title" = "Копировать BChat ID";
+"vc_conversation_input_prompt" = "Сообщение";
+"vc_conversation_voice_message_cancel_message" = "Проведите для отмены";
+"modal_download_attachment_title" = "Доверять %@?";
+"modal_download_attachment_explanation" = "Вы уверены, что хотите загрузить медиафайлы, отправленные %@?";
+"modal_download_button_title" = "Загрузить";
+"modal_open_url_title" = "Открыть URL?";
+"modal_open_url_explanation" = "Вы уверены, что хотите открыть %@?";
+"modal_open_url_button_title" = "Открыть";
+"modal_copy_url_button_title" = "Копировать ссылку";
+"modal_blocked_title" = "Разблокировать %@?";
+"modal_blocked_explanation" = "Вы уверены, что хотите разблокировать %@?";
+"modal_blocked_button_title" = "Разблокировать";
+"modal_link_previews_title" = "Включить предпросмотр ссылок?";
+"modal_link_previews_explanation" = "Включение предпросмотра ссылок покажет превью для URL, которые вы отправляете и получаете. Это может быть удобно, но BChat потребуется обращаться к сайтам по ссылкам для создания превью. Вы всегда можете отключить предпросмотр ссылок в настройках BChat.";
+"modal_link_previews_button_title" = "Включить";
+"modal_call_title" = "Голосовые / видеозвонки";
+"modal_call_explanation" = "Текущая реализация голосовых / видеозвонков раскрывает ваш IP-адрес серверам Beldex Foundation и пользователю, которому вы звоните / который звонит вам.";
+"modal_share_logs_title" = "Поделиться журналами";
+"modal_share_logs_explanation" = "Хотите экспортировать журналы приложения, чтобы поделиться ими для диагностики проблем?";
+"vc_share_title" = "Поделиться в BChat";
+"vc_share_loading_message" = "Подготовка вложений...";
+"vc_share_sending_message" = "Отправка...";
+"vc_share_link_previews_unsecure" = "Предпросмотр не загружен для небезопасной ссылки";
+"vc_share_link_previews_error" = "Не удалось загрузить предпросмотр";
+"vc_share_link_previews_disabled_title" = "Предпросмотр ссылок отключён";
+"vc_share_link_previews_disabled_explanation" = "Включение предпросмотра ссылок покажет превью для URL, которыми вы делитесь. Это может быть удобно, но BChat потребуется обращаться к сайтам по ссылкам для создания превью.\n\nВы можете включить предпросмотр ссылок в настройках BChat.";
+"view_open_group_invitation_description" = "Приглашение в открытую группу";
+"vc_conversation_settings_invite_button_title" = "Добавить участников";
+"vc_settings_faq_button_title" = "Часто задаваемые вопросы";
+"vc_settings_survey_button_title" = "Обратная связь / Опрос";
+"vc_settings_support_button_title" = "Журнал отладки";
+"modal_send_seed_title" = "Предупреждение";
+"modal_send_seed_explanation" = "Это ваша фраза восстановления. Если вы отправите её кому-либо, этот человек получит полный доступ к вашей учётной записи.";
+"modal_send_seed_send_button_title" = "Отправить";
+"vc_conversation_settings_notify_for_mentions_only_title" = "Уведомлять только об упоминаниях";
+"view_conversation_title_notify_for_mentions_only" = "Уведомления только об упоминаниях";
+"message_deleted" = "Это сообщение удалено";
+"delete_message_for_me" = "Удалить только для меня";
+"delete_message_for_everyone" = "Удалить для всех";
+"delete_message_for_me_and_recipient" = "Удалить для меня и %@";
+"context_menu_reply" = "Ответить";
+"context_menu_save" = "Сохранить";
+"context_menu_ban_user" = "Заблокировать пользователя";
+"context_menu_ban_and_delete_all" = "Заблокировать и удалить всё";
+"accessibility_expanding_attachments_button" = "Добавить вложения";
+"accessibility_gif_button" = "GIF";
+"accessibility_document_button" = "Документ";
+"accessibility_library_button" = "Фототека";
+"accessibility_camera_button" = "Камера";
+"accessibility_main_button_collapse" = "Свернуть параметры вложений";
+"invalid_recovery_phrase" = "Недействительная фраза восстановления";
+"DISMISS_BUTTON_TEXT" = "Закрыть";
+/* Button text which opens the settings app */
+"OPEN_SETTINGS_BUTTON" = "Настройки";
+"call_outgoing" = "Вы позвонили %@";
+"call_incoming" = "%@ позвонил(а) вам";
+"call_missed" = "Пропущенный звонок от %@";
+"call_rejected" = "Отклонённый звонок";
+"call_cancelled" = "Отменённый звонок";
+"call_timeout" = "Неотвеченный звонок";
+"voice_call" = "Голосовой звонок";
+"video_call" = "Видеозвонок";
+"APN_Message" = "У вас новое сообщение.";
+"APN_Collapsed_Messages" = "У вас новых сообщений: %@.";
+"system_mode_theme" = "Система";
+"dark_mode_theme" = "Тёмная";
+"light_mode_theme" = "Светлая";
+"PIN_BUTTON_TEXT" = "Закрепить";
+"UNPIN_BUTTON_TEXT" = "Открепить";
+"modal_call_missed_tips_title" = "Пропущенный звонок";
+"modal_call_missed_tips_explanation" = "Пропущенный звонок от '%@', так как необходимо включить разрешение 'Голосовые и видеозвонки' в настройках конфиденциальности.";
+"meida_saved" = "%@ сохранил(а) медиафайл.";
+"screenshot_taken" = "%@ сделал(а) снимок экрана.";
+"SEARCH_SECTION_CONTACTS" = "Контакты и группы";
+"SEARCH_SECTION_MESSAGES" = "Сообщения";
+"SEARCH_SECTION_RECENT" = "Недавние";
+"RECENT_SEARCH_LAST_MESSAGE_DATETIME" = "последнее сообщение: %@";
+"MESSAGE_REQUESTS_TITLE" = "Запросы на переписку";
+"MESSAGE_REQUESTS_EMPTY_TEXT" = "Нет ожидающих запросов на переписку";
+"MESSAGE_REQUESTS_CLEAR_ALL" = "Очистить всё";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_TITLE" = "Вы уверены, что хотите очистить все запросы на переписку?";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_ACTON" = "Очистить";
+"MESSAGE_REQUESTS_DELETE_CONFIRMATION_ACTON" = "Вы уверены, что хотите удалить этот запрос на переписку?";
+"MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE" = "Произошла ошибка при попытке принять этот запрос на переписку";
+"MESSAGE_REQUESTS_INFO" = "Отправка сообщения этому пользователю автоматически примет его запрос на переписку.";
+"MESSAGE_REQUESTS_ACCEPTED" = "Ваш запрос на переписку принят.";
+"MESSAGE_REQUESTS_NOTIFICATION" = "У вас новый запрос на переписку";
+"TXT_HIDE_TITLE" = "Скрыть";
+"TXT_DELETE_ACCEPT" = "Принять";
+"NEW_CONVERSATION_MENU_OPEN_GROUP" = "Открытая группа";
+"NEW_CONVERSATION_MENU_DIRECT_MESSAGE" = "Личное сообщение";
+"NEW_CONVERSATION_MENU_CLOSED_GROUP" = "Закрытая группа";
+"modal_call_permission_request_title" = "Требуются разрешения для звонков";
+"modal_call_permission_request_explanation" = "Вы можете включить разрешение 'Голосовые и видеозвонки' в настройках конфиденциальности.";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_TITLE" = "Ой, произошла ошибка";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_SUBTITLE" = "Пожалуйста, повторите попытку позже";
+
+// New keys added.
+"APP_UPDATE_NAG_ALERT_DISMISS_BUTTON" = "Не сейчас";
+"APP_UPDATE_NAG_ALERT_MESSAGE_FORMAT" = "Версия %@ теперь доступна в App Store.";
+"APP_UPDATE_NAG_ALERT_TITLE" = "Доступна новая версия BChat";
+"APP_UPDATE_NAG_ALERT_UPDATE_BUTTON" = "Обновить";
+"ATTACHMENT" = "Вложение";
+"ATTACHMENT_APPROVAL_CAPTION_LENGTH_LIMIT_REACHED" = "Достигнут лимит подписи.";
+"ATTACHMENT_APPROVAL_CAPTION_PLACEHOLDER" = "Добавьте подпись…";
+"ATTACHMENT_APPROVAL_CAPTION_TITLE" = "Подпись";
+"ATTACHMENT_APPROVAL_FILE_EXTENSION_FORMAT" = "Тип файла: %@";
+"ATTACHMENT_APPROVAL_FILE_SIZE_FORMAT" = "Размер: %@";
+"ATTACHMENT_APPROVAL_MESSAGE_LENGTH_LIMIT_REACHED" = "Достигнут лимит сообщения";
+"ATTACHMENT_APPROVAL_SEND_BUTTON" = "Отправить";
+"ATTACHMENT_DEFAULT_FILENAME" = "Вложение";
+"ATTACHMENT_ERROR_ALERT_TITLE" = "Ошибка отправки вложения";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_JPEG" = "Не удалось преобразовать изображение.";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_MP4" = "Не удалось обработать видео.";
+"ATTACHMENT_ERROR_COULD_NOT_PARSE_IMAGE" = "Не удалось разобрать изображение.";
+"ATTACHMENT_ERROR_COULD_NOT_REMOVE_METADATA" = "Не удалось удалить метаданные из изображения.";
+"ATTACHMENT_ERROR_COULD_NOT_RESIZE_IMAGE" = "Не удалось изменить размер изображения.";
+"ATTACHMENT_ERROR_FILE_SIZE_TOO_LARGE" = "Вложение слишком большое.";
+"ATTACHMENT_ERROR_INVALID_DATA" = "Вложение содержит недопустимые данные.";
+"ATTACHMENT_ERROR_INVALID_FILE_FORMAT" = "Вложение имеет недопустимый формат файла.";
+"ATTACHMENT_ERROR_MISSING_DATA" = "Вложение пустое.";
+"ATTACHMENT_PICKER_DOCUMENTS_FAILED_ALERT_TITLE" = "Не удалось выбрать документ.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_BODY" = "Создайте сжатый архив этого файла или папки и попробуйте отправить его.";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_TITLE" = "Неподдерживаемый файл";
+"ATTACHMENT_TYPE_VOICE_MESSAGE" = "Голосовое сообщение";
+"BACKUP_EXPORT_ERROR_COULD_NOT_EXPORT" = "Не удалось экспортировать данные резервной копии.";
+"BACKUP_EXPORT_ERROR_INVALID_CLOUDKIT_RESPONSE" = "Недопустимый ответ службы";
+"BACKUP_EXPORT_PHASE_CLEAN_UP" = "Очистка резервной копии";
+"BACKUP_EXPORT_PHASE_CONFIGURATION" = "Инициализация резервной копии";
+"BACKUP_EXPORT_PHASE_DATABASE_EXPORT" = "Экспорт данных";
+"BACKUP_EXPORT_PHASE_EXPORT" = "Экспорт резервной копии";
+"BACKUP_EXPORT_PHASE_UPLOAD" = "Загрузка резервной копии";
+"BACKUP_IMPORT_ERROR_COULD_NOT_IMPORT" = "Не удалось импортировать резервную копию.";
+"BACKUP_IMPORT_PHASE_CONFIGURATION" = "Настройка резервной копии";
+"BACKUP_IMPORT_PHASE_DOWNLOAD" = "Скачивание данных резервной копии";
+"BACKUP_IMPORT_PHASE_FINALIZING" = "Завершение резервного копирования";
+"BACKUP_IMPORT_PHASE_IMPORT" = "Импорт резервной копии.";
+"BACKUP_IMPORT_PHASE_RESTORING_DATABASE" = "Восстановление базы данных";
+"BACKUP_IMPORT_PHASE_RESTORING_FILES" = "Восстановление файлов";
+"BACKUP_RESTORE_DECISION_TITLE" = "Доступна резервная копия";
+"BACKUP_RESTORE_DESCRIPTION" = "Восстановление резервной копии";
+"BACKUP_RESTORE_PROGRESS" = "Ход выполнения";
+"BACKUP_RESTORE_STATUS" = "Состояние";
+"BACKUP_UNEXPECTED_ERROR" = "Непредвиденная ошибка резервного копирования";
+"BLOCK_LIST_BLOCK_BUTTON" = "Заблокировать";
+"BLOCK_LIST_BLOCK_USER_TITLE_FORMAT" = "Заблокировать %@?";
+"BLOCK_LIST_UNBLOCK_TITLE_FORMAT" = "Разблокировать %@?";
+"BLOCK_LIST_UNBLOCK_BUTTON" = "Разблокировать";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_MESSAGE_FORMAT" = "%@ заблокирован(а).";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_TITLE" = "Пользователь заблокирован";
+"BLOCK_LIST_VIEW_UNBLOCKED_ALERT_TITLE_FORMAT" = "%@ разблокирован(а).";
+"BLOCK_LIST_VIEW_UNBLOCKED_GROUP_ALERT_BODY" = "Текущие участники снова могут добавлять вас в группу.";
+"BLOCK_USER_BEHAVIOR_EXPLANATION" = "Заблокированные пользователи не смогут звонить вам и отправлять сообщения.";
+"BUTTON_DONE" = "Готово";
+"BUTTON_SELECT" = "Выбрать";
+"CHECK_FOR_BACKUP_DO_NOT_RESTORE" = "Не восстанавливать";
+"CHECK_FOR_BACKUP_RESTORE" = "Восстановить";
+"CLOUDKIT_STATUS_COULD_NOT_DETERMINE" = "BChat не удалось определить состояние вашей учётной записи iCloud. Войдите в iCloud в приложении «Настройки» iOS, чтобы создавать резервные копии данных BChat.";
+"CLOUDKIT_STATUS_NO_ACCOUNT" = "Нет учётной записи iCloud. Войдите в iCloud в приложении «Настройки» iOS, чтобы создавать резервные копии данных BChat.";
+"CLOUDKIT_STATUS_RESTRICTED" = "BChat отказано в доступе к вашей учётной записи iCloud для резервных копий. Разрешите BChat доступ к iCloud в приложении «Настройки» iOS, чтобы создавать резервные копии данных BChat.";
+"CONFIRM_LEAVE_GROUP_DESCRIPTION" = "Вы больше не сможете отправлять и получать сообщения в этой группе.";
+"CONFIRM_LEAVE_GROUP_TITLE" = "Вы действительно хотите выйти?";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_MESSAGE" = "Это действие нельзя отменить.";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_TITLE" = "Удалить беседу?";
+"CONVERSATION_SEARCH_NO_RESULTS" = "Нет совпадений";
+"CONVERSATION_SEARCH_ONE_RESULT" = "1 совпадение";
+"CONVERSATION_SEARCH_RESULTS_FORMAT" = "%d из %d совпадений";
+"CONVERSATION_SETTINGS" = "Настройки беседы";
+"CONVERSATION_SETTINGS_BLOCK_THIS_USER" = "Заблокировать этого пользователя";
+"CONVERSATION_SETTINGS_MUTE_ACTION_SHEET_TITLE" = "Отключить уведомления";
+"CONVERSATION_SETTINGS_MUTE_LABEL" = "Отключить уведомления";
+"CONVERSATION_SETTINGS_MUTE_NOT_MUTED" = "Уведомления включены";
+"CONVERSATION_SETTINGS_MUTE_ONE_DAY_ACTION" = "Отключить на один день";
+"CONVERSATION_SETTINGS_MUTE_ONE_HOUR_ACTION" = "Отключить на один час";
+"CONVERSATION_SETTINGS_MUTE_ONE_MINUTE_ACTION" = "Отключить на одну минуту";
+"CONVERSATION_SETTINGS_MUTE_ONE_WEEK_ACTION" = "Отключить на одну неделю";
+"CONVERSATION_SETTINGS_MUTE_ONE_YEAR_ACTION" = "Отключить на один год";
+"CONVERSATION_SETTINGS_MUTED_UNTIL_FORMAT" = "до %@";
+"CONVERSATION_SETTINGS_SEARCH" = "Поиск по беседе";
+"CONVERSATION_SETTINGS_UNMUTE_ACTION" = "Включить уведомления";
+"CROP_SCALE_IMAGE_VIEW_TITLE" = "Переместить и масштабировать";
+"DATABASE_VIEW_OVERLAY_SUBTITLE" = "Это может занять несколько минут.";
+"DATABASE_VIEW_OVERLAY_TITLE" = "Оптимизация базы данных";
+"DATE_HOURS_AGO_FORMAT" = "%@ ч назад";
+"DATE_MINUTES_AGO_FORMAT" = "%@ мин назад";
+"DATE_NOW" = "Сейчас";
+"DATE_TODAY" = "Сегодня";
+"DATE_YESTERDAY" = "Вчера";
+"DISAPPEARING_MESSAGES_CONFIGURATION_GROUP_EXISTING_FORMAT" = "Сообщения в этой беседе исчезнут через %@.";
+"EDIT_GROUP_ACTION" = "Редактировать группу";
+"GALLERY_TILES_EMPTY_GALLERY" = "В этой беседе нет медиафайлов.";
+"GALLERY_TILES_LOADING_MORE_RECENT_LABEL" = "Загрузка более новых медиафайлов…";
+"GALLERY_TILES_LOADING_OLDER_LABEL" = "Загрузка более старых медиафайлов…";
+"GIF_PICKER_ERROR_FETCH_FAILURE" = "Не удалось получить запрошенный GIF. Убедитесь, что вы подключены к интернету.";
+"GIF_PICKER_ERROR_GENERIC" = "Произошла неизвестная ошибка.";
+"GIF_PICKER_FAILURE_ALERT_TITLE" = "Не удалось выбрать GIF";
+"GIF_PICKER_VIEW_MISSING_QUERY" = "Введите поисковый запрос.";
+"GIF_VIEW_SEARCH_ERROR" = "Ошибка. Нажмите, чтобы повторить.";
+"GIF_VIEW_SEARCH_NO_RESULTS" = "Нет результатов.";
+"GROUP_CREATED" = "Группа создана";
+"GROUP_MEMBER_JOINED" = " %@ присоединился(ась) к группе. ";
+"GROUP_MEMBER_LEFT" = " %@ покинул(а) группу. ";
+"GROUP_MEMBER_REMOVED" = " %@ удалён(а) из группы. ";
+"GROUP_MEMBERS_REMOVED" = " %@ удалены из группы. ";
+"GROUP_TITLE_CHANGED" = "Название изменено на '%@'. ";
+"GROUP_UPDATED" = "Группа обновлена.";
+"GROUP_YOU_LEFT" = "Вы покинули группу.";
+"YOU_WERE_REMOVED" = " Вас удалили из группы. ";
+"IMAGE_PICKER_CAN_SELECT_NO_MORE_TOAST_FORMAT" = "Нельзя поделиться более чем %@ элементами.";
+"IMAGE_PICKER_FAILED_TO_PROCESS_ATTACHMENTS" = "Не удалось выбрать вложение.";
+"INVALID_AUDIO_FILE_ALERT_ERROR_MESSAGE" = "Недопустимый аудиофайл.";
+"KEEP_MESSAGES_FOREVER" = "Сообщения не исчезают.";
+"LEAVE_BUTTON_TITLE" = "Выйти";
+"LEAVE_GROUP_ACTION" = "Выйти из группы";
+"LONG_TEXT_VIEW_TITLE" = "Сообщение";
+"MEDIA_DETAIL_VIEW_ALL_MEDIA_BUTTON" = "Все медиафайлы";
+"MEDIA_FROM_LIBRARY_BUTTON" = "Фототека";
+"MEDIA_GALLERY_DELETE_MULTIPLE_MESSAGES_FORMAT" = "Удалить сообщения: %d";
+"MEDIA_GALLERY_DELETE_SINGLE_MESSAGE" = "Удалить сообщение";
+"MEDIA_GALLERY_LANDSCAPE_TITLE_FORMAT" = "%@, %@";
+"MEDIA_GALLERY_SENDER_NAME_YOU" = "Вы";
+"MEDIA_GALLERY_THIS_MONTH_HEADER" = "В этом месяце";
+"MESSAGE_STATUS_DELIVERED" = "Доставлено";
+"MESSAGE_STATUS_FAILED" = "Не удалось отправить.";
+"MESSAGE_STATUS_FAILED_SHORT" = "Ошибка";
+"MESSAGE_STATUS_READ" = "Прочитано";
+"MESSAGE_STATUS_RECIPIENT_SKIPPED" = "Пропущено";
+"MESSAGE_STATUS_SENDING" = "Отправка…";
+"MESSAGE_STATUS_SENT" = "Отправлено";
+"MESSAGE_STATUS_UPLOADING" = "Загрузка…";
+"MISSING_MEDIA_LIBRARY_PERMISSION_MESSAGE" = "Вы можете включить это разрешение в приложении «Настройки» iOS.";
+"MISSING_MEDIA_LIBRARY_PERMISSION_TITLE" = "Для этой функции BChat требуется доступ к вашим фотографиям.";
+"MUTE_BEHAVIOR_EXPLANATION" = "Вы не будете получать уведомления из бесед с отключёнными уведомлениями.";
+"NEW_GROUP_MESSAGE_NOTIFICATION_TITLE" = "%@ → %@";
+"NOTIFICATION_BODY_PHONE_LOCKED_FORMAT" = "Возможно, вы получили сообщения во время перезагрузки вашего устройства %@.";
+"NOTIFICATIONS_FOOTER_WARNING" = "Из-за известных ошибок в push-фреймворке Apple предпросмотр сообщений отображается, только если сообщение получено в течение 30 секунд после отправки. В результате значок приложения может быть неточным.";
+"NOTIFICATIONS_SECTION_INAPP" = "Воспроизводить при открытом приложении";
+"NOTIFICATIONS_SECTION_SOUNDS" = "Звуки";
+"NOTIFICATIONS_SENDER_AND_MESSAGE" = "Имя и содержимое";
+"NOTIFICATIONS_SENDER_ONLY" = "Только имя";
+"NOTIFICATIONS_NONE" = "Без имени и содержимого";
+"NOTIFICATIONS_SHOW" = "Показывать";
+"BUTTON_OK" = "OK";
+"OTHER_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ отключил(а) исчезающие сообщения.";
+"OTHER_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ установил(а) время исчезающих сообщений: %@";
+"PHOTO_CAPTURE_GENERIC_ERROR" = "Не удалось сделать снимок.";
+"PHOTO_CAPTURE_UNABLE_TO_CAPTURE_IMAGE" = "Не удалось сделать снимок.";
+"PHOTO_CAPTURE_UNABLE_TO_INITIALIZE_CAMERA" = "Не удалось настроить камеру.";
+"PHOTO_PICKER_UNNAMED_COLLECTION" = "Альбом без названия";
+"PUSH_MANAGER_MARKREAD" = "Отметить как прочитанное";
+"PUSH_MANAGER_REPLY" = "Ответить";
+"REGISTRATION_ERROR_BLANK_VERIFICATION_CODE" = "Мы не сможем активировать вашу учётную запись, пока вы не подтвердите отправленный вам код.";
+"SCREEN_LOCK_ACTIVITY_TIMEOUT_NONE" = "Сразу";
+"SCREEN_LOCK_REASON_UNLOCK_SCREEN_LOCK" = "Пройдите аутентификацию, чтобы открыть BChat.";
+"SCREEN_LOCK_UNLOCK_FAILED" = "Аутентификация не удалась";
+"SEND_MEDIA_ABANDON_TITLE" = "Отменить медиафайлы?";
+"SEND_MEDIA_CONFIRM_ABANDON_ALBUM" = "Отменить медиафайлы";
+"SEND_MEDIA_RETURN_TO_CAMERA" = "Вернуться к камере";
+"SEND_MEDIA_RETURN_TO_MEDIA_LIBRARY" = "Вернуться в медиатеку";
+"SETTINGS_AUDIO_DEFAULT_TONE_LABEL_FORMAT" = "%@ (по умолчанию)";
+"SETTINGS_BACKUP" = "Резервное копирование";
+"SETTINGS_BACKUP_BACKUP_NOW" = "Создать копию сейчас";
+"SETTINGS_BACKUP_CANCEL_BACKUP" = "Отменить резервное копирование";
+"SETTINGS_BACKUP_ENABLING_SWITCH" = "Резервное копирование включено";
+"SETTINGS_BACKUP_ICLOUD_STATUS" = "Состояние iCloud";
+"SETTINGS_BACKUP_IMPORT_STATUS_FAILED" = "Не удалось восстановить резервную копию";
+"SETTINGS_BACKUP_IMPORT_STATUS_IDLE" = "Восстановление резервной копии не выполняется";
+"SETTINGS_BACKUP_IMPORT_STATUS_IN_PROGRESS" = "Выполняется восстановление резервной копии";
+"SETTINGS_BACKUP_IMPORT_STATUS_SUCCEEDED" = "Резервная копия успешно восстановлена";
+"SETTINGS_BACKUP_PHASE" = "Этап";
+"SETTINGS_BACKUP_PROGRESS" = "Ход выполнения";
+"SETTINGS_BACKUP_STATUS" = "Состояние";
+"SETTINGS_BACKUP_STATUS_FAILED" = "Не удалось создать резервную копию";
+"SETTINGS_BACKUP_STATUS_IDLE" = "Ожидание";
+"SETTINGS_BACKUP_STATUS_IN_PROGRESS" = "Создание резервной копии";
+"SETTINGS_BACKUP_STATUS_SUCCEEDED" = "Резервная копия создана";
+"SETTINGS_CLEAR_HISTORY" = "Очистить историю бесед";
+"SETTINGS_DELETE_HISTORYLOG_CONFIRMATION_BUTTON" = "Удалить всё";
+"SETTINGS_HISTORYLOG_TITLE" = "Очистить историю бесед";
+"SETTINGS_ITEM_NOTIFICATION_SOUND" = "Звук сообщения";
+"SETTINGS_LINK_PREVIEWS" = "Отправлять предпросмотр ссылок";
+"SETTINGS_LINK_PREVIEWS_FOOTER" = "Предпросмотр поддерживается для большинства URL.";
+"SETTINGS_LINK_PREVIEWS_HEADER" = "Предпросмотр ссылок";
+"SETTINGS_CALLS" = "Голосовые и видеозвонки";
+"SETTINGS_WALLET" = "Запустить кошелёк";
+"SETTINGS_WALLET_PAY_AS_YOU_CHAT" = "Платите в чате";
+"SETTINGS_CALLS_FOOTER" = "Разрешить принимать голосовые и видеозвонки от других пользователей.";
+"SETTINGS_WALLET_FOOTER" = "Включение кошелька позволит отправлять и получать BDX";
+"SETTINGS_WALLET_FOOTER_PAY_AS_YOU_CHAT" = "Включение «Платите в чате» позволит отправлять и получать BDX прямо из окна чата";
+"SETTINGS_CALLS_HEADER" = "Звонки";
+"SETTINGS_WALLET_HEADER" = "Кошелёк (БЕТА)";
+"SETTINGS_WALLET_HEADER_PAY_AS_YOU_CHAT" = "ПЛАТИТЕ В ЧАТЕ";
+"SETTINGS_NOTIFICATION_CONTENT_TITLE" = "Содержимое уведомлений";
+"SETTINGS_READ_RECEIPT" = "Отчёты о прочтении";
+"SETTINGS_READ_RECEIPTS_SECTION_FOOTER" = "Видьте и показывайте, когда сообщения прочитаны. Этот параметр необязателен и применяется ко всем беседам.";
+"SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT" = "Тайм-аут блокировки экрана";
+"SETTINGS_SCREEN_LOCK_SECTION_TITLE" = "Блокировка экрана";
+"SETTINGS_SCREEN_LOCK_SWITCH_LABEL" = "Блокировка экрана";
+"SETTINGS_SECTION_SOUNDS" = "Звуки";
+"SETTINGS_SECURITY_TITLE" = "Безопасность экрана";
+"SETTINGS_TYPING_INDICATORS" = "Индикаторы набора текста";
+"SOUNDS_NONE" = "Нет";
+"TIME_AMOUNT_DAYS" = "%@ дн.";
+"TIME_AMOUNT_DAYS_SHORT_FORMAT" = "%@д";
+"TIME_AMOUNT_HOURS" = "%@ ч";
+"TIME_AMOUNT_HOURS_SHORT_FORMAT" = "%@ч";
+"TIME_AMOUNT_MINUTES" = "%@ мин";
+"TIME_AMOUNT_MINUTES_SHORT_FORMAT" = "%@м";
+"TIME_AMOUNT_SECONDS" = "%@ сек";
+"TIME_AMOUNT_SECONDS_SHORT_FORMAT" = "%@с";
+"TIME_AMOUNT_SINGLE_DAY" = "%@ день";
+"TIME_AMOUNT_SINGLE_HOUR" = "%@ час";
+"TIME_AMOUNT_SINGLE_MINUTE" = "%@ минуту";
+"TIME_AMOUNT_SINGLE_WEEK" = "%@ неделю";
+"TIME_AMOUNT_WEEKS" = "%@ нед.";
+"TIME_AMOUNT_WEEKS_SHORT_FORMAT" = "%@н";
+"TXT_CANCEL_TITLE" = "Отмена";
+"TXT_DELETE_TITLE" = "Удалить";
+"VOICE_MESSAGE_FILE_NAME" = "Голосовое сообщение";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_MESSAGE" = "Нажмите и удерживайте, чтобы записать голосовое сообщение.";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_TITLE" = "Голосовое сообщение";
+"YOU_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Вы отключили исчезающие сообщения.";
+"YOU_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "Вы установили время исчезающих сообщений: %@";
+
+// New keys added.
+
+"vc_landing_title_2" = "Ваш BChat начинается здесь...";
+"vc_landing_register_button_title" = "Создать BChat ID";
+"vc_landing_restore_button_title" = "Продолжить с BChat";
+"vc_landing_link_button_title" = "Привязать устройство";
+"view_fake_chat_bubble_1" = "Что такое BChat?";
+"view_fake_chat_bubble_2" = "Это децентрализованное зашифрованное приложение для обмена сообщениями";
+"view_fake_chat_bubble_3" = "То есть оно не собирает мои личные данные и метаданные моих разговоров? Как это работает?";
+"view_fake_chat_bubble_4" = "Используя сочетание передовой анонимной маршрутизации и технологий сквозного шифрования.";
+"view_fake_chat_bubble_5" = "Друзья не позволяют друзьям пользоваться скомпрометированными мессенджерами. Не за что.";
+"vc_register_title" = "Поздоровайтесь со своим BChat ID";
+"vc_register_explanation" = "Ваш BChat ID — это уникальный адрес, по которому люди могут связаться с вами в BChat. Не имея связи с вашей реальной личностью, ваш BChat ID по своей конструкции полностью анонимен и приватен.";
+"vc_restore_title" = "Восстановите свою учётную запись";
+"vc_restore_explanation" = "Введите фразу восстановления, полученную при регистрации, чтобы восстановить учётную запись.";
+"vc_restore_seed_text_field_hint" = "Введите свою фразу восстановления";
+"vc_link_device_title" = "Привязать устройство";
+"vc_link_device_scan_qr_code_tab_title" = "Сканировать QR-код";
+"vc_display_name_title_2" = "Выберите отображаемое имя";
+"vc_display_name_explanation" = "Это будет ваше имя при использовании BChat. Это может быть ваше настоящее имя, псевдоним или что-либо другое по вашему желанию.";
+"vc_display_name_text_field_hint" = "Введите отображаемое имя";
+"vc_display_name_display_name_missing_error" = "Пожалуйста, выберите отображаемое имя";
+"vc_display_name_display_name_too_long_error" = "Пожалуйста, выберите более короткое отображаемое имя";
+"vc_pn_mode_recommended_option_tag" = "Рекомендуется";
+"vc_pn_mode_no_option_picked_modal_title" = "Пожалуйста, выберите вариант";
+"vc_home_empty_state_message" = "У вас пока нет контактов";
+"vc_home_empty_state_button_title" = "Начать BChat";
+"vc_seed_title" = "Ваша фраза восстановления";
+"vc_seed_title_2" = "Знакомьтесь: ваша фраза восстановления";
+"vc_seed_explanation" = "Ваша фраза восстановления — это главный ключ к вашему BChat ID: с её помощью можно восстановить BChat ID, если вы потеряете доступ к устройству. Храните фразу восстановления в надёжном месте и никому её не передавайте.";
+"vc_seed_reveal_button_title" = "Удерживайте, чтобы показать";
+"view_seed_reminder_subtitle_1" = "Защитите свою учётную запись, сохранив фразу восстановления";
+"view_seed_reminder_subtitle_2" = "Нажмите и удерживайте скрытые слова, чтобы показать фразу восстановления, а затем надёжно сохраните её, чтобы защитить свой BChat ID.";
+"view_seed_reminder_subtitle_3" = "Обязательно храните фразу восстановления в надёжном месте";
+"vc_path_title" = "Путь";
+"vc_path_explanation" = "BChat скрывает ваш IP-адрес, направляя ваши сообщения через несколько сервисных узлов децентрализованной сети BChat. Вот страны, через которые сейчас проходит ваше соединение:";
+"vc_path_device_row_title" = "Вы";
+"vc_path_guard_node_row_title" = "Входной узел";
+"vc_path_service_node_row_title" = "Сервисный узел";
+"vc_path_destination_row_title" = "Назначение";
+"vc_path_learn_more_button_title" = "Узнать больше";
+"vc_create_private_chat_title" = "Новый BChat";
+"vc_create_private_chat_enter_bchat_id_tab_title" = "Введите BChat ID";
+"vc_create_private_chat_scan_qr_code_tab_title" = "Сканировать QR-код";
+"vc_create_private_chat_scan_qr_code_explanation" = "Отсканируйте QR-код пользователя, чтобы начать BChat. QR-коды можно найти, нажав на значок QR-кода в настройках учётной записи.";
+"vc_enter_public_key_explanation" = "Пользователи могут поделиться своим BChat ID, перейдя в настройки учётной записи и нажав \"Поделиться BChat ID\", либо поделившись своим QR-кодом.";
+"vc_scan_qr_code_camera_access_explanation" = "BChat требуется доступ к камере для сканирования QR-кодов";
+"vc_scan_qr_code_grant_camera_access_button_title" = "Разрешить доступ к камере";
+"vc_create_closed_group_title" = "Новая закрытая группа";
+"vc_create_closed_group_text_field_hint" = "Введите название группы";
+"vc_create_closed_group_empty_state_message" = "У вас пока нет контактов";
+"vc_create_closed_group_empty_state_button_title" = "Начать BChat";
+"vc_create_closed_group_group_name_missing_error" = "Пожалуйста, введите название группы";
+"vc_create_closed_group_group_name_too_long_error" = "Пожалуйста, введите более короткое название группы";
+"vc_create_closed_group_too_many_group_members_error" = "В закрытой группе не может быть более 100 участников";
+"vc_join_public_chat_title" = "Присоединиться к открытой группе";
+"vc_join_public_chat_enter_group_url_tab_title" = "URL открытой группы";
+"vc_join_public_chat_scan_qr_code_tab_title" = "Сканировать QR-код";
+"vc_join_public_chat_scan_qr_code_explanation" = "Отсканируйте QR-код открытой группы, к которой хотите присоединиться";
+"vc_enter_chat_url_text_field_hint" = "Введите URL открытой группы";
+"vc_settings_title" = "Настройки";
+"vc_settings_display_name_text_field_hint" = "Введите отображаемое имя";
+"vc_settings_display_name_missing_error" = "Пожалуйста, выберите отображаемое имя";
+"vc_settings_display_name_too_long_error" = "Пожалуйста, выберите более короткое отображаемое имя";
+"vc_settings_privacy_button_title" = "Настройки";
+"vc_settings_notifications_button_title" = "Уведомления";
+"vc_settings_recovery_phrase_button_title" = "Фраза восстановления";
+"vc_settings_clear_all_data_button_title" = "Очистить данные";
+"vc_notification_settings_title" = "Уведомления";
+"vc_privacy_settings_title" = "Настройки";
+"preferences_notifications_strategy_category_title" = "Стратегия уведомлений";
+"modal_seed_title" = "Ваша фраза восстановления";
+"modal_seed_explanation" = "Это ваша фраза восстановления. С её помощью вы можете восстановить или перенести свой BChat ID на новое устройство.";
+"modal_clear_all_data_title" = "Очистить все данные";
+"modal_clear_all_data_explanation" = "Это безвозвратно удалит ваши сообщения, BChat-чаты и контакты.";
+"modal_clear_all_data_explanation_2" = "Хотите очистить только это устройство или удалить всю учётную запись?";
+"dialog_clear_all_data_deletion_failed_1" = "Данные не удалены 1 сервисным узлом. ID сервисного узла: %@.";
+"dialog_clear_all_data_deletion_failed_2" = "Данные не удалены сервисными узлами (%@). ID сервисных узлов: %@.";
+"modal_clear_all_data_device_only_button_title" = "Только устройство";
+"modal_clear_all_data_entire_account_button_title" = "Вся учётная запись";
+"vc_qr_code_title" = "QR-код";
+"vc_qr_code_view_my_qr_code_tab_title" = "Показать мой QR-код";
+"vc_qr_code_view_scan_qr_code_tab_title" = "Сканировать QR-код";
+"vc_qr_code_view_scan_qr_code_explanation" = "Отсканируйте чей-либо QR-код, чтобы начать с этим человеком беседу";
+"vc_view_my_qr_code_explanation" = "Это ваш QR-код. Другие пользователи могут отсканировать его, чтобы начать BChat с вами.";
+
+// Add Missing.
+
+"continue_2" = "Продолжить";
+"copy" = "Копировать";
+"next" = "Далее";
+"share" = "Поделиться";
+"EMOJI_CATEGORY_RECENTS_NAME" = "Недавно использованные";
+"EMOJI_CATEGORY_SMILEYSANDPEOPLE_NAME" = "Смайлики и люди";
+"EMOJI_CATEGORY_ANIMALS_NAME" = "Животные и природа";
+"EMOJI_CATEGORY_FOOD_NAME" = "Еда и напитки";
+"EMOJI_CATEGORY_ACTIVITIES_NAME" = "Активности";
+"EMOJI_CATEGORY_TRAVEL_NAME" = "Путешествия и места";
+"EMOJI_CATEGORY_OBJECTS_NAME" = "Объекты";
+"EMOJI_CATEGORY_SYMBOLS_NAME" = "Символы";
+"EMOJI_CATEGORY_FLAGS_NAME" = "Флаги";
+"vc_ok_title" = "ОК";
+"CLEAR_BUTTON" = "Очистить";
+"DONE_BUTTON_NEW" = "Готово";
+"CANECEL_BUTTON_NEW" = "Отмена";
+"SHARE_OPTION_NEW" = "Поделиться";
+"SAVA_OPTION_NEW" = "Сохранить";
+"Next_Button_New" = "Далее";
+"invalid_bchat_id" = "Недействительный BChat ID";
+"vc_conversation_settings_copy_bchat_id_button_title" = "Копировать BChat ID";
+"BCHAT_ID_NEW" = "BChat ID";
+"BCHAT_ID_COPIED_NEW" = "Ваш BChat ID скопирован в буфер обмена";
+"INVALID_BCHAT_ID_NEW" = "Недействительный BChat ID";
+"ENTER_CHAT_ID_NEW" = "Введите BChat ID или имя BNS";
+"BCHAT_INFO_TITLE_LABEL" = "Ваш BChat ID похож на имя пользователя. Вы можете поделиться им с друзьями, чтобы начать беседу.";
+"DISPLAY_NAME_NEW" = "Отображаемое имя";
+"ENTER_NAME_TITLE_NEW" = "Введите имя";
+"NAME_TITLE_NEW" = "Отображаемое имя";
+"PROFILE_PICTURE_NEW" = "Фото профиля";
+"REMOVE_PICTURE_ACTION_NEW" = "Удалить фото";
+"LETS_BCHAT_NEW" = "Давайте в BChat";
+"NEW_CHAT_NEW" = "Новый чат";
+"CREATE_GROUP" = "Создать секретную группу +";
+"SECRET_GROUP_TITLE" = "Секретная группа";
+"Enter_Group_Url_New" = "Введите URL группы";
+"SOCIAL_GROUP_TITLE" = "Социальная группа";
+"SEARCH_CONTACT_NEW" = "Поиск контакта";
+"COULDN_NOT_JOIN" = "Не удалось присоединиться";
+"SCAN_SUB_TITLE_FOR_NEWCHAT" = "Отсканируйте QR-код пользователя, чтобы начать BChat. QR-код можно найти, нажав на значок QR-кода в настройках учётной записи";
+"VALID_URL_CHECKING" = "Проверьте введённый URL и повторите попытку.";
+"SCAN_SOCIAL_GROUP_MESSAGE" = "Отсканируйте QR-код социальной группы, чтобы присоединиться к ней. QR-коды можно найти по ссылке на сайте социальной группы.";
+"ERROR_MSG" = "Ошибка";
+"ERROR_SCANNING_PLS_TRY_AGAIN" = "Не удалось отсканировать. Повторите попытку";
+"shareExtensionDatabaseError" = "Возникла проблема при открытии базы данных. Перезапустите приложение и повторите попытку.";
+"shareExtensionNoAccountError" = "Упс! Похоже, у вас ещё нет учётной записи BChat. Чтобы поделиться, сначала создайте её в приложении BChat.";
+"context_menu_message_detail" = "Сведения о сообщении";
+"MESSAGE_REQUESTS_ACCEPTED_BY_YOU" = "Вы приняли запрос на переписку";
+"EMOJI_REACTS_NOTIFICATION" = "отреагировал(а) на ваше сообщение %@";
+
+// Missing keys.
+
+"MY_ACCOUNT_EASE_OF_USE" = "Удобство использования";
+
+"BELDEX_ADDRESS_DESCRIPTION" = "Ваш адрес Beldex связан с вашим идентификатором BChat. Вы можете использовать этот адрес для получения BDX.";
+
+"YOUR_CHAT_ID_NEW" = "Ваш ID чата";
+
+// Hardcoded keys.
+
+/* ===== Common / shared ===== */
+"COMMON_ANONYMOUS" = "Аноним";
+"COMMON_UNKNOWN_GROUP" = "Неизвестная группа";
+"COMMON_AN_ERROR_OCCURRED" = "Произошла ошибка.";
+"COMMON_CHECK_INTERNET_AND_RETRY" = "Проверьте подключение к интернету и повторите попытку.";
+"COMMON_ARE_YOU_SURE_CANNOT_BE_UNDONE" = "Вы уверены? Это действие нельзя отменить.";
+"COMMON_CANNOT_BE_UNDONE" = "Это действие нельзя отменить.";
+"COMMON_PRIVACY_SETTINGS" = "Настройки конфиденциальности";
+"COMMON_RESEND" = "Отправить повторно";
+"COMMON_BACK" = "Назад";
+"COMMON_REMOVE" = "Удалить";
+"COMMON_MUTED" = "Без звука";
+"COMMON_CHAT_ID" = "ID чата";
+"APPLICATION_NAME" = "BChat";
+"MESSAGE" = "Сообщение";
+"accessibility_share_contact_button" = "Поделиться контактом";
+
+/* ===== Language screen / My account (keys already used in code but missing in English) ===== */
+"MY_ACCOUNT_BNS_VERIFIED" = "BNS подтверждён";
+"MY_ACCOUNT_SCAN_QR_CODE" = "Сканировать QR-код";
+
+/* ===== Call screen (in-call) and call banner ===== */
+"CALL_END_TO_END_ENCRYPTED" = "Сквозное шифрование";
+"CALL_CONNECTING" = "Подключение...";
+"CALL_RECONNECTING" = "Повторное подключение...";
+"CALL_CALLING" = "Вызов...";
+"CALL_INCOMING" = "Входящий вызов...";
+"CALL_ENDED" = "Вызов завершён";
+"CALL_PERSON" = "Собеседник";
+"CALL_CANT_START" = "Не удаётся начать вызов.";
+"CALL_CANT_ANSWER" = "Не удаётся ответить на вызов.";
+"CALL_PREVIEW" = "Предпросмотр";
+"CALL_TAP_TO_RETURN" = "Нажмите, чтобы вернуться к вызову";
+"CALL_IN_PROGRESS" = "Идёт вызов";
+
+/* ===== Conversation – call message cells ===== */
+"CALL_MSG_TAP_TO_CALL_BACK" = "Нажмите, чтобы перезвонить";
+"CALL_MSG_CALL" = "Вызов";
+"CALL_MSG_NO_ANSWER" = "Нет ответа";
+
+/* ===== Conversation (chat) screen ===== */
+"CONVERSATION_SEARCH_GIF" = "Поиск GIF";
+"CONVERSATION_GIF_METADATA_WARNING" = "При отправке GIF метаданные будут защищены не полностью";
+"CONVERSATION_TEXT_LIMIT_EXCEEDED" = "Превышен лимит текста: максимальная длина сообщения — 4096 символов";
+"CONVERSATION_CHAT_WITH_CONTACT_NOW" = "Хотите начать чат с этим контактом сейчас?";
+"CONVERSATION_COPY_MASTER_NODE_INFO" = "Копировать данные мастер-ноды";
+"CONVERSATION_REPORT_DELETE_TITLE" = "Пожаловаться и удалить";
+"CONVERSATION_REPORT_DELETE_MESSAGE" = "Это сообщение будет передано команде BChat и удалено.";
+"CONVERSATION_REPORT_MESSAGE" = "На это сообщение будет подана жалоба команде BChat.";
+"CONVERSATION_SAVE_TO_GALLERY_TITLE" = "Сохранить в галерею?";
+"CONVERSATION_SAVE_TO_GALLERY_MESSAGE" = "Сохранив этот файл в галерею, вы разрешите другим приложениям на устройстве получить к нему доступ.";
+"CONVERSATION_BAN_USER_MESSAGE" = "Выбранный пользователь будет заблокирован в этой комнате. В других комнатах он заблокирован не будет.";
+"CONVERSATION_BAN_AND_DELETE_MESSAGE" = "Выбранный пользователь будет заблокирован в этой комнате, а все отправленные им сообщения будут удалены. В других комнатах он заблокирован не будет, и отправленные там сообщения удалены не будут.";
+"CONVERSATION_DECLINE_REQUEST_CONFIRM" = "Отклонив этот запрос, вы навсегда заблокируете этого пользователя. Вы уверены?";
+"CONVERSATION_DELETE_CHAT_TITLE" = "Удалить чат";
+"CONVERSATION_DELETE_CHAT_CONFIRM" = "Вы уверены, что хотите удалить этот чат с этим контактом?";
+"CONVERSATION_YOU_BLOCKED_FORMAT" = "Вы заблокировали %@! Нажмите здесь, чтобы разблокировать.";
+"CONVERSATION_FILE" = "Файл";
+"CONVERSATION_AUDIO" = "Аудио";
+"CONVERSATION_VIEW_ALL" = "Показать все";
+"CONVERSATION_VIEW_CONTACTS" = "Показать контакты";
+"CONVERSATION_VOICE_PAUSE" = "Пауза";
+
+/* ===== Message details ===== */
+"MSG_DETAILS_NO_NETWORK" = "Нет подключения к сети";
+"MSG_DETAILS_SENDING" = "Отправка";
+
+/* ===== Conversation settings (old screen) ===== */
+"CONV_SETTINGS_ENTER_NAME" = "Введите имя";
+"CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT" = "Исчезнет через %@";
+"CONV_SETTINGS_DISAPPEAR_EXPLANATION" = "Если включено, сообщения между вами и %@ будут исчезать после просмотра.";
+
+/* ===== Chat settings screen ===== */
+"CHAT_SETTINGS_CONTACT_BLOCKED" = "Этот контакт заблокирован. Чтобы изменить это, разблокируйте его.";
+"CHAT_SETTINGS_DEFAULT" = "По умолчанию";
+"CHAT_SETTINGS_DISAPPEAR" = "Исчезающие";
+"CHAT_SETTINGS_AFTER_1_DAY" = "через 1 день";
+"CHAT_SETTINGS_DELETE_GROUP_CREATOR" = "Так как вы создатель этой группы, она будет удалена для всех. Это действие нельзя отменить.";
+"CHAT_SETTINGS_REPORT_USER_FORMAT" = "Пожаловаться на %@";
+"CHAT_SETTINGS_REPORT_USER_MESSAGE" = "На этого пользователя будет подана жалоба команде BChat.";
+
+/* ===== Home (chat list) ===== */
+"HOME_START_A_CHAT" = "Начать чат";
+"HOME_DELETE_CONVERSATION_TITLE" = "Удалить беседу?";
+"HOME_HIDE_REQUEST_TITLE" = "Скрыть запрос на переписку?";
+"HOME_HIDE_REQUEST_MESSAGE" = "После скрытия они будут доступны в разделе «Настройки» > «Запросы на переписку».";
+"HOME_ARCHIVE" = "Архивировать";
+"HOME_NAME_AND_OTHERS_FORMAT" = "%1$@ и ещё %2$@";
+
+/* ===== Archived chats ===== */
+"ARCHIVE_SETTINGS_TITLE" = "Настройки архива";
+"ARCHIVE_INFO_FORMAT" = "Эти чаты остаются %@ при получении новых сообщений. Нажмите, чтобы изменить";
+"ARCHIVE_STATUS_ARCHIVED" = "в архиве";
+"ARCHIVE_STATUS_UNARCHIVED" = "вне архива";
+"ARCHIVE_UNARCHIVE" = "Разархивировать";
+
+/* ===== Join open group modal ===== */
+"JOIN_GROUP_TITLE_FORMAT" = "Вступить в «%@»?";
+"JOIN_GROUP_CONFIRM_FORMAT" = "Вы уверены, что хотите вступить в открытую группу «%@»?";
+"JOIN_GROUP_BUTTON" = "Вступить";
+
+/* ===== Permission modals and alerts ===== */
+"PERMISSION_ACCESS_REQUIRED_FORMAT" = "Для продолжения BChat нужен доступ к параметру «%@». Вы можете включить доступ в настройках iOS.";
+"PERMISSION_CAMERA_QR" = "BChat нужен доступ к камере для сканирования QR-кодов.";
+"PERMISSION_CAMERA_ENABLE_HINT" = "Вы можете включить доступ к камере в настройках устройства.";
+
+/* ===== Create / edit group ===== */
+"CREATE_GROUP_PLEASE_WAIT" = "Подождите, группа создаётся...";
+"CREATE_GROUP_FAILED_TITLE" = "Не удалось создать группу";
+"EDIT_GROUP_FAILED_TITLE" = "Не удалось обновить группу";
+"EDIT_GROUP_CANT_LEAVE_WHILE_EDITING" = "Нельзя выйти, пока добавляются или удаляются другие участники.";
+
+/* ===== Link BNS ===== */
+"LINK_BNS_DECRYPT_FAILED" = "Не удалось расшифровать имя BNS";
+"LINK_BNS_VERIFIED" = "Подтверждено";
+
+/* ===== Media viewer ===== */
+"MEDIA_DOWNLOADED_SUCCESSFULLY" = "Успешно загружено";
+"MEDIA_DOWNLOAD_COMPLETE_TITLE" = "Загрузка завершена";
+"MEDIA_DOWNLOAD_COMPLETE_MESSAGE" = "Файл загружен и сохранён в ваших документах.";
+"GIF_PICKER_TITLE" = "GIF";
+
+/* ===== My account ===== */
+"MY_ACCOUNT_TITLE" = "Мой аккаунт";
+"MY_ACCOUNT_SETTINGS_TITLE" = "Настройки аккаунта";
+"MY_ACCOUNT_CHOOSE_IMAGE" = "Выбрать изображение";
+"MY_ACCOUNT_CHOOSE_PHOTO" = "Выбрать фото";
+"MY_ACCOUNT_MAX_FILE_SIZE_TITLE" = "Превышен максимальный размер файла";
+"MY_ACCOUNT_UPDATE_PROFILE_FAILED" = "Не удалось обновить профиль";
+"MY_ACCOUNT_SELECT_SMALLER_PHOTO" = "Выберите фото меньшего размера и повторите попытку";
+"MY_ACCOUNT_PICK_PROFILE_PICTURE" = "Выберите фото профиля";
+
+/* ===== Privacy, app and notification settings ===== */
+"PRIVACY_BLOCK_SCREENSHOTS" = "Блокировать скриншоты в списке недавних приложений и внутри приложения";
+"PRIVACY_DISABLE_PREVIEW_TITLE" = "Отключить предпросмотр в переключателе приложений";
+"PRIVACY_DISABLE_PREVIEW_FOOTER" = "Запрещает показ предпросмотра BChat в переключателе приложений.";
+"PRIVACY_SCREEN_LOCK_FOOTER" = "Требовать Touch ID, Face ID или пароль устройства для разблокировки экрана BChat. Уведомления по-прежнему можно получать при включённой блокировке экрана. Информацию в уведомлениях можно настроить в настройках уведомлений BChat.";
+"PRIVACY_TYPING_INDICATORS_FOOTER" = "Видеть и показывать другим, когда набирается сообщение (применяется ко всем чатам BChat).";
+"NOTIF_SETTINGS_CONTENT" = "Содержимое";
+"NOTIF_SETTINGS_CONTENT_FOOTER" = "Информация, отображаемая в уведомлениях, когда телефон заблокирован.";
+"DELETE_ACCOUNT_CONFIRM" = "Ваш аккаунт будет удалён навсегда. Вы уверены?";
+
+/* ===== PIN, restore seed, scan, search, side menu ===== */
+"PIN_SETUP_SUCCESS" = "Пароль успешно установлен!";
+"RESTORE_SEED_COPY_TOAST" = "Скопируйте сид-фразу...";
+"RESTORE_SEED_COPIED_CONFIRM" = "Убедитесь, что вы скопировали сид-фразу!";
+"SCAN_TITLE" = "Сканировать";
+"SEARCH_MEMBERS_PLACEHOLDER" = "Поиск людей";
+"SIDE_MENU_TITLE" = "Меню";
+"SIDE_MENU_VERSION_FORMAT" = "BChat %@";
+
+/* ===== Share extension ===== */
+"SHARE_EXT_CONTACT_BLOCKED" = "Этот контакт заблокирован. Чтобы отправить сообщение, разблокируйте его.";
+
+/* ===== Push notifications (Notification Service Extension – add to the extension target too) ===== */
+"PUSH_INCOMING_CALL" = "Входящий вызов...";
+"PUSH_NEW_MESSAGE" = "У вас новое сообщение";
+
+
+/* ===== App update alert ===== */
+"APP_UPDATE_REQUIRED_TITLE" = "Требуется обновление";
+"APP_UPDATE_REQUIRED_MESSAGE" = "Доступна новая версия приложения. Обновите его до последней версии, чтобы продолжить пользоваться приложением.";
+"APP_UPDATE_BUTTON" = "Обновить";
+
+/* ===== Kit / extension error + UI strings ===== */
+"ERROR_AN_ERROR_OCCURRED" = "Произошла ошибка.";
+"ERROR_INVALID_URL" = "Недопустимый URL.";
+"ERROR_INVALID_RESPONSE" = "Недопустимый ответ.";
+"ERROR_INVALID_JSON" = "Недопустимый JSON.";
+"ERROR_CLOCK_OUT_OF_SYNC" = "Часы вашего устройства не синхронизированы с сетью Master Node. Убедитесь, что на устройстве включена автоматическая установка времени.";
+"ERROR_RATE_LIMITED" = "Превышен лимит запросов.";
+"ERROR_MAX_FILE_SIZE_EXCEEDED" = "Превышен максимальный размер файла.";
+"ERROR_NO_SUCH_ATTACHMENT" = "Такого вложения нет.";
+"ERROR_INVALID_FILE_URL" = "Недопустимый URL файла.";
+"ERROR_AVATAR_WRITE_FAILED" = "Не удалось сохранить аватар.";
+"CALL_NOTIFICATION_FORMAT" = "%@ звонит...";
+"SOCIAL_GROUP_INVITATION" = "Приглашение в социальную группу";
+"MNEMONIC_ERROR_GENERIC" = "Что-то пошло не так. Проверьте фразу восстановления и повторите попытку.";
+"MNEMONIC_ERROR_INPUT_TOO_SHORT" = "Похоже, вы ввели недостаточно слов. Проверьте фразу восстановления и повторите попытку.";
+"MNEMONIC_ERROR_MISSING_LAST_WORD" = "Похоже, в вашей фразе восстановления не хватает последнего слова. Проверьте введённые данные и повторите попытку.";
+"MNEMONIC_ERROR_INVALID_WORD" = "Похоже, в вашей фразе восстановления есть недопустимое слово. Проверьте введённые данные и повторите попытку.";
+"MNEMONIC_ERROR_VERIFICATION_FAILED" = "Не удалось проверить вашу фразу восстановления. Проверьте введённые данные и повторите попытку.";
+"SCREEN_LOCK_UNLOCK_BCHAT" = "Разблокировать BChat";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_AVAILABLE" = "Touch ID/Face ID/код-пароль недоступны на этом устройстве.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_ENROLLED" = "Touch ID/Face ID/код-пароль не настроены на этом устройстве.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_LOCKOUT" = "Touch ID/Face ID/код-пароль заблокированы на этом устройстве из-за неудачных попыток аутентификации.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_FAILED" = "Не удалось пройти аутентификацию с помощью Touch ID/Face ID/код-пароля.";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_PASSCODE_NOT_SET" = "Код-пароль не установлен.";
+"SCREEN_LOCK_ENABLE_UNKNOWN_ERROR" = "При использовании Touch ID/Face ID/код-пароля произошла неизвестная ошибка.";
+"RETRY_BUTTON_TEXT" = "Повторить";
+"ERROR_DESCRIPTION_SERVER_FAILURE" = "Не удалось обработать ответ сервера.";
+
+/* ===== Final UI strings ===== */
+"COMMON_UNKNOWN" = "Неизвестно";
+"SIDE_MENU_ID_FORMAT" = "ID: %@";
+
+/* ===== Changelog + account strings ===== */
+"BELDEX_ADDRESS_COPIED_NEW" = "Ваш адрес Beldex скопирован в буфер обмена";
+"CHANGELOG_ITEM_INITIAL_RELEASE" = "Первый релиз";
+"CHANGELOG_ITEM_ADDED_CHANGELOG" = "Добавлен журнал изменений";
+"CHANGELOG_ITEM_MESSAGE_REQUEST" = "Реализованы запросы на сообщения";
+"CHANGELOG_ITEM_LINK_PREVIEW_DEFAULT" = "Предпросмотр ссылок теперь включён по умолчанию";
+"CHANGELOG_ITEM_SWIPE_IMAGES" = "Добавлены изображения для действий смахивания";
+"CHANGELOG_ITEM_CALL_FEATURE" = "Добавлена функция звонков";
+"CHANGELOG_ITEM_BLOCKED_CONTACTS_LIST" = "Добавлен список заблокированных контактов";
+"CHANGELOG_ITEM_MINOR_BUG_FIXES" = "Мелкие исправления ошибок";
+"CHANGELOG_ITEM_REPORT_ISSUE" = "Добавлена функция «Сообщить о проблеме»";
+"CHANGELOG_ITEM_INCHAT_PAYMENT_CARD" = "Добавлена поддержка платёжной карточки в чате";
+"CHANGELOG_ITEM_FONT_SIZE" = "Добавлена настройка размера шрифта в чате";
+"CHANGELOG_ITEM_FONT_OPEN_SANS" = "Шрифт BChat на всех платформах заменён на стандартный «Open Sans»";
+"CHANGELOG_ITEM_NO_CALL_BLOCKED" = "Больше нельзя звонить заблокированным контактам";
+"CHANGELOG_ITEM_FIX_BLOCK_POPUP" = "Исправлено всплывающее окно блокировки в чате для незаблокированных пользователей";
+"CHANGELOG_ITEM_SEED_VALIDATION" = "Обновлена проверка seed-фразы при восстановлении";
+"CHANGELOG_ITEM_WALLET_BETA" = "Бета-релиз интеграции кошелька";
+"CHANGELOG_ITEM_WALLET_ADDRESS_BOOK" = "В кошельке появилась адресная книга контактов";
+"CHANGELOG_ITEM_IMPROVED_UI_CONTENT" = "Улучшены интерфейс и содержимое";
+"CHANGELOG_ITEM_PAY_AS_YOU_CHAT" = "Функция: Pay as you chat";
+"CHANGELOG_ITEM_FIX_WALLET_CRASH" = "Исправлены сбои в кошельке";
+"CHANGELOG_ITEM_HARDFORK_18" = "Обновление для Hardfork 18";
+"CHANGELOG_ITEM_HARDFORK_20" = "Обновление для Hardfork 20";
+"CHANGELOG_ITEM_FIX_MESSAGE_DELAY" = "Исправлена задержка сообщений";
+"CHANGELOG_ITEM_BNS_NEW_CHAT_FUNDS" = "Добавлена функция BNS для начала новых чатов и отправки средств";
+"CHANGELOG_ITEM_FIX_PAYMENT_ID" = "Исправлено отсутствие данных ID платежа в транзакциях с интегрированным адресом";
+"CHANGELOG_ITEM_UPDATED_NODE_LIST" = "Обновлён список узлов";
+"CHANGELOG_ITEM_NEW_DESIGN" = "Внедрён новый дизайн";
+"CHANGELOG_ITEM_REVAMPED_UX" = "Обновлён пользовательский опыт";
+"CHANGELOG_ITEM_LINK_BNS_BADGE" = "Пользователи могут привязать своё имя BNS и получить значок верификации";
+"CHANGELOG_ITEM_NODE_CONNECTIVITY" = "Улучшено подключение к узлам для более стабильной синхронизации";
+"CHANGELOG_ITEM_OVERALL_PERFORMANCE" = "Улучшена общая производительность приложения";
+"CHANGELOG_ITEM_FIX_SOCIAL_GROUP" = "Исправлены мелкие проблемы в социальных группах";
+"CHANGELOG_ITEM_BNS_START_CHAT" = "Добавлена функция BNS для начала новых чатов";
+"CHANGELOG_ITEM_UPDATED_APP_CONTENT" = "Обновлено содержимое приложения";
+"CHANGELOG_ITEM_NEW_DESIGN_REVAMP" = "Новое обновление дизайна";
+"CHANGELOG_ITEM_IMPROVED_SEARCH" = "Улучшен поиск на главном экране";
+"CHANGELOG_ITEM_BLOCK_ON_REQUEST" = "Можно заблокировать пользователя прямо в запросе на сообщение";
+"CHANGELOG_ITEM_EMOJI_REACTION" = "Добавлены реакции эмодзи";
+"CHANGELOG_ITEM_ARCHIVE" = "Добавлена возможность архивировать и разархивировать сообщения";
+"CHANGELOG_ITEM_SECRET_GROUP_INFO" = "Обновлена информация о секретной группе";
+"CHANGELOG_ITEM_SWAP_VIDEOS" = "В видеозвонках можно менять местами видео";
+"CHANGELOG_ITEM_FIX_CALL_CRASH" = "Исправлены сбои во время звонков";
+"CHANGELOG_ITEM_SHARE_MEDIA" = "Теперь можно делиться медиа из любых приложений в BChat";
+"CHANGELOG_ITEM_GIF" = "Добавлена функция GIF";
+"CHANGELOG_ITEM_FIX_REQUEST_FLOW" = "Исправлены ошибки в процессе запросов на сообщения";
+"CHANGELOG_ITEM_FIX_CHAT_SCREEN" = "Исправлены проблемы на экране чата";
+"CHANGELOG_ITEM_SHARE_CONTACT" = "Добавлена функция «Поделиться контактом»";
+"CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Добавлено уведомление о снимках экрана";
+"CHANGELOG_ITEM_REMOVED_WALLET" = "Функция кошелька удалена";

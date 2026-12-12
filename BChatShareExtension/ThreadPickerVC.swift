@@ -205,7 +205,7 @@ final class ThreadPickerVC: UIViewController, UITableViewDataSource, UITableView
         }
         
         if thread.isBlocked() {
-            showError(title: "This contact is blocked, If you want to send message, please unblock them.")
+            showError(title: NSLocalizedString("SHARE_EXT_CONTACT_BLOCKED", comment: ""))
             return
         }
         

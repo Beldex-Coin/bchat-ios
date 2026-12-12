@@ -52,7 +52,7 @@ class NewChatTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor3
         result.font = Fonts.semiOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -98,7 +98,7 @@ class NewChatTableViewCell: UITableViewCell {
     private func getDisplayName() -> String {
         if threadViewModel.isGroupThread {
             if threadViewModel.name.isEmpty {
-                return "Unknown Group"
+                return NSLocalizedString("COMMON_UNKNOWN_GROUP", comment: "")
             }
             else {
                 return threadViewModel.name

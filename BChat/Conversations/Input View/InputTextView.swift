@@ -16,6 +16,8 @@ public final class InputTextView : UITextView, UITextViewDelegate {
     private lazy var placeholderLabel: UILabel = {
         let result = UILabel()
         result.text = NSLocalizedString("WRITE_A_MESSAGE", comment: "")
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
+        result.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
         result.font = Fonts.regularOpenSans(ofSize: Values.mediumFontSize)
         result.textColor = Colors.text.withAlphaComponent(Values.mediumOpacity)
         return result

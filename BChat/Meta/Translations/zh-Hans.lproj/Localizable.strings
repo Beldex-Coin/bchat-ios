@@ -47,7 +47,6 @@
 "BCHAT_ID_DESCRIPTION" = "您的 BChat ID 就像您的用户名。您可以将它分享给朋友以开始对话。";
 "BELDEX_ADDRESS" = "Beldex 地址";
 "BELDEX_ADDRESS_DESCRIPTION" = "您的 Beldex 地址与您的 BChat ID 关联。您可以使用该地址接收 BDX。";
-"CONTINUE" = "继续";
 "REGISTER" = "注册";
 
 
@@ -57,7 +56,6 @@
 "RE_ENTER_PIN" = "重新输入您的 PIN";
 "NEXT" = "下一步";
 "PASSWORD_CREATED_SUCCESSFULLY" = "密码创建成功。";
-"OK" = "确定";
 "PASSWORD_DOES_NOT_MATCH" = "密码不匹配";
 
 
@@ -67,7 +65,6 @@
 "COPY_SEED" = "复制助记词";
 "SAVE" = "保存";
 "COPY_AND_SAVE_SEED_TO_CONTINUE" = "复制并保存助记词后继续";
-"CONTINUE" = "继续";
 "COPIED_TO_CLIPBOARD" = "已复制到剪贴板";
 
 
@@ -77,7 +74,6 @@
 "ENTER_SEED" = "输入您的助记词";
 "CLEAR" = "清除";
 "PASTE_SEED_TO_CONTINUE" = "粘贴助记词后继续";
-"CONTINUE" = "继续";
 "PLEASE_ENTER_VALID_SEED" = "请输入有效的助记词";
 "SOMETHING_WENT_WRONG_CHECK_MNEMONIC" = "出现错误。请检查您的助记词并重试";
 
@@ -85,8 +81,6 @@
 
 // Restore from Seed:
 "RESTORE_FROM_SEED" = "通过助记词恢复";
-"DISPLAY_NAME" = "显示名称";
-"ENTER_NAME" = "输入名称";
 "PICK_RESTORE_HEIGHT" = "选择恢复高度";
 "ENTER_BLOCKHEIGHT_TO_RESTORE" = "输入区块高度以恢复";
 "PICK_DATE" = "选择日期";
@@ -95,9 +89,6 @@
 "RESTORE_FROM_HEIGHT" = "按区块高度恢复";
 "RESTORE" = "恢复";
 "SETUP_SUCCESS" = "太好了！您的 BChat 正在设置中！";
-"PLEASE_PICK_DISPLAY_NAME" = "请选择一个显示名称";
-"PLEASE_ENTER_VALID_NAME" = "请输入有效名称";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "请选择更短的显示名称";
 "ENTER_VALID_BLOCKHEIGHT" = "请输入有效的区块高度";
 "ENTER_BLOCKHEIGHT_LESS_THAN_CURRENT" = "请输入小于当前区块高度的区块高度";
 
@@ -107,8 +98,6 @@
 // Account Settings Screen:
 "EDIT" = "编辑";
 "DONE" = "完成";
-"BELDEX_ADDRESS" = "Beldex 地址";
-"BCHAT_ID" = "BChat ID";
 "SHOW_QR" = "显示二维码";
 "SCAN_QR_CODE" = "扫描二维码";
 "SHARE" = "分享";
@@ -125,9 +114,7 @@
 "PROFILE_PICTURE" = "头像";
 "UPLOAD" = "上传";
 "REMOVE_PICTURE" = "移除头像";
-"PLEASE_PICK_SHORTER_DISPLAY_NAME" = "请选择更短的显示名称";
 //"PLEASE_PICK_DISPLAY_NAME" = "请选择显示名称";
-"PLEASE_ENTER_VALID_NAME" = "请输入有效名称";
 
 
 // Link BNS Screen:
@@ -141,7 +128,6 @@
 "LINK" = "关联";
 "INVALID_BNS" = "无效的 BNS";
 "BNS_LINKED_SUCCESSFULLY" = "BNS 关联成功";
-"OK" = "确定";
 
 
 // Hops screen:
@@ -162,12 +148,9 @@
 "CHANGE_PASSWORD_SCREEN" = "更改密码界面";
 "ENTER_OLD_PIN" = "输入旧 PIN";
 "ENTER_NEW_PIN" = "输入新 PIN";
-"NEXT" = "下一步";
 "NEW_PASSWORD_NOT_SAME" = "新密码不能与旧密码相同";
 "INCORRECT_PASSWORD_ENTERED" = "输入的密码不正确";
-"PASSWORD_DOES_NOT_MATCH" = "密码不匹配";
 "PASSWORD_CHANGED_SUCCESSFULLY" = "密码修改成功";
-"OK" = "确定";
 
 
 
@@ -180,10 +163,8 @@
 "5_MINUTES" = "5 分钟";
 "15_MINUTES" = "15 分钟";
 "30_MINUTES" = "30 分钟";
-"OK" = "确定";
 
 // Chat Settings:
-"CHAT_SETTINGS" = "聊天";
 "ENTER_KEY_SENDS" = "按回车键发送";
 "MESSAGE_TRIMMING" = "消息裁剪";
 "DELETE_OLD_MESSAGES" = "删除旧消息";
@@ -195,10 +176,8 @@
 "DELETE_ALL_OLD_MESSAGES_NOW" = "现在删除所有旧消息？";
 "TRIM_CONFIRMATION" = "这将立即将所有会话裁剪为最近的 500 条消息";
 "DELETE" = "删除";
-"CANCEL" = "取消";
 
 // Blocked Contacts:
-"BLOCKED_CONTACTS" = "已屏蔽联系人";
 "NO_BLOCKED_CONTACT_YET" = "暂无已屏蔽联系人";
 "UNBLOCK" = "取消屏蔽";
 "UNBLOCK_SELECTED" = "取消屏蔽所选联系人";
@@ -210,17 +189,12 @@
 "DELETE_DATA_ON_DEVICE" = "删除此设备上的数据";
 "DELETE_ENTIRE_ACCOUNT" = "删除整个账户";
 "DELETE_DATA_FROM_NETWORK" = "从网络中删除数据";
-"OK" = "确定";
-"CANCEL" = "取消";
 
 // Clear all data confirmation
 "CLEAR_ALL_DATA_CONFIRMATION" = "您确定要永久清除此设备上的所有数据吗？";
-"CLEAR" = "清除";
-"CANCEL" = "取消";
 
 // Delete entire account:
 "DELETE_ENTIRE_ACCOUNT_CONFIRMATION" = "您确定要永久清除 Beldex 网络上的所有数据吗？";
-"DELETE" = "删除";
 "CANCEL_LOWERCASE" = "取消";
 
 
@@ -247,11 +221,12 @@
 "LINK_PREVIEWS_DESCRIPTION" = "支持 Imgur、Instagram、Pinterest、Reddit 和 YouTube 链接的预览。";
 "VOICE_VIDEO_CALLS" = "语音和视频通话";
 "VOICE_VIDEO_CALLS_DESCRIPTION" = "允许访问以接收其他用户的语音和视频通话。";
+"KEEP_CHATS_ARCHIVED" = "保持聊天归档";
+"KEEP_CHATS_ARCHIVED_DESCRIPTION" = "收到新消息时，已归档的聊天仍会保持归档状态。";
 
 // Voice/video calls
 "VOICE_VIDEO_CALLS_WARNING" = "当前版本的语音通话会将您的 IP 地址暴露给 Beldex 服务器以及通话双方用户。";
 "ENABLE" = "启用";
-"CANCEL" = "取消";
 
 
 // Notifications
@@ -271,7 +246,6 @@
 "NAME_AND_CONTENT" = "名称和内容";
 "NAME_ONLY" = "仅显示名称";
 "NO_NAME_OR_CONTENT" = "不显示名称或内容";
-"CANCEL" = "取消";
 
 // Message Requests
 "MESSAGE_REQUESTS" = "消息请求";
@@ -279,17 +253,14 @@
 "ACCEPT_REQUEST" = "接受请求？";
 "ACCEPT_REQUEST_CONFIRMATION" = "您确定要接受此请求吗？";
 "ACCEPT" = "接受";
-"CANCEL" = "取消";
 "BLOCK_REQUEST" = "屏蔽请求？";
 "BLOCK_REQUEST_CONFIRMATION" = "您确定要屏蔽此请求吗？";
 "BLOCK" = "屏蔽";
 "DELETE_REQUEST" = "删除请求？";
 "DELETE_REQUEST_CONFIRMATION" = "您确定要删除此请求吗？";
-"DELETE" = "删除";
 
 
 // Recovery Seed
-"RECOVERY_SEED" = "恢复助记词";
 "IMPORTANT" = "重要";
 "NEVER_SHARE_SEED" = "切勿与任何人分享您的助记词！";
 "SEED_WARNING" = "您的助记词可用于恢复您的账户。切勿与任何人分享，也不要保存其数字副本。除了 BChat 或 Beldex 官方钱包外，请不要在任何网站或应用中输入您的助记词。";
@@ -307,7 +278,6 @@
 // Invite
 "INVITE" = "邀请";
 "SHARING_TEXT" = "分享文本";
-"CANCEL" = "取消";
 "INVITE_MESSAGE" = "嘿，我一直在使用 BChat 进行安全且私密的聊天。快来加入我吧！下载地址：";
 
 
@@ -324,9 +294,7 @@
 // New Chat
 "ENTER_CHAT_ID_OR_BNS_NAME" = "输入聊天 ID 或 BNS 名称";
 "CHECK_BCHAT_ID_OR_BNS" = "请检查 BChat ID 或 BNS 名称后重试";
-"VERIFYING" = "正在验证";
 "INVALID_QR_CODE" = "无法从上传的图片中识别有效代码";
-"CANCEL" = "取消";
 "LETS_BCHAT" = "开始 BChat";
 "SCAN_QR" = "扫描二维码";
 "UPLOAD_FROM_GALLERY" = "从相册上传";
@@ -342,23 +310,17 @@
 
 
 // Social Group
-"SOCIAL_GROUP" = "社交群组";
 "JOIN_SOCIAL_GROUP" = "加入社交群组";
 "ENTER_SOCIAL_GROUP_URL" = "输入社交群组 URL";
-"NEXT" = "下一步";
 "OR_JOIN" = "或加入";
 "COULDNT_JOIN_GROUP" = "无法加入该群组";
 "INVALID_URL" = "无效的 URL";
 
 // Scan QR
-"SCAN_QR" = "扫描二维码";
-"UPLOAD_FROM_GALLERY" = "从相册上传";
 "SCAN_SOCIAL_GROUP_QR_DESCRIPTION" = "扫描社交群组的二维码以加入社交群组。二维码可以在社交群组的网站链接中找到。";
 
 // Home Screen
-"HOME_SCREEN" = "主界面";
 "CHATS" = "聊天";
-"SEARCH_PEOPLE_AND_GROUPS" = "搜索用户和群组";
 "EMPTY_STATE_MESSAGE" = "这里空空如也，真是太安静了。";
 "INVITE_FRIENDS_MESSAGE" = "快去邀请一些朋友来 BChat 吧！";
 "HOP_CONNECTION_ERROR" = "您未连接到节点。请检查您的网络连接或重新启动应用！";
@@ -370,12 +332,9 @@
 "DETAILS" = "详情";
 "PIN" = "置顶";
 "UNPIN" = "取消置顶";
-"BLOCK" = "屏蔽";
-"UNBLOCK" = "取消屏蔽";
 "ARCHIVE_CHAT" = "归档聊天";
 "MUTE_NOTIFICATION" = "静音通知";
 "UNMUTE" = "取消静音";
-"DELETE" = "删除";
 "NOTIFICATION_SETTINGS" = "通知设置";
 "MARK_ALL_AS_READ" = "全部标记为已读";
 
@@ -383,7 +342,6 @@
 "WALLET_SYNCING" = "钱包同步";
 "WALLET_SYNCING_WARNING" = "如果关闭钱包，同步将被暂停。您确定要退出钱包吗？";
 "EXIT" = "退出";
-"CANCEL" = "取消";
 
 // Details
 "ENTER_NICKNAME" = "输入昵称";
@@ -405,14 +363,11 @@
 
 // Block Contact
 "BLOCK_CONTACT" = "屏蔽联系人";
-"BLOCK_CONTACT_CONFIRMATION" = "您确定要屏蔽此联系人吗？";
 "YES" = "是";
-"CANCEL" = "取消";
 
 // Unblock Contact
 "UNBLOCK_CONTACT" = "取消屏蔽联系人";
 "UNBLOCK_CONTACT_CONFIRMATION" = "您确定要取消屏蔽此联系人吗？";
-"UNBLOCK" = "取消屏蔽";
 
 // Delete Conversation - Group Delete
 "DELETE_CONVERSATION" = "删除会话";
@@ -426,10 +381,8 @@
 "DELETE_CONVERSATION_CONFIRMATION" = "您确定要删除此会话吗？";
 
 // Archived Chats
-"ARCHIVED_CHATS" = "已归档聊天";
 "AUTO_UNARCHIVE_MESSAGE" = "当收到新消息时，聊天将自动取消归档。";
 "UNARCHIVE_CHAT" = "取消归档聊天";
-"MUTE_NOTIFICATION" = "静音通知";
 "UNMUTE_NOTIFICATION" = "取消静音通知";
 
 
@@ -437,7 +390,6 @@
 // Chats Screen
 "MESSAGE_REQUEST" = "消息请求";
 "MESSAGE_REQUEST_INFO" = "向此用户发送消息将自动接受其消息请求，并显示您的 BChat ID";
-"ACCEPT" = "接受";
 "DECLINE" = "拒绝";
 
 // Permissions
@@ -460,12 +412,10 @@
 "CALL_MISSED" = "未接来电！";
 //"CALL_MISSED_PERMISSION" = "来自“”的未接来电，因为您需要在隐私设置中启用“语音和视频通话”权限";
 "CALL_MISSED_PERMISSION" = "来自“%@”的未接来电，因为您需要在隐私设置中启用“语音和视频通话”权限";
-"OK" = "确定";
 
 // Open URL
 "OPEN_URL" = "打开链接？";
 "OPEN_URL_CONFIRMATION" = "您确定要打开吗";
-"COPY" = "复制";
 "OPEN" = "打开";
 
 // Reactions
@@ -475,8 +425,6 @@
 // Delete Messages
 "DELETE_SELECTED_MESSAGE" = "删除所选消息？";
 "DELETE_SELECTED_MESSAGE_INFO" = "这将永久删除所选消息";
-"DELETE" = "删除";
-"CANCEL" = "取消";
 
 "DELETE_MESSAGE" = "删除消息";
 "DELETE_JUST_FOR_ME" = "仅为我删除";
@@ -492,22 +440,17 @@
 "SEARCH" = "搜索";
 "ADD_TO_HOME_SCREEN" = "添加到主屏幕";
 "DISAPPEARING_MESSAGES" = "阅后即焚消息";
-"BLOCK" = "屏蔽";
-"MUTE_NOTIFICATION" = "静音通知";
 "MESSAGE_DETAILS" = "消息详情";
 "COPY_TEXT" = "复制文本";
 
 // Chats Screen More Option
 "SELECT" = "选择";
 "REPLY" = "回复";
-"COPY" = "复制";
-"DELETE" = "删除";
 
 // Warning
 "WARNING" = "警告";
 "RECOVERY_SEED_WARNING" = "这是您的恢复助记词。如果您将其发送给他人，他们将可以完全访问您的账户。";
 "SEND" = "发送";
-"CANCEL" = "取消";
 
 // Chats Screen Control Messages
 "ACCEPTED_MESSAGE_REQUEST" = "您已接受来自 的消息请求";
@@ -527,8 +470,6 @@
 // Call Permission Required
 "CALL_PERMISSION_REQUIRED" = "需要通话权限";
 "ENABLE_VOICE_VIDEO_CALLS" = "您可以在隐私设置中启用“语音和视频通话”权限。";
-"SETTINGS" = "设置";
-"CANCEL" = "取消";
 
 // Record Permission Required
 "RECORD_PERMISSION_REQUIRED" = "需要录音权限";
@@ -537,24 +478,18 @@
 "DENY" = "拒绝";
 
 // Pay As You Chat
-"PAY_AS_YOU_CHAT" = "边聊天边支付";
 "ENABLE_PAY_AS_YOU_CHAT" = "请在 设置 → 钱包设置 → 边聊天边支付 中启用此功能后再使用。";
-"OK" = "确定";
-"CANCEL" = "取消";
 
 // Trust
 "TRUST" = "信任";
 "DOWNLOAD_MEDIA_CONFIRMATION" = "您确定要下载 发送的媒体吗？";
 "DOWNLOAD" = "下载";
-"CANCEL" = "取消";
 
 
 
 // Save to Storage
 "SAVE_TO_STORAGE" = "保存到存储";
 "SAVE_TO_STORAGE_WARNING" = "将此媒体保存到存储后，设备上的其他应用也可以访问该文件。";
-"YES" = "是";
-"NO" = "否";
 "PLEASE_WAIT_DOWNLOAD" = "请等待附件下载完成";
 "SAVING_ATTACHMENT" = "正在保存附件";
 "SAVING_ATTACHMENT_TO_STORAGE" = "正在将附件保存到存储";
@@ -563,27 +498,21 @@
 // Clear Chat
 "CLEAR_CHAT" = "清空聊天";
 "CLEAR_CHAT_CONFIRMATION" = "您确定要清除此联系人的所有聊天记录吗？";
-"CLEAR" = "清空";
-"CANCEL" = "取消";
 
 // Message Details
-"MESSAGE_DETAILS" = "消息详情";
 "SENT" = "已发送";
 
 // All Media
-"ALL_MEDIA" = "所有媒体";
 "MEDIA" = "媒体";
 "DOCUMENT" = "文档";
 "NO_MEDIA_ITEMS" = "没有可显示的媒体项目";
 "NO_DOCUMENT_ITEMS" = "没有可显示的文档项目";
 
 // Search
-"SEARCH" = "搜索";
 "NO_MATCHES_FOUND" = "未找到匹配结果！";
 
 // Forward
 "FORWARD" = "转发";
-"SEARCH_CONTACT" = "搜索联系人";
 "SECRET_GROUPS" = "秘密群组";
 "SOCIAL_GROUPS" = "社交群组";
 "CONTACTS" = "联系人";
@@ -593,24 +522,14 @@
 
 // Share Contacts
 "SHARE_CONTACTS" = "分享联系人";
-"SEARCH_CONTACT" = "搜索联系人";
 "NO_CONTACT_FOUND" = "未找到联系人";
-"SEND" = "发送";
 
 // Group Chat More Option
 "GROUP_CHAT_MORE_OPTION" = "群聊更多选项";
-"SELECT" = "选择";
-"REPLY" = "回复";
-"COPY" = "复制";
 "COPY_BCHAT_ID" = "复制 BChat ID";
-"DELETE" = "删除";
-"MESSAGE_DETAILS" = "消息详情";
-"COPY_TEXT" = "复制文本";
 
 // Group Info
 "GROUP_INFO" = "群组信息";
-"ALL_MEDIA" = "所有媒体";
-"DISAPPEARING_MESSAGES" = "阅后即焚消息";
 "DISAPPEARING_MESSAGES_INFO" = "启用后，您与群组之间的消息在被查看后将自动消失";
 "EDIT_GROUP" = "编辑群组";
 "NOTIFY_FOR_MENTION_ONLY" = "仅在被提及时通知";
@@ -619,7 +538,6 @@
 "MEMBERS" = "成员";
 "MESSAGE_TO" = "发送消息给";
 "SEARCH_MEMBERS" = "搜索成员";
-"ENTER_NAME" = "输入姓名";
 "NO_RECORDS_FOUND" = "未找到记录！";
 
 
@@ -628,21 +546,13 @@
 "LEAVE_GROUP_CREATOR" = "离开群组";
 "LEAVE_GROUP_CREATOR_WARNING" = "由于您是该群组的创建者，此操作将为所有成员删除该群组，并且无法撤销。";
 "LEAVE" = "离开";
-"CANCEL" = "取消";
 
 // Leave Group
-"LEAVE_GROUP" = "离开群组";
-"LEAVE_GROUP_CONFIRMATION" = "您确定要离开此群组吗？";
-"LEAVE" = "离开";
-"CANCEL" = "取消";
 
 // Edit Group
-"EDIT_GROUP" = "编辑群组";
 "ENTER_NEW_GROUP_NAME" = "输入新的群组名称";
 "REMOVE_USER_FROM_GROUP" = "从群组中移除用户";
 "SELECT_CONTACTS" = "选择联系人";
-"SEARCH_CONTACT" = "搜索联系人";
-"NO_CONTACT_FOUND" = "未找到联系人";
 "ADD" = "添加";
 "GROUP_CANT_BE_EMPTY" = "群组不能为空";
 "ENTER_DIFFERENT_NAME" = "请输入不同的名称";
@@ -660,12 +570,7 @@
 
 // Social Group Chat
 "SOCIAL_GROUP_CHAT" = "社交群组聊天";
-"ALL_MEDIA" = "所有媒体";
-"SEARCH" = "搜索";
-"ADD_TO_HOME_SCREEN" = "添加到主屏幕";
-"NOTIFICATION_SETTINGS" = "通知设置";
 "ADD_MEMBERS" = "添加成员";
-"SEARCH_CONTACT" = "搜索联系人";
 "NO_CONTACTS_FOUND" = "未找到联系人";
 "COMMUNITY_GUIDELINES" = "社区指南";
 "READ" = "阅读";
@@ -690,12 +595,10 @@
 "SCAM_WARNING" = "请警惕诈骗者。管理员不会主动向您发送私信。";
 
 // Toast Message
-"COPIED_TO_CLIPBOARD" = "已复制到剪贴板";
 
 // Verify Password
 "VERIFY_PASSWORD" = "验证密码";
 "ENTER_BCHAT_PIN" = "输入您的 4 位 BChat PIN";
-"INVALID_PASSWORD" = "密码无效";
 
 
 
@@ -714,31 +617,842 @@
 "CLEAR_CONVERSATION_HISTORY" = "清除聊天记录";
 "CLEAR_CONVERSATION_HISTORY_CONFIRMATION" = "你确定吗？此操作无法撤销。";
 "DELETE_EVERYTHING" = "删除全部";
-"CANCEL" = "取消";
 
 "NOTIFICATION_SOUNDS" = "通知声音";
 "MESSAGE_SOUND" = "消息声音";
 "PLAY_WHILE_OPEN" = "在应用打开时播放";
+"NOTIFICATION CONTENT DESCRIPTION" = "手机锁定时通知中显示的信息。";
 
 "CONTACT_INFO" = "联系人信息";
-"DISPLAY_NAME" = "显示名称";
-"DONE" = "完成";
-"ALL_MEDIA" = "所有媒体";
 "SEARCH_CONVERSATION" = "搜索对话";
 
-"DISAPPEARING_MESSAGES" = "消失消息";
 "DISAPPEARING_MESSAGES_DESCRIPTION" = "启用后，你与该群组之间的消息在被查看后将自动消失";
 
 "MUTE" = "静音";
 
 "BLOCK_THIS_USER" = "屏蔽此用户";
-"BLOCK_CONTACT" = "屏蔽联系人";
 "BLOCK_CONTACT_CONFIRMATION" = "你确定要屏蔽此联系人吗";
-"BLOCK" = "屏蔽";
 
 "REPORT" = "举报";
 "REPORT_USER_DESCRIPTION" = "该用户将被报告给 BChat 团队";
 "OK" = "确定";
 
+// My Account language settings
+
+"MY_ACCOUNT_HOPS" = "Hops";
+
+"MY_ACCOUNT_CHANGE_PASSWORD" = "修改密码";
+
+"MY_ACCOUNT_BLOCKED_CONTACTS" = "已屏蔽的联系人";
+
+"MY_ACCOUNT_CLEAR_DATA" = "清除数据";
+
+"MY_ACCOUNT_FEEDBACK" = "反馈";
+
+"MY_ACCOUNT_FAQ" = "常见问题";
+
+"MY_ACCOUNT_CHANGELOG" = "更新日志";
+
+"MY_ACCOUNT_SHOW_QR" = "显示二维码";
+
+"MY_ACCOUNT_LINK_YOUR_BNS" = "关联您的 BNS";
+
+"MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "了解更多关于 BNS 的信息";
+
+// About BNS Screen.
+
+"MY_ACCOUNT_ABOUT_BNS" = "关于 BNS";
+
+"MY_ACCOUNT_BNS_HEADLINE" = "BNS：您在 Beldex 生态系统中的去中心化身份";
+
+"MY_ACCOUNT_BNS_HEADLINE_CONTENT" = "BNS（Beldex 名称服务）是您畅享 Beldex 生态系统的便捷入口。通过 BNS，您可以创建一个独特且易于记忆的名称，并将其关联到您的各种 Beldex 身份。";
+
+"MY_ACCOUNT_KEY_BENEFITS" = "主要优势";
+
+"MY_ACCOUNT_UNIFIED_IDENTITY" = "统一身份";
+
+"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = "将您的 BChat ID、Beldex 钱包地址和 BelNet ID 关联到一个 BNS 名称。这让您在 Beldex 生态系统中的各种操作更加简单便捷。";
+
+"MY_ACCOUNT_EASE_OF_USE" = "使用便捷";
+
+"MY_ACCOUNT_EASE_OF_USE_CONTENT" = "告别复杂的字母数字字符串。使用您的 BNS 名称，消息交流和交易将变得更加简单、方便。";
+
+"MY_ACCOUNT_BADGE" = "信任徽章";
+
+"MY_ACCOUNT_BADGE_CONTENT" = "将您的 BChat ID 关联到 BNS 名称并完成验证流程，即可获得 BNS 徽章。该徽章有助于提升您在社区中的可信度和认可度。";
+
+"MY_ACCOUNT_PRICING" = "价格";
+
+"MY_ACCOUNT_PRICING_1" = "用户可以注册 1 年、2 年、5 年和 10 年期的 BNS 名称，价格低至";
+
+"MY_ACCOUNT_PRICING_2" = "650 BDX、1000 BDX、2000 BDX 和 4000 BDX";
+
+"MY_ACCOUNT_PRICING_3" = "分别对应";
+
+"MY_ACCOUNT_USING_BNS_CONTENT" = "使用 BNS 名称可以提升您的隐私保护、安全性和便利性。无论是发送消息、进行交易，还是使用去中心化服务，您的 BNS 名称都能为您提供一致且简化的使用体验。";
+
+"MY_ACCOUNT_USING_GET_STARTED" = "立即开始使用您的 BNS 名称，畅享去中心化身份为您带来的便利，体验所有 Beldex 服务！";
+
+// Contact Info Screen
+
+"CONTACT_INFO_TITLE" = "联系人信息";
+"CONTACT_INFO_ALL_MEDIA" = "所有媒体";
+"CONTACT_INFO_SEARCH_CONVERSATION" = "搜索聊天记录";
+"CONTACT_INFO_DISAPPEARING_MESSAGES" = "阅后即焚消息";
+"CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION" = "启用后，您与群组之间的消息将在被查看后消失。";
+"CONTACT_INFO_MESSAGE_SOUND" = "消息提示音";
+"CONTACT_INFO_SOUND_NOTE" = "音符";
+"CONTACT_INFO_MUTE" = "静音";
+"CONTACT_INFO_BLOCK_USER" = "屏蔽此用户";
+"CONTACT_INFO_REPORT_USER" = "举报";
+
+// Contact Info - Group Settings
+
+"CONTACT_INFO_ADD_MEMBERS" = "添加成员";
+"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "仅在被提及时通知";
+"CONTACT_INFO_EDIT_GROUP" = "编辑群组";
+"CONTACT_INFO_LEAVE_GROUP" = "退出群组";
+"CONTACT_INFO_UNBLOCK_THIS_USER" = "取消屏蔽此用户";
+
+"APPLY CHANGES" = "应用更改";
+"MEMBER" = "成员";
+"vc_conversation_settings_notify_for_mentions_only_explanation" = "启用后，您只会收到提及您的消息通知。";
+// Sound Selection Screen
+
+"SOUND_SCREEN_TITLE" = "声音";
+"SOUND_SECTION_TITLE" = "声音";
+"SOUND_OPTION_NONE" = "无";
+"SOUND_OPTION_NOTE_DEFAULT" = "音符（默认）";
+
+//Missing keys added.
+"fast_mode_explanation" = "您将通过 Apple 通知服务器可靠且即时地收到新消息通知。";
+"fast_mode" = "快速模式";
+"slow_mode_explanation" = "BChat 会在后台偶尔检查新消息。";
+"slow_mode" = "慢速模式";
+"vc_pn_mode_title" = "消息通知";
+"vc_notification_settings_notification_mode_title" = "使用快速模式";
+"vc_link_device_recovery_phrase_tab_title" = "恢复短语";
+"vc_link_device_scan_qr_code_explanation" = "在您的另一台设备上前往“设置”→“恢复短语”以显示您的二维码。";
+"vc_enter_recovery_phrase_title" = "恢复短语";
+"vc_enter_recovery_phrase_explanation" = "要关联您的设备，请输入注册时提供给您的恢复短语。";
+"vc_enter_public_key_text_field_hint" = "输入 BChat ID 或 ONS 名称";
+"vc_home_title" = "消息";
+"admin_group_leave_warning" = "由于您是该群组的创建者，群组将对所有人删除。此操作无法撤销。";
+"vc_join_open_group_suggestions_title" = "或加入以下群组...";
+"vc_settings_invite_a_friend_button_title" = "邀请好友";
+"vc_settings_help_us_translate_button_title" = "帮助我们翻译 BChat";
+"copied" = "已复制";
+//"vc_conversation_settings_copy_session_id_button_title" = "复制 BChat ID";
+"vc_conversation_input_prompt" = "消息";
+"vc_conversation_voice_message_cancel_message" = "滑动取消";
+"modal_download_attachment_title" = "信任 %@？";
+"modal_download_attachment_explanation" = "您确定要下载 %@ 发送的媒体吗？";
+"modal_download_button_title" = "下载";
+"modal_open_url_title" = "打开链接？";
+"modal_open_url_explanation" = "您确定要打开 %@ 吗？";
+"modal_open_url_button_title" = "打开";
+"modal_copy_url_button_title" = "复制链接";
+"modal_blocked_title" = "解除屏蔽 %@？";
+"modal_blocked_explanation" = "您确定要解除屏蔽 %@ 吗？";
+"modal_blocked_button_title" = "解除屏蔽";
+"modal_link_previews_title" = "启用链接预览？";
+"modal_link_previews_explanation" = "启用链接预览后，将显示您发送和接收的网址的预览。这可能很有用，但 BChat 需要访问所链接的网站来生成预览。您随时可以在 BChat 设置中禁用链接预览。";
+"modal_link_previews_button_title" = "启用";
+"modal_call_title" = "语音 / 视频通话";
+"modal_call_explanation" = "当前的语音 / 视频通话实现会将您的 IP 地址暴露给 Beldex Foundation 服务器以及通话双方用户。";
+"modal_share_logs_title" = "分享日志";
+"modal_share_logs_explanation" = "您想导出应用日志以便分享用于故障排查吗？";
+"vc_share_title" = "分享到 BChat";
+"vc_share_loading_message" = "正在准备附件...";
+"vc_share_sending_message" = "正在发送...";
+"vc_share_link_previews_unsecure" = "不安全的链接未加载预览";
+"vc_share_link_previews_error" = "无法加载预览";
+"vc_share_link_previews_disabled_title" = "链接预览已禁用";
+"vc_share_link_previews_disabled_explanation" = "启用链接预览后，将显示您分享的网址的预览。这可能很有用，但 BChat 需要访问所链接的网站来生成预览。\n\n您可以在 BChat 设置中启用链接预览。";
+"view_open_group_invitation_description" = "公开群组邀请";
+"vc_conversation_settings_invite_button_title" = "添加成员";
+"vc_settings_faq_button_title" = "常见问题";
+"vc_settings_survey_button_title" = "反馈 / 调查";
+"vc_settings_support_button_title" = "调试日志";
+"modal_send_seed_title" = "警告";
+"modal_send_seed_explanation" = "这是您的恢复短语。如果您将其发送给他人，对方将可以完全访问您的账户。";
+"modal_send_seed_send_button_title" = "发送";
+"vc_conversation_settings_notify_for_mentions_only_title" = "仅在被提及时通知";
+"view_conversation_title_notify_for_mentions_only" = "仅在被提及时通知";
+"message_deleted" = "此消息已被删除";
+"delete_message_for_me" = "仅为我删除";
+"delete_message_for_everyone" = "为所有人删除";
+"delete_message_for_me_and_recipient" = "为我和 %@ 删除";
+"context_menu_reply" = "回复";
+"context_menu_save" = "保存";
+"context_menu_ban_user" = "封禁用户";
+"context_menu_ban_and_delete_all" = "封禁并删除全部";
+"accessibility_expanding_attachments_button" = "添加附件";
+"accessibility_gif_button" = "GIF";
+"accessibility_document_button" = "文档";
+"accessibility_library_button" = "照片库";
+"accessibility_camera_button" = "相机";
+"accessibility_main_button_collapse" = "收起附件选项";
+"invalid_recovery_phrase" = "恢复短语无效";
+"DISMISS_BUTTON_TEXT" = "关闭";
+/* Button text which opens the settings app */
+"OPEN_SETTINGS_BUTTON" = "设置";
+"call_outgoing" = "您呼叫了 %@";
+"call_incoming" = "%@ 呼叫了您";
+"call_missed" = "来自 %@ 的未接来电";
+"call_rejected" = "已拒绝的通话";
+"call_cancelled" = "已取消的通话";
+"call_timeout" = "无人接听的通话";
+"voice_call" = "语音通话";
+"video_call" = "视频通话";
+"APN_Message" = "您有一条新消息。";
+"APN_Collapsed_Messages" = "您有 %@ 条新消息。";
+"system_mode_theme" = "系统";
+"dark_mode_theme" = "深色";
+"light_mode_theme" = "浅色";
+"PIN_BUTTON_TEXT" = "置顶";
+"UNPIN_BUTTON_TEXT" = "取消置顶";
+"modal_call_missed_tips_title" = "未接来电";
+"modal_call_missed_tips_explanation" = "来自“%@”的通话未接，因为您需要在隐私设置中启用“语音和视频通话”权限。";
+"meida_saved" = "%@ 保存了媒体。";
+"screenshot_taken" = "%@ 进行了截屏。";
+"SEARCH_SECTION_CONTACTS" = "联系人和群组";
+"SEARCH_SECTION_MESSAGES" = "消息";
+"SEARCH_SECTION_RECENT" = "最近";
+"RECENT_SEARCH_LAST_MESSAGE_DATETIME" = "最后一条消息：%@";
+"MESSAGE_REQUESTS_TITLE" = "消息请求";
+"MESSAGE_REQUESTS_EMPTY_TEXT" = "没有待处理的消息请求";
+"MESSAGE_REQUESTS_CLEAR_ALL" = "全部清除";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_TITLE" = "您确定要清除所有消息请求吗？";
+"MESSAGE_REQUESTS_CLEAR_ALL_CONFIRMATION_ACTON" = "清除";
+"MESSAGE_REQUESTS_DELETE_CONFIRMATION_ACTON" = "您确定要删除此消息请求吗？";
+"MESSAGE_REQUESTS_APPROVAL_ERROR_MESSAGE" = "尝试接受此消息请求时出错";
+"MESSAGE_REQUESTS_INFO" = "向该用户发送消息将自动接受其消息请求。";
+"MESSAGE_REQUESTS_ACCEPTED" = "您的消息请求已被接受。";
+"MESSAGE_REQUESTS_NOTIFICATION" = "您有一条新的消息请求";
+"TXT_HIDE_TITLE" = "隐藏";
+"TXT_DELETE_ACCEPT" = "接受";
+"NEW_CONVERSATION_MENU_OPEN_GROUP" = "公开群组";
+"NEW_CONVERSATION_MENU_DIRECT_MESSAGE" = "私信";
+"NEW_CONVERSATION_MENU_CLOSED_GROUP" = "私密群组";
+"modal_call_permission_request_title" = "需要通话权限";
+"modal_call_permission_request_explanation" = "您可以在隐私设置中启用“语音和视频通话”权限。";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_TITLE" = "糟糕，出错了";
+"DEFAULT_OPEN_GROUP_LOAD_ERROR_SUBTITLE" = "请稍后再试";
+
+// New keys added.
+"APP_UPDATE_NAG_ALERT_DISMISS_BUTTON" = "以后再说";
+"APP_UPDATE_NAG_ALERT_MESSAGE_FORMAT" = "版本 %@ 现已在 App Store 上架。";
+"APP_UPDATE_NAG_ALERT_TITLE" = "BChat 有新版本可用";
+"APP_UPDATE_NAG_ALERT_UPDATE_BUTTON" = "更新";
+"ATTACHMENT" = "附件";
+"ATTACHMENT_APPROVAL_CAPTION_LENGTH_LIMIT_REACHED" = "已达到说明文字字数上限。";
+"ATTACHMENT_APPROVAL_CAPTION_PLACEHOLDER" = "添加说明…";
+"ATTACHMENT_APPROVAL_CAPTION_TITLE" = "说明";
+"ATTACHMENT_APPROVAL_FILE_EXTENSION_FORMAT" = "文件类型：%@";
+"ATTACHMENT_APPROVAL_FILE_SIZE_FORMAT" = "大小：%@";
+"ATTACHMENT_APPROVAL_MESSAGE_LENGTH_LIMIT_REACHED" = "已达到消息字数上限";
+"ATTACHMENT_APPROVAL_SEND_BUTTON" = "发送";
+"ATTACHMENT_DEFAULT_FILENAME" = "附件";
+"ATTACHMENT_ERROR_ALERT_TITLE" = "发送附件出错";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_JPEG" = "无法转换图片。";
+"ATTACHMENT_ERROR_COULD_NOT_CONVERT_TO_MP4" = "无法处理视频。";
+"ATTACHMENT_ERROR_COULD_NOT_PARSE_IMAGE" = "无法解析图片。";
+"ATTACHMENT_ERROR_COULD_NOT_REMOVE_METADATA" = "无法移除图片的元数据。";
+"ATTACHMENT_ERROR_COULD_NOT_RESIZE_IMAGE" = "无法调整图片大小。";
+"ATTACHMENT_ERROR_FILE_SIZE_TOO_LARGE" = "附件过大。";
+"ATTACHMENT_ERROR_INVALID_DATA" = "附件包含无效内容。";
+"ATTACHMENT_ERROR_INVALID_FILE_FORMAT" = "附件文件格式无效。";
+"ATTACHMENT_ERROR_MISSING_DATA" = "附件为空。";
+"ATTACHMENT_PICKER_DOCUMENTS_FAILED_ALERT_TITLE" = "选择文档失败。";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_BODY" = "请为该文件或文件夹创建压缩包，然后尝试发送压缩包。";
+"ATTACHMENT_PICKER_DOCUMENTS_PICKED_DIRECTORY_FAILED_ALERT_TITLE" = "不支持的文件";
+"ATTACHMENT_TYPE_VOICE_MESSAGE" = "语音消息";
+"BACKUP_EXPORT_ERROR_COULD_NOT_EXPORT" = "无法导出备份数据。";
+"BACKUP_EXPORT_ERROR_INVALID_CLOUDKIT_RESPONSE" = "服务响应无效";
+"BACKUP_EXPORT_PHASE_CLEAN_UP" = "正在清理备份";
+"BACKUP_EXPORT_PHASE_CONFIGURATION" = "正在初始化备份";
+"BACKUP_EXPORT_PHASE_DATABASE_EXPORT" = "正在导出数据";
+"BACKUP_EXPORT_PHASE_EXPORT" = "正在导出备份";
+"BACKUP_EXPORT_PHASE_UPLOAD" = "正在上传备份";
+"BACKUP_IMPORT_ERROR_COULD_NOT_IMPORT" = "无法导入备份。";
+"BACKUP_IMPORT_PHASE_CONFIGURATION" = "正在配置备份";
+"BACKUP_IMPORT_PHASE_DOWNLOAD" = "正在下载备份数据";
+"BACKUP_IMPORT_PHASE_FINALIZING" = "正在完成备份";
+"BACKUP_IMPORT_PHASE_IMPORT" = "正在导入备份。";
+"BACKUP_IMPORT_PHASE_RESTORING_DATABASE" = "正在恢复数据库";
+"BACKUP_IMPORT_PHASE_RESTORING_FILES" = "正在恢复文件";
+"BACKUP_RESTORE_DECISION_TITLE" = "有可用备份";
+"BACKUP_RESTORE_DESCRIPTION" = "正在恢复备份";
+"BACKUP_RESTORE_PROGRESS" = "进度";
+"BACKUP_RESTORE_STATUS" = "状态";
+"BACKUP_UNEXPECTED_ERROR" = "意外的备份错误";
+"BLOCK_LIST_BLOCK_BUTTON" = "屏蔽";
+"BLOCK_LIST_BLOCK_USER_TITLE_FORMAT" = "屏蔽 %@？";
+"BLOCK_LIST_UNBLOCK_TITLE_FORMAT" = "解除屏蔽 %@？";
+"BLOCK_LIST_UNBLOCK_BUTTON" = "解除屏蔽";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_MESSAGE_FORMAT" = "已屏蔽 %@。";
+"BLOCK_LIST_VIEW_BLOCKED_ALERT_TITLE" = "用户已被屏蔽";
+"BLOCK_LIST_VIEW_UNBLOCKED_ALERT_TITLE_FORMAT" = "已解除对 %@ 的屏蔽。";
+"BLOCK_LIST_VIEW_UNBLOCKED_GROUP_ALERT_BODY" = "现有成员现在可以再次将您添加到群组。";
+"BLOCK_USER_BEHAVIOR_EXPLANATION" = "被屏蔽的用户将无法呼叫您或向您发送消息。";
+"BUTTON_DONE" = "完成";
+"BUTTON_SELECT" = "选择";
+"CHECK_FOR_BACKUP_DO_NOT_RESTORE" = "不恢复";
+"CHECK_FOR_BACKUP_RESTORE" = "恢复";
+"CLOUDKIT_STATUS_COULD_NOT_DETERMINE" = "BChat 无法确定您的 iCloud 账户状态。请在 iOS“设置”应用中登录您的 iCloud 账户，以备份您的 BChat 数据。";
+"CLOUDKIT_STATUS_NO_ACCOUNT" = "没有 iCloud 账户。请在 iOS“设置”应用中登录您的 iCloud 账户，以备份您的 BChat 数据。";
+"CLOUDKIT_STATUS_RESTRICTED" = "BChat 被拒绝访问您的 iCloud 账户以进行备份。请在 iOS“设置”应用中授予 BChat 访问您 iCloud 账户的权限，以备份您的 BChat 数据。";
+"CONFIRM_LEAVE_GROUP_DESCRIPTION" = "您将无法再在此群组中发送或接收消息。";
+"CONFIRM_LEAVE_GROUP_TITLE" = "您确定要离开吗？";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_MESSAGE" = "此操作无法撤销。";
+"CONVERSATION_DELETE_CONFIRMATION_ALERT_TITLE" = "删除对话？";
+"CONVERSATION_SEARCH_NO_RESULTS" = "无匹配项";
+"CONVERSATION_SEARCH_ONE_RESULT" = "1 个匹配项";
+"CONVERSATION_SEARCH_RESULTS_FORMAT" = "第 %d 个，共 %d 个匹配项";
+"CONVERSATION_SETTINGS" = "对话设置";
+"CONVERSATION_SETTINGS_BLOCK_THIS_USER" = "屏蔽此用户";
+"CONVERSATION_SETTINGS_MUTE_ACTION_SHEET_TITLE" = "静音";
+"CONVERSATION_SETTINGS_MUTE_LABEL" = "静音";
+"CONVERSATION_SETTINGS_MUTE_NOT_MUTED" = "未静音";
+"CONVERSATION_SETTINGS_MUTE_ONE_DAY_ACTION" = "静音一天";
+"CONVERSATION_SETTINGS_MUTE_ONE_HOUR_ACTION" = "静音一小时";
+"CONVERSATION_SETTINGS_MUTE_ONE_MINUTE_ACTION" = "静音一分钟";
+"CONVERSATION_SETTINGS_MUTE_ONE_WEEK_ACTION" = "静音一周";
+"CONVERSATION_SETTINGS_MUTE_ONE_YEAR_ACTION" = "静音一年";
+"CONVERSATION_SETTINGS_MUTED_UNTIL_FORMAT" = "直到 %@";
+"CONVERSATION_SETTINGS_SEARCH" = "搜索对话";
+"CONVERSATION_SETTINGS_UNMUTE_ACTION" = "取消静音";
+"CROP_SCALE_IMAGE_VIEW_TITLE" = "移动和缩放";
+"DATABASE_VIEW_OVERLAY_SUBTITLE" = "这可能需要几分钟。";
+"DATABASE_VIEW_OVERLAY_TITLE" = "正在优化数据库";
+"DATE_HOURS_AGO_FORMAT" = "%@ 小时前";
+"DATE_MINUTES_AGO_FORMAT" = "%@ 分钟前";
+"DATE_NOW" = "现在";
+"DATE_TODAY" = "今天";
+"DATE_YESTERDAY" = "昨天";
+"DISAPPEARING_MESSAGES_CONFIGURATION_GROUP_EXISTING_FORMAT" = "此对话中的消息将在 %@ 后消失。";
+"EDIT_GROUP_ACTION" = "编辑群组";
+"GALLERY_TILES_EMPTY_GALLERY" = "此对话中没有任何媒体。";
+"GALLERY_TILES_LOADING_MORE_RECENT_LABEL" = "正在加载较新的媒体…";
+"GALLERY_TILES_LOADING_OLDER_LABEL" = "正在加载较早的媒体…";
+"GIF_PICKER_ERROR_FETCH_FAILURE" = "获取所请求的 GIF 失败。请确认您已联网。";
+"GIF_PICKER_ERROR_GENERIC" = "发生未知错误。";
+"GIF_PICKER_FAILURE_ALERT_TITLE" = "无法选择 GIF";
+"GIF_PICKER_VIEW_MISSING_QUERY" = "请输入搜索内容。";
+"GIF_VIEW_SEARCH_ERROR" = "出错。点按重试。";
+"GIF_VIEW_SEARCH_NO_RESULTS" = "无结果。";
+"GROUP_CREATED" = "群组已创建";
+"GROUP_MEMBER_JOINED" = " %@ 加入了群组。 ";
+"GROUP_MEMBER_LEFT" = " %@ 离开了群组。 ";
+"GROUP_MEMBER_REMOVED" = " %@ 已被移出群组。 ";
+"GROUP_MEMBERS_REMOVED" = " %@ 已被移出群组。 ";
+"GROUP_TITLE_CHANGED" = "标题现为“%@”。 ";
+"GROUP_UPDATED" = "群组已更新。";
+"GROUP_YOU_LEFT" = "您已离开群组。";
+"YOU_WERE_REMOVED" = " 您已被移出群组。 ";
+"IMAGE_PICKER_CAN_SELECT_NO_MORE_TOAST_FORMAT" = "您最多只能分享 %@ 个项目。";
+"IMAGE_PICKER_FAILED_TO_PROCESS_ATTACHMENTS" = "选择附件失败。";
+"INVALID_AUDIO_FILE_ALERT_ERROR_MESSAGE" = "音频文件无效。";
+"KEEP_MESSAGES_FOREVER" = "消息不会消失。";
+"LEAVE_BUTTON_TITLE" = "离开";
+"LEAVE_GROUP_ACTION" = "离开群组";
+"LONG_TEXT_VIEW_TITLE" = "消息";
+"MEDIA_DETAIL_VIEW_ALL_MEDIA_BUTTON" = "所有媒体";
+"MEDIA_FROM_LIBRARY_BUTTON" = "照片库";
+"MEDIA_GALLERY_DELETE_MULTIPLE_MESSAGES_FORMAT" = "删除 %d 条消息";
+"MEDIA_GALLERY_DELETE_SINGLE_MESSAGE" = "删除消息";
+"MEDIA_GALLERY_LANDSCAPE_TITLE_FORMAT" = "%@ 于 %@";
+"MEDIA_GALLERY_SENDER_NAME_YOU" = "您";
+"MEDIA_GALLERY_THIS_MONTH_HEADER" = "本月";
+"MESSAGE_STATUS_DELIVERED" = "已送达";
+"MESSAGE_STATUS_FAILED" = "发送失败。";
+"MESSAGE_STATUS_FAILED_SHORT" = "失败";
+"MESSAGE_STATUS_READ" = "已读";
+"MESSAGE_STATUS_RECIPIENT_SKIPPED" = "已跳过";
+"MESSAGE_STATUS_SENDING" = "正在发送…";
+"MESSAGE_STATUS_SENT" = "已发送";
+"MESSAGE_STATUS_UPLOADING" = "正在上传…";
+"MISSING_MEDIA_LIBRARY_PERMISSION_MESSAGE" = "您可以在 iOS“设置”应用中启用此权限。";
+"MISSING_MEDIA_LIBRARY_PERMISSION_TITLE" = "此功能需要 BChat 访问您的照片。";
+"MUTE_BEHAVIOR_EXPLANATION" = "您不会收到已静音对话的通知。";
+"NEW_GROUP_MESSAGE_NOTIFICATION_TITLE" = "%@ 发给 %@";
+"NOTIFICATION_BODY_PHONE_LOCKED_FORMAT" = "您的 %@ 重启期间，您可能收到了消息。";
+"NOTIFICATIONS_FOOTER_WARNING" = "由于 Apple 推送框架存在已知问题，只有在消息发送后 30 秒内获取到消息时，才会显示消息预览。因此，应用角标可能不准确。";
+"NOTIFICATIONS_SECTION_INAPP" = "应用打开时播放";
+"NOTIFICATIONS_SECTION_SOUNDS" = "声音";
+"NOTIFICATIONS_SENDER_AND_MESSAGE" = "名称和内容";
+"NOTIFICATIONS_SENDER_ONLY" = "仅名称";
+"NOTIFICATIONS_NONE" = "无名称和内容";
+"NOTIFICATIONS_SHOW" = "显示";
+"BUTTON_OK" = "好";
+"OTHER_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ 关闭了阅后即焚消息。";
+"OTHER_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "%@ 将阅后即焚消息时间设置为 %@";
+"PHOTO_CAPTURE_GENERIC_ERROR" = "无法拍摄图片。";
+"PHOTO_CAPTURE_UNABLE_TO_CAPTURE_IMAGE" = "无法拍摄图片。";
+"PHOTO_CAPTURE_UNABLE_TO_INITIALIZE_CAMERA" = "配置相机失败。";
+"PHOTO_PICKER_UNNAMED_COLLECTION" = "未命名相簿";
+"PUSH_MANAGER_MARKREAD" = "标记为已读";
+"PUSH_MANAGER_REPLY" = "回复";
+"REGISTRATION_ERROR_BLANK_VERIFICATION_CODE" = "在您验证我们发送给您的验证码之前，我们无法激活您的账户。";
+"SCREEN_LOCK_ACTIVITY_TIMEOUT_NONE" = "立即";
+"SCREEN_LOCK_REASON_UNLOCK_SCREEN_LOCK" = "请验证身份以打开 BChat。";
+"SCREEN_LOCK_UNLOCK_FAILED" = "验证失败";
+"SEND_MEDIA_ABANDON_TITLE" = "放弃媒体？";
+"SEND_MEDIA_CONFIRM_ABANDON_ALBUM" = "放弃媒体";
+"SEND_MEDIA_RETURN_TO_CAMERA" = "返回相机";
+"SEND_MEDIA_RETURN_TO_MEDIA_LIBRARY" = "返回媒体库";
+"SETTINGS_AUDIO_DEFAULT_TONE_LABEL_FORMAT" = "%@（默认）";
+"SETTINGS_BACKUP" = "备份";
+"SETTINGS_BACKUP_BACKUP_NOW" = "立即备份";
+"SETTINGS_BACKUP_CANCEL_BACKUP" = "取消备份";
+"SETTINGS_BACKUP_ENABLING_SWITCH" = "已启用备份";
+"SETTINGS_BACKUP_ICLOUD_STATUS" = "iCloud 状态";
+"SETTINGS_BACKUP_IMPORT_STATUS_FAILED" = "备份恢复失败";
+"SETTINGS_BACKUP_IMPORT_STATUS_IDLE" = "备份恢复空闲";
+"SETTINGS_BACKUP_IMPORT_STATUS_IN_PROGRESS" = "备份恢复进行中";
+"SETTINGS_BACKUP_IMPORT_STATUS_SUCCEEDED" = "备份恢复成功";
+"SETTINGS_BACKUP_PHASE" = "阶段";
+"SETTINGS_BACKUP_PROGRESS" = "进度";
+"SETTINGS_BACKUP_STATUS" = "状态";
+"SETTINGS_BACKUP_STATUS_FAILED" = "备份失败";
+"SETTINGS_BACKUP_STATUS_IDLE" = "等待中";
+"SETTINGS_BACKUP_STATUS_IN_PROGRESS" = "正在备份";
+"SETTINGS_BACKUP_STATUS_SUCCEEDED" = "备份成功";
+"SETTINGS_CLEAR_HISTORY" = "清除对话记录";
+"SETTINGS_DELETE_HISTORYLOG_CONFIRMATION_BUTTON" = "全部删除";
+"SETTINGS_HISTORYLOG_TITLE" = "清除对话记录";
+"SETTINGS_ITEM_NOTIFICATION_SOUND" = "消息提示音";
+"SETTINGS_LINK_PREVIEWS" = "发送链接预览";
+"SETTINGS_LINK_PREVIEWS_FOOTER" = "大多数网址都支持预览。";
+"SETTINGS_LINK_PREVIEWS_HEADER" = "链接预览";
+"SETTINGS_CALLS" = "语音和视频通话";
+"SETTINGS_WALLET" = "启动钱包";
+"SETTINGS_WALLET_PAY_AS_YOU_CHAT" = "边聊边付";
+"SETTINGS_CALLS_FOOTER" = "允许接听其他用户的语音和视频通话。";
+"SETTINGS_WALLET_FOOTER" = "启用钱包后，您可以发送和接收 BDX";
+"SETTINGS_WALLET_FOOTER_PAY_AS_YOU_CHAT" = "启用“边聊边付”后，您可以直接在聊天窗口发送和接收 BDX";
+"SETTINGS_CALLS_HEADER" = "通话";
+"SETTINGS_WALLET_HEADER" = "钱包（测试版）";
+"SETTINGS_WALLET_HEADER_PAY_AS_YOU_CHAT" = "边聊边付";
+"SETTINGS_NOTIFICATION_CONTENT_TITLE" = "通知内容";
+"SETTINGS_READ_RECEIPT" = "已读回执";
+"SETTINGS_READ_RECEIPTS_SECTION_FOOTER" = "查看并分享消息何时被阅读。此设置为可选项，适用于所有对话。";
+"SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT" = "屏幕锁定超时";
+"SETTINGS_SCREEN_LOCK_SECTION_TITLE" = "屏幕锁定";
+"SETTINGS_SCREEN_LOCK_SWITCH_LABEL" = "屏幕锁定";
+"SETTINGS_SECTION_SOUNDS" = "声音";
+"SETTINGS_SECURITY_TITLE" = "屏幕安全";
+"SETTINGS_TYPING_INDICATORS" = "输入状态提示";
+"SOUNDS_NONE" = "无";
+"TIME_AMOUNT_DAYS" = "%@ 天";
+"TIME_AMOUNT_DAYS_SHORT_FORMAT" = "%@天";
+"TIME_AMOUNT_HOURS" = "%@ 小时";
+"TIME_AMOUNT_HOURS_SHORT_FORMAT" = "%@时";
+"TIME_AMOUNT_MINUTES" = "%@ 分钟";
+"TIME_AMOUNT_MINUTES_SHORT_FORMAT" = "%@分";
+"TIME_AMOUNT_SECONDS" = "%@ 秒";
+"TIME_AMOUNT_SECONDS_SHORT_FORMAT" = "%@秒";
+"TIME_AMOUNT_SINGLE_DAY" = "%@ 天";
+"TIME_AMOUNT_SINGLE_HOUR" = "%@ 小时";
+"TIME_AMOUNT_SINGLE_MINUTE" = "%@ 分钟";
+"TIME_AMOUNT_SINGLE_WEEK" = "%@ 周";
+"TIME_AMOUNT_WEEKS" = "%@ 周";
+"TIME_AMOUNT_WEEKS_SHORT_FORMAT" = "%@周";
+"TXT_CANCEL_TITLE" = "取消";
+"TXT_DELETE_TITLE" = "删除";
+"VOICE_MESSAGE_FILE_NAME" = "语音消息";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_MESSAGE" = "点按并按住以录制语音消息。";
+"VOICE_MESSAGE_TOO_SHORT_ALERT_TITLE" = "语音消息";
+"YOU_DISABLED_DISAPPEARING_MESSAGES_CONFIGURATION" = "您关闭了阅后即焚消息。";
+"YOU_UPDATED_DISAPPEARING_MESSAGES_CONFIGURATION" = "您将阅后即焚消息时间设置为 %@";
+
+// New Keys added.
+"vc_landing_title_2" = "您的 BChat 从这里开始...";
+"vc_landing_register_button_title" = "创建 BChat ID";
+"vc_landing_restore_button_title" = "继续使用 BChat";
+"vc_landing_link_button_title" = "关联设备";
+"view_fake_chat_bubble_1" = "BChat 是什么？";
+"view_fake_chat_bubble_2" = "这是一款去中心化的加密通讯应用";
+"view_fake_chat_bubble_3" = "所以它不会收集我的个人信息或对话元数据吗？它是如何工作的？";
+"view_fake_chat_bubble_4" = "结合使用先进的匿名路由和端到端加密技术。";
+"view_fake_chat_bubble_5" = "朋友不会让朋友使用不安全的通讯工具。不客气。";
+"vc_register_title" = "向您的 BChat ID 问好";
+"vc_register_explanation" = "您的 BChat ID 是他人在 BChat 上联系您的唯一地址。它与您的真实身份毫无关联，因此 BChat ID 在设计上是完全匿名且私密的。";
+"vc_restore_title" = "恢复您的账户";
+"vc_restore_explanation" = "输入注册时提供给您的恢复短语以恢复您的账户。";
+"vc_restore_seed_text_field_hint" = "输入您的恢复短语";
+"vc_link_device_title" = "关联设备";
+"vc_link_device_scan_qr_code_tab_title" = "扫描二维码";
+"vc_display_name_title_2" = "选择您的显示名称";
+"vc_display_name_explanation" = "这将是您使用 BChat 时的名称。可以是您的真实姓名、别名或任何您喜欢的名称。";
+"vc_display_name_text_field_hint" = "输入显示名称";
+"vc_display_name_display_name_missing_error" = "请选择一个显示名称";
+"vc_display_name_display_name_too_long_error" = "请选择更短的显示名称";
+"vc_pn_mode_recommended_option_tag" = "推荐";
+"vc_pn_mode_no_option_picked_modal_title" = "请选择一个选项";
+"vc_home_empty_state_message" = "您还没有任何联系人";
+"vc_home_empty_state_button_title" = "开始 BChat";
+"vc_seed_title" = "您的恢复短语";
+"vc_seed_title_2" = "认识您的恢复短语";
+"vc_seed_explanation" = "您的恢复短语是 BChat ID 的主密钥——如果您无法再访问设备，可以用它来恢复 BChat ID。请将恢复短语存放在安全的地方，不要告诉任何人。";
+"vc_seed_reveal_button_title" = "按住以显示";
+"view_seed_reminder_subtitle_1" = "保存恢复短语以保护您的账户";
+"view_seed_reminder_subtitle_2" = "按住被遮盖的词语即可显示恢复短语，然后妥善保存，以保护您的 BChat ID。";
+"view_seed_reminder_subtitle_3" = "请务必将恢复短语存放在安全的地方";
+"vc_path_title" = "路径";
+"vc_path_explanation" = "BChat 通过 BChat 去中心化网络中的多个服务节点路由您的消息，从而隐藏您的 IP。以下是您的连接当前经过的国家/地区：";
+"vc_path_device_row_title" = "您";
+"vc_path_guard_node_row_title" = "入口节点";
+"vc_path_service_node_row_title" = "服务节点";
+"vc_path_destination_row_title" = "目的地";
+"vc_path_learn_more_button_title" = "了解更多";
+"vc_create_private_chat_title" = "新建 BChat";
+"vc_create_private_chat_enter_bchat_id_tab_title" = "输入 BChat ID";
+"vc_create_private_chat_scan_qr_code_tab_title" = "扫描二维码";
+"vc_create_private_chat_scan_qr_code_explanation" = "扫描用户的二维码以开始 BChat。点按账户设置中的二维码图标即可找到二维码。";
+"vc_enter_public_key_explanation" = "用户可以进入账户设置并点按“分享 BChat ID”，或分享其二维码来分享 BChat ID。";
+"vc_scan_qr_code_camera_access_explanation" = "BChat 需要访问相机才能扫描二维码";
+"vc_scan_qr_code_grant_camera_access_button_title" = "授予相机访问权限";
+"vc_create_closed_group_title" = "新建私密群组";
+"vc_create_closed_group_text_field_hint" = "输入群组名称";
+"vc_create_closed_group_empty_state_message" = "您还没有任何联系人";
+"vc_create_closed_group_empty_state_button_title" = "开始 BChat";
+"vc_create_closed_group_group_name_missing_error" = "请输入群组名称";
+"vc_create_closed_group_group_name_too_long_error" = "请输入更短的群组名称";
+"vc_create_closed_group_too_many_group_members_error" = "私密群组的成员不能超过 100 人";
+"vc_join_public_chat_title" = "加入公开群组";
+"vc_join_public_chat_enter_group_url_tab_title" = "公开群组网址";
+"vc_join_public_chat_scan_qr_code_tab_title" = "扫描二维码";
+"vc_join_public_chat_scan_qr_code_explanation" = "扫描您想加入的公开群组的二维码";
+"vc_enter_chat_url_text_field_hint" = "输入公开群组网址";
+"vc_settings_title" = "设置";
+"vc_settings_display_name_text_field_hint" = "输入显示名称";
+"vc_settings_display_name_missing_error" = "请选择一个显示名称";
+"vc_settings_display_name_too_long_error" = "请选择更短的显示名称";
+"vc_settings_privacy_button_title" = "设置";
+"vc_settings_notifications_button_title" = "通知";
+"vc_settings_recovery_phrase_button_title" = "恢复短语";
+"vc_settings_clear_all_data_button_title" = "清除数据";
+"vc_notification_settings_title" = "通知";
+"vc_privacy_settings_title" = "设置";
+"preferences_notifications_strategy_category_title" = "通知策略";
+"modal_seed_title" = "您的恢复短语";
+"modal_seed_explanation" = "这是您的恢复短语。您可以用它在新设备上恢复或迁移您的 BChat ID。";
+"modal_clear_all_data_title" = "清除所有数据";
+"modal_clear_all_data_explanation" = "这将永久删除您的消息、BChat 和联系人。";
+"modal_clear_all_data_explanation_2" = "您想只清除此设备，还是删除整个账户？";
+"dialog_clear_all_data_deletion_failed_1" = "有 1 个服务节点未删除数据。服务节点 ID：%@。";
+"dialog_clear_all_data_deletion_failed_2" = "有 %@ 个服务节点未删除数据。服务节点 ID：%@。";
+"modal_clear_all_data_device_only_button_title" = "仅此设备";
+"modal_clear_all_data_entire_account_button_title" = "整个账户";
+"vc_qr_code_title" = "二维码";
+"vc_qr_code_view_my_qr_code_tab_title" = "查看我的二维码";
+"vc_qr_code_view_scan_qr_code_tab_title" = "扫描二维码";
+"vc_qr_code_view_scan_qr_code_explanation" = "扫描他人的二维码以开始与对方对话";
+"vc_view_my_qr_code_explanation" = "这是您的二维码。其他用户可以扫描它来与您开始 BChat。";
+
+// Add Missing keys.
+
+"continue_2" = "继续";
+"copy" = "复制";
+"next" = "下一步";
+"share" = "分享";
+"EMOJI_CATEGORY_RECENTS_NAME" = "最近使用";
+"EMOJI_CATEGORY_SMILEYSANDPEOPLE_NAME" = "表情与人物";
+"EMOJI_CATEGORY_ANIMALS_NAME" = "动物与自然";
+"EMOJI_CATEGORY_FOOD_NAME" = "食物与饮料";
+"EMOJI_CATEGORY_ACTIVITIES_NAME" = "活动";
+"EMOJI_CATEGORY_TRAVEL_NAME" = "旅行与地点";
+"EMOJI_CATEGORY_OBJECTS_NAME" = "物体";
+"EMOJI_CATEGORY_SYMBOLS_NAME" = "符号";
+"EMOJI_CATEGORY_FLAGS_NAME" = "旗帜";
+"vc_ok_title" = "好";
+"CLEAR_BUTTON" = "清除";
+"DONE_BUTTON_NEW" = "完成";
+"CANECEL_BUTTON_NEW" = "取消";
+"SHARE_OPTION_NEW" = "分享";
+"SAVA_OPTION_NEW" = "保存";
+"Next_Button_New" = "下一步";
+"invalid_bchat_id" = "无效的 BChat ID";
+"vc_conversation_settings_copy_bchat_id_button_title" = "复制 BChat ID";
+"BCHAT_ID_NEW" = "BChat ID";
+"BCHAT_ID_COPIED_NEW" = "您的 BChat ID 已复制到剪贴板";
+"INVALID_BCHAT_ID_NEW" = "无效的 BChat ID";
+"ENTER_CHAT_ID_NEW" = "输入 BChat ID 或 BNS 名称";
+"BCHAT_INFO_TITLE_LABEL" = "您的 BChat ID 就像您的用户名。您可以将它分享给朋友以开始对话。";
+"DISPLAY_NAME_NEW" = "显示名称";
+"ENTER_NAME_TITLE_NEW" = "输入名称";
+"NAME_TITLE_NEW" = "显示名称";
+"PROFILE_PICTURE_NEW" = "头像";
+"REMOVE_PICTURE_ACTION_NEW" = "移除头像";
+"LETS_BCHAT_NEW" = "一起用 BChat 吧";
+"NEW_CHAT_NEW" = "新建聊天";
+"CREATE_GROUP" = "创建秘密群组 +";
+"SECRET_GROUP_TITLE" = "秘密群组";
+"Enter_Group_Url_New" = "输入群组网址";
+"SOCIAL_GROUP_TITLE" = "社交群组";
+"SEARCH_CONTACT_NEW" = "搜索联系人";
+"COULDN_NOT_JOIN" = "无法加入";
+"SCAN_SUB_TITLE_FOR_NEWCHAT" = "扫描用户的二维码以开始 BChat。点按账户设置中的二维码图标即可找到二维码";
+"VALID_URL_CHECKING" = "请检查您输入的网址，然后重试。";
+"SCAN_SOCIAL_GROUP_MESSAGE" = "扫描社交群组的二维码以加入该群组。二维码可在社交群组网站链接中找到。";
+"ERROR_MSG" = "错误";
+"ERROR_SCANNING_PLS_TRY_AGAIN" = "扫描失败。请重试";
+"shareExtensionDatabaseError" = "打开数据库时出现问题。请重启应用后重试。";
+"shareExtensionNoAccountError" = "哎呀！您似乎还没有 BChat 账户。您需要先在 BChat 应用中创建账户，然后才能分享。";
+"context_menu_message_detail" = "消息详情";
+"MESSAGE_REQUESTS_ACCEPTED_BY_YOU" = "您已接受消息请求";
+"EMOJI_REACTS_NOTIFICATION" = "对您的消息做出了回应 %@";
+
+"YOUR_CHAT_ID_NEW" = "您的聊天 ID";
+
+"MY_ACCOUNT_BNS_VERIFIED" = "BNS 已验证";
+"MY_ACCOUNT_SCAN_QR_CODE" = "扫描二维码";
+
+// Hardcoded keys.
+/* ===== Common / shared ===== */
+"COMMON_ANONYMOUS" = "匿名";
+"COMMON_UNKNOWN_GROUP" = "未知群组";
+"COMMON_AN_ERROR_OCCURRED" = "发生错误。";
+"COMMON_CHECK_INTERNET_AND_RETRY" = "请检查您的网络连接后重试。";
+"COMMON_ARE_YOU_SURE_CANNOT_BE_UNDONE" = "确定吗？此操作无法撤销。";
+"COMMON_CANNOT_BE_UNDONE" = "此操作无法撤销。";
+"COMMON_PRIVACY_SETTINGS" = "隐私设置";
+"COMMON_RESEND" = "重新发送";
+"COMMON_BACK" = "返回";
+"COMMON_REMOVE" = "移除";
+"COMMON_MUTED" = "已静音";
+"COMMON_CHAT_ID" = "聊天 ID";
+"APPLICATION_NAME" = "BChat";
+"MESSAGE" = "消息";
+"accessibility_share_contact_button" = "分享联系人";
+
+/* ===== Language screen / My account (keys already used in code but missing in English) ===== */
+
+/* ===== Call screen (in-call) and call banner ===== */
+"CALL_END_TO_END_ENCRYPTED" = "端到端加密";
+"CALL_CONNECTING" = "正在连接...";
+"CALL_RECONNECTING" = "正在重新连接...";
+"CALL_CALLING" = "正在呼叫...";
+"CALL_INCOMING" = "来电...";
+"CALL_ENDED" = "通话已结束";
+"CALL_PERSON" = "对方";
+"CALL_CANT_START" = "无法发起通话。";
+"CALL_CANT_ANSWER" = "无法接听通话。";
+"CALL_PREVIEW" = "预览";
+"CALL_TAP_TO_RETURN" = "点按返回通话";
+"CALL_IN_PROGRESS" = "通话进行中";
+
+/* ===== Conversation – call message cells ===== */
+"CALL_MSG_TAP_TO_CALL_BACK" = "点按回拨";
+"CALL_MSG_CALL" = "通话";
+"CALL_MSG_NO_ANSWER" = "未接听";
+
+/* ===== Conversation (chat) screen ===== */
+"CONVERSATION_SEARCH_GIF" = "搜索 GIF";
+"CONVERSATION_GIF_METADATA_WARNING" = "发送 GIF 时，您的元数据将无法获得完整保护";
+"CONVERSATION_TEXT_LIMIT_EXCEEDED" = "已超出文字限制：单条消息最多 4096 个字符";
+"CONVERSATION_CHAT_WITH_CONTACT_NOW" = "您现在要与此联系人聊天吗？";
+"CONVERSATION_COPY_MASTER_NODE_INFO" = "复制主节点信息";
+"CONVERSATION_REPORT_DELETE_TITLE" = "举报并删除";
+"CONVERSATION_REPORT_DELETE_MESSAGE" = "此消息将转发给 BChat 团队并被删除。";
+"CONVERSATION_REPORT_MESSAGE" = "此消息将被举报给 BChat 团队。";
+"CONVERSATION_SAVE_TO_GALLERY_TITLE" = "保存到相册？";
+"CONVERSATION_SAVE_TO_GALLERY_MESSAGE" = "将此媒体保存到相册后，设备上的其他应用将可以访问它。";
+"CONVERSATION_BAN_USER_MESSAGE" = "这将把所选用户从此聊天室封禁，但不会将其从其他聊天室封禁。";
+"CONVERSATION_BAN_AND_DELETE_MESSAGE" = "这将把所选用户从此聊天室封禁，并删除其发送的所有消息，但不会将其从其他聊天室封禁，也不会删除其在其他聊天室发送的消息。";
+"CONVERSATION_DECLINE_REQUEST_CONFIRM" = "拒绝此请求将永久屏蔽该用户，确定吗？";
+"CONVERSATION_DELETE_CHAT_TITLE" = "删除聊天";
+"CONVERSATION_DELETE_CHAT_CONFIRM" = "确定要删除与此联系人的聊天吗？";
+"CONVERSATION_YOU_BLOCKED_FORMAT" = "您已屏蔽 %@！点按此处取消屏蔽。";
+"CONVERSATION_FILE" = "文件";
+"CONVERSATION_AUDIO" = "音频";
+"CONVERSATION_VIEW_ALL" = "查看全部";
+"CONVERSATION_VIEW_CONTACTS" = "查看联系人";
+"CONVERSATION_VOICE_PAUSE" = "暂停";
+
+/* ===== Message details ===== */
+"MSG_DETAILS_NO_NETWORK" = "无网络连接";
+"MSG_DETAILS_SENDING" = "发送中";
+
+/* ===== Conversation settings (old screen) ===== */
+"CONV_SETTINGS_ENTER_NAME" = "输入名称";
+"CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT" = "%@后消失";
+"CONV_SETTINGS_DISAPPEAR_EXPLANATION" = "启用后，您与 %@ 之间的消息在被查看后将会消失。";
+
+/* ===== Chat settings screen ===== */
+"CHAT_SETTINGS_CONTACT_BLOCKED" = "此联系人已被屏蔽。如需更改，请取消屏蔽。";
+"CHAT_SETTINGS_DEFAULT" = "默认";
+"CHAT_SETTINGS_DISAPPEAR" = "消失";
+"CHAT_SETTINGS_AFTER_1_DAY" = "1 天后";
+"CHAT_SETTINGS_DELETE_GROUP_CREATOR" = "由于您是此群组的创建者，该群组将对所有人删除。此操作无法撤销。";
+"CHAT_SETTINGS_REPORT_USER_FORMAT" = "举报 %@";
+"CHAT_SETTINGS_REPORT_USER_MESSAGE" = "此用户将被举报给 BChat 团队。";
+
+/* ===== Home (chat list) ===== */
+"HOME_START_A_CHAT" = "开始聊天";
+"HOME_DELETE_CONVERSATION_TITLE" = "删除会话？";
+"HOME_HIDE_REQUEST_TITLE" = "隐藏消息请求？";
+"HOME_HIDE_REQUEST_MESSAGE" = "隐藏后，您可以在“设置”>“消息请求”中访问它们。";
+"HOME_ARCHIVE" = "归档";
+"HOME_NAME_AND_OTHERS_FORMAT" = "%1$@ 等 %2$@ 人";
+
+/* ===== Archived chats ===== */
+"ARCHIVE_SETTINGS_TITLE" = "归档设置";
+"ARCHIVE_INFO_FORMAT" = "收到新消息时，这些聊天将保持%@状态。点按可更改";
+"ARCHIVE_STATUS_ARCHIVED" = "已归档";
+"ARCHIVE_STATUS_UNARCHIVED" = "未归档";
+"ARCHIVE_UNARCHIVE" = "取消归档";
+
+/* ===== Join open group modal ===== */
+"JOIN_GROUP_TITLE_FORMAT" = "加入 %@？";
+"JOIN_GROUP_CONFIRM_FORMAT" = "确定要加入公开群组 %@ 吗？";
+"JOIN_GROUP_BUTTON" = "加入";
+
+/* ===== Permission modals and alerts ===== */
+"PERMISSION_ACCESS_REQUIRED_FORMAT" = "BChat 需要“%@”权限才能继续。您可以在 iOS 设置中启用该权限。";
+"PERMISSION_CAMERA_QR" = "BChat 需要相机权限才能扫描二维码。";
+"PERMISSION_CAMERA_ENABLE_HINT" = "您可以在设备设置中启用相机权限。";
+
+/* ===== Create / edit group ===== */
+"CREATE_GROUP_PLEASE_WAIT" = "正在创建群组，请稍候...";
+"CREATE_GROUP_FAILED_TITLE" = "无法创建群组";
+"EDIT_GROUP_FAILED_TITLE" = "无法更新群组";
+"EDIT_GROUP_CANT_LEAVE_WHILE_EDITING" = "在添加或移除其他成员时无法退出。";
+
+/* ===== Link BNS ===== */
+"LINK_BNS_DECRYPT_FAILED" = "无法解密 BNS 名称";
+"LINK_BNS_VERIFIED" = "已验证";
+
+/* ===== Media viewer ===== */
+"MEDIA_DOWNLOADED_SUCCESSFULLY" = "下载成功";
+"MEDIA_DOWNLOAD_COMPLETE_TITLE" = "下载完成";
+"MEDIA_DOWNLOAD_COMPLETE_MESSAGE" = "文件已下载并保存到您的文档。";
+"GIF_PICKER_TITLE" = "GIF";
+
+/* ===== My account ===== */
+"MY_ACCOUNT_TITLE" = "我的账户";
+"MY_ACCOUNT_SETTINGS_TITLE" = "账户设置";
+"MY_ACCOUNT_CHOOSE_IMAGE" = "选择图片";
+"MY_ACCOUNT_CHOOSE_PHOTO" = "选择照片";
+"MY_ACCOUNT_MAX_FILE_SIZE_TITLE" = "超出最大文件大小";
+"MY_ACCOUNT_UPDATE_PROFILE_FAILED" = "无法更新个人资料";
+"MY_ACCOUNT_SELECT_SMALLER_PHOTO" = "请选择较小的照片后重试";
+"MY_ACCOUNT_PICK_PROFILE_PICTURE" = "请选择头像";
+
+/* ===== Privacy, app and notification settings ===== */
+"PRIVACY_BLOCK_SCREENSHOTS" = "在最近使用列表和应用内禁止截屏";
+"PRIVACY_DISABLE_PREVIEW_TITLE" = "在应用切换器中禁用预览";
+"PRIVACY_DISABLE_PREVIEW_FOOTER" = "防止 BChat 的预览显示在应用切换器中。";
+"PRIVACY_SCREEN_LOCK_FOOTER" = "需要使用触控 ID、面容 ID 或设备密码来解锁 BChat 屏幕。启用屏幕锁定后，您仍可接收通知。可在 BChat 的通知设置中自定义通知中显示的信息。";
+"PRIVACY_TYPING_INDICATORS_FOOTER" = "查看并分享消息的输入状态（适用于所有 BChat 聊天）。";
+"NOTIF_SETTINGS_CONTENT" = "内容";
+"NOTIF_SETTINGS_CONTENT_FOOTER" = "手机锁定时通知中显示的信息。";
+"DELETE_ACCOUNT_CONFIRM" = "这将永久删除您的账户。确定吗？";
+
+/* ===== PIN, restore seed, scan, search, side menu ===== */
+"PIN_SETUP_SUCCESS" = "您的密码已设置成功！";
+"RESTORE_SEED_COPY_TOAST" = "请复制助记词...";
+"RESTORE_SEED_COPIED_CONFIRM" = "请确保您已复制助记词！";
+"SCAN_TITLE" = "扫描";
+"SEARCH_MEMBERS_PLACEHOLDER" = "搜索联系人";
+"SIDE_MENU_TITLE" = "菜单";
+"SIDE_MENU_VERSION_FORMAT" = "BChat %@";
+
+/* ===== Share extension ===== */
+"SHARE_EXT_CONTACT_BLOCKED" = "此联系人已被屏蔽。如需发送消息，请取消屏蔽。";
+
+/* ===== Push notifications (Notification Service Extension – add to the extension target too) ===== */
+"PUSH_INCOMING_CALL" = "来电...";
+"PUSH_NEW_MESSAGE" = "您有一条新消息";
 
 
+/* ===== App update alert ===== */
+"APP_UPDATE_REQUIRED_TITLE" = "需要更新";
+"APP_UPDATE_REQUIRED_MESSAGE" = "应用有新版本可用。请更新到最新版本以继续使用。";
+"APP_UPDATE_BUTTON" = "更新";
+
+/* ===== Kit / extension error + UI strings ===== */
+"ERROR_AN_ERROR_OCCURRED" = "发生错误。";
+"ERROR_INVALID_URL" = "URL 无效。";
+"ERROR_INVALID_RESPONSE" = "响应无效。";
+"ERROR_INVALID_JSON" = "JSON 无效。";
+"ERROR_CLOCK_OUT_OF_SYNC" = "您设备的时钟与 Master Node 网络不同步。请检查设备时间是否设置为自动。";
+"ERROR_RATE_LIMITED" = "已达到请求频率限制。";
+"ERROR_MAX_FILE_SIZE_EXCEEDED" = "超出文件大小上限。";
+"ERROR_NO_SUCH_ATTACHMENT" = "没有该附件。";
+"ERROR_INVALID_FILE_URL" = "文件 URL 无效。";
+"ERROR_AVATAR_WRITE_FAILED" = "头像保存失败。";
+"CALL_NOTIFICATION_FORMAT" = "%@ 正在来电...";
+"SOCIAL_GROUP_INVITATION" = "社交群组邀请";
+"MNEMONIC_ERROR_GENERIC" = "出了点问题。请检查您的恢复短语后重试。";
+"MNEMONIC_ERROR_INPUT_TOO_SHORT" = "您似乎没有输入足够的单词。请检查您的恢复短语后重试。";
+"MNEMONIC_ERROR_MISSING_LAST_WORD" = "您的恢复短语似乎缺少最后一个单词。请检查您输入的内容后重试。";
+"MNEMONIC_ERROR_INVALID_WORD" = "您的恢复短语中似乎有无效单词。请检查您输入的内容后重试。";
+"MNEMONIC_ERROR_VERIFICATION_FAILED" = "无法验证您的恢复短语。请检查您输入的内容后重试。";
+"SCREEN_LOCK_UNLOCK_BCHAT" = "解锁 BChat";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_AVAILABLE" = "此设备上无法使用 Touch ID/Face ID/手机密码。";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_NOT_ENROLLED" = "此设备上未设置 Touch ID/Face ID/手机密码。";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_LOCKOUT" = "由于认证失败，此设备上的 Touch ID/Face ID/手机密码已被锁定。";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_FAILED" = "Touch ID/Face ID/手机密码认证失败。";
+"SCREEN_LOCK_ERROR_LOCAL_AUTHENTICATION_PASSCODE_NOT_SET" = "未设置手机密码。";
+"SCREEN_LOCK_ENABLE_UNKNOWN_ERROR" = "使用 Touch ID/Face ID/手机密码时发生未知错误。";
+"RETRY_BUTTON_TEXT" = "重试";
+"ERROR_DESCRIPTION_SERVER_FAILURE" = "无法处理服务器响应。";
+
+/* ===== Final UI strings ===== */
+"COMMON_UNKNOWN" = "未知";
+"SIDE_MENU_ID_FORMAT" = "ID：%@";
+
+/* ===== Changelog + account strings ===== */
+"BELDEX_ADDRESS_COPIED_NEW" = "您的 Beldex 地址已复制到剪贴板";
+"CHANGELOG_ITEM_INITIAL_RELEASE" = "首次发布";
+"CHANGELOG_ITEM_ADDED_CHANGELOG" = "新增更新日志";
+"CHANGELOG_ITEM_MESSAGE_REQUEST" = "实现消息请求功能";
+"CHANGELOG_ITEM_LINK_PREVIEW_DEFAULT" = "链接预览默认开启";
+"CHANGELOG_ITEM_SWIPE_IMAGES" = "新增滑动操作图标";
+"CHANGELOG_ITEM_CALL_FEATURE" = "新增通话功能";
+"CHANGELOG_ITEM_BLOCKED_CONTACTS_LIST" = "新增已屏蔽联系人列表";
+"CHANGELOG_ITEM_MINOR_BUG_FIXES" = "修复小问题";
+"CHANGELOG_ITEM_REPORT_ISSUE" = "新增问题反馈功能";
+"CHANGELOG_ITEM_INCHAT_PAYMENT_CARD" = "新增聊天内支付卡片支持";
+"CHANGELOG_ITEM_FONT_SIZE" = "新增聊天字体大小设置";
+"CHANGELOG_ITEM_FONT_OPEN_SANS" = "所有平台上的 BChat 字体已更改为标准字体“Open Sans”";
+"CHANGELOG_ITEM_NO_CALL_BLOCKED" = "不能再呼叫已屏蔽的联系人";
+"CHANGELOG_ITEM_FIX_BLOCK_POPUP" = "修复未屏蔽用户在会话界面出现屏蔽弹窗的问题";
+"CHANGELOG_ITEM_SEED_VALIDATION" = "更新恢复流程的助记词验证";
+"CHANGELOG_ITEM_WALLET_BETA" = "钱包集成测试版发布";
+"CHANGELOG_ITEM_WALLET_ADDRESS_BOOK" = "钱包新增联系人地址簿";
+"CHANGELOG_ITEM_IMPROVED_UI_CONTENT" = "优化界面和内容";
+"CHANGELOG_ITEM_PAY_AS_YOU_CHAT" = "新功能：边聊边付";
+"CHANGELOG_ITEM_FIX_WALLET_CRASH" = "修复钱包崩溃问题";
+"CHANGELOG_ITEM_HARDFORK_18" = "适配 Hardfork 18 更新";
+"CHANGELOG_ITEM_HARDFORK_20" = "适配 Hardfork 20 更新";
+"CHANGELOG_ITEM_FIX_MESSAGE_DELAY" = "修复消息延迟问题";
+"CHANGELOG_ITEM_BNS_NEW_CHAT_FUNDS" = "新增 BNS 功能，可用于发起新聊天和转账";
+"CHANGELOG_ITEM_FIX_PAYMENT_ID" = "修复集成地址交易缺少付款 ID 信息的问题";
+"CHANGELOG_ITEM_UPDATED_NODE_LIST" = "更新节点列表";
+"CHANGELOG_ITEM_NEW_DESIGN" = "应用全新设计";
+"CHANGELOG_ITEM_REVAMPED_UX" = "全面革新用户体验";
+"CHANGELOG_ITEM_LINK_BNS_BADGE" = "用户可绑定 BNS 名称并获得认证徽章";
+"CHANGELOG_ITEM_NODE_CONNECTIVITY" = "优化节点连接以改善同步";
+"CHANGELOG_ITEM_OVERALL_PERFORMANCE" = "提升应用整体性能";
+"CHANGELOG_ITEM_FIX_SOCIAL_GROUP" = "修复社交群组中的小问题";
+"CHANGELOG_ITEM_BNS_START_CHAT" = "新增 BNS 发起新聊天功能";
+"CHANGELOG_ITEM_UPDATED_APP_CONTENT" = "更新应用内容";
+"CHANGELOG_ITEM_NEW_DESIGN_REVAMP" = "全新设计改版";
+"CHANGELOG_ITEM_IMPROVED_SEARCH" = "优化主屏幕搜索功能";
+"CHANGELOG_ITEM_BLOCK_ON_REQUEST" = "可在消息请求中屏蔽用户";
+"CHANGELOG_ITEM_EMOJI_REACTION" = "新增表情回应功能";
+"CHANGELOG_ITEM_ARCHIVE" = "新增消息归档与取消归档功能";
+"CHANGELOG_ITEM_SECRET_GROUP_INFO" = "更新私密群组信息";
+"CHANGELOG_ITEM_SWAP_VIDEOS" = "可在视频通话中切换画面";
+"CHANGELOG_ITEM_FIX_CALL_CRASH" = "修复通话崩溃问题";
+"CHANGELOG_ITEM_SHARE_MEDIA" = "现在可从任何应用向 BChat 分享媒体";
+"CHANGELOG_ITEM_GIF" = "新增 GIF 功能";
+"CHANGELOG_ITEM_FIX_REQUEST_FLOW" = "修复消息请求流程中的问题";
+"CHANGELOG_ITEM_FIX_CHAT_SCREEN" = "修复聊天界面问题";
+"CHANGELOG_ITEM_SHARE_CONTACT" = "新增分享联系人功能";
+"CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "新增截屏通知功能";
+"CHANGELOG_ITEM_REMOVED_WALLET" = "移除钱包功能";

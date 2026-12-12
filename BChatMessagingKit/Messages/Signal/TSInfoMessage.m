@@ -152,7 +152,7 @@ NSUInteger TSInfoMessageSchemaVersion = 1;
         case TSInfoMessageTypeGroupCurrentUserRemoved:
             return NSLocalizedString(@"YOU_WERE_REMOVED", @"");
         case TSInfoMessageTypeScreenshotNotification:
-            return [NSString stringWithFormat:NSLocalizedString(@"screenshot_taken", @""), @"You"];
+            return [NSString stringWithFormat:NSLocalizedString(@"screenshot_taken", @""), NSLocalizedString(@"YOU", @"")];
         default:
             break;
     }

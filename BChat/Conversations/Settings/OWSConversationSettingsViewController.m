@@ -134,7 +134,7 @@ CGFloat kIconViewLength = 24;
     NSString *threadName = self.thread.name;
     if ([self.thread isKindOfClass:TSContactThread.class]) {
         TSContactThread *thread = (TSContactThread *)self.thread;
-        return [[LKStorage.shared getContactWithBChatID:thread.contactBChatID] displayNameFor:SNContactContextRegular] ?: @"Anonymous";
+        return [[LKStorage.shared getContactWithBChatID:thread.contactBChatID] displayNameFor:SNContactContextRegular] ?: NSLocalizedString(@"COMMON_ANONYMOUS", @"");
     } else if (threadName.length == 0 && [self isGroupThread]) {
         threadName = [MessageStrings newGroupDefaultTitle];
     }
@@ -212,7 +212,7 @@ CGFloat kIconViewLength = 24;
     self.displayNameLabel.lineBreakMode = NSLineBreakByTruncatingTail;
     self.displayNameLabel.textAlignment = NSTextAlignmentCenter;
         
-    self.displayNameTextField = [[SNTextField alloc] initWithPlaceholder:@"Enter a name" usesDefaultHeight:NO];
+    self.displayNameTextField = [[SNTextField alloc] initWithPlaceholder:NSLocalizedString(@"CONV_SETTINGS_ENTER_NAME", @"") usesDefaultHeight:NO];
     self.displayNameTextField.textAlignment = NSTextAlignmentCenter;
     self.displayNameTextField.accessibilityLabel = @"Edit name text field";
     self.displayNameTextField.alpha = 0;
@@ -402,9 +402,9 @@ CGFloat kIconViewLength = 24;
                 displayName = @"the group";
             } else {
                 TSContactThread *thread = (TSContactThread *)self.thread;
-                displayName = [[LKStorage.shared getContactWithBChatID:thread.contactBChatID] displayNameFor:SNContactContextRegular] ?: @"anonymous";
+                displayName = [[LKStorage.shared getContactWithBChatID:thread.contactBChatID] displayNameFor:SNContactContextRegular] ?: NSLocalizedString(@"COMMON_ANONYMOUS", @"");
             }
-            subtitleLabel.text = [NSString stringWithFormat:NSLocalizedString(@"When enabled, messages between you and %@ will disappear after they have been seen.", ""), displayName];
+            subtitleLabel.text = [NSString stringWithFormat:NSLocalizedString(@"CONV_SETTINGS_DISAPPEAR_EXPLANATION", ""), displayName];
             subtitleLabel.textColor = LKColors.chatSettingsGrayColor;
             subtitleLabel.font = [LKFonts semiOpenSansOfSize:12];
             subtitleLabel.numberOfLines = 0;
@@ -648,7 +648,7 @@ CGFloat kIconViewLength = 24;
           TSContactThread *thread = (TSContactThread *)self.thread;
           displayName = [[LKStorage.shared getContactWithBChatID:thread.contactBChatID] displayNameFor:SNContactContextRegular];
           NSString *FulldisplayName;
-          FulldisplayName = [NSString stringWithFormat:NSLocalizedString(@"Report %@ ", ""), displayName];
+          FulldisplayName = [NSString stringWithFormat:NSLocalizedString(@"CHAT_SETTINGS_REPORT_USER_FORMAT", ""), displayName];
           NSString *cellTitle = FulldisplayName;
           UITableViewCell *cell = [strongSelf disclosureCellWithName:cellTitle iconName:@"about987"
             accessibilityIdentifier:ACCESSIBILITY_IDENTIFIER_WITH_NAME(OWSConversationSettingsViewController, @"block")];
@@ -657,20 +657,20 @@ CGFloat kIconViewLength = 24;
         } actionBlock:^{
           TSContactThread *thread = (TSContactThread *)self.thread;
           NSString *displayName = [[LKStorage.shared getContactWithBChatID:thread.contactBChatID] displayNameFor:SNContactContextRegular];
-            NSString *FulldisplayName = [NSString stringWithFormat:NSLocalizedString(@"Report %@ ", ""), displayName];
+            NSString *FulldisplayName = [NSString stringWithFormat:NSLocalizedString(@"CHAT_SETTINGS_REPORT_USER_FORMAT", ""), displayName];
           UIAlertController * alert = [UIAlertController
                            alertControllerWithTitle:FulldisplayName
-                                       message:NSLocalizedString(@"This user will be reported to BChat Team.", @"")
+                                       message:NSLocalizedString(@"CHAT_SETTINGS_REPORT_USER_MESSAGE", @"")
                            preferredStyle:UIAlertControllerStyleAlert];
             //Add Buttons
             UIAlertAction* yesButton = [UIAlertAction
-                          actionWithTitle:NSLocalizedString(@"Ok", @"")
+                          actionWithTitle:NSLocalizedString(@"OK", @"")
                           style:UIAlertActionStyleDefault
                           handler:^(UIAlertAction * action) {
                             //Handle your yes please button action here
                           }];
             UIAlertAction* noButton = [UIAlertAction
-                          actionWithTitle:NSLocalizedString(@"Cancel", @"")
+                          actionWithTitle:NSLocalizedString(@"CANCEL", @"")
                           style:UIAlertActionStyleDefault
                           handler:^(UIAlertAction * action) {
                             //Handle no, thanks button
@@ -743,7 +743,7 @@ CGFloat kIconViewLength = 24;
     LKProfilePictureView *profilePictureView = (LKProfilePictureView *)tapGesture.view;
     UIImage *image = [profilePictureView getProfilePicture];
     if (image == nil) { return; }
-    NSString *title = (self.threadName != nil && self.threadName.length > 0) ? self.threadName : @"Anonymous";
+    NSString *title = (self.threadName != nil && self.threadName.length > 0) ? self.threadName : NSLocalizedString(@"COMMON_ANONYMOUS", @"");
     SNProfilePictureVC *profilePictureVC = [[SNProfilePictureVC alloc] initWithImage:image title:title];
     UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:profilePictureVC];
     navController.modalPresentationStyle = UIModalPresentationFullScreen;
@@ -762,7 +762,7 @@ CGFloat kIconViewLength = 24;
     profilePictureView.layer.cornerRadius = 43;
     profilePictureView.layer.masksToBounds = YES;
     
-    self.displayNameLabel.text = (self.threadName != nil && self.threadName.length > 0) ? self.threadName :NSLocalizedString(@"Anonymous", comment: "");
+    self.displayNameLabel.text = (self.threadName != nil && self.threadName.length > 0) ? self.threadName :NSLocalizedString(@"COMMON_ANONYMOUS", comment: "");
     if ([self.thread isKindOfClass:TSContactThread.class]) {
         UITapGestureRecognizer *tapGestureRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showEditNameUI)];
         [self.displayNameContainer addGestureRecognizer:tapGestureRecognizer];
@@ -854,7 +854,7 @@ CGFloat kIconViewLength = 24;
     NSString *userPublicKey = [SNGeneralUtilities getUserPublicKey];
     NSString *message;
     if ([((TSGroupThread *)self.thread).groupModel.groupAdminIds containsObject:userPublicKey]) {
-        message = NSLocalizedString(@"Because you are the creator of this group it will be deleted for everyone. This cannot be undone.", comment: "");
+        message = NSLocalizedString(@"CHAT_SETTINGS_DELETE_GROUP_CREATOR", comment: "");
     } else {
         message = NSLocalizedString(@"CONFIRM_LEAVE_GROUP_DESCRIPTION", @"Alert body");
     }
@@ -991,7 +991,7 @@ CGFloat kIconViewLength = 24;
 - (void)updateDisappearingMessagesDurationLabel
 {
     if (self.disappearingMessagesConfiguration.isEnabled) {
-        NSString *keepForFormat = @"Disappear after %@";
+        NSString *keepForFormat = NSLocalizedString(@"CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", @"");
         self.disappearingMessagesDurationLabel.text =
             [NSString stringWithFormat:keepForFormat, self.disappearingMessagesConfiguration.durationString];
     } else {
@@ -1006,7 +1006,7 @@ CGFloat kIconViewLength = 24;
 - (void)copyBChatID
 {
     UIPasteboard.generalPasteboard.string = ((TSContactThread *)self.thread).contactBChatID;
-        UIAlertController *toast =[UIAlertController alertControllerWithTitle:nil message:NSLocalizedString(@"Your BChat ID copied to clipboard", comment: "") preferredStyle:UIAlertControllerStyleAlert];
+        UIAlertController *toast =[UIAlertController alertControllerWithTitle:nil message:NSLocalizedString(@"BCHAT_ID_COPIED_NEW", comment: "") preferredStyle:UIAlertControllerStyleAlert];
         [self presentViewController:toast animated:YES completion:nil];
         int duration = 1.0; // in seconds
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, duration * NSEC_PER_SEC), dispatch_get_main_queue(), ^{

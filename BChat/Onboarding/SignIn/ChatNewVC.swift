@@ -12,7 +12,7 @@ class ChatNewVC: BaseVC  {
         let result = UILabel()
         result.textColor = Colors.textColor
         result.font = Fonts.extraBoldOpenSans(ofSize: 24)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -192,7 +192,7 @@ class ChatNewVC: BaseVC  {
         ])
         //textView
         chatIdTextView.delegate = self
-        chatIdTextView.textAlignment = .left
+        chatIdTextView.textAlignment = .natural
         chatIdTextView.returnKeyType = .done
         chatIdTextView.setPlaceholderChatNew()
         //Button Action

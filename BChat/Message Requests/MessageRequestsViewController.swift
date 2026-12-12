@@ -136,16 +136,16 @@ class MessageRequestsViewController: BaseVC, UITableViewDelegate, UITableViewDat
     private func setupLayout() {
         NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: view.topAnchor, constant: Values.smallSpacing),
-            tableView.leftAnchor.constraint(equalTo: view.leftAnchor),
-            tableView.rightAnchor.constraint(equalTo: view.rightAnchor),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             emptyStateLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: Values.massiveSpacing),
-            emptyStateLabel.leftAnchor.constraint(equalTo: view.leftAnchor, constant: Values.mediumSpacing),
-            emptyStateLabel.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -Values.mediumSpacing),
+            emptyStateLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Values.mediumSpacing),
+            emptyStateLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Values.mediumSpacing),
             emptyStateLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             fadeView.topAnchor.constraint(equalTo: view.topAnchor, constant: (0.15 * view.bounds.height)),
-            fadeView.leftAnchor.constraint(equalTo: view.leftAnchor),
-            fadeView.rightAnchor.constraint(equalTo: view.rightAnchor),
+            fadeView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            fadeView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             fadeView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             //Clear All
             clearAllButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),

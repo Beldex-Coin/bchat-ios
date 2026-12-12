@@ -81,7 +81,7 @@ enum SettingInfo {
         let subTitle: String
         switch self {
         case .screenSecurity:
-            subTitle = "Block Screenshots in the recents list and inside the app"
+            subTitle = NSLocalizedString("PRIVACY_BLOCK_SCREENSHOTS", comment: "")
         case .incognitoKeyboard:
             subTitle = NSLocalizedString("REQUEST_KEYBOARD_DISABLE_PERSONALIZED_LEARNING", comment: "")
         case .readReceipts:

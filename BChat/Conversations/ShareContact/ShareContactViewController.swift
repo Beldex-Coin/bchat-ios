@@ -78,7 +78,7 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
         setUpNavBarStyle()
         navigationItem.title = state == .fromAttachment
             ? NSLocalizedString("SHARE_CONTACTS", comment: "")
-            : "View Contacts"
+            : NSLocalizedString("CONVERSATION_VIEW_CONTACTS", comment: "")
         if state == .fromAttachment {
             self.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .cancel,
                                                                     target: self,
@@ -322,9 +322,9 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
             info: ConfirmationModal.Info(
                 modalType: .shareContact,
                 title: (Array(filterDict.values)[index].capitalized),
-                body: .text("Do you want to chat with this contact now?"),
+                body: .text(NSLocalizedString("CONVERSATION_CHAT_WITH_CONTACT_NOW", comment: "")),
                 showCondition: .disabled,
-                confirmTitle: "Message",
+                confirmTitle: NSLocalizedString("MESSAGE", comment: ""),
                 onConfirm: { _ in
                     CATransaction.begin()
                     CATransaction.setCompletionBlock {

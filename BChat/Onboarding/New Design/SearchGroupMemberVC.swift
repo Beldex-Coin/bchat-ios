@@ -7,7 +7,7 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
     private lazy var searchTextField: UITextField = {
         let result = UITextField()
         result.attributedPlaceholder = NSAttributedString(
-            string: "Search people",
+            string: NSLocalizedString("SEARCH_MEMBERS_PLACEHOLDER", comment: ""),
             attributes: [NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor]
         )
         result.font = Fonts.regularOpenSans(ofSize: 14)
@@ -17,7 +17,7 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 0
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 17 + 16 + 10, height: 16))
@@ -96,9 +96,9 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
             
         ])
         
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0).isActive = true
         tableView.topAnchor.constraint(equalTo: searchTextField.bottomAnchor, constant: 8).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: 0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self
