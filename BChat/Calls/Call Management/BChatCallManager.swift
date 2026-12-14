@@ -92,7 +92,8 @@ public final class BChatCallManager: NSObject {
             // Report the incoming call to the system
             provider.reportNewIncomingCall(with: call.callID, update: update) { error in
                 guard error == nil else {
-                    self.reportCurrentCallEnded(reason: .failed)
+                    // Only end the call that failed to report, never a different call already in progress.
+                    if self.currentCall === call { self.reportCurrentCallEnded(reason: .failed) }
                     completion(error)
                     return
                 }
@@ -107,6 +108,7 @@ public final class BChatCallManager: NSObject {
     
     public func reportCurrentCallEnded(reason: CXCallEndedReason?) {
         guard let call = currentCall else { return }
+        call.invalidateTimers()
         if let reason = reason {
             self.provider?.reportCall(with: call.callID, endedAt: nil, reason: reason)
             switch (reason) {

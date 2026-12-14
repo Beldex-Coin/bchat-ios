@@ -317,7 +317,10 @@ public class NotificationPresenter: NSObject, NotificationsProtocol {
     public func notifyUser(forReaction reactMessage: ReactMessage, in thread: TSThread, transaction: YapDatabaseReadTransaction) {
         guard !thread.isArchived else { return }
         guard !thread.isMuted else { return }
-        guard !thread.isGroupThread() else { return } // We do NOT notify emoji reacts in groups
+        if let groupThread = thread as? TSGroupThread {
+            guard groupThread.groupModel.groupType == .closedGroup else { return }
+            guard !groupThread.isOnlyNotifyingForMentions else { return }
+        }
         guard !thread.isMessageRequest(using: transaction) else { return }
         guard let sender = reactMessage.authorId, let emoji = reactMessage.emoji else { return }
         guard let threadId = thread.uniqueId else { return }
@@ -328,7 +331,12 @@ public class NotificationPresenter: NSObject, NotificationsProtocol {
         let context = Contact.context(for: thread)
         let senderName = Storage.shared.getContact(with: sender, using: transaction)?.displayName(for: context) ?? sender
         
-        let notificationTitle = senderName
+        var notificationTitle = senderName
+        if thread.isGroupThread() {
+            var groupName = thread.name(with: transaction)
+            if groupName.isEmpty { groupName = MessageStrings.newGroupDefaultTitle }
+            notificationTitle = String(format: NotificationStrings.incomingGroupMessageTitleFormat, senderName, groupName)
+        }
         var notificationBody = String(format: "EMOJI_REACTS_NOTIFICATION".localized(), emoji)
         switch previewType {
             case .namePreview: break

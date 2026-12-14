@@ -1,6 +1,7 @@
 // Copyright © 2025 Beldex International Limited OU. All rights reserved.
 
 import Foundation
+import BChatMessagingKit
 
 enum SettingsSection: String, CaseIterable {
     case appAccess = "App Access"
@@ -25,6 +26,7 @@ struct SettingItem {
     var isEnabled: Bool = true
     var isToggleSwitch: Bool = true
     let iconName: String
+    var detailText: String?
 }
 
 // MARK: - Setting item
@@ -49,6 +51,9 @@ enum SettingInfo {
     /// Indicated Voice and video calls
     case voiceAndVideoCalls
     
+    /// Indicated Onion routing hops
+    case onionRouting
+    
     /// Indicated Clear conversation History
     case clearConversationHistory
     
@@ -70,6 +75,8 @@ enum SettingInfo {
             title = NSLocalizedString("SEND_LINK_PREVIEWS", comment: "")
         case .voiceAndVideoCalls:
             title = NSLocalizedString("VOICE_VIDEO_CALLS", comment: "")
+        case .onionRouting:
+            title = NSLocalizedString("ONION_ROUTING", comment: "")
         case .clearConversationHistory:
             title = NSLocalizedString("SETTINGS_CLEAR_HISTORY", comment: "")
         }
@@ -92,6 +99,8 @@ enum SettingInfo {
             subTitle = NSLocalizedString("LINK_PREVIEWS_DESCRIPTION", comment: "")
         case .voiceAndVideoCalls:
             subTitle = NSLocalizedString("VOICE_VIDEO_CALLS_DESCRIPTION", comment: "")
+        case .onionRouting:
+            subTitle = NSLocalizedString("ONION_ROUTING_DESCRIPTION", comment: "")
         case .clearConversationHistory:
             subTitle = ""
         }
@@ -114,6 +123,8 @@ enum SettingInfo {
                 imageName = "ic_send_linkNew"
             case .voiceAndVideoCalls:
                 imageName = "ic_video_callNew"
+            case .onionRouting:
+                imageName = "ic_hops"
             case .clearConversationHistory:
                 imageName = "ic_clear_imgaes"
         }

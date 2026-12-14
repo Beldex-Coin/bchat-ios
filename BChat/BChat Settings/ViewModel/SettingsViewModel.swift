@@ -1,6 +1,8 @@
 // Copyright © 2025 Beldex International Limited OU. All rights reserved.
 
 import Foundation
+import BChatSnodeKit
+import BChatMessagingKit
 
 protocol SettingsViewModelDelegate: AnyObject {
     func voiceAndVideoCall(_ isEnabled: Bool)
@@ -28,9 +30,31 @@ final class SettingsViewModel {
                 SettingItem(title: SettingInfo.typeIndicators.title, subtitle: SettingInfo.typeIndicators.subTitle, isOn: SSKEnvironment.shared.typingIndicators.areTypingIndicatorsEnabled(), isEnabled: true, isToggleSwitch: true, iconName: SettingInfo.typeIndicators.imageName),
                 SettingItem(title: SettingInfo.sendLinkPreviews.title, subtitle: SettingInfo.sendLinkPreviews.subTitle, isOn: SSKPreferences.areLinkPreviewsEnabled, isEnabled: true, isToggleSwitch: true, iconName: SettingInfo.sendLinkPreviews.imageName),
                 SettingItem(title: SettingInfo.voiceAndVideoCalls.title, subtitle: SettingInfo.voiceAndVideoCalls.subTitle, isOn: SSKPreferences.areCallsEnabled, isEnabled: true, isToggleSwitch: true, iconName: SettingInfo.voiceAndVideoCalls.imageName),
+                SettingItem(title: SettingInfo.onionRouting.title, subtitle: SettingInfo.onionRouting.subTitle, isOn: false, isEnabled: true, isToggleSwitch: false, iconName: SettingInfo.onionRouting.imageName, detailText: SSKPreferences.onionRoutingHops.displayName),
                 SettingItem(title: SettingInfo.clearConversationHistory.title, subtitle: SettingInfo.clearConversationHistory.subTitle, isOn: false, isEnabled: true, isToggleSwitch: false, iconName: SettingInfo.clearConversationHistory.imageName)
             ]
         ]
+    }
+    
+    /// Persists the user's hops choice, applies it to the routing layer and refreshes the row so it
+    /// shows the new value.
+    func selectOnionRoutingHops(_ hops: OnionRoutingHops, completionHandler: @escaping () -> Void) {
+        SSKPreferences.onionRoutingHops = hops
+        OnionRequestAPI.onionRoutingEnabled = (hops != .noHops)
+        switch hops {
+        case .noHops:
+            OnionRequestAPI.disableOnionRouting()
+        case .oneHop, .threeHops:
+            OnionRequestAPI.setOnionRequestPathCount(hops.rawValue)
+        }
+        guard var items = settings[.communication],
+              let index = items.firstIndex(where: { $0.title == SettingInfo.onionRouting.title }) else {
+            completionHandler()
+            return
+        }
+        items[index].detailText = hops.displayName
+        settings[.communication] = items
+        completionHandler()
     }
     
     func toggleSwitch(for indexPath: IndexPath, completionHandler: @escaping () -> Void) {
