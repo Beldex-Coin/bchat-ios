@@ -163,12 +163,12 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
     
     private func showOnionRoutingDisableConfirmation(onConfirm: @escaping () -> Void) {
         let alert = UIAlertController(
-            title: "Onion Routing",
-            message: "Turning off onion routing exposes your IP address to the masternode and reveals to network observers that you're using BChat. Your messages remain encrypted either way. Turn off anyway ?",
+            title: NSLocalizedString("ONION_ROUTING", comment: ""),
+            message: NSLocalizedString("ONION_ROUTING_DISABLE_WARNING", comment: ""),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in onConfirm() })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in onConfirm() })
+        alert.addAction(UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: .cancel, handler: nil))
         present(alert, animated: true, completion: nil)
     }
     

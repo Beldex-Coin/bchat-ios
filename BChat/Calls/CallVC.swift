@@ -244,7 +244,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
     private lazy var backButton: UIButton = {
         let result = UIButton(type: .custom)
         result.isHidden = bChatCall.hasConnected
-        let image = UIImage(named: "NavBarBack")!.withTint(isLightMode ? .black : .white)?.bchatFlippedIfRTL()
+        let image = UIImage(named: "NavBarBack")!.withTint(isLightMode ? .black : .white).bchatFlippedIfRTL()
         result.setImage(image, for: .normal)
         result.set(.width, to: 60)
         result.set(.height, to: 60)
@@ -646,7 +646,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
             self.hangUpButtonSecond.isHidden = false
             self.callDurationLabel.isHidden = false
             self.bottomView.isHidden = false
-            if !bChatCall.hasConnected { self.callDurationLabel.text = "Connecting..." }
+            if !bChatCall.hasConnected { self.callDurationLabel.text = NSLocalizedString("CALL_CONNECTING", comment: "") }
         }
     }
     
