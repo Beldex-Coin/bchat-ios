@@ -653,7 +653,8 @@
 "MY_ACCOUNT_BNS_HEADLINE_CONTENT" = "BNS (Beldex Name Service) — это ваш путь к комфортному использованию экосистемы Beldex. С помощью BNS вы можете создать уникальное, легко запоминающееся имя, которое будет привязано к вашим различным идентификаторам в Beldex.";
 "MY_ACCOUNT_KEY_BENEFITS" = "Основные преимущества";
 "MY_ACCOUNT_UNIFIED_IDENTITY" = "Единая идентичность";
-"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = "Привяжите свой BChat ID, адрес кошелька Beldex и BelNet ID к единому имени BNS. Это упростит ваше взаимодействие в рамках экосистемы Beldex."; "MY_ACCOUNT_EASE_OF_USE" = "Простота использования";
+"MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT" = "Привяжите свой BChat ID, адрес кошелька Beldex и BelNet ID к единому имени BNS. Это упростит ваше взаимодействие в рамках экосистемы Beldex.";
+"MY_ACCOUNT_EASE_OF_USE" = "Простота использования";
 "MY_ACCOUNT_EASE_OF_USE_CONTENT" = "Забудьте о сложных буквенно-цифровых строках. С вашим именем BNS обмен сообщениями и проведение транзакций становятся простыми и удобными.";
 "MY_ACCOUNT_BADGE" = "Знак доверия";
 "MY_ACCOUNT_BADGE_CONTENT" = "Привяжите свой BChat ID к имени BNS и пройдите процедуру верификации, чтобы получить значок BNS. Этот значок повышает уровень доверия и узнаваемости в сообществе.";
@@ -1434,3 +1435,35 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "Добавлена функция «Поделиться контактом»";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Добавлено уведомление о снимках экрана";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "Функция кошелька удалена";
+
+
+// Newly Merged features.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "Похоже, в вашей фразе восстановления есть недопустимое слово. Проверьте введённые данные и попробуйте снова.";
+"BELDEX_ADDRESS_TITLE_NEW" = "Адрес Beldex";
+"ONION_ROUTING" = "Onion-маршрутизация";
+"ONION_ROUTING_HOPS_TITLE" = "Хопы (Hops)";
+"ONION_ROUTING_NO_HOPS" = "Без хопов";
+"ONION_ROUTING_ONE_HOP" = "1 хоп (по умолчанию)";
+"ONION_ROUTING_THREE_HOPS" = "3 хопа";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "При выборе этого варианта сообщения отправляются напрямую в рой получателя без маршрутизации через промежуточные узлы.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "При выборе этого варианта сообщения маршрутизируются через один промежуточный узел.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "При выборе этого варианта сообщения маршрутизируются через три промежуточных узла.";
+"ONION_ROUTING_ENTRY_NODE" = "Входной узел";
+"ONION_ROUTING_MASTER_NODE" = "Мастернода";
+"ONION_ROUTING_YOU" = "Вы";
+"ONION_ROUTING_DESTINATION" = "Назначение";
+"ONION_ROUTING_RESOLVING" = "Определение…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Хопы (прямое сообщение)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Хопы (1 хоп)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Хопы (3 хопа)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "Ваши сообщения проходят через три промежуточные мастерноды Beldex, прежде чем достичь получателя.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "Ваши сообщения проходят через одну промежуточную мастерноду Beldex, прежде чем достичь получателя.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "В режиме «Без хопов» сообщения отправляются напрямую получателю, без маршрутизации через мастерноды Beldex.";
+"ONION_ROUTING_DISABLE_WARNING" = "Отключение onion-маршрутизации раскрывает ваш IP-адрес мастерноде и показывает наблюдателям сети, что вы используете BChat. Ваши сообщения в любом случае остаются зашифрованными. Всё равно отключить?";
+"ONION_ROUTING_DESCRIPTION" = "Если включено, для доставки ваших сообщений будет использоваться onion-маршрутизация";
+"ENTER_N_DIGIT_PIN" = "Введите ваш %d-значный PIN";
+"PIN_LENGTH_TOGGLE_FORMAT" = "%d-значный PIN →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "Добавлена функция форматирования текста";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Исправления сбоев и ANR";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Исправления ошибок форматирования текста";

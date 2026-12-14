@@ -1431,3 +1431,34 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "連絡先の共有機能を導入";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "スクリーンショット通知機能を導入";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "ウォレット機能を削除";
+
+// Newly Merged features.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "リカバリーフレーズに無効な単語が含まれているようです。入力内容を確認して、もう一度お試しください。";
+"BELDEX_ADDRESS_TITLE_NEW" = "Beldex アドレス";
+"ONION_ROUTING" = "オニオンルーティング";
+"ONION_ROUTING_HOPS_TITLE" = "ホップ";
+"ONION_ROUTING_NO_HOPS" = "ホップなし";
+"ONION_ROUTING_ONE_HOP" = "1 ホップ（デフォルト）";
+"ONION_ROUTING_THREE_HOPS" = "3 ホップ";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "このオプションを選択すると、メッセージは中継ノードを経由せず、受信者のスウォームに直接送信されます。";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "このオプションを選択すると、メッセージは 1 つの中継ノードを経由して送信されます。";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "このオプションを選択すると、メッセージは 3 つの中継ノードを経由して送信されます。";
+"ONION_ROUTING_ENTRY_NODE" = "エントリーノード";
+"ONION_ROUTING_MASTER_NODE" = "マスターノード";
+"ONION_ROUTING_YOU" = "あなた";
+"ONION_ROUTING_DESTINATION" = "宛先";
+"ONION_ROUTING_RESOLVING" = "取得中…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "ホップ（ダイレクトメッセージ）";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "ホップ（1 ホップ）";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "ホップ（3 ホップ）";
+"ONION_ROUTING_HOPS_INFO_THREE" = "メッセージは宛先に届く前に、3 つの Beldex 中継マスターノードを経由します。";
+"ONION_ROUTING_HOPS_INFO_ONE" = "メッセージは宛先に届く前に、1 つの Beldex 中継マスターノードを経由します。";
+"ONION_ROUTING_HOPS_INFO_NONE" = "「ホップなし」では、Beldex マスターノードを経由せずにメッセージを宛先へ直接送信します。";
+"ONION_ROUTING_DISABLE_WARNING" = "オニオンルーティングをオフにすると、IP アドレスがマスターノードに公開され、BChat を使用していることがネットワーク監視者に知られます。どちらの場合もメッセージは暗号化されたままです。それでもオフにしますか？";
+"ONION_ROUTING_DESCRIPTION" = "有効にすると、メッセージの配信にオニオンルーティングが使用されます";
+"ENTER_N_DIGIT_PIN" = "%d 桁の PIN を入力";
+"PIN_LENGTH_TOGGLE_FORMAT" = "%d 桁の PIN →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "テキスト書式設定機能を追加";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "クラッシュと ANR を修正";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "テキスト書式設定の不具合を修正";

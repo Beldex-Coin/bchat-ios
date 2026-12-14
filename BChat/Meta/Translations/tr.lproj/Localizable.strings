@@ -636,8 +636,7 @@
 "REPORT" = "Bildir";
 "REPORT_USER_DESCRIPTION" = "Bu kullanıcı BChat Ekibine bildirilecektir.";
 "OK" = "Tamam";
- // My Account language settings
-
+// My Account language settings
 "MY_ACCOUNT_HOPS" = "Hops";
 
 "MY_ACCOUNT_CHANGE_PASSWORD" = "Şifreyi Değiştir";
@@ -1456,3 +1455,35 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "Kişi paylaşma özelliği eklendi";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Ekran görüntüsü bildirimi özelliği eklendi";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "Cüzdan özelliği kaldırıldı";
+
+
+// Newly Merged Features.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "Kurtarma ifadenizde geçersiz bir kelime var gibi görünüyor. Lütfen girdiğinizi kontrol edip tekrar deneyin.";
+"BELDEX_ADDRESS_TITLE_NEW" = "Beldex Adresi";
+"ONION_ROUTING" = "Onion Yönlendirme";
+"ONION_ROUTING_HOPS_TITLE" = "Hops";
+"ONION_ROUTING_NO_HOPS" = "Hop Yok";
+"ONION_ROUTING_ONE_HOP" = "1 Hop (Varsayılan)";
+"ONION_ROUTING_THREE_HOPS" = "3 Hop";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "Bu seçenekte mesajlar, ara düğümlerden geçmeden doğrudan alıcının sürüsüne gönderilir.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "Bu seçenekte mesajlar bir ara düğüm üzerinden yönlendirilir.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "Bu seçenekte mesajlar üç ara düğüm üzerinden yönlendirilir.";
+"ONION_ROUTING_ENTRY_NODE" = "Giriş Düğümü";
+"ONION_ROUTING_MASTER_NODE" = "Masternode";
+"ONION_ROUTING_YOU" = "Siz";
+"ONION_ROUTING_DESTINATION" = "Hedef";
+"ONION_ROUTING_RESOLVING" = "Çözümleniyor…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Hops (Doğrudan Mesaj)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Hops (1 Hop)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Hops (3 Hop)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "Mesajlarınız hedefe ulaşmadan önce üç ara Beldex masternode üzerinden yönlendirilir.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "Mesajlarınız hedefe ulaşmadan önce bir ara Beldex masternode üzerinden yönlendirilir.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "Hop Yok seçeneği, mesajlarınızı Beldex masternode’ları üzerinden yönlendirmeden doğrudan hedefe gönderir.";
+"ONION_ROUTING_DISABLE_WARNING" = "Onion yönlendirmeyi kapatmak IP adresinizi masternode’a açar ve ağ gözlemcilerine BChat kullandığınızı gösterir. Mesajlarınız her durumda şifreli kalır. Yine de kapatılsın mı?";
+"ONION_ROUTING_DESCRIPTION" = "Etkinleştirilirse, mesajlarınızı iletmek için onion yönlendirme kullanılır";
+"ENTER_N_DIGIT_PIN" = "%d haneli PIN’inizi girin";
+"PIN_LENGTH_TOGGLE_FORMAT" = "%d Haneli PIN →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "Metin biçimlendirme özelliği eklendi";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Çökme ve ANR düzeltmeleri";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Metin biçimlendirme hata düzeltmeleri";

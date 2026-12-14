@@ -1465,3 +1465,35 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "연락처 공유 기능 도입";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "스크린샷 알림 기능 도입";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "지갑 기능 제거";
+
+
+// Newly mergerd features. keys.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "복구 문구에 잘못된 단어가 있는 것 같습니다. 입력한 내용을 확인한 후 다시 시도하세요.";
+"BELDEX_ADDRESS_TITLE_NEW" = "Beldex 주소";
+"ONION_ROUTING" = "어니언 라우팅";
+"ONION_ROUTING_HOPS_TITLE" = "Hops";
+"ONION_ROUTING_NO_HOPS" = "홉 없음";
+"ONION_ROUTING_ONE_HOP" = "1홉 (기본값)";
+"ONION_ROUTING_THREE_HOPS" = "3홉";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "이 옵션을 선택하면 메시지가 중간 노드를 거치지 않고 수신자의 스웜으로 직접 전송됩니다.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "이 옵션을 선택하면 메시지가 하나의 중간 노드를 거쳐 전송됩니다.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "이 옵션을 선택하면 메시지가 세 개의 중간 노드를 거쳐 전송됩니다.";
+"ONION_ROUTING_ENTRY_NODE" = "입구 노드";
+"ONION_ROUTING_MASTER_NODE" = "마스터 노드";
+"ONION_ROUTING_YOU" = "사용자";
+"ONION_ROUTING_DESTINATION" = "목적지";
+"ONION_ROUTING_RESOLVING" = "확인 중…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Hops (직접 메시지)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Hops (1홉)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Hops (3홉)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "메시지가 목적지에 도달하기 전에 세 개의 Beldex 중간 마스터노드를 거칩니다.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "메시지가 목적지에 도달하기 전에 하나의 Beldex 중간 마스터노드를 거칩니다.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "홉 없음은 Beldex 마스터노드를 거치지 않고 메시지를 목적지로 직접 보냅니다.";
+"ONION_ROUTING_DISABLE_WARNING" = "어니언 라우팅을 끄면 IP 주소가 마스터노드에 노출되고 네트워크 관찰자에게 BChat을 사용 중이라는 사실이 드러납니다. 어느 경우든 메시지는 암호화된 상태로 유지됩니다. 그래도 끄시겠습니까?";
+"ONION_ROUTING_DESCRIPTION" = "사용 설정하면 메시지 전송에 어니언 라우팅이 사용됩니다";
+"ENTER_N_DIGIT_PIN" = "%d자리 PIN을 입력하세요";
+"PIN_LENGTH_TOGGLE_FORMAT" = "%d자리 PIN →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "텍스트 서식 기능 추가";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "충돌 및 ANR 수정";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "텍스트 서식 버그 수정";

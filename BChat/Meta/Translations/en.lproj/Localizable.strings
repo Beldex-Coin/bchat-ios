@@ -1522,7 +1522,7 @@
 // Contact Info - Group Settings
 
 "CONTACT_INFO_ADD_MEMBERS" = "Add Members";
-"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "Notify for Mentions Only"; 
+"CONTACT_INFO_NOTIFY_MENTIONS_ONLY" = "Notify for Mentions Only";
 "CONTACT_INFO_EDIT_GROUP" = "Edit Group";
 "CONTACT_INFO_LEAVE_GROUP" = "Leave Group";
 "CONTACT_INFO_UNBLOCK_THIS_USER" = "Unblock This User";

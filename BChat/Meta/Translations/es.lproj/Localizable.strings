@@ -1642,3 +1642,36 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "Se introdujo la función de compartir contacto";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Se introdujo la notificación de capturas de pantalla";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "Se eliminó la función de billetera";
+
+
+// Newly Merged features.
+
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "Parece que hay una palabra no válida en tu frase de recuperación. Revisa lo que ingresaste e inténtalo de nuevo.";
+"BELDEX_ADDRESS_TITLE_NEW" = "Dirección de Beldex";
+"ONION_ROUTING" = "Enrutamiento Onion";
+"ONION_ROUTING_HOPS_TITLE" = "Saltos";
+"ONION_ROUTING_NO_HOPS" = "Sin saltos";
+"ONION_ROUTING_ONE_HOP" = "1 salto (predeterminado)";
+"ONION_ROUTING_THREE_HOPS" = "3 saltos";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "Con esta opción, los mensajes se enviarán directamente al enjambre del destinatario sin pasar por nodos intermedios.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "Con esta opción, los mensajes se enrutan a través de un nodo intermedio.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "Con esta opción, los mensajes se enrutarán a través de tres nodos intermedios.";
+"ONION_ROUTING_ENTRY_NODE" = "Nodo de Entrada";
+"ONION_ROUTING_MASTER_NODE" = "Nodo Maestro";
+"ONION_ROUTING_YOU" = "Tú";
+"ONION_ROUTING_DESTINATION" = "Destino";
+"ONION_ROUTING_RESOLVING" = "Resolviendo…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Saltos (mensaje directo)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Saltos (1 salto)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Saltos (3 saltos)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "Tus mensajes se enrutan a través de tres masternodos intermedios de Beldex antes de llegar al destino.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "Tus mensajes se enrutan a través de un masternodo intermedio de Beldex antes de llegar al destino.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "Sin saltos envía tus mensajes directamente al destino sin enrutarlos a través de masternodos de Beldex.";
+"ONION_ROUTING_DISABLE_WARNING" = "Desactivar el enrutamiento Onion expone tu dirección IP al masternodo y revela a los observadores de la red que estás usando BChat. Tus mensajes siguen cifrados de todos modos. ¿Desactivarlo de todas formas?";
+"ONION_ROUTING_DESCRIPTION" = "Si está activado, se usará el enrutamiento Onion para entregar tus mensajes";
+"ENTER_N_DIGIT_PIN" = "Ingresa tu PIN de %d dígitos";
+"PIN_LENGTH_TOGGLE_FORMAT" = "PIN de %d dígitos →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "Se introdujo la función de formato de texto";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Correcciones de fallos y ANR";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Correcciones de errores en el formato de texto";

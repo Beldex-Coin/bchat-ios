@@ -1456,3 +1456,35 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "新增分享联系人功能";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "新增截屏通知功能";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "移除钱包功能";
+
+
+// Newly Merger features.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "您的恢复短语中似乎有无效的单词。请检查您的输入并重试。";
+"BELDEX_ADDRESS_TITLE_NEW" = "Beldex 地址";
+"ONION_ROUTING" = "洋葱路由";
+"ONION_ROUTING_HOPS_TITLE" = "节点跳数";
+"ONION_ROUTING_NO_HOPS" = "无跳转";
+"ONION_ROUTING_ONE_HOP" = "1 跳（默认）";
+"ONION_ROUTING_THREE_HOPS" = "3 跳";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "选择此选项后，消息将直接发送到收件人的节点群，不经过任何中间节点。";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "选择此选项后，消息将通过一个中间节点进行路由。";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "选择此选项后，消息将通过三个中间节点进行路由。";
+"ONION_ROUTING_ENTRY_NODE" = "入口节点";
+"ONION_ROUTING_MASTER_NODE" = "主节点";
+"ONION_ROUTING_YOU" = "您";
+"ONION_ROUTING_DESTINATION" = "目标";
+"ONION_ROUTING_RESOLVING" = "正在解析…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "节点跳数（直接消息）";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "节点跳数（1 跳）";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "节点跳数（3 跳）";
+"ONION_ROUTING_HOPS_INFO_THREE" = "您的消息在到达目标之前会经过三个 Beldex 中间主节点。";
+"ONION_ROUTING_HOPS_INFO_ONE" = "您的消息在到达目标之前会经过一个 Beldex 中间主节点。";
+"ONION_ROUTING_HOPS_INFO_NONE" = "“无跳转”会将您的消息直接发送到目标，不经过 Beldex 主节点。";
+"ONION_ROUTING_DISABLE_WARNING" = "关闭洋葱路由会将您的 IP 地址暴露给主节点，并让网络观察者知道您正在使用 BChat。无论如何，您的消息都会保持加密。仍要关闭吗？";
+"ONION_ROUTING_DESCRIPTION" = "启用后，将使用洋葱路由来传递您的消息";
+"ENTER_N_DIGIT_PIN" = "输入您的 %d 位 PIN";
+"PIN_LENGTH_TOGGLE_FORMAT" = "%d 位 PIN →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "新增文本格式功能";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "修复崩溃和 ANR 问题";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "修复文本格式问题";

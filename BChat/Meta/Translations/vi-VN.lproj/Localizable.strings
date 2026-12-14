@@ -1454,3 +1454,35 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "Giới thiệu tính năng chia sẻ liên hệ";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Giới thiệu tính năng thông báo chụp màn hình";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "Đã gỡ bỏ tính năng ví";
+
+
+// Newly Merged Features.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "Có vẻ như cụm từ khôi phục của bạn chứa một từ không hợp lệ. Vui lòng kiểm tra lại và thử lại.";
+"BELDEX_ADDRESS_TITLE_NEW" = "Địa chỉ Beldex";
+"ONION_ROUTING" = "Định tuyến Onion";
+"ONION_ROUTING_HOPS_TITLE" = "Số lần nhảy (Hops)";
+"ONION_ROUTING_NO_HOPS" = "Không nhảy";
+"ONION_ROUTING_ONE_HOP" = "1 lần nhảy (Mặc định)";
+"ONION_ROUTING_THREE_HOPS" = "3 lần nhảy";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "Với tùy chọn này, tin nhắn sẽ được gửi trực tiếp đến swarm của người nhận mà không đi qua các nút trung gian.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "Với tùy chọn này, tin nhắn được định tuyến qua một nút trung gian.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "Với tùy chọn này, tin nhắn sẽ được định tuyến qua ba nút trung gian.";
+"ONION_ROUTING_ENTRY_NODE" = "Nút nhập";
+"ONION_ROUTING_MASTER_NODE" = "Nút chính";
+"ONION_ROUTING_YOU" = "Bạn";
+"ONION_ROUTING_DESTINATION" = "Điểm đến";
+"ONION_ROUTING_RESOLVING" = "Đang xác định…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Số lần nhảy (Tin nhắn trực tiếp)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Số lần nhảy (1 lần)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Số lần nhảy (3 lần)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "Tin nhắn của bạn được định tuyến qua ba masternode trung gian của Beldex trước khi đến đích.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "Tin nhắn của bạn được định tuyến qua một masternode trung gian của Beldex trước khi đến đích.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "Chế độ Không nhảy gửi tin nhắn của bạn trực tiếp đến đích mà không định tuyến qua các masternode của Beldex.";
+"ONION_ROUTING_DISABLE_WARNING" = "Tắt định tuyến Onion sẽ làm lộ địa chỉ IP của bạn với masternode và cho người quan sát mạng biết bạn đang dùng BChat. Tin nhắn của bạn vẫn được mã hóa trong mọi trường hợp. Vẫn tắt?";
+"ONION_ROUTING_DESCRIPTION" = "Nếu bật, định tuyến Onion sẽ được dùng để gửi tin nhắn của bạn";
+"ENTER_N_DIGIT_PIN" = "Nhập mã PIN gồm %d chữ số của bạn";
+"PIN_LENGTH_TOGGLE_FORMAT" = "Mã PIN %d chữ số →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "Ra mắt tính năng định dạng văn bản";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Sửa lỗi treo ứng dụng và ANR";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Sửa lỗi định dạng văn bản";

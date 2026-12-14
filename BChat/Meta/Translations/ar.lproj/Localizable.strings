@@ -1428,3 +1428,34 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "تم تقديم ميزة مشاركة جهة الاتصال";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "تم تقديم ميزة الإشعار بلقطات الشاشة";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "تمت إزالة ميزة المحفظة";
+
+// New keys for the Newly merged features.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "يبدو أن هناك كلمة غير صالحة في عبارة الاسترداد الخاصة بك. يرجى التحقق مما أدخلته والمحاولة مرة أخرى.";
+"BELDEX_ADDRESS_TITLE_NEW" = "عنوان Beldex";
+"ONION_ROUTING" = "توجيه البصل (Onion Routing)";
+"ONION_ROUTING_HOPS_TITLE" = "Hops";
+"ONION_ROUTING_NO_HOPS" = "بدون Hops";
+"ONION_ROUTING_ONE_HOP" = "1 Hop (افتراضي)";
+"ONION_ROUTING_THREE_HOPS" = "3 Hops";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "عند اختيار هذا الخيار، سيتم إرسال الرسائل مباشرة إلى مجموعة عُقد المستلم دون المرور عبر عُقد وسيطة.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "عند اختيار هذا الخيار، يتم توجيه الرسائل عبر عقدة وسيطة واحدة.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "عند اختيار هذا الخيار، سيتم توجيه الرسائل عبر ثلاث عُقد وسيطة.";
+"ONION_ROUTING_ENTRY_NODE" = "نقطة الدخول";
+"ONION_ROUTING_MASTER_NODE" = "Masternode";
+"ONION_ROUTING_YOU" = "أنت";
+"ONION_ROUTING_DESTINATION" = "الوجهة";
+"ONION_ROUTING_RESOLVING" = "جارٍ التحديد…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Hops (رسالة مباشرة)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Hops (‏1 Hop)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Hops (‏3 Hops)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "يتم توجيه رسائلك عبر ثلاث Masternodes وسيطة من Beldex قبل وصولها إلى الوجهة.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "يتم توجيه رسائلك عبر Masternode وسيطة واحدة من Beldex قبل وصولها إلى الوجهة.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "يرسل خيار بدون Hops رسائلك مباشرة إلى الوجهة دون توجيهها عبر Masternodes الخاصة بـ Beldex.";
+"ONION_ROUTING_DISABLE_WARNING" = "يؤدي إيقاف توجيه البصل إلى كشف عنوان IP الخاص بك للـ Masternode ويُظهر لمراقبي الشبكة أنك تستخدم BChat. تظل رسائلك مشفرة في جميع الأحوال. هل تريد الإيقاف على أي حال؟";
+"ONION_ROUTING_DESCRIPTION" = "عند التفعيل، سيتم استخدام توجيه البصل لتسليم رسائلك";
+"ENTER_N_DIGIT_PIN" = "أدخل رقم PIN المكون من %d أرقام";
+"PIN_LENGTH_TOGGLE_FORMAT" = "‏PIN من %d أرقام ←";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "تمت إضافة ميزة تنسيق النص";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "إصلاحات الأعطال وANR";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "إصلاحات أخطاء تنسيق النص";

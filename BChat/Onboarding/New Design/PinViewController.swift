@@ -305,7 +305,7 @@ class PinViewController: BaseVC {
             flowStep = .verifyPin
             title = NSLocalizedString("VERIFY_PIN", comment: "")
             selectedPinLength = storedPinLength()
-            pinLabel.text = String(format: NSLocalizedString("ENTER_N_DIGIT_PIN", comment: ""), pinLength)
+            pinLabel.text = String(format: NSLocalizedString("ENTER_N_DIGIT_PIN", comment: ""), Int32(pinLength))
             setPinLengthToggleVisible(false)
             
         case .enterOldPin, .confirmNewPin, .confirmCreatePin:
@@ -328,7 +328,7 @@ class PinViewController: BaseVC {
     }
     
     private func updatePinLengthToggleTitle() {
-        pinLengthToggleButton.setTitle(String(format: NSLocalizedString("PIN_LENGTH_TOGGLE_FORMAT", comment: ""), selectedPinLength.other.rawValue), for: .normal)
+        pinLengthToggleButton.setTitle(String(format: NSLocalizedString("PIN_LENGTH_TOGGLE_FORMAT", comment: ""), Int32(selectedPinLength.other.rawValue)), for: .normal)
     }
     
     /// Returns the user to the "enter a new PIN" step with the length toggle available again.

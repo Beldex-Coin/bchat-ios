@@ -1435,3 +1435,35 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "Introduzido o recurso de compartilhar contato";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Introduzido o recurso de notificação de captura de tela";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "Recurso de carteira removido";
+
+
+// Newly Merged features. //
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "Parece haver uma palavra inválida na sua frase de recuperação. Verifique o que você digitou e tente novamente.";
+"BELDEX_ADDRESS_TITLE_NEW" = "Endereço Beldex";
+"ONION_ROUTING" = "Roteamento Onion";
+"ONION_ROUTING_HOPS_TITLE" = "Hops";
+"ONION_ROUTING_NO_HOPS" = "Sem Hops";
+"ONION_ROUTING_ONE_HOP" = "1 Hop (Padrão)";
+"ONION_ROUTING_THREE_HOPS" = "3 Hops";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "Com esta opção, as mensagens serão enviadas diretamente ao swarm do destinatário, sem passar por nós intermediários.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "Com esta opção, as mensagens são roteadas por um nó intermediário.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "Com esta opção, as mensagens serão roteadas por três nós intermediários.";
+"ONION_ROUTING_ENTRY_NODE" = "Nó de Entrada";
+"ONION_ROUTING_MASTER_NODE" = "Masternode";
+"ONION_ROUTING_YOU" = "Você";
+"ONION_ROUTING_DESTINATION" = "Destino";
+"ONION_ROUTING_RESOLVING" = "Resolvendo…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Hops (Mensagem direta)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Hops (1 Hop)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Hops (3 Hops)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "Suas mensagens são roteadas por três masternodes intermediários da Beldex antes de chegar ao destino.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "Suas mensagens são roteadas por um masternode intermediário da Beldex antes de chegar ao destino.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "Sem Hops envia suas mensagens diretamente ao destino, sem roteá-las por masternodes da Beldex.";
+"ONION_ROUTING_DISABLE_WARNING" = "Desativar o roteamento Onion expõe seu endereço IP ao masternode e revela a observadores da rede que você está usando o BChat. Suas mensagens continuam criptografadas de qualquer forma. Desativar mesmo assim?";
+"ONION_ROUTING_DESCRIPTION" = "Se ativado, o roteamento Onion será usado para entregar suas mensagens";
+"ENTER_N_DIGIT_PIN" = "Digite seu PIN de %d dígitos";
+"PIN_LENGTH_TOGGLE_FORMAT" = "PIN de %d dígitos →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "Introduzido o recurso de formatação de texto";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Correções de falhas e ANR";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Correções de bugs na formatação de texto";

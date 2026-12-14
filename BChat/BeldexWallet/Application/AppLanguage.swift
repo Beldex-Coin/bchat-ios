@@ -191,8 +191,9 @@ extension Bundle {
                 return englishValue
             }
         }
-
-        return value ?? key
+        // Never return an empty string for a missing key: show the given default, or the key itself.
+        if let value = value, !value.isEmpty { return value }
+        return key
     }
 }
 

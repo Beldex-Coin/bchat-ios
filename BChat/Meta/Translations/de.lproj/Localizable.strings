@@ -1421,3 +1421,35 @@
 "CHANGELOG_ITEM_SHARE_CONTACT" = "Funktion zum Teilen von Kontakten eingeführt";
 "CHANGELOG_ITEM_SCREENSHOT_NOTIFY" = "Funktion für Screenshot-Benachrichtigungen eingeführt";
 "CHANGELOG_ITEM_REMOVED_WALLET" = "Wallet-Funktion entfernt";
+
+
+// Newly merged features keys.
+/* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
+"INVALID_SEED_ERROR_NEW" = "Deine Wiederherstellungsphrase scheint ein ungültiges Wort zu enthalten. Bitte überprüfe deine Eingabe und versuche es erneut.";
+"BELDEX_ADDRESS_TITLE_NEW" = "Beldex-Adresse";
+"ONION_ROUTING" = "Onion-Routing";
+"ONION_ROUTING_HOPS_TITLE" = "Hops";
+"ONION_ROUTING_NO_HOPS" = "Keine Hops";
+"ONION_ROUTING_ONE_HOP" = "1 Hop (Standard)";
+"ONION_ROUTING_THREE_HOPS" = "3 Hops";
+"ONION_ROUTING_NO_HOPS_DESCRIPTION" = "Mit dieser Option werden Nachrichten direkt an den Schwarm des Empfängers gesendet, ohne über Zwischenknoten geleitet zu werden.";
+"ONION_ROUTING_ONE_HOP_DESCRIPTION" = "Mit dieser Option werden Nachrichten über einen Zwischenknoten geleitet.";
+"ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "Mit dieser Option werden Nachrichten über drei Zwischenknoten geleitet.";
+"ONION_ROUTING_ENTRY_NODE" = "Einstiegsknoten";
+"ONION_ROUTING_MASTER_NODE" = "Masternode";
+"ONION_ROUTING_YOU" = "Du";
+"ONION_ROUTING_DESTINATION" = "Ziel";
+"ONION_ROUTING_RESOLVING" = "Wird ermittelt…";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Hops (Direktnachricht)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "Hops (1 Hop)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "Hops (3 Hops)";
+"ONION_ROUTING_HOPS_INFO_THREE" = "Deine Nachrichten werden über drei zwischengeschaltete Beldex-Masternodes geleitet, bevor sie das Ziel erreichen.";
+"ONION_ROUTING_HOPS_INFO_ONE" = "Deine Nachrichten werden über einen zwischengeschalteten Beldex-Masternode geleitet, bevor sie das Ziel erreichen.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "Bei „Keine Hops“ werden deine Nachrichten direkt an das Ziel gesendet, ohne über Beldex-Masternodes geleitet zu werden.";
+"ONION_ROUTING_DISABLE_WARNING" = "Wenn du Onion-Routing deaktivierst, wird deine IP-Adresse für den Masternode sichtbar und Netzwerkbeobachter können erkennen, dass du BChat verwendest. Deine Nachrichten bleiben in jedem Fall verschlüsselt. Trotzdem deaktivieren?";
+"ONION_ROUTING_DESCRIPTION" = "Wenn aktiviert, wird Onion-Routing für die Zustellung deiner Nachrichten verwendet";
+"ENTER_N_DIGIT_PIN" = "Gib deine %d-stellige PIN ein";
+"PIN_LENGTH_TOGGLE_FORMAT" = "%d-stellige PIN →";
+"CHANGELOG_ITEM_TEXT_FORMATTING" = "Textformatierung eingeführt";
+"CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Absturz- und ANR-Behebungen";
+"CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Fehlerbehebungen bei der Textformatierung";
