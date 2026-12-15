@@ -225,7 +225,7 @@ final class PaymentView : UIView {
     }
     
     private func updateBubbleViewCorners() {
-        let cornersToRound = getCornersToRound()
+        let cornersToRound = getCornersToRound().mirroredForInAppLanguage // square corner follows the tail in Arabic
         let maskPath = UIBezierPath(roundedRect: self.bounds, byRoundingCorners: cornersToRound,
             cornerRadii: CGSize(width: VisibleMessageCell.largeCornerRadius, height: VisibleMessageCell.largeCornerRadius))
         self.layer.cornerRadius = VisibleMessageCell.largeCornerRadius

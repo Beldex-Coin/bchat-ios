@@ -41,6 +41,11 @@ class MessageCell: UITableViewCell {
     }
 
     func setUpViewHierarchy() {
+        // Set the direction on the cell itself before any constraints are added, so leading/trailing
+        // resolve per the in-app language: in Arabic, sent messages go on the left and received on the right.
+        let direction: UISemanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
+        semanticContentAttribute = direction
+        contentView.semanticContentAttribute = direction
         backgroundColor = .clear
         let selectedBackgroundView = UIView()
         selectedBackgroundView.backgroundColor = .clear

@@ -944,8 +944,17 @@ final class HomeVC : BaseVC {
         let appScreenRect = UIWindow.keyWindow?.bounds ?? UIWindow().bounds
         let minimumSize = min(appScreenRect.width, appScreenRect.height)
         menu.menuWidth = round(minimumSize * 0.80)
-        SideMenuManager.default.leftMenuNavigationController = menu
-        present(SideMenuManager.default.leftMenuNavigationController!, animated: true, completion: nil)
+        // Right-to-left languages (Arabic): the menu slides in from the right.
+        if AppLocalization.isRTL {
+            menu.leftSide = false
+            SideMenuManager.default.leftMenuNavigationController = nil
+            SideMenuManager.default.rightMenuNavigationController = menu
+        } else {
+            menu.leftSide = true
+            SideMenuManager.default.rightMenuNavigationController = nil
+            SideMenuManager.default.leftMenuNavigationController = menu
+        }
+        present(menu, animated: true, completion: nil)
     }
     
     @objc private func showSearchUI() {

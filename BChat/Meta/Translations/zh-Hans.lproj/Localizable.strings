@@ -1488,3 +1488,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "新增文本格式功能";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "修复崩溃和 ANR 问题";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "修复文本格式问题";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "收起";
+"NEW_GROUP_DEFAULT_TITLE" = "新群组";
+"ALERT_ERROR_TITLE" = "错误";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "改进推送通知";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "新增 6 位 PIN";

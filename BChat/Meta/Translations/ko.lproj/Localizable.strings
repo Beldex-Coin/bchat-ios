@@ -1497,3 +1497,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "텍스트 서식 기능 추가";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "충돌 및 ANR 수정";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "텍스트 서식 버그 수정";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "간략히 보기";
+"NEW_GROUP_DEFAULT_TITLE" = "새 그룹";
+"ALERT_ERROR_TITLE" = "오류";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "푸시 알림 개선";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "6자리 PIN 도입";

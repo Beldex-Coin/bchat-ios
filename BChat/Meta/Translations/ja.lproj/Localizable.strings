@@ -1462,3 +1462,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "テキスト書式設定機能を追加";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "クラッシュと ANR を修正";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "テキスト書式設定の不具合を修正";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "表示を減らす";
+"NEW_GROUP_DEFAULT_TITLE" = "新しいグループ";
+"ALERT_ERROR_TITLE" = "エラー";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "プッシュ通知を改善";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "6 桁の PIN を導入";

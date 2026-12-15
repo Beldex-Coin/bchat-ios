@@ -18,7 +18,7 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
         return result
     }()
     
-    var versionArray = ["1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.4.0", "1.4.1", "1.4.2", "1.4.4", "1.4.5", "1.5.0", "1.6.0", "1.6.1", "1.6.2", "1.7.0", "1.7.1", "1.7.2", "1.7.3", "1.7.4", "1.7.5", "1.7.6", "1.7.7"]
+    var versionArray = ["1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.4.0", "1.4.1", "1.4.2", "1.4.4", "1.4.5", "1.5.0", "1.6.0", "1.6.1", "1.6.2", "1.7.0", "1.7.1", "1.7.2", "1.7.3", "1.7.4", "1.7.5", "1.7.6", "1.7.7", "1.7.9"]
     /// Localization keys for each version's bullet points (same order as versionArray)
     var descKeys: [[String]] = [
         ["CHANGELOG_ITEM_INITIAL_RELEASE", "CHANGELOG_ITEM_ADDED_CHANGELOG"],
@@ -45,7 +45,8 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
         ["CHANGELOG_ITEM_MINOR_BUG_FIXES"],
         ["CHANGELOG_ITEM_TEXT_FORMATTING", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
         ["CHANGELOG_ITEM_CRASH_ANR_FIXES", "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
-        ["CHANGELOG_ITEM_MINOR_BUG_FIXES"]
+        ["CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS", "CHANGELOG_ITEM_SIX_DIGIT_PIN", "CHANGELOG_ITEM_MINOR_BUG_FIXES"]
     ]
     
     /// Builds the localized bullet text for a version row

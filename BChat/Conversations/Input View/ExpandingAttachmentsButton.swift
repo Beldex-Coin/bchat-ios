@@ -146,6 +146,10 @@ final class ExpandingAttachmentsButton : UIView, InputViewButtonDelegate {
         mainButtonContainer.pin(to: self)
         
         NSLayoutConstraint.activate([
+            // The first button had no horizontal position, so iOS placed the whole row at a random x
+            // (cut off at the screen edge). Start the row at the attachment (paperclip) button.
+            // Leading = left in English, right in Arabic, so the row mirrors automatically.
+            cameraButtonContainer.leadingAnchor.constraint(equalTo: leadingAnchor),
             libraryButtonContainer.centerYAnchor.constraint(equalTo: cameraButtonContainer.centerYAnchor),
             libraryButtonContainer.leadingAnchor.constraint(equalTo: cameraButtonContainer.trailingAnchor),
             documentButtonContainer.centerYAnchor.constraint(equalTo: libraryButtonContainer.centerYAnchor),
@@ -204,7 +208,10 @@ final class ExpandingAttachmentsButton : UIView, InputViewButtonDelegate {
         let cameraBackgroundView = UIView()
         cameraBackgroundView.backgroundColor = attachmentBackgroundView.backgroundColor
         cameraBackgroundView.layer.cornerRadius = 22
-        cameraBackgroundView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMinXMaxYCorner]
+        // Layer corners are physical (left/right), so swap them in right-to-left languages.
+        let startCorners: CACornerMask = [.layerMinXMinYCorner, .layerMinXMaxYCorner]
+        let endCorners: CACornerMask = [.layerMaxXMinYCorner, .layerMaxXMaxYCorner]
+        cameraBackgroundView.layer.maskedCorners = AppLocalization.isRTL ? endCorners : startCorners
         cameraBackgroundView.translatesAutoresizingMaskIntoConstraints = false
         cameraButtonContainer.addSubview(cameraBackgroundView)
         NSLayoutConstraint.activate([
@@ -238,7 +245,7 @@ final class ExpandingAttachmentsButton : UIView, InputViewButtonDelegate {
         let shareContactBackgroundView = UIView()
         shareContactBackgroundView.backgroundColor = attachmentBackgroundView.backgroundColor
         shareContactBackgroundView.layer.cornerRadius = 22
-        shareContactBackgroundView.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMaxXMaxYCorner]
+        shareContactBackgroundView.layer.maskedCorners = AppLocalization.isRTL ? startCorners : endCorners
         shareContactBackgroundView.translatesAutoresizingMaskIntoConstraints = false
         shareContactButtonContainer.addSubview(shareContactBackgroundView)
         NSLayoutConstraint.activate([

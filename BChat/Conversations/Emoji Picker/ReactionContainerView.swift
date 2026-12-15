@@ -35,7 +35,7 @@ final class ReactionContainerView : UIView {
         arrow.tintColor = Colors.text
         
         let textLabel = UILabel()
-        textLabel.text = "Show less"
+        textLabel.text = NSLocalizedString("SHOW_LESS", comment: "")
         textLabel.font = .systemFont(ofSize: Values.verySmallFontSize)
         textLabel.textColor = Colors.text
         

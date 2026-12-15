@@ -5,6 +5,7 @@ import SignalUtilitiesKit
 import CallKit
 import PromiseKit
 import os
+import ObjectiveC.runtime
 
 public final class NotificationServiceExtension : UNNotificationServiceExtension {
     private var didPerformSetup = false
@@ -25,6 +26,8 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
         log.info("Received payload: \(request.content.userInfo)")
         self.contentHandler = contentHandler
         self.request = request
+        // Use the language chosen inside the app (not the device language) for notification text
+        NSEAppLanguage.install()
         guard let notificationContent = request.content.mutableCopy() as? UNMutableNotificationContent else { return self.completeSilenty() }
         
         // Abort if the main app is running
@@ -305,5 +308,63 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
     
     private enum NotificationServiceError: Error {
         case timeout
+    }
+}
+
+// MARK: - In-app language for notification text
+//
+// The main app saves the chosen language in the shared app group (AppLanguage.shareWithExtensions()).
+// Here, every string looked up from this extension's bundle (including text built by
+// BChatMessagingKit / SignalUtilitiesKit, e.g. "Voice message") comes from that language,
+// falling back to English, then to the key itself.
+
+private enum NSEAppLanguage {
+    static let appGroup = "group.com.beldex.bchat"
+    static let preferredLanguageKey = "PreferredLanguage"
+
+    private static var cachedCode: String?
+    private static var cachedBundle: Bundle?
+
+    static func install() { _ = swizzle }
+
+    private static let swizzle: Void = {
+        guard let original = class_getInstanceMethod(Bundle.self, #selector(Bundle.localizedString(forKey:value:table:))),
+              let replacement = class_getInstanceMethod(Bundle.self, #selector(Bundle.nse_localizedString(forKey:value:table:))) else { return }
+        method_exchangeImplementations(original, replacement)
+    }()
+
+    static func lprojBundle(for code: String) -> Bundle? {
+        guard let path = Bundle.main.path(forResource: code, ofType: "lproj") else { return nil }
+        return Bundle(path: path)
+    }
+
+    /// Bundle for the language chosen in the app, or nil if none was chosen.
+    static var selectedBundle: Bundle? {
+        let code = UserDefaults(suiteName: appGroup)?.string(forKey: preferredLanguageKey) ?? ""
+        guard !code.isEmpty else { return nil }
+        if code != cachedCode {
+            cachedCode = code
+            cachedBundle = lprojBundle(for: code)
+        }
+        return cachedBundle
+    }
+
+    static let englishBundle: Bundle? = lprojBundle(for: "en")
+}
+
+extension Bundle {
+    @objc fileprivate func nse_localizedString(forKey key: String, value: String?, table tableName: String?) -> String {
+        // After the swizzle, this name calls the original implementation.
+        guard self === Bundle.main, let selected = NSEAppLanguage.selectedBundle else {
+            return nse_localizedString(forKey: key, value: value, table: tableName)
+        }
+        let selectedValue = selected.nse_localizedString(forKey: key, value: value, table: tableName)
+        if selectedValue != key { return selectedValue }
+        if let english = NSEAppLanguage.englishBundle {
+            let englishValue = english.nse_localizedString(forKey: key, value: value, table: tableName)
+            if englishValue != key { return englishValue }
+        }
+        if let value = value, !value.isEmpty { return value }
+        return key
     }
 }

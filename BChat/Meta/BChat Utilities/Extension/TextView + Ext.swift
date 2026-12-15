@@ -23,7 +23,7 @@ extension UITextView{
 extension UITextView{
     func setPlaceholder() {
         let placeholderLabel = UILabel()
-        placeholderLabel.text = "Enter BChat ID"
+        placeholderLabel.text = NSLocalizedString("vc_create_private_chat_enter_bchat_id_tab_title", comment: "")
         placeholderLabel.font = Fonts.regularOpenSans(ofSize: Values.smallFontSize)
         placeholderLabel.sizeToFit()
         placeholderLabel.tag = 222

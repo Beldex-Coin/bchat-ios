@@ -20,7 +20,12 @@ final class AppLocalization: NSObject {
         guard !didBootstrap else { return }
         didBootstrap = true
         Bundle.swizzleAppLocalization()
+        UILabel.swizzleNaturalTextAlignment()
+        UITextField.swizzleNaturalTextAlignment()
         AppLanguage.manager.applyLayoutDirection()
+        // Copy the chosen language to the shared app group so the notification extension uses it too
+        // (also covers users who picked a language before this was added).
+        AppLanguage.manager.shareWithExtensions()
     }
     
     /// True when the language chosen inside the app is right -to left (e.g . Arabic)
@@ -100,6 +105,14 @@ final class AppLanguage: NSObject {
 
     static let manager: AppLanguage = { AppLanguage() }()
     static let PreferredLanguageKey: String = "PreferredLanguage"
+    /// App group shared with the notification extension (same as SignalApplicationGroup).
+    static let sharedAppGroup: String = "group.com.beldex.bchat"
+
+    /// Saves the in-app language where the notification extension can read it,
+    /// so push notification text is in the same language as the app.
+    func shareWithExtensions() {
+        UserDefaults(suiteName: AppLanguage.sharedAppGroup)?.set(current.bundleIdentifier, forKey: AppLanguage.PreferredLanguageKey)
+    }
 
     // MARK: - Properties (Public)
 
@@ -118,6 +131,7 @@ final class AppLanguage: NSObject {
             guard newValue != current else { return }
             lang.value = newValue
             UserDefaults.standard.set(newValue.bundleIdentifier, forKey: AppLanguage.PreferredLanguageKey)
+            shareWithExtensions()
             applyLayoutDirection()
             NotificationCenter.default.post(name: .appLanguageDidChange, object: nil)
         }
@@ -147,6 +161,12 @@ final class AppLanguage: NSObject {
         UISearchBar.appearance().semanticContentAttribute = attribute
         UITextField.appearance().semanticContentAttribute = attribute
         UITextView.appearance().semanticContentAttribute = attribute
+        // Table/collection views pass their own direction to their cells, so set them explicitly too.
+        UITableView.appearance().semanticContentAttribute = attribute
+        UITableViewCell.appearance().semanticContentAttribute = attribute
+        UICollectionView.appearance().semanticContentAttribute = attribute
+        UICollectionViewCell.appearance().semanticContentAttribute = attribute
+        UIStackView.appearance().semanticContentAttribute = attribute
     }
 }
 
@@ -194,6 +214,72 @@ extension Bundle {
         // Never return an empty string for a missing key: show the given default, or the key itself.
         if let value = value, !value.isEmpty { return value }
         return key
+    }
+}
+
+// MARK: - Natural text alignment for the in-app language
+//
+// `.natural` text alignment follows the *device* language, not the language chosen inside the app.
+// So with the device in English and the app in Arabic, every `.natural` label stays left-aligned
+// (and the reverse when the device is Arabic and the app is English).
+// These hooks turn `.natural` into `.left` / `.right` for the in-app language when a label or
+// text field is shown. Labels set to `.center`, `.left` or `.right` on purpose are not touched.
+
+private func bchatSwizzle(_ cls: AnyClass, _ original: Selector, _ swizzled: Selector) {
+    guard let originalMethod = class_getInstanceMethod(cls, original),
+          let swizzledMethod = class_getInstanceMethod(cls, swizzled) else { return }
+    // Add first, so we never exchange the inherited UIView implementation for every view.
+    if class_addMethod(cls, original, method_getImplementation(swizzledMethod), method_getTypeEncoding(swizzledMethod)) {
+        class_replaceMethod(cls, swizzled, method_getImplementation(originalMethod), method_getTypeEncoding(originalMethod))
+    } else {
+        method_exchangeImplementations(originalMethod, swizzledMethod)
+    }
+}
+
+private var bchatResolvedNaturalAlignment: NSTextAlignment {
+    return AppLocalization.isRTL ? .right : .left
+}
+
+extension UILabel {
+    static func swizzleNaturalTextAlignment() { _ = labelAlignmentSwizzle }
+
+    private static let labelAlignmentSwizzle: Void = {
+        bchatSwizzle(UILabel.self, #selector(UILabel.didMoveToWindow), #selector(UILabel.bchat_label_didMoveToWindow))
+    }()
+
+    @objc func bchat_label_didMoveToWindow() {
+        bchat_label_didMoveToWindow()
+        if window != nil, textAlignment == .natural {
+            textAlignment = bchatResolvedNaturalAlignment
+        }
+    }
+}
+
+extension UITextField {
+    static func swizzleNaturalTextAlignment() { _ = textFieldAlignmentSwizzle }
+
+    private static let textFieldAlignmentSwizzle: Void = {
+        bchatSwizzle(UITextField.self, #selector(UITextField.didMoveToWindow), #selector(UITextField.bchat_textField_didMoveToWindow))
+    }()
+
+    @objc func bchat_textField_didMoveToWindow() {
+        bchat_textField_didMoveToWindow()
+        if window != nil, textAlignment == .natural {
+            textAlignment = bchatResolvedNaturalAlignment
+        }
+    }
+}
+
+extension UIRectCorner {
+    /// Swaps left and right corners when the in-app language is right-to-left (message bubbles are mirrored).
+    var mirroredForInAppLanguage: UIRectCorner {
+        guard AppLocalization.isRTL, self != .allCorners else { return self }
+        var result: UIRectCorner = []
+        if contains(.topLeft) { result.insert(.topRight) }
+        if contains(.topRight) { result.insert(.topLeft) }
+        if contains(.bottomLeft) { result.insert(.bottomRight) }
+        if contains(.bottomRight) { result.insert(.bottomLeft) }
+        return result
     }
 }
 

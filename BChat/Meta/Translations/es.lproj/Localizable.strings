@@ -1675,3 +1675,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "Se introdujo la función de formato de texto";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Correcciones de fallos y ANR";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Correcciones de errores en el formato de texto";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "Mostrar menos";
+"NEW_GROUP_DEFAULT_TITLE" = "Nuevo grupo";
+"ALERT_ERROR_TITLE" = "Error";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Notificaciones push mejoradas";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Se introdujo el PIN de 6 dígitos";

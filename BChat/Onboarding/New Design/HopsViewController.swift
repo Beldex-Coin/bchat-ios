@@ -86,14 +86,18 @@ class HopsViewController: BaseVC {
             scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
-            infoLabel.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: Layout.topInset),
-            infoLabel.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: Layout.horizontalInset),
-            infoLabel.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -2 * Layout.horizontalInset),
+            // Content is as wide as the screen (vertical scrolling only). Without this the content width
+            // is undefined, and in right-to-left languages the content was pushed off the left edge.
+            scrollView.contentLayoutGuide.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
+
+            infoLabel.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: Layout.topInset),
+            infoLabel.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor, constant: Layout.horizontalInset),
+            infoLabel.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -Layout.horizontalInset),
 
             rowsStackView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 16),
-            rowsStackView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: Layout.rowsInset),
-            rowsStackView.trailingAnchor.constraint(lessThanOrEqualTo: scrollView.trailingAnchor, constant: -Layout.horizontalInset),
-            rowsStackView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: -(Layout.horizontalInset + 16)),
+            rowsStackView.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor, constant: Layout.rowsInset),
+            rowsStackView.trailingAnchor.constraint(lessThanOrEqualTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -Layout.horizontalInset),
+            rowsStackView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -(Layout.horizontalInset + 16)),
 
             spinner.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             spinner.centerYAnchor.constraint(equalTo: view.centerYAnchor)

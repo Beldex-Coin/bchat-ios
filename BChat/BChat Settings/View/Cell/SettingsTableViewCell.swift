@@ -11,7 +11,7 @@ final class SettingsTableViewCell: UITableViewCell {
     private let subtitleLabel = UILabel()
     private let toggleSwitch = UISwitch()
     private let detailLabel = UILabel()
-    private let expandArrow = UIImageView(image: UIImage(named: "ic_arrow"))
+    private let expandArrow = UIImageView(image: UIImage(named: "ic_arrow")?.bchatFlippedIfRTL()) // points left in Arabic
     
     var switchChanged: (() -> Void)?
     

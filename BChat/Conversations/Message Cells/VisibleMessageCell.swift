@@ -878,12 +878,23 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
     }
     
     private func updateBubbleViewCorners() {
-        let cornersToRound = getCornersToRound()    
+        let cornersToRound =  mirroredForRTL(getCornersToRound())  
         let maskPath = UIBezierPath(roundedRect: bubbleView.bounds, byRoundingCorners: cornersToRound,
             cornerRadii: CGSize(width: VisibleMessageCell.largeCornerRadius, height: VisibleMessageCell.largeCornerRadius))
         bubbleViewMaskLayer.path = maskPath.cgPath
         bubbleView.layer.cornerRadius = VisibleMessageCell.largeCornerRadius
         bubbleView.layer.maskedCorners = getCornerMask(from: cornersToRound)
+    }
+    
+    //swaps left and right corners in rigth to left
+    private func mirroredForRTL(_ corners: UIRectCorner) -> UIRectCorner {
+        guard AppLocalization.isRTL, corners != .allCorners else { return corners }
+        var result: UIRectCorner = []
+        if corners.contains(.topLeft) { result.insert(.topRight) }
+        if corners.contains(.topRight) { result.insert(.topLeft) }
+        if corners.contains(.bottomLeft) {result.insert(.bottomRight) }
+        if corners.contains(.bottomRight) {result.insert(.bottomLeft) }
+        return result
     }
     
     override func prepareForReuse() {

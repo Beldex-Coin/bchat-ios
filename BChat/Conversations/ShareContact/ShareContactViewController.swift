@@ -103,7 +103,7 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
         searchTextField.layer.borderWidth = 1
         searchTextField.layer.borderColor = Colors.borderColor3.cgColor
         searchTextField.textColor = Colors.titleColor3
-        searchTextField.textAlignment = .left
+        searchTextField.textAlignment = .natural // follows the in-app language (right in Arabic)
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 45, height: 16))

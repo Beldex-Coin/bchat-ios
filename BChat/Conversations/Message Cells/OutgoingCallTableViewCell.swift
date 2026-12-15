@@ -44,6 +44,10 @@ final class OutgoingCallTableViewCell: UITableViewCell {
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
+        // Follow the in-app language (Arabic = right-to-left), like the other message cells
+        let direction: UISemanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
+        semanticContentAttribute = direction
+        contentView.semanticContentAttribute = direction
         
         setUpViewHierarchy()
         setUpGestureRecognizers()
@@ -215,7 +219,7 @@ final class OutgoingCallTableViewCell: UITableViewCell {
     }
     
     private func updateBubbleViewCorners() {
-        let cornersToRound = getCornersToRound()
+        let cornersToRound = getCornersToRound().mirroredForInAppLanguage // square corner follows the tail in Arabic
         let maskPath = UIBezierPath(roundedRect: mainContainerView.bounds, byRoundingCorners: cornersToRound,
                                     cornerRadii: CGSize(width: VisibleMessageCell.largeCornerRadius, height: VisibleMessageCell.largeCornerRadius))
         mainContainerView.layer.cornerRadius = VisibleMessageCell.largeCornerRadius

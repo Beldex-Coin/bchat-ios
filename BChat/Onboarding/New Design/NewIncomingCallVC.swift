@@ -405,7 +405,7 @@ final class NewIncomingCallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegat
         result.textColor = Colors.titleColor3
         result.font = Fonts.OpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Mute"
+        result.text = NSLocalizedString("MUTE", comment: "")
         result.isHidden = true
         return result
     }()

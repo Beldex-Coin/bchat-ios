@@ -226,6 +226,10 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 11)
         result.textAlignment = .center
+        // Longer translations (e.g. Arabic) shrink to fit the card instead of spilling over it.
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -237,6 +241,10 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 11)
         result.textAlignment = .center
+        // Longer translations (e.g. Arabic) shrink to fit the card instead of spilling over it.
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -248,6 +256,10 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 11)
         result.textAlignment = .center
+        // Longer translations (e.g. Arabic) shrink to fit the card instead of spilling over it.
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -894,12 +906,18 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
             
             beldexAddressNameLabel.bottomAnchor.constraint(equalTo: beldexAddressView.bottomAnchor, constant: -9),
             beldexAddressNameLabel.centerXAnchor.constraint(equalTo: beldexAddressView.centerXAnchor),
+            beldexAddressNameLabel.leadingAnchor.constraint(greaterThanOrEqualTo: beldexAddressView.leadingAnchor, constant: 4),
+            beldexAddressNameLabel.trailingAnchor.constraint(lessThanOrEqualTo: beldexAddressView.trailingAnchor, constant: -4),
             
             bchatNameLabel.bottomAnchor.constraint(equalTo: bchatIdView.bottomAnchor, constant: -9),
             bchatNameLabel.centerXAnchor.constraint(equalTo: bchatIdView.centerXAnchor),
+            bchatNameLabel.leadingAnchor.constraint(greaterThanOrEqualTo: bchatIdView.leadingAnchor, constant: 4),
+            bchatNameLabel.trailingAnchor.constraint(lessThanOrEqualTo: bchatIdView.trailingAnchor, constant: -4),
             
             showQrCodeLabel.bottomAnchor.constraint(equalTo: showQrView.bottomAnchor, constant: -9),
             showQrCodeLabel.centerXAnchor.constraint(equalTo: showQrView.centerXAnchor),
+            showQrCodeLabel.leadingAnchor.constraint(greaterThanOrEqualTo: showQrView.leadingAnchor, constant: 4),
+            showQrCodeLabel.trailingAnchor.constraint(lessThanOrEqualTo: showQrView.trailingAnchor, constant: -4),
             
             beldexLogoImage.widthAnchor.constraint(equalToConstant: 28),
             beldexLogoImage.heightAnchor.constraint(equalToConstant: 28),

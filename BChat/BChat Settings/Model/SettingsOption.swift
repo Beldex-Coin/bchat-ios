@@ -64,7 +64,7 @@ enum SettingInfo {
         let title: String
         switch self {
         case .screenSecurity:
-            title = "Screen Security"
+            title = NSLocalizedString("SETTINGS_SECURITY_TITLE", comment: "")
         case .incognitoKeyboard:
             title = NSLocalizedString("INCOGNITO_KEYBOARD", comment: "")
         case .readReceipts:

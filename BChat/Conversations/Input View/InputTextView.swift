@@ -123,12 +123,19 @@ public final class InputTextView : UITextView, UITextViewDelegate {
         isScrollEnabled = false
         
         keyboardAppearance = isLightMode ? .light : .dark
+        // Typed textstart from the right in arabic
+        textAlignment = AppLocalization.isRTL ? .right : .left
         let inset: CGFloat = 2
         textContainerInset = UIEdgeInsets(top: inset, left: 0, bottom: inset, right: inset)
         addSubview(placeholderLabel)
-        placeholderLabel.pin(.leading, to: .leading, of: self, withInset: inset + 3) // Slight visual adjustment
+        placeholderLabel.translatesAutoresizingMaskIntoConstraints = false
+        // Pin the sides to the visible box (frameLayoutGuide), not the scrolling content, so the
+        // placeholder is full width and its right alignment works in Arabic.
+        NSLayoutConstraint.activate([
+            placeholderLabel.leadingAnchor.constraint(equalTo: frameLayoutGuide.leadingAnchor, constant: inset + 3), // Slight visual adjustment
+            placeholderLabel.trailingAnchor.constraint(equalTo: frameLayoutGuide.trailingAnchor, constant: -inset)
+        ])
         placeholderLabel.pin(.top, to: .top, of: self)
-        pin(.trailing, to: .trailing, of: placeholderLabel, withInset: inset)
         pin(.bottom, to: .bottom, of: placeholderLabel)
     }
     
@@ -139,9 +146,13 @@ public final class InputTextView : UITextView, UITextViewDelegate {
         
         // Restore caret and scroll range to visible (no flicker)
         let selectedRange = textView.selectedRange
+        // Keep the in-app alignment when the text is re-formatted on every change
+        let paragraphStyle = NSMutableParagraphStyle()
+        paragraphStyle.alignment = AppLocalization.isRTL ? .right : .left
         let attributes: [NSAttributedString.Key: Any] = [
             .font: Fonts.regularOpenSans(ofSize: Values.mediumFontSize),
-            .foregroundColor: Colors.text
+            .foregroundColor: Colors.text,
+            .paragraphStyle: paragraphStyle
         ]
         let attributedString = NSMutableAttributedString(string: textView.text, attributes: attributes)
         

@@ -659,7 +659,7 @@ class BChatSettingsTableCell: UITableViewCell {
     }()
     /// Chevron shown on the right of the row, next to `valueLabel`.
     private lazy var arrowImageView: UIImageView = {
-        let result = UIImageView(image: UIImage(named: "ic_arrow"))
+        let result = UIImageView(image: UIImage(named: "ic_arrow")?.bchatFlippedIfRTL()) // points left in Arabic
         result.contentMode = .scaleAspectFit
         result.translatesAutoresizingMaskIntoConstraints = false
         result.isHidden = true

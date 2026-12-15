@@ -33,7 +33,7 @@ class UserInfoPopUp: BaseVC {
         button.backgroundColor = .clear
         button.titleLabel!.font = Fonts.regularOpenSans(ofSize: 18)
         button.setTitleColor(Colors.titleColor, for: .normal)
-        button.contentHorizontalAlignment = .left
+        button.contentHorizontalAlignment = .leading // left in English, right in Arabic
         button.addTarget(self, action: #selector(messageButtonTapped), for: .touchUpInside)
         return button
     }()
@@ -46,7 +46,7 @@ class UserInfoPopUp: BaseVC {
         button.backgroundColor = .clear
         button.titleLabel!.font = Fonts.regularOpenSans(ofSize: 18)
         button.setTitleColor(Colors.titleColor, for: .normal)
-        button.contentHorizontalAlignment = .left
+        button.contentHorizontalAlignment = .leading // left in English, right in Arabic
         button.addTarget(self, action: #selector(copyButtonTapped), for: .touchUpInside)
         return button
     }()

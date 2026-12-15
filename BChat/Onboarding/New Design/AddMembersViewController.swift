@@ -31,13 +31,13 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
         
         // Create an UIImageView and set its image for search icon
         let searchIconImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchIconImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 12)
+        searchIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 20 : 0, y: 0, width: 20, height: 12)
         searchIconImageView.contentMode = .scaleAspectFit
         paddingViewRight.addSubview(searchIconImageView)
         
         // Create an UIImageView for close icon initially hidden
         let closeIconImageView = UIImageView(image: UIImage(named: "ic_closeNew"))
-        closeIconImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 12)
+        closeIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 20 : 0, y: 0, width: 20, height: 12)
         closeIconImageView.contentMode = .scaleAspectFit
         closeIconImageView.tag = 1 // Set a tag to distinguish it from the search icon
         closeIconImageView.isHidden = true

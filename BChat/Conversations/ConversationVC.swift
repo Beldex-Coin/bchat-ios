@@ -136,6 +136,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         result.dataSource = self
         result.delegate = self
         result.contentInsetAdjustmentBehavior = .never
+        // Table views pass their direction to their cells; match the in-app language (Arabic = right-to-left).
+        result.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
         result.contentInset = UIEdgeInsets(
             top: 0,
             leading: 0,

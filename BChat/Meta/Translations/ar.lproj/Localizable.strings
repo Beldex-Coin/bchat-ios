@@ -93,12 +93,12 @@
 "EDIT" = "تحرير";
 "DONE" = "تم";
 "BCHAT_ID" = "معرف BChat";
-"SHOW_QR" = "إظهار رمز الاستجابة السريعة (QR)";
+"SHOW_QR" = "عرض رمز QR";
 "SCAN_QR_CODE" = "مسح رمز الاستجابة السريعة (QR)";
 "SHARE" = "مشاركة";
 //"LINK_BNS" = "ربط BNS الخاص بك";
 "READ_MORE_BNS" = "قراءة المزيد عن BNS";
-"HOPS" = "Hops";
+"HOPS" = "القفزات";
 "APP_LOCK" = "قفل التطبيق";
 "CHAT_SETTINGS" = "إعدادات الدردشة";
 "BLOCKED_CONTACTS" = "جهات الاتصال المحظورة";
@@ -641,7 +641,7 @@
 "MY_ACCOUNT_FEEDBACK" = "ملاحظات";
 "MY_ACCOUNT_FAQ" = "الأسئلة الشائعة";
 "MY_ACCOUNT_CHANGELOG" = "سجل التغييرات";
-"MY_ACCOUNT_SHOW_QR" = "إظهار رمز الاستجابة السريعة (QR)";
+"MY_ACCOUNT_SHOW_QR" = "عرض رمز QR";
 "MY_ACCOUNT_LINK_YOUR_BNS" = "ربط BNS الخاص بك";
 "MY_ACCOUNT_READ_MORE_ABOUT_BNS" = "قراءة المزيد عن BNS";
 
@@ -1433,25 +1433,25 @@
 /* ===== Added with bug-fixes merge: onion routing, 6-digit PIN, changelog ===== */
 "INVALID_SEED_ERROR_NEW" = "يبدو أن هناك كلمة غير صالحة في عبارة الاسترداد الخاصة بك. يرجى التحقق مما أدخلته والمحاولة مرة أخرى.";
 "BELDEX_ADDRESS_TITLE_NEW" = "عنوان Beldex";
-"ONION_ROUTING" = "توجيه البصل (Onion Routing)";
-"ONION_ROUTING_HOPS_TITLE" = "Hops";
-"ONION_ROUTING_NO_HOPS" = "بدون Hops";
-"ONION_ROUTING_ONE_HOP" = "1 Hop (افتراضي)";
-"ONION_ROUTING_THREE_HOPS" = "3 Hops";
+"ONION_ROUTING" = "توجيه البصل";
+"ONION_ROUTING_HOPS_TITLE" = "القفزات";
+"ONION_ROUTING_NO_HOPS" = "بدون قفزات";
+"ONION_ROUTING_ONE_HOP" = "قفزة واحدة (افتراضي)";
+"ONION_ROUTING_THREE_HOPS" = "3 قفزات";
 "ONION_ROUTING_NO_HOPS_DESCRIPTION" = "عند اختيار هذا الخيار، سيتم إرسال الرسائل مباشرة إلى مجموعة عُقد المستلم دون المرور عبر عُقد وسيطة.";
 "ONION_ROUTING_ONE_HOP_DESCRIPTION" = "عند اختيار هذا الخيار، يتم توجيه الرسائل عبر عقدة وسيطة واحدة.";
 "ONION_ROUTING_THREE_HOPS_DESCRIPTION" = "عند اختيار هذا الخيار، سيتم توجيه الرسائل عبر ثلاث عُقد وسيطة.";
 "ONION_ROUTING_ENTRY_NODE" = "نقطة الدخول";
-"ONION_ROUTING_MASTER_NODE" = "Masternode";
+"ONION_ROUTING_MASTER_NODE" = "عقدة رئيسية (Masternode)";
 "ONION_ROUTING_YOU" = "أنت";
 "ONION_ROUTING_DESTINATION" = "الوجهة";
 "ONION_ROUTING_RESOLVING" = "جارٍ التحديد…";
-"ONION_ROUTING_HOPS_TITLE_DIRECT" = "Hops (رسالة مباشرة)";
-"ONION_ROUTING_HOPS_TITLE_ONE" = "Hops (‏1 Hop)";
-"ONION_ROUTING_HOPS_TITLE_THREE" = "Hops (‏3 Hops)";
+"ONION_ROUTING_HOPS_TITLE_DIRECT" = "القفزات (رسالة مباشرة)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "القفزات (قفزة واحدة)";
+"ONION_ROUTING_HOPS_TITLE_THREE" = "القفزات (3 قفزات)";
 "ONION_ROUTING_HOPS_INFO_THREE" = "يتم توجيه رسائلك عبر ثلاث Masternodes وسيطة من Beldex قبل وصولها إلى الوجهة.";
 "ONION_ROUTING_HOPS_INFO_ONE" = "يتم توجيه رسائلك عبر Masternode وسيطة واحدة من Beldex قبل وصولها إلى الوجهة.";
-"ONION_ROUTING_HOPS_INFO_NONE" = "يرسل خيار بدون Hops رسائلك مباشرة إلى الوجهة دون توجيهها عبر Masternodes الخاصة بـ Beldex.";
+"ONION_ROUTING_HOPS_INFO_NONE" = "خيار بدون قفزات يرسل رسائلك مباشرة إلى الوجهة دون توجيهها عبر Masternodes الخاصة بـ Beldex.";
 "ONION_ROUTING_DISABLE_WARNING" = "يؤدي إيقاف توجيه البصل إلى كشف عنوان IP الخاص بك للـ Masternode ويُظهر لمراقبي الشبكة أنك تستخدم BChat. تظل رسائلك مشفرة في جميع الأحوال. هل تريد الإيقاف على أي حال؟";
 "ONION_ROUTING_DESCRIPTION" = "عند التفعيل، سيتم استخدام توجيه البصل لتسليم رسائلك";
 "ENTER_N_DIGIT_PIN" = "أدخل رقم PIN المكون من %d أرقام";
@@ -1459,3 +1459,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "تمت إضافة ميزة تنسيق النص";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "إصلاحات الأعطال وANR";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "إصلاحات أخطاء تنسيق النص";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "عرض أقل";
+"NEW_GROUP_DEFAULT_TITLE" = "مجموعة جديدة";
+"ALERT_ERROR_TITLE" = "خطأ";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "تحسين الإشعارات الفورية";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "إضافة رمز PIN من 6 أرقام";

@@ -31,13 +31,13 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
         
         // Create an UIImageView and set its image for search icon
         let searchIconImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchIconImageView.frame = CGRect(x: 17, y: 0, width: 16, height: 16)
+        searchIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 10 : 17, y: 0, width: 16, height: 16)
         searchIconImageView.contentMode = .scaleAspectFit
         paddingViewLeft.addSubview(searchIconImageView)
         
         // Create an UIImageView for close icon initially hidden
         let closeIconImageView = UIImageView(image: UIImage(named: "ic_close_searchMember"))
-        closeIconImageView.frame = CGRect(x: 2, y: 5, width: 20, height: 20)
+        closeIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 8 : 2, y: 5, width: 20, height: 20)
         closeIconImageView.contentMode = .center
         closeIconImageView.tag = 1 // Set a tag to distinguish it from the search icon
         closeIconImageView.isHidden = true

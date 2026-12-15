@@ -1487,3 +1487,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "Metin biçimlendirme özelliği eklendi";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Çökme ve ANR düzeltmeleri";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Metin biçimlendirme hata düzeltmeleri";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "Daha az göster";
+"NEW_GROUP_DEFAULT_TITLE" = "Yeni Grup";
+"ALERT_ERROR_TITLE" = "Hata";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Anlık bildirimler iyileştirildi";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "6 haneli PIN eklendi";

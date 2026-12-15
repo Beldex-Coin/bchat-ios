@@ -16,7 +16,7 @@ class MessageDetailsVC: BaseVC {
     
     private lazy var failedLabel: UILabel = {
         let result = UILabel()
-        result.text = "Failed"
+        result.text = NSLocalizedString("MESSAGE_STATUS_FAILED_SHORT", comment: "")
         result.textColor = Colors.bothRedColor
         result.font = Fonts.semiOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -35,7 +35,7 @@ class MessageDetailsVC: BaseVC {
     
     private lazy var errorTitleLabel: UILabel = {
         let result = UILabel()
-        result.text = "Error"
+        result.text = NSLocalizedString("ERROR_MSG", comment: "")
         result.textColor = Colors.titleColor3
         result.font = Fonts.semiOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false

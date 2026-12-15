@@ -1486,3 +1486,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "Ra mắt tính năng định dạng văn bản";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Sửa lỗi treo ứng dụng và ANR";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Sửa lỗi định dạng văn bản";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "Thu gọn";
+"NEW_GROUP_DEFAULT_TITLE" = "Nhóm mới";
+"ALERT_ERROR_TITLE" = "Lỗi";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Cải thiện thông báo đẩy";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Ra mắt mã PIN 6 chữ số";

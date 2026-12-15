@@ -405,7 +405,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Mute"
+        result.text = NSLocalizedString("MUTE", comment: "")
         result.isHidden = true
         return result
     }()

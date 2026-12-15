@@ -1816,3 +1816,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "Introduced Text formatting feature";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Crash and ANR fixes";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Text-formatting bug fixes";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "Show less";
+"NEW_GROUP_DEFAULT_TITLE" = "New Group";
+"ALERT_ERROR_TITLE" = "Error";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Improved push notifications";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Introduced 6-digit PIN";

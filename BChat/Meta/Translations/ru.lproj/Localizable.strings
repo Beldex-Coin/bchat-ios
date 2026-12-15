@@ -1180,8 +1180,6 @@
 
 // Missing keys.
 
-"MY_ACCOUNT_EASE_OF_USE" = "Удобство использования";
-
 "BELDEX_ADDRESS_DESCRIPTION" = "Ваш адрес Beldex связан с вашим идентификатором BChat. Вы можете использовать этот адрес для получения BDX.";
 
 "YOUR_CHAT_ID_NEW" = "Ваш ID чата";
@@ -1467,3 +1465,10 @@
 "CHANGELOG_ITEM_TEXT_FORMATTING" = "Добавлена функция форматирования текста";
 "CHANGELOG_ITEM_CRASH_ANR_FIXES" = "Исправления сбоев и ANR";
 "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES" = "Исправления ошибок форматирования текста";
+
+/* ===== Release 1.7.9 changelog, reactions, defaults ===== */
+"SHOW_LESS" = "Свернуть";
+"NEW_GROUP_DEFAULT_TITLE" = "Новая группа";
+"ALERT_ERROR_TITLE" = "Ошибка";
+"CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Улучшены push-уведомления";
+"CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Добавлен 6-значный PIN";
