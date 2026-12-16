@@ -4,7 +4,7 @@ import BChatUtilitiesKit
 
 @objc(SNMessageSender)
 public final class MessageSender : NSObject {
-
+    
     // MARK: Error
     public enum Error : LocalizedError {
         case invalidMessage
@@ -18,7 +18,7 @@ public final class MessageSender : NSObject {
         case noThread
         case noKeyPair
         case invalidClosedGroupUpdate
-
+        
         internal var isRetryable: Bool {
             switch self {
             case .invalidMessage, .protoConversionFailed, .invalidClosedGroupUpdate, .signingFailed, .encryptionFailed: return false
@@ -35,30 +35,30 @@ public final class MessageSender : NSObject {
             case .signingFailed: return "Couldn't sign message."
             case .encryptionFailed: return "Couldn't encrypt message."
             case .noUsername: return "Missing username."
-            // Closed groups
+                // Closed groups
             case .noThread: return "Couldn't find a thread associated with the given group public key."
             case .noKeyPair: return "Couldn't find a private key associated with the given group public key."
             case .invalidClosedGroupUpdate: return "Invalid group update."
             }
         }
     }
-
+    
     // MARK: Initialization
     private override init() { }
-
+    
     // MARK: Preparation
     public static func prep(_ signalAttachments: [SignalAttachment], for message: VisibleMessage, using transaction: YapDatabaseReadWriteTransaction) {
         guard let tsMessage = TSOutgoingMessage.find(withTimestamp: message.sentTimestamp!) else {
-            #if DEBUG
+#if DEBUG
             preconditionFailure()
-            #else
+#else
             return
-            #endif
+#endif
         }
         var attachments: [TSAttachmentStream] = []
         signalAttachments.forEach {
             let attachment = TSAttachmentStream(contentType: $0.mimeType, byteCount: UInt32($0.dataLength), sourceFilename: $0.sourceFilename,
-                caption: $0.captionText, albumMessageId: tsMessage.uniqueId!)
+                                                caption: $0.captionText, albumMessageId: tsMessage.uniqueId!)
             attachment.attachmentType = $0.isVoiceMessage ? .voiceMessage : .default
             attachments.append(attachment)
             attachment.write($0.dataSource)
@@ -70,11 +70,11 @@ public final class MessageSender : NSObject {
     @objc(prep:forMessage:usingTransaction:)
     public static func prep(_ attachmentStreams: [TSAttachmentStream], for message: VisibleMessage, using transaction: YapDatabaseReadWriteTransaction) {
         guard let tsMessage = TSOutgoingMessage.find(withTimestamp: message.sentTimestamp!) else {
-            #if DEBUG
+#if DEBUG
             preconditionFailure()
-            #else
+#else
             return
-            #endif
+#endif
         }
         var attachments = attachmentStreams
         // The line below locally generates a thumbnail for the quoted attachment. It just needs to happen at some point during the
@@ -82,7 +82,7 @@ public final class MessageSender : NSObject {
         tsMessage.quotedMessage?.createThumbnailAttachmentsIfNecessary(with: transaction)
         var linkPreviewAttachmentID: String?
         if let id = tsMessage.linkPreview?.imageAttachmentId,
-            let attachment = TSAttachment.fetch(uniqueId: id, transaction: transaction) as? TSAttachmentStream {
+           let attachment = TSAttachment.fetch(uniqueId: id, transaction: transaction) as? TSAttachmentStream {
             linkPreviewAttachmentID = id
             attachments.append(attachment)
         }
@@ -94,7 +94,7 @@ public final class MessageSender : NSObject {
         if let id = linkPreviewAttachmentID { tsMessage.attachmentIds.remove(id) }
         tsMessage.save(with: transaction)
     }
-
+    
     // MARK: Convenience
     public static func send(_ message: Message, to destination: Message.Destination, using transaction: Any) -> Promise<Void> {
         switch destination {
@@ -102,7 +102,7 @@ public final class MessageSender : NSObject {
         case .openGroup(_, _), .openGroupV2(_, _): return sendToOpenGroupDestination(destination, message: message, using: transaction)
         }
     }
-
+    
     // MARK: One-on-One Chats & Closed Groups
     internal static func sendToSnodeDestination(_ destination: Message.Destination, message: Message, using transaction: Any, isSyncMessage: Bool = false) -> Promise<Void> {
         let (promise, seal) = Promise<Void>.pending()
@@ -164,19 +164,19 @@ public final class MessageSender : NSObject {
             handleFailure(with: error, using: transaction)
             return promise
         }
-//        guard UserDefaults.standard.string(forKey: "WalletpublicAddress") != nil
-//        else {
-//            return Promise(error: Error.noUserX25519KeyPair)
-//        }
+        //        guard UserDefaults.standard.string(forKey: "WalletpublicAddress") != nil
+        //        else {
+        //            return Promise(error: Error.noUserX25519KeyPair)
+        //        }
         // Encrypt the serialized protobuf
         let ciphertext: Data
         do {
             switch destination {
-                case .contact(let publicKey): ciphertext = try encryptWithSessionProtocol(plaintext, for: publicKey)
-                case .closedGroup(let groupPublicKey):
-                    guard let encryptionKeyPair = Storage.shared.getLatestClosedGroupEncryptionKeyPair(for: groupPublicKey) else { throw Error.noKeyPair }
-                    ciphertext = try encryptWithSessionProtocol(plaintext, for: encryptionKeyPair.hexEncodedPublicKey)
-                case .openGroup(_, _), .openGroupV2(_, _): preconditionFailure()
+            case .contact(let publicKey): ciphertext = try encryptWithSessionProtocol(plaintext, for: publicKey)
+            case .closedGroup(let groupPublicKey):
+                guard let encryptionKeyPair = Storage.shared.getLatestClosedGroupEncryptionKeyPair(for: groupPublicKey) else { throw Error.noKeyPair }
+                ciphertext = try encryptWithSessionProtocol(plaintext, for: encryptionKeyPair.hexEncodedPublicKey)
+            case .openGroup(_, _), .openGroupV2(_, _): preconditionFailure()
             }
         } catch {
             SNLog("Couldn't encrypt message for destination: \(destination) due to error: \(error).")
@@ -187,19 +187,19 @@ public final class MessageSender : NSObject {
         let kind: SNProtoEnvelope.SNProtoEnvelopeType
         let senderPublicKey: String
         switch destination {
-            case .contact(_):
-                kind = .sessionMessage
-                senderPublicKey = ""
-            case .closedGroup(let groupPublicKey):
-                kind = .closedGroupMessage
-                senderPublicKey = groupPublicKey
-            case .openGroup(_, _), .openGroupV2(_, _): preconditionFailure()
+        case .contact(_):
+            kind = .sessionMessage
+            senderPublicKey = ""
+        case .closedGroup(let groupPublicKey):
+            kind = .closedGroupMessage
+            senderPublicKey = groupPublicKey
+        case .openGroup(_, _), .openGroupV2(_, _): preconditionFailure()
         }
         let wrappedMessage: Data
         let isBnsUser = UserDefaults.standard.bool(forKey: Constants.isBnsVerifiedUser)
         do {
             wrappedMessage = try MessageWrapper.wrap(type: kind, timestamp: message.sentTimestamp!,
-                senderPublicKey: senderPublicKey, base64EncodedContent: ciphertext.base64EncodedString(), isBnsHolder: isBnsUser)
+                                                     senderPublicKey: senderPublicKey, base64EncodedContent: ciphertext.base64EncodedString(), isBnsHolder: isBnsUser)
         } catch {
             SNLog("Couldn't wrap message due to error: \(error).")
             handleFailure(with: error, using: transaction)
@@ -229,11 +229,10 @@ public final class MessageSender : NSObject {
                         if let callMessage = message as? CallMessage, case .preOffer = callMessage.kind {
                             shouldNotify = true
                         }
-                        /*
-                        if let closedGroupControlMessage = message as? ClosedGroupControlMessage, case .new = closedGroupControlMessage.kind {
+                        if let closedGroupControlMessage = message as? ClosedGroupControlMessage,
+                           case .new = closedGroupControlMessage.kind, !isSyncMessage, !isSelfSend {
                             shouldNotify = true
                         }
-                         */
                         if shouldNotify {
                             let notifyPNServerJob = NotifyPNServerJob(message: snodeMessage)
                             if isMainAppAndActive {
@@ -268,7 +267,7 @@ public final class MessageSender : NSObject {
         // Return
         return promise
     }
-
+    
     // MARK: Open Groups
     internal static func sendToOpenGroupDestination(_ destination: Message.Destination, message: Message, using transaction: Any) -> Promise<Void> {
         let (promise, seal) = Promise<Void>.pending()
@@ -292,12 +291,12 @@ public final class MessageSender : NSObject {
         }
         // Validate the message
         guard let message = message as? VisibleMessage else {
-//            #if DEBUG
-//            preconditionFailure()
-//            #else
+            //            #if DEBUG
+            //            preconditionFailure()
+            //            #else
             handleFailure(with: Error.invalidMessage, using: transaction)
             return promise
-//            #endif
+            //            #endif
         }
         guard message.isValid else { handleFailure(with: Error.invalidMessage, using: transaction); return promise }
         // Attach the user's profile
@@ -321,10 +320,10 @@ public final class MessageSender : NSObject {
         // Send the result
         guard case .openGroupV2(let room, let server) = destination else { preconditionFailure() }
         let openGroupMessage = OpenGroupMessageV2(serverID: nil, sender: nil, sentTimestamp: message.sentTimestamp!,
-            base64EncodedData: plaintext.base64EncodedString(), base64EncodedSignature: nil)
+                                                  base64EncodedData: plaintext.base64EncodedString(), base64EncodedSignature: nil)
         OpenGroupAPIV2.send(openGroupMessage, to: room, on: server).done(on: DispatchQueue.global(qos: .userInitiated)) { openGroupMessage in
             message.openGroupServerMessageID = given(openGroupMessage.serverID) { UInt64($0) }
-
+            
             storage.write(with: { transaction in
                 MessageSender.handleSuccessfulMessageSend(message, to: destination, serverTimestamp: openGroupMessage.sentTimestamp, using: transaction)
                 seal.fulfill(())
@@ -337,7 +336,7 @@ public final class MessageSender : NSObject {
         // Return
         return promise
     }
-
+    
     // MARK: Success & Failure Handling
     public static func handleSuccessfulMessageSend(_ message: Message, to destination: Message.Destination, serverTimestamp: UInt64? = nil, isSyncMessage: Bool = false, using transaction: Any) {
         let transaction = transaction as! YapDatabaseReadWriteTransaction
@@ -356,22 +355,22 @@ public final class MessageSender : NSObject {
                 
                 // Create a lookup between the openGroupServerMessageId and the tsMessage id for easy lookup
                 switch destination {
-                    case .openGroupV2(let room, let server):
-                        Storage.shared.addOpenGroupServerIdLookup(
-                            openGroupServerMessageID,
-                            tsMessageId: tsMessage.uniqueId,
-                            in: room,
-                            on: server,
-                            using: transaction
-                        )
-                        
-                    default: break
+                case .openGroupV2(let room, let server):
+                    Storage.shared.addOpenGroupServerIdLookup(
+                        openGroupServerMessageID,
+                        tsMessageId: tsMessage.uniqueId,
+                        in: room,
+                        on: server,
+                        using: transaction
+                    )
+                    
+                default: break
                 }
             }
             // Mark the message as sent
             var recipients = [ message.recipient! ]
             if case .closedGroup(_) = destination, let threadID = message.threadID, // threadID should always be set at this point
-                let thread = TSGroupThread.fetch(uniqueId: threadID, transaction: transaction), thread.isClosedGroup {
+               let thread = TSGroupThread.fetch(uniqueId: threadID, transaction: transaction), thread.isClosedGroup {
                 recipients = thread.groupModel.groupMemberIds
             }
             recipients.forEach { recipient in
@@ -398,7 +397,7 @@ public final class MessageSender : NSObject {
             sendToSnodeDestination(.contact(publicKey: userPublicKey), message: message, using: transaction, isSyncMessage: true).retainUntilComplete()
         }
     }
-
+    
     public static func handleFailedMessageSend(_ message: Message, with error: Swift.Error, using transaction: Any) {
         guard let tsMessage = TSOutgoingMessage.find(withTimestamp: message.sentTimestamp!) else { return }
         // Remove the message timestamps if it fails

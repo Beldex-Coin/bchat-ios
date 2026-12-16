@@ -10,6 +10,8 @@ final class SettingsTableViewCell: UITableViewCell {
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
     private let toggleSwitch = UISwitch()
+    private let detailLabel = UILabel()
+    private let expandArrow = UIImageView(image: UIImage(named: "ic_arrow"))
     
     var switchChanged: (() -> Void)?
     
@@ -40,19 +42,28 @@ final class SettingsTableViewCell: UITableViewCell {
         toggleSwitch.transform = CGAffineTransform(scaleX: 0.80, y: 0.75)
         toggleSwitch.addTarget(self, action: #selector(switchValueChanged), for: .valueChanged)
         
+        detailLabel.font = Fonts.regularOpenSans(ofSize: 14)
+        detailLabel.textColor = Colors.settingsCellLabelColor
+        expandArrow.contentMode = .scaleAspectFit
+        
         let stack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
         stack.axis = .vertical
         stack.spacing = 5
         
+        let accessoryStack = UIStackView(arrangedSubviews: [detailLabel, expandArrow, toggleSwitch])
+        accessoryStack.axis = .horizontal
+        accessoryStack.alignment = .center
+        accessoryStack.spacing = 10
+        
         contentView.addSubview(containerView)
         containerView.addSubview(iconView)
         containerView.addSubview(stack)
-        containerView.addSubview(toggleSwitch)
+        containerView.addSubview(accessoryStack)
         
         containerView.translatesAutoresizingMaskIntoConstraints = false
         iconView.translatesAutoresizingMaskIntoConstraints = false
         stack.translatesAutoresizingMaskIntoConstraints = false
-        toggleSwitch.translatesAutoresizingMaskIntoConstraints = false
+        accessoryStack.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
             
@@ -69,10 +80,13 @@ final class SettingsTableViewCell: UITableViewCell {
             stack.leadingAnchor.constraint(equalTo: iconView.trailingAnchor, constant: 22),
             stack.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 10),
             stack.bottomAnchor.constraint(equalTo: containerView.bottomAnchor, constant: -22),
-            stack.trailingAnchor.constraint(equalTo: toggleSwitch.leadingAnchor, constant: -8),
             
-            toggleSwitch.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
-            toggleSwitch.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16)
+            accessoryStack.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+            accessoryStack.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16),
+            stack.trailingAnchor.constraint(equalTo: accessoryStack.leadingAnchor, constant: -8),
+            
+            expandArrow.widthAnchor.constraint(equalToConstant: 14),
+            expandArrow.heightAnchor.constraint(equalToConstant: 14)
         ])
     }
     
@@ -88,13 +102,19 @@ final class SettingsTableViewCell: UITableViewCell {
         toggleSwitch.isOn = item.isOn
         toggleSwitch.isEnabled = item.isEnabled
         
+        detailLabel.text = item.detailText
+        detailLabel.isHidden = (item.detailText == nil)
+        expandArrow.isHidden = (item.detailText == nil)
+        
         subtitleLabel.isHidden = !item.isToggleSwitch
         toggleSwitch.isHidden = !item.isToggleSwitch
-        iconView.tintColor = !item.isToggleSwitch ? .red : isLightMode ? .black : .white
+        iconView.tintColor = item.title == SettingInfo.clearConversationHistory.title ? .red : (isLightMode ? .black : .white)
         toggleSwitch.thumbTintColor = toggleSwitch.isOn ? Colors.bothGreenColor : Colors.switchOffBackgroundColor
     }
     
     func updateContainerView(with indexPath: IndexPath, item: SettingItem) {
+        containerView.layer.cornerRadius = 0
+        containerView.layer.maskedCorners = []
         if item.title == SettingInfo.screenSecurity.title ||
             item.title == SettingInfo.readReceipts.title {
             containerView.layer.cornerRadius = 16

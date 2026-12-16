@@ -17,7 +17,7 @@ final class HostManager: NSObject {
     /// Specifies the Host net for the API
     var hostNet: [String] {
         #if MAINNET
-            return ["publicnode1.rpcnode.stream:29095", "publicnode2.rpcnode.stream:29095", "publicnode3.rpcnode.stream:29095", "publicnode4.rpcnode.stream:29095", "publicnode5.rpcnode.stream:29095"]
+            return ["publicnode1.rpcnode.stream:29095", "publicnode2.rpcnode.stream:29095", "publicnode3.rpcnode.stream:29095", "publicnode4.rpcnode.stream:29095"]
         #else
             return ["209.126.86.93:29091"]
         #endif

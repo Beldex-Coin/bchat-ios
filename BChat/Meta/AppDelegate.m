@@ -540,6 +540,9 @@ static NSTimeInterval launchStartedAt;
 
     self.areVersionMigrationsComplete = YES;
     
+    // Run the one-time forced 3-hop onion routing migration (implemented in Swift).
+    [self runOnionRoutingForcedThreeHopMigrationIfNeeded];
+    
     // If we need a config sync then trigger it now
     if (needsConfigSync) {
         [SNMessageSender forceSyncConfigurationNow];
@@ -723,7 +726,6 @@ static NSTimeInterval launchStartedAt;
         OWSFailDebug(@"App launch failed");
         return;
     }
-
     OWSLogError(@"Failed to register push token with error: %@.", error);
 #ifdef DEBUG
     OWSLogWarn(@"We're in debug mode. Faking success for remote registration with a fake push identifier.");

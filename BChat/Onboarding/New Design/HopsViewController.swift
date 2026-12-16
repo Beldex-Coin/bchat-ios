@@ -2,10 +2,45 @@
 
 import UIKit
 import BChatUIKit
+import BChatSnodeKit
 import NVActivityIndicatorView
 
+/// Displays the onion routing path currently used to deliver the user's messages.
+///
+/// Mirrors the Android `HopsScreen` (bug-fixes branch):
+/// - A per-hop explanation at the top, the title reflecting the selected hop count.
+/// - A vertical path: `You`, then each masternode (dashed connector → ring → node
+///   title → country), then a final dashed connector and `Destination`.
+/// - The number of intermediate rows matches the user's hop selection (0, 1 or 3).
 class HopsViewController: BaseVC {
-    
+
+    // MARK: - Layout constants
+
+    private enum Layout {
+        static let filledDotSize: CGFloat = 16
+        static let outlineDotSize: CGFloat = 12
+        static let outlineDotBorderWidth: CGFloat = 2
+        static let dotColumnWidth: CGFloat = 16
+        static let nodeConnectorHeight: CGFloat = 48
+        static let finalConnectorHeight: CGFloat = 64
+        static let horizontalInset: CGFloat = 24
+        static let rowsInset: CGFloat = 40
+        static let topInset: CGFloat = 40
+    }
+
+    /// Dash pattern used by the vertical connectors between nodes.
+    private static let connectorDashPattern: [CGFloat] = [4, 3]
+    private static let connectorLineWidth: CGFloat = 1.5
+
+    // MARK: - Properties
+
+    private lazy var scrollView: UIScrollView = {
+        let result = UIScrollView()
+        result.translatesAutoresizingMaskIntoConstraints = false
+        result.showsVerticalScrollIndicator = false
+        return result
+    }()
+
     private lazy var infoLabel: UILabel = {
         let result = UILabel()
         result.textColor = Colors.titleNewColor
@@ -13,180 +48,27 @@ class HopsViewController: BaseVC {
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         result.lineBreakMode = .byWordWrapping
-        var paragraphStyle = NSMutableParagraphStyle()
-        paragraphStyle.lineHeightMultiple = 1.22
-        result.attributedText = NSMutableAttributedString(string: "BChat masks your IP address by routing your messages through several masternodes in the Beldex decentralized network. your connection is currently routed through the following masternodes", attributes: [NSAttributedString.Key.paragraphStyle: paragraphStyle])
         return result
     }()
-    
+
+    /// Vertically stacked path rows (`You`, the masternodes and `Destination`).
+    private lazy var rowsStackView: UIStackView = {
+        let result = UIStackView()
+        result.translatesAutoresizingMaskIntoConstraints = false
+        result.axis = .vertical
+        result.alignment = .leading
+        result.spacing = 0
+        return result
+    }()
+
     private lazy var spinner: NVActivityIndicatorView = {
         let result = NVActivityIndicatorView(frame: CGRect.zero, type: .circleStrokeSpin, color: Colors.text, padding: nil)
         result.set(.width, to: 64)
         result.set(.height, to: 64)
         return result
     }()
-    
-    
-    private lazy var youLabel: UILabel = {
-        let result = UILabel()
-        result.textColor = Colors.titleColor
-        result.font = Fonts.boldOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "You"
-        return result
-    }()
-    
-    lazy var filledDotView1: UIView = {
-        let View = UIView()
-        View.translatesAutoresizingMaskIntoConstraints = false
-        View.backgroundColor = Colors.bothGreenColor
-        View.layer.cornerRadius = 8
-        return View
-    }()
-    
-    private lazy var lineView1: UIImageView = {
-        let result = UIImageView()
-        result.image = UIImage(named: "ic_lineDotted")
-        result.set(.width, to: 1.5)
-        result.set(.height, to: 39.5)
-        result.layer.masksToBounds = true
-        result.contentMode = .scaleToFill
-        return result
-    }()
-    
-    lazy var borderDotView1: UIView = {
-        let View = UIView()
-        View.translatesAutoresizingMaskIntoConstraints = false
-        View.backgroundColor = .clear
-        View.layer.borderWidth = 2
-        View.layer.borderColor = Colors.bothGreenColor.cgColor
-        View.layer.cornerRadius = 6
-        return View
-    }()
-    
-    private lazy var entryNodeLabel: UILabel = {
-        let result = UILabel()
-        result.textColor = Colors.titleColor
-        result.font = Fonts.boldOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Entry Node"
-        return result
-    }()
-    
-    private lazy var entryNodeInfoLabel: UILabel = {
-        let result = UILabel()
-        result.textColor = UIColor(hex: 0xACACAC)
-        result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "United States [3.111.164.59]"
-        return result
-    }()
-    
-    private lazy var lineView2: UIImageView = {
-        let result = UIImageView()
-        result.image = UIImage(named: "ic_lineDotted")
-        result.set(.width, to: 1.5)
-        result.set(.height, to: 39.5)
-        result.layer.masksToBounds = true
-        result.contentMode = .scaleToFill
-        return result
-    }()
-    
-    lazy var filledDotView2: UIView = {
-        let View = UIView()
-        View.translatesAutoresizingMaskIntoConstraints = false
-        View.backgroundColor = Colors.bothGreenColor
-        View.layer.cornerRadius = 6
-        return View
-    }()
-    
-    private lazy var masterNodeLabel1: UILabel = {
-        let result = UILabel()
-        result.textColor = Colors.titleColor
-        result.font = Fonts.boldOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Masternode"
-        return result
-    }()
-    
-    private lazy var masterNodeInfoLabel1: UILabel = {
-        let result = UILabel()
-        result.textColor = UIColor(hex: 0xACACAC)
-        result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "United States [3.111.164.59]"
-        return result
-    }()
-    
-    
-    private lazy var lineView3: UIImageView = {
-        let result = UIImageView()
-        result.image = UIImage(named: "ic_lineDotted")
-        result.set(.width, to: 1.5)
-        result.set(.height, to: 39.5)
-        result.layer.masksToBounds = true
-        result.contentMode = .scaleToFill
-        return result
-    }()
-    
-    lazy var borderDotView2: UIView = {
-        let View = UIView()
-        View.translatesAutoresizingMaskIntoConstraints = false
-        View.backgroundColor = .clear
-        View.layer.borderWidth = 2
-        View.layer.borderColor = Colors.bothGreenColor.cgColor
-        View.layer.cornerRadius = 6
-        return View
-    }()
-    
-    private lazy var masterNodeLabel2: UILabel = {
-        let result = UILabel()
-        result.textColor = Colors.titleColor
-        result.font = Fonts.boldOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Masternode"
-        return result
-    }()
-    
-    private lazy var masterNodeInfoLabel2: UILabel = {
-        let result = UILabel()
-        result.textColor = UIColor(hex: 0xACACAC)
-        result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "United States [3.111.164.59]"
-        return result
-    }()
-    
-    private lazy var lineView4: UIImageView = {
-        let result = UIImageView()
-        result.image = UIImage(named: "ic_lineDotted")
-        result.set(.width, to: 1.5)
-        result.set(.height, to: 39.5)
-        result.layer.masksToBounds = true
-        result.contentMode = .scaleToFill
-        return result
-    }()
-    
-    lazy var filledDotView3: UIView = {
-        let View = UIView()
-        View.translatesAutoresizingMaskIntoConstraints = false
-        View.backgroundColor = Colors.bothGreenColor
-        View.layer.cornerRadius = 8
-        return View
-    }()
-    
-    private lazy var destinationLabel: UILabel = {
-        let result = UILabel()
-        result.textColor = Colors.titleColor
-        result.font = Fonts.boldOpenSans(ofSize: 12)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Destination"
-        return result
-    }()
-    
-    var count = 0
-    static let dotSize = CGFloat(8)
-    static let expandedDotSize = CGFloat(16)
+
+    // MARK: - Life cycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -194,77 +76,29 @@ class HopsViewController: BaseVC {
         view.backgroundColor = Colors.mainBackGroundColor2
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
         setUpTopCornerRadius()
-        self.title = "Hops"
-        
-        view.addSubViews(infoLabel, youLabel, filledDotView1, lineView1, borderDotView1, entryNodeLabel, entryNodeInfoLabel, lineView2, filledDotView2, masterNodeLabel1, masterNodeInfoLabel1, lineView3, borderDotView2, masterNodeLabel2, masterNodeInfoLabel2, lineView4, filledDotView3, destinationLabel)
-        
-        
+
+        view.addSubViews(scrollView, spinner)
+        scrollView.addSubViews(infoLabel, rowsStackView)
+
         NSLayoutConstraint.activate([
-            infoLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 50),
-            infoLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 46),
-            infoLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -43),
-            
-            youLabel.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 31),
-            youLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 80),
-            
-            filledDotView1.topAnchor.constraint(equalTo: youLabel.bottomAnchor, constant: 4),
-            filledDotView1.leadingAnchor.constraint(equalTo: youLabel.leadingAnchor, constant: 1),
-            filledDotView1.heightAnchor.constraint(equalToConstant: 16),
-            filledDotView1.widthAnchor.constraint(equalToConstant: 16),
-            
-            lineView1.topAnchor.constraint(equalTo: filledDotView1.bottomAnchor, constant: 10),
-            lineView1.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            
-            borderDotView1.topAnchor.constraint(equalTo: lineView1.bottomAnchor, constant: 9.5),
-            borderDotView1.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            borderDotView1.heightAnchor.constraint(equalToConstant: 12),
-            borderDotView1.widthAnchor.constraint(equalToConstant: 12),
-            
-            entryNodeLabel.topAnchor.constraint(equalTo: borderDotView1.bottomAnchor, constant: 5),
-            entryNodeLabel.leadingAnchor.constraint(equalTo: borderDotView1.leadingAnchor, constant: 0),
-            
-            entryNodeInfoLabel.topAnchor.constraint(equalTo: entryNodeLabel.bottomAnchor, constant: 0),
-            entryNodeInfoLabel.leadingAnchor.constraint(equalTo: borderDotView1.leadingAnchor, constant: 0),
-            
-            lineView2.topAnchor.constraint(equalTo: entryNodeInfoLabel.bottomAnchor, constant: 9),
-            lineView2.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            
-            filledDotView2.topAnchor.constraint(equalTo: lineView2.bottomAnchor, constant: 10.5),
-            filledDotView2.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            filledDotView2.heightAnchor.constraint(equalToConstant: 12),
-            filledDotView2.widthAnchor.constraint(equalToConstant: 12),
-            
-            masterNodeLabel1.topAnchor.constraint(equalTo: filledDotView2.bottomAnchor, constant: 5),
-            masterNodeLabel1.leadingAnchor.constraint(equalTo: filledDotView2.leadingAnchor, constant: 0),
-            
-            masterNodeInfoLabel1.topAnchor.constraint(equalTo: masterNodeLabel1.bottomAnchor, constant: 0),
-            masterNodeInfoLabel1.leadingAnchor.constraint(equalTo: borderDotView1.leadingAnchor, constant: 0),
-            
-            lineView3.topAnchor.constraint(equalTo: masterNodeInfoLabel1.bottomAnchor, constant: 9),
-            lineView3.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            
-            borderDotView2.topAnchor.constraint(equalTo: lineView3.bottomAnchor, constant: 9.5),
-            borderDotView2.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            borderDotView2.heightAnchor.constraint(equalToConstant: 12),
-            borderDotView2.widthAnchor.constraint(equalToConstant: 12),
-            
-            masterNodeLabel2.topAnchor.constraint(equalTo: borderDotView2.bottomAnchor, constant: 2),
-            masterNodeLabel2.leadingAnchor.constraint(equalTo: borderDotView2.leadingAnchor, constant: 0),
-            
-            masterNodeInfoLabel2.topAnchor.constraint(equalTo: masterNodeLabel2.bottomAnchor, constant: 0),
-            masterNodeInfoLabel2.leadingAnchor.constraint(equalTo: borderDotView1.leadingAnchor, constant: 0),
-            
-            lineView4.topAnchor.constraint(equalTo: masterNodeInfoLabel2.bottomAnchor, constant: 8),
-            lineView4.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            
-            filledDotView3.topAnchor.constraint(equalTo: lineView4.bottomAnchor, constant: 10.5),
-            filledDotView3.centerXAnchor.constraint(equalTo: filledDotView1.centerXAnchor),
-            filledDotView3.heightAnchor.constraint(equalToConstant: 16),
-            filledDotView3.widthAnchor.constraint(equalToConstant: 16),
-            
-            destinationLabel.topAnchor.constraint(equalTo: filledDotView3.bottomAnchor, constant: 3),
-            destinationLabel.leadingAnchor.constraint(equalTo: youLabel.leadingAnchor, constant: 0),
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+
+            infoLabel.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: Layout.topInset),
+            infoLabel.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: Layout.horizontalInset),
+            infoLabel.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -2 * Layout.horizontalInset),
+
+            rowsStackView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 16),
+            rowsStackView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: Layout.rowsInset),
+            rowsStackView.trailingAnchor.constraint(lessThanOrEqualTo: scrollView.trailingAnchor, constant: -Layout.horizontalInset),
+            rowsStackView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: -(Layout.horizontalInset + 16)),
+
+            spinner.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            spinner.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
+
         if !NetworkReachabilityStatus.isConnectedToNetworkSignal() {
             showToast(message: "Please check your internet connection", seconds: 1.0)
         }
@@ -275,168 +109,216 @@ class HopsViewController: BaseVC {
     deinit {
         NotificationCenter.default.removeObserver(self)
     }
-    
+
     private func registerObservers() {
         let notificationCenter = NotificationCenter.default
-        notificationCenter.addObserver(self, selector: #selector(handleBuildingPathsNotification), name: .buildingPaths, object: nil)
-        notificationCenter.addObserver(self, selector: #selector(handlePathsBuiltNotification), name: .pathsBuilt, object: nil)
-        notificationCenter.addObserver(self, selector: #selector(handleOnionRequestPathCountriesLoadedNotification), name: .onionRequestPathCountriesLoaded, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(handlePathsUpdatedNotification), name: .buildingPaths, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(handlePathsUpdatedNotification), name: .pathsBuilt, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(handlePathsUpdatedNotification), name: .onionRequestPathCountriesLoaded, object: nil)
     }
 
     // MARK: - Updating
-    @objc private func handleBuildingPathsNotification() { update() }
-    @objc private func handlePathsBuiltNotification() { update() }
-    @objc private func handleOnionRequestPathCountriesLoadedNotification() { update() }
+
+    @objc private func handlePathsUpdatedNotification() { update() }
 
     private func update() {
-        if !OnionRequestAPI.paths.isEmpty {
-            let pathToDisplay = OnionRequestAPI.paths.first!
-            let dotAnimationRepeatInterval = Double(pathToDisplay.count) + 2
-            let snodeRows: [UIStackView] = pathToDisplay.enumerated().map { index, snode in
-                let isGuardSnode = (snode == pathToDisplay.first!)
-                 getPathRow(snode: snode, location: .middle, dotAnimationStartDelay: Double(index) + 2, dotAnimationRepeatInterval: dotAnimationRepeatInterval, isGuardSnode: isGuardSnode)
-                return UIStackView()
+        let hopCount = OnionRequestAPI.onionRoutingPathCount
+        setTitle(for: hopCount)
+        infoLabel.attributedText = NSMutableAttributedString(
+            string: explanationText(for: hopCount),
+            attributes: [NSAttributedString.Key.paragraphStyle: paragraphStyle]
+        )
+
+        rowsStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
+
+        let isDirect = (hopCount == 0) || !OnionRequestAPI.isOnionRoutingEnabled()
+        let path: [Snode]? = isDirect ? nil : OnionRequestAPI.selectedHopPaths.first
+
+        // Still building paths: keep the existing "building paths" state.
+        if !isDirect, path == nil {
+            spinner.alpha = 1
+            rowsStackView.isHidden = true
+            return
+        }
+
+        spinner.alpha = 0
+        rowsStackView.isHidden = false
+
+        let youLabel = makeTextLabel(NSLocalizedString("ONION_ROUTING_YOU", comment: "Label for the local user in the onion routing path"))
+        rowsStackView.addArrangedSubview(youLabel)
+        rowsStackView.setCustomSpacing(4, after: youLabel)
+
+        rowsStackView.addArrangedSubview(makeFilledDot())
+
+        if let path = path {
+            for snode in path {
+                let nodeBlock = makeNodeBlock(snode: snode, isGuard: OnionRequestAPI.guardSnodes.contains(snode))
+                rowsStackView.addArrangedSubview(nodeBlock)
+                rowsStackView.setCustomSpacing(4, after: nodeBlock)
             }
-            UIView.animate(withDuration: 0.25) {
-                self.spinner.alpha = 0
-            }
-        } else {
-            UIView.animate(withDuration: 0.25) {
-                self.spinner.alpha = 1
-            }
+        }
+
+        rowsStackView.addArrangedSubview(makeConnector(height: Layout.finalConnectorHeight))
+
+        let endDot = makeFilledDot()
+        rowsStackView.addArrangedSubview(endDot)
+        rowsStackView.setCustomSpacing(4, after: endDot)
+
+        rowsStackView.addArrangedSubview(makeTextLabel(NSLocalizedString("ONION_ROUTING_DESTINATION", comment: "Label for the destination in the onion routing path")))
+    }
+
+    private var paragraphStyle: NSMutableParagraphStyle {
+        let paragraphStyle = NSMutableParagraphStyle()
+        paragraphStyle.lineHeightMultiple = 1.22
+        return paragraphStyle
+    }
+
+    private func setTitle(for hopCount: Int) {
+        let key: String
+        switch hopCount {
+        case 0: key = "ONION_ROUTING_HOPS_TITLE_DIRECT"
+        case 1: key = "ONION_ROUTING_HOPS_TITLE_ONE"
+        default: key = "ONION_ROUTING_HOPS_TITLE_THREE"
+        }
+        self.title = NSLocalizedString(key, comment: "Title of the hops/path screen")
+    }
+
+    private func explanationText(for hopCount: Int) -> String {
+        switch hopCount {
+        case 0:
+            return NSLocalizedString("ONION_ROUTING_HOPS_INFO_NONE", comment: "Explanation shown when no hops (direct) is selected")
+        case 1:
+            return NSLocalizedString("ONION_ROUTING_HOPS_INFO_ONE", comment: "Explanation shown when messages are routed through one masternode")
+        default:
+            return NSLocalizedString("ONION_ROUTING_HOPS_INFO_THREE", comment: "Explanation shown when messages are routed through three masternodes")
         }
     }
 
-    private func getPathRow(snode: Snode, location: LineView2.Location, dotAnimationStartDelay: Double, dotAnimationRepeatInterval: Double, isGuardSnode: Bool) {
-        let country = IP2Country.isInitialized ? (IP2Country.shared.countryNamesCache[snode.ip] ?? "Resolving...") : "Resolving..."
-        let title = isGuardSnode ? NSLocalizedString("vc_path_guard_node_row_title", comment: "") : NSLocalizedString("Master Node", comment: "")
-        
-        
-        count += 1
-        if count == 1 {
-            entryNodeLabel.text = title
-            entryNodeInfoLabel.text = country
-            return
+    /// Returns the country name for `snode`, or a localized placeholder while it is still unknown.
+    private func resolvedCountry(for snode: Snode) -> String {
+        let placeholder = NSLocalizedString("ONION_ROUTING_RESOLVING", comment: "Shown while the country of a masternode is being resolved")
+        guard IP2Country.isInitialized, let country = IP2Country.shared.countryNamesCache[snode.ip], !country.isEmpty else {
+            return placeholder
         }
-        
-        if count == 2 {
-            masterNodeLabel1.text = title
-            masterNodeInfoLabel1.text = country
-            return
-        }
-        
-        if count == 3 {
-            masterNodeLabel2.text = title
-            masterNodeInfoLabel2.text = country
-            return
-        }
-    }
-}
-
-private final class LineView2 : UIView {
-    private let location: Location
-    private let dotAnimationStartDelay: Double
-    private let dotAnimationRepeatInterval: Double
-    private var dotViewWidthConstraint: NSLayoutConstraint!
-    private var dotViewHeightConstraint: NSLayoutConstraint!
-    private var dotViewAnimationTimer: Timer!
-
-    enum Location {
-        case top, middle, bottom
+        return country
     }
 
-    private lazy var dotView: UIView = {
-        let result = UIView()
-        result.layer.cornerRadius = HopsViewController.dotSize / 2
-        let glowRadius: CGFloat = isLightMode ? 1 : 2
-        let glowColor = isLightMode ? UIColor.black.withAlphaComponent(0.4) : UIColor.black
-        let glowConfiguration = UIView.CircularGlowConfiguration(size: HopsViewController.dotSize, color: glowColor, isAnimated: true, animationDuration: 0.5, radius: glowRadius)
-        result.setCircularGlow(with: glowConfiguration)
-        result.backgroundColor = Colors.bothGreenColor
+    // MARK: - Row building
+
+    /// A single masternode row: dashed connector, outline ring, node title and country.
+    private func makeNodeBlock(snode: Snode, isGuard: Bool) -> UIView {
+        let title = isGuard
+            ? NSLocalizedString("ONION_ROUTING_ENTRY_NODE", comment: "Label for the entry (first) node in the onion routing path")
+            : NSLocalizedString("ONION_ROUTING_MASTER_NODE", comment: "Label for a masternode in the onion routing path")
+
+        let block = UIStackView()
+        block.translatesAutoresizingMaskIntoConstraints = false
+        block.axis = .vertical
+        block.alignment = .leading
+        block.spacing = 0
+
+        let connector = makeConnector(height: Layout.nodeConnectorHeight)
+        let dot = makeOutlineDot()
+        let titleLabel = makeTextLabel(title)
+        let subtitleLabel = makeTextLabel(resolvedCountry(for: snode), size: 10)
+
+        block.addArrangedSubview(connector)
+        block.addArrangedSubview(dot)
+        block.addArrangedSubview(titleLabel)
+        block.addArrangedSubview(subtitleLabel)
+        block.setCustomSpacing(4, after: dot)
+        return block
+    }
+
+    private func makeTextLabel(_ text: String, size: CGFloat = 12) -> UILabel {
+        let result = UILabel()
+        result.textColor = Colors.titleColor
+        result.font = Fonts.regularOpenSans(ofSize: size)
+        result.translatesAutoresizingMaskIntoConstraints = false
+        result.numberOfLines = 0
+        result.text = text
         return result
-    }()
-    
-    init(location: Location, dotAnimationStartDelay: Double, dotAnimationRepeatInterval: Double) {
-        self.location = location
-        self.dotAnimationStartDelay = dotAnimationStartDelay
-        self.dotAnimationRepeatInterval = dotAnimationRepeatInterval
-        super.init(frame: CGRect.zero)
-        setUpViewHierarchy()
     }
-    
-    override init(frame: CGRect) {
-        preconditionFailure("Use init(location:dotAnimationStartDelay:dotAnimationRepeatInterval:) instead.")
+
+    private func makeFilledDot() -> UIView {
+        let dot = UIView()
+        dot.translatesAutoresizingMaskIntoConstraints = false
+        dot.backgroundColor = Colors.bothGreenColor
+        dot.layer.cornerRadius = Layout.filledDotSize / 2
+        NSLayoutConstraint.activate([
+            dot.widthAnchor.constraint(equalToConstant: Layout.filledDotSize),
+            dot.heightAnchor.constraint(equalToConstant: Layout.filledDotSize)
+        ])
+        return dot
     }
-    
-    required init?(coder: NSCoder) {
-        preconditionFailure("Use init(location:dotAnimationStartDelay:dotAnimationRepeatInterval:) instead.")
+
+    /// An outline ring, centred within a fixed column so it lines up with the connectors.
+    private func makeOutlineDot() -> UIView {
+        let container = UIView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+
+        let dot = UIView()
+        dot.translatesAutoresizingMaskIntoConstraints = false
+        dot.backgroundColor = .clear
+        dot.layer.cornerRadius = Layout.outlineDotSize / 2
+        dot.layer.borderWidth = Layout.outlineDotBorderWidth
+        dot.layer.borderColor = Colors.bothGreenColor.cgColor
+
+        container.addSubview(dot)
+        NSLayoutConstraint.activate([
+            container.widthAnchor.constraint(equalToConstant: Layout.dotColumnWidth),
+            container.heightAnchor.constraint(equalToConstant: Layout.dotColumnWidth),
+            dot.widthAnchor.constraint(equalToConstant: Layout.outlineDotSize),
+            dot.heightAnchor.constraint(equalToConstant: Layout.outlineDotSize),
+            dot.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            dot.centerYAnchor.constraint(equalTo: container.centerYAnchor)
+        ])
+        return container
     }
-    
-    private func setUpViewHierarchy() {
-        let lineView = UIView()
-        lineView.set(.width, to: Values.separatorThickness)
-        lineView.backgroundColor = Colors.text
-        addSubview(lineView)
-        lineView.center(.horizontal, in: self)
-        switch location {
-        case .top: lineView.topAnchor.constraint(equalTo: centerYAnchor).isActive = true
-        case .middle, .bottom: lineView.pin(.top, to: .top, of: self)
+
+    /// A dashed vertical connector, drawn at the centre of the dot column.
+    private func makeConnector(height: CGFloat) -> UIView {
+        let line = DashedLineView()
+        line.translatesAutoresizingMaskIntoConstraints = false
+        line.lineColor = Colors.bothGreenColor
+        NSLayoutConstraint.activate([
+            line.widthAnchor.constraint(equalToConstant: Layout.dotColumnWidth),
+            line.heightAnchor.constraint(equalToConstant: height)
+        ])
+        return line
+    }
+
+    // MARK: - Dashed line view
+
+    private final class DashedLineView: UIView {
+        var lineColor: UIColor = .white {
+            didSet { setNeedsDisplay() }
         }
-        switch location {
-        case .top, .middle: lineView.pin(.bottom, to: .bottom, of: self)
-        case .bottom: lineView.bottomAnchor.constraint(equalTo: centerYAnchor).isActive = true
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            setUp()
         }
-        let dotSize = HopsViewController.dotSize
-        dotViewWidthConstraint = dotView.set(.width, to: dotSize)
-        dotViewHeightConstraint = dotView.set(.height, to: dotSize)
-        addSubview(dotView)
-        dotView.center(in: self)
-        Timer.scheduledTimer(withTimeInterval: dotAnimationStartDelay, repeats: false) { [weak self] _ in
-            guard let strongSelf = self else { return }
-            strongSelf.animate()
-            strongSelf.dotViewAnimationTimer = Timer.scheduledTimer(withTimeInterval: strongSelf.dotAnimationRepeatInterval, repeats: true) { _ in
-                guard let strongSelf = self else { return }
-                strongSelf.animate()
-            }
+
+        required init?(coder: NSCoder) {
+            super.init(coder: coder)
+            setUp()
         }
-    }
 
-    deinit {
-        dotViewAnimationTimer?.invalidate()
-    }
-
-    private func animate() {
-        expandDot()
-        Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [weak self] _ in
-            self?.collapseDot()
+        private func setUp() {
+            backgroundColor = .clear
+            isOpaque = false
+            contentMode = .redraw
         }
-    }
 
-    private func expandDot() {
-        let newSize = HopsViewController.expandedDotSize
-        let newGlowRadius: CGFloat = isLightMode ? 4 : 6
-        let newGlowColor = Colors.bothGreenColor.withAlphaComponent(0.6)
-        updateDotView(size: newSize, glowRadius: newGlowRadius, glowColor: newGlowColor)
-    }
-
-    private func collapseDot() {
-        let newSize = HopsViewController.dotSize
-        let newGlowRadius: CGFloat = isLightMode ? 1 : 2
-        let newGlowColor = isLightMode ? UIColor.black.withAlphaComponent(0.4) : UIColor.black
-        updateDotView(size: newSize, glowRadius: newGlowRadius, glowColor: newGlowColor)
-    }
-
-    private func updateDotView(size: CGFloat, glowRadius: CGFloat, glowColor: UIColor) {
-        let frame = CGRect(center: dotView.center, size: CGSize(width: size, height: size))
-        dotViewWidthConstraint.constant = size
-        dotViewHeightConstraint.constant = size
-        UIView.animate(withDuration: 0.5) {
-            self.layoutIfNeeded()
-            self.dotView.frame = frame
-            self.dotView.layer.cornerRadius = size / 2
-            let glowConfiguration = UIView.CircularGlowConfiguration(size: size, color: glowColor, isAnimated: true, animationDuration: 0.5, radius: glowRadius)
-            self.dotView.setCircularGlow(with: glowConfiguration)
-            self.dotView.backgroundColor = Colors.bothGreenColor
+        override func draw(_ rect: CGRect) {
+            guard let context = UIGraphicsGetCurrentContext() else { return }
+            context.setStrokeColor(lineColor.cgColor)
+            context.setLineWidth(HopsViewController.connectorLineWidth)
+            context.setLineDash(phase: 0, lengths: HopsViewController.connectorDashPattern)
+            context.move(to: CGPoint(x: rect.midX, y: rect.minY))
+            context.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+            context.strokePath()
         }
     }
 }

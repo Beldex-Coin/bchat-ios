@@ -1,5 +1,6 @@
 import PromiseKit
 import BChatSnodeKit
+import BChatUtilitiesKit
 
 @objc(SNFileServerAPIV2)
 public final class FileServerAPIV2 : NSObject {
@@ -78,18 +79,14 @@ public final class FileServerAPIV2 : NSObject {
         let queryParameters: [String:String]
         let parameters: JSON
         let headers: [String:String]
-        /// Always `true` under normal circumstances. You might want to disable
-        /// this when running over Beldexnet.
-        let useOnionRouting: Bool
 
         init(verb: HTTP.Verb, endpoint: String, queryParameters: [String:String] = [:], parameters: JSON = [:],
-            headers: [String:String] = [:], useOnionRouting: Bool = true) {
+            headers: [String:String] = [:]) {
             self.verb = verb
             self.endpoint = endpoint
             self.queryParameters = queryParameters
             self.parameters = parameters
             self.headers = headers
-            self.useOnionRouting = useOnionRouting
         }
     }
     
@@ -113,10 +110,23 @@ public final class FileServerAPIV2 : NSObject {
             tsRequest = TSRequest(url: url, method: request.verb.rawValue, parameters: request.parameters)
         }
         tsRequest.allHTTPHeaderFields = request.headers
-        if request.useOnionRouting {
+        // External-server requests are onion routed at 3 hops when server onion routing is enabled;
+        // otherwise they are sent directly, without any onion layers.
+        if OnionRequestAPI.isServerOnionRoutingEnabled() {
             return OnionRequestAPI.sendOnionRequest(tsRequest, to: server, using: serverPublicKey)
         } else {
-            preconditionFailure("It's currently not allowed to send non onion routed requests.")
+            // Direct request (no onion layers). Unlike the push server (which is only reachable over
+            // the onion network), the file server answers direct requests, but only when the body is
+            // sent as `application/json` (otherwise it replies 400).
+            guard let url = tsRequest.url?.absoluteString else { return Promise(error: Error.invalidURL) }
+            switch request.verb {
+            case .get:
+                return HTTP.execute(.get, url, headers: request.headers)
+            case .post, .put, .delete:
+                var headers = request.headers
+                if headers["Content-Type"] == nil { headers["Content-Type"] = "application/json" }
+                return HTTP.execute(request.verb, url, parameters: request.parameters, headers: headers)
+            }
         }
     }
     
