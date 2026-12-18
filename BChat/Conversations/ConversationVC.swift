@@ -310,7 +310,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.addTarget(self, action: #selector(clearChatButtonTapped), for: .touchUpInside)
         let image = UIImage(named: "ic_clear_chat")?.scaled(to: CGSize(width: 18, height: 18))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5).mirrorForInAppLanguage
         return button
     }()
     
@@ -324,7 +324,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.titleLabel!.font = Fonts.boldOpenSans(ofSize: 13)
         let image = UIImage(named: "ic_unblock_chat")?.scaled(to: CGSize(width: 18, height: 18))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5).mirrorForInAppLanguage
         button.addTarget(self, action: #selector(unblockButtonTapped), for: .touchUpInside)
         return button
     }()
@@ -418,7 +418,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.addTarget(self, action: #selector(openURLViewOpenButtonTapped), for: .touchUpInside)
         let image = UIImage(named: "ic_openUrl")
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0).mirrorForInAppLanguage
         return button
     }()
     
@@ -433,7 +433,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.addTarget(self, action: #selector(openURLViewCopyButtonTapped), for: .touchUpInside)
         let image = UIImage(named: "ic_coprUrl")
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0).mirrorForInAppLanguage
         return button
     }()
     
@@ -851,7 +851,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
                 title: NSLocalizedString("CONVERSATION_DELETE_CHAT_TITLE", comment: ""),
                 body: .text(NSLocalizedString("CONVERSATION_DELETE_CHAT_CONFIRM", comment: "")),
                 showCondition: .disabled,
-                confirmTitle: "Delete",
+                confirmTitle: NSLocalizedString("DELETE", comment: ""),
                 onConfirm: { _ in
                     self.clearChat()
                 }, dismissHandler: {

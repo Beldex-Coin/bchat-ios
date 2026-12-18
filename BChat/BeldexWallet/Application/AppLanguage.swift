@@ -283,6 +283,19 @@ extension UIRectCorner {
     }
 }
 
+extension UIEdgeInsets {
+    // Swap left and right in right to left languages for buttons Image/button spacing.
+    var mirrorForInAppLanguage: UIEdgeInsets {
+        guard AppLocalization.isRTL else { return self }
+        return UIEdgeInsets(
+            top: top,
+            left: right,
+            bottom: bottom,
+            right: left
+        )
+    }
+}
+
 extension UIImage {
     /// Flips the image horizontally when the in-app language is right-to-left.
     /// (`imageFlippedForRightToLeftLayoutDirection()` follows the device language, not the in-app one.)

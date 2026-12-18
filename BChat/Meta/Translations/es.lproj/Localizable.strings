@@ -655,7 +655,7 @@
 "SIDE_MENU_NOTIFICATION" = "Notificaciones";
 "SIDE_MENU_MESSAGE_REQUESTS" = "Solicitudes de Mensaje";
 "SIDE_MENU_RECOVERY_SEED" = "Semilla de Recuperación";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "Idioma";
 "SIDE_MENU_REPORT_ISSUE" = "Reportar Problema";
 "SIDE_MENU_HELP" = "Ayuda";
 "SIDE_MENU_INVITE" = "Invitar";
@@ -1682,3 +1682,6 @@
 "ALERT_ERROR_TITLE" = "Error";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Notificaciones push mejoradas";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Se introdujo el PIN de 6 dígitos";
+
+"MEDIA_IMAGE" = "Imagen";
+"MEDIA_VIDEO" = "Video";

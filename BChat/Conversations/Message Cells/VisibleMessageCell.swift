@@ -592,7 +592,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                         if message.body?.count ?? 0 <= 26 || (Int(maxWidthOfTextViewText) < Int(maxWidthOfLine) && message.body?.count ?? 0 <= 31) {
                             let stackViewForMessageAndTime = UIStackView(arrangedSubviews: [])
                             stackViewForMessageAndTime.axis = .horizontal
-                            stackViewForMessageAndTime.spacing = 5
+                            stackViewForMessageAndTime.spacing = AppLocalization.isRTL ? 12 : 5
                             stackViewForMessageAndTime.alignment = .bottom
                             
                             let spacer1 = UIView.spacer(withWidth: 1)
@@ -605,7 +605,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                             backgroundView.addSubview(bodyTextView)
                             backgroundView.addSubview(messageTimeRightLabel)
                             bodyTextView.pin(to: backgroundView)
-                            messageTimeRightLabel.pin(.trailing, to: .trailing, of: backgroundView, withInset: -2)
+                            messageTimeRightLabel.pin(.trailing, to: .trailing, of: backgroundView, withInset: AppLocalization.isRTL ? -6 : -2)
                             messageTimeRightLabel.pin(.bottom, to: .bottom, of: backgroundView, withInset: 0)
                             stackView.addArrangedSubview(backgroundView)
                         }
@@ -631,7 +631,7 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                         stackView.pin(.top, to: .top, of: snContentView, withInset: 2)
                         stackView.pin(.leading, to: .leading, of: snContentView, withInset: 0)
                         stackView.pin(.trailing, to: .trailing, of: snContentView, withInset: -2)
-                        if message.body?.widthOfString(usingFont: Fonts.regularOpenSans(ofSize: VisibleMessageCell.getFontSize(for: viewItem))) ?? 0 > 100 {
+                        if viewItem.quotedReply != nil || message.body?.widthOfString(usingFont: Fonts.regularOpenSans(ofSize: VisibleMessageCell.getFontSize(for: viewItem))) ?? 0 > 100 {
                             stackView.pin(.bottom, to: .bottom, of: snContentView, withInset: -12)
                         } else {
                             stackView.pin(.bottom, to: .bottom, of: snContentView, withInset: -6)
@@ -676,7 +676,9 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                     // Body text view
                     if let message = viewItem.interaction as? TSMessage, let body = message.body, body.count > 0 {
                         bubbleViewBottomConstraint.isActive = false
-                        bubbleViewBottomConstraint = body.count < 18 ? snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: 0) : snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: -8)
+                        // Arabic: a little more room between the caption and the time
+                        let captionGap: CGFloat = body.count < 18 ? (AppLocalization.isRTL ? -8 : 0) : (AppLocalization.isRTL ? -16 : -8)
+                        bubbleViewBottomConstraint = snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: captionGap)
                         let inset: CGFloat = 12
                         let maxWidth = size.width - 2 * inset
                         let bodyTextView = VisibleMessageCell.getBodyTextView(for: viewItem, with: maxWidth - 20, textColor: bodyLabelTextColor, delegate: self, lastString: lastSearchedText)
@@ -696,9 +698,9 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                     let thread = thread as? TSContactThread,
                     Storage.shared.getContact(with: thread.contactBChatID())?.isTrusted != true {
                     showMediaPlaceholder()
-                    bubbleViewBottomConstraint = snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: -20)
+                    bubbleViewBottomConstraint = snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: AppLocalization.isRTL ? -26 : -20)
                 } else {
-                    bubbleViewBottomConstraint = snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: -8)
+                    bubbleViewBottomConstraint = snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: AppLocalization.isRTL ? -16 : -8)
                     let stackView = UIStackView(arrangedSubviews: [])
                     stackView.axis = .vertical
                     stackView.spacing = Values.smallSpacing
@@ -753,7 +755,9 @@ final class VisibleMessageCell : MessageCell, LinkPreviewViewDelegate {
                     // Body text view
                     if let message = viewItem.interaction as? TSMessage, let body = message.body, body.count > 0 {
                         bubbleViewBottomConstraint.isActive = false
-                        bubbleViewBottomConstraint = body.count < 18 ? snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: 0) : snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: -8)
+                        // Arabic: a little more room between the caption and the time
+                        let captionGap: CGFloat = body.count < 18 ? (AppLocalization.isRTL ? -8 : 0) : (AppLocalization.isRTL ? -16 : -8)
+                        bubbleViewBottomConstraint = snContentView.pin(.bottom, to: .bottom, of: bubbleView, withInset: captionGap)
                         let bodyTextView = VisibleMessageCell.getBodyTextView(for: viewItem, with: maxWidth - 4, textColor: bodyLabelTextColor, delegate: self, lastString: lastSearchedText)
                         self.bodyTextView = bodyTextView
                         stackView.addArrangedSubview(bodyTextView)

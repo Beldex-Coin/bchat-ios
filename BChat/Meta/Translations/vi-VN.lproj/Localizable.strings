@@ -443,7 +443,7 @@
 "SIDE_MENU_NOTIFICATION" = "Thông báo";
 "SIDE_MENU_MESSAGE_REQUESTS" = "Yêu cầu Tin nhắn";
 "SIDE_MENU_RECOVERY_SEED" = "Khóa Phục hồi";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "Ngôn ngữ";
 "SIDE_MENU_REPORT_ISSUE" = "Báo cáo Sự cố";
 "SIDE_MENU_HELP" = "Trợ giúp";
 "SIDE_MENU_INVITE" = "Mời bạn bè";
@@ -1069,7 +1069,7 @@
 
 // My Account language settings
 
-"MY_ACCOUNT_HOPS" = "Hops";
+"MY_ACCOUNT_HOPS" = "Số lần nhảy";
 
 "MY_ACCOUNT_CHANGE_PASSWORD" = "Đổi mật khẩu";
 
@@ -1493,3 +1493,6 @@
 "ALERT_ERROR_TITLE" = "Lỗi";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Cải thiện thông báo đẩy";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Ra mắt mã PIN 6 chữ số";
+
+"MEDIA_IMAGE" = "Hình ảnh";
+"MEDIA_VIDEO" = "Video";

@@ -166,7 +166,7 @@ class NotificationsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         let label = UILabel()
         label.text = sectionNames[section]
         label.textColor = Colors.bothGreenColor
-        label.frame = CGRect(x: 30, y: 5, width: tableView.frame.width - 30, height: 30)
+        label.frame = CGRect(x: 30, y: 5, width: tableView.frame.width - 60, height: 30)
         label.font = Fonts.semiOpenSans(ofSize: 16)
         footerView.addSubview(label)
         return footerView

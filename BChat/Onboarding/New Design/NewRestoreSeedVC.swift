@@ -74,7 +74,7 @@ class NewRestoreSeedVC: BaseVC, UITextFieldDelegate, OptionViewDelegate {
         button.setTitle(NSLocalizedString("COPY_SEED", comment: ""), for: .normal)
         let image = UIImage(named: "ic_copySeed")?.scaled(to: CGSize(width: 12.0, height: 12.0))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 0)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 0).mirrorForInAppLanguage
         button.semanticContentAttribute = AppLanguage.manager.current.isRTL ? .forceLeftToRight : .forceRightToLeft
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false

@@ -32,8 +32,8 @@ final class MediaPlaceholderView : UIView {
             }
             guard let contentType = attachments.first?.contentType else { return ("ic_DocumentAttachment", NSLocalizedString("CONVERSATION_FILE", comment: "")) } // Should never occur
             if MIMETypeUtil.isAudio(contentType) { return ("ic_AudioAttachment", NSLocalizedString("CONVERSATION_AUDIO", comment: "")) }
-            if MIMETypeUtil.isImage(contentType) { return ("ic_imageAttachment", "Image") }
-            if MIMETypeUtil.isVideo(contentType) { return ("ic_videoImage", "Video") }
+            if MIMETypeUtil.isImage(contentType) { return ("ic_imageAttachment", NSLocalizedString("MEDIA_IMAGE", comment: "")) }
+            if MIMETypeUtil.isVideo(contentType) { return ("ic_videoImage", NSLocalizedString("MEDIA_VIDEO", comment: "")) }
             return ("ic_DocumentAttachment", NSLocalizedString("CONVERSATION_FILE", comment: ""))
         }()
         // Image view

@@ -83,7 +83,7 @@ class ChatNewVC: BaseVC  {
         let image = UIImage(named: logoImage)?.scaled(to: CGSize(width: 16, height: 13))
         button.setImage(image, for: .normal)
         button.tintColor = UIColor.white // Set the tint color to white
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 9)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 9).mirrorForInAppLanguage
         button.layer.cornerRadius = 16
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.backgroundViewColor

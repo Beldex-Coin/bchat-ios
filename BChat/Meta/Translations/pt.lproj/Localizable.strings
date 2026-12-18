@@ -11,7 +11,7 @@
 "SIDE_MENU_NOTIFICATION" = "Notificações";
 "SIDE_MENU_MESSAGE_REQUESTS" = "Solicitações de Mensagens";
 "SIDE_MENU_RECOVERY_SEED" = "Frase de Recuperação";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "Idioma";
 "SIDE_MENU_REPORT_ISSUE" = "Reportar Problema";
 "SIDE_MENU_HELP" = "Ajuda";
 "SIDE_MENU_INVITE" = "Convidar";
@@ -639,7 +639,7 @@
 
 
 // My Account language settingsHops
-"MY_ACCOUNT_HOPS" = "Saltos";
+"MY_ACCOUNT_HOPS" = "Hops";
 "MY_ACCOUNT_CHANGE_PASSWORD" = "Alterar Senha";
 "MY_ACCOUNT_BLOCKED_CONTACTS" = "Contatos Bloqueados";
 "MY_ACCOUNT_CLEAR_DATA" = "Limpar Dados";
@@ -1474,3 +1474,6 @@
 "ALERT_ERROR_TITLE" = "Erro";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Notificações push aprimoradas";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Introduzido o PIN de 6 dígitos";
+
+"MEDIA_IMAGE" = "Imagem";
+"MEDIA_VIDEO" = "Vídeo";

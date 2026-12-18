@@ -7,7 +7,7 @@
 "SIDE_MENU_NOTIFICATION" = "Benachrichtigungen";
 "SIDE_MENU_MESSAGE_REQUESTS" = "Nachrichtenanfragen";
 "SIDE_MENU_RECOVERY_SEED" = "Wiederherstellungs-Seed";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "Sprache";
 "SIDE_MENU_REPORT_ISSUE" = "Problem melden";
 "SIDE_MENU_HELP" = "Hilfe";
 "SIDE_MENU_INVITE" = "Einladen";
@@ -1460,3 +1460,6 @@
 "ALERT_ERROR_TITLE" = "Fehler";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Verbesserte Push-Benachrichtigungen";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "6-stellige PIN eingeführt";
+
+"MEDIA_IMAGE" = "Bild";
+"MEDIA_VIDEO" = "Video";

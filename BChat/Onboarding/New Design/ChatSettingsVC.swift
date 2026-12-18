@@ -147,6 +147,8 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     var isEditingDisplayName: Bool = false
     
     var sliderDurationText = ""
+    /// Step the disappearing-messages slider is on, so work runs only when the step actually changes.
+    private var lastSliderIndex: Int = -1
     
     weak var conversationSettingsViewDelegate: OWSConversationSettingsViewDelegate?
     
@@ -635,10 +637,10 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         let confirmationModal: ConfirmationModal = ConfirmationModal(
             info: ConfirmationModal.Info(
                 modalType: .leaveGroup,
-                title: " \(NSLocalizedString("CONTACT_INFO_LEAVE_GROUP", comment: "")) + ?",
+                title: NSLocalizedString("CONTACT_INFO_LEAVE_GROUP", comment: ""),
                 body: .text(message),
                 showCondition: .disabled,
-                confirmTitle: "Leave",
+                confirmTitle: NSLocalizedString("LEAVE", comment: ""),
                 onConfirm: { _ in
                     self.leaveGroup()
                 }, dismissHandler: {
@@ -673,8 +675,17 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     }
     
     @objc func durationSliderDidChange(_ slider: UISlider) {
-        let index = Int(slider.value + 0.5)
-        slider.setValue(Float(index), animated: true)
+        // The slider is continuous: snap the thumb to the nearest step while the finger moves (no animation),
+        // so it moves step by step and there is no jump or bounce when the finger is lifted.
+        let maxIndex = (self.disappearingMessagesDurations?.count ?? 1) - 1
+        let index = min(max(Int(slider.value.rounded()), 0), maxIndex)
+        if slider.value != Float(index) {
+            slider.value = Float(index)
+        }
+        // Only update when the step changes, with a light tick like iOS pickers
+        guard index != lastSliderIndex else { return }
+        lastSliderIndex = index
+        UISelectionFeedbackGenerator().selectionChanged()
         
         let numberOfSeconds = self.disappearingMessagesDurations![index]
         self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
@@ -685,7 +696,15 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         } else {
             self.sliderDurationText = NSLocalizedString("KEEP_MESSAGES_FOREVER", comment: "Slider label when disappearing messages is off")
         }
-        self.tableView.reloadData()
+        // Update only the duration label in place. Reloading the whole table here recreated the slider
+        // on every change, which made the screen blink and interrupted the drag.
+        var parent = slider.superview
+        while let view = parent, !(view is DisappearingChatSettingsTableViewCell) { parent = view.superview }
+        if let cell = parent as? DisappearingChatSettingsTableViewCell {
+            cell.rightTitleLabelForSlider.text = self.sliderDurationText
+        } else {
+            self.tableView.reloadData()
+        }
     }
     
     func disappearingMessagesSwitchValueDidChange(_ sender: UISwitch?) {
@@ -1364,10 +1383,14 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.maximumValue = Float(disappearingMessagesDurations!.count - 1)
                         slider.minimumValue = 0
                         slider.tintColor = Colors.bothGreenColor
-                        slider.isContinuous = false
+                        slider.isContinuous = true // live updates while dragging; snapping is done in durationSliderDidChange
+                        // Follow the in-app language explicitly (Arabic: shortest time on the right),
+                        // so the drag direction and the green fill always agree.
+                        slider.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
                         slider.tag = 111
                         slider.setThumbImage(UIImage(named: "chatSetting_slider"), for: .normal)
                         slider.value = Float(disappearingMessagesConfiguration!.durationIndex)
+                        self.lastSliderIndex = Int(disappearingMessagesConfiguration!.durationIndex)
                         slider.addTarget(self, action: #selector(durationSliderDidChange(_:)), for: .valueChanged)
                         cell.bottomView.addSubview(slider)
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
@@ -1460,10 +1483,14 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.maximumValue = Float(disappearingMessagesDurations!.count - 1)
                         slider.minimumValue = 0
                         slider.tintColor = Colors.bothGreenColor
-                        slider.isContinuous = false
+                        slider.isContinuous = true // live updates while dragging; snapping is done in durationSliderDidChange
+                        // Follow the in-app language explicitly (Arabic: shortest time on the right),
+                        // so the drag direction and the green fill always agree.
+                        slider.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
                         slider.tag = 111
                         slider.setThumbImage(UIImage(named: "chatSetting_slider"), for: .normal)
                         slider.value = Float(disappearingMessagesConfiguration!.durationIndex)
+                        self.lastSliderIndex = Int(disappearingMessagesConfiguration!.durationIndex)
                         slider.addTarget(self, action: #selector(durationSliderDidChange(_:)), for: .valueChanged)
                         cell.bottomView.addSubview(slider)
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
@@ -1610,10 +1637,14 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.maximumValue = Float(disappearingMessagesDurations!.count - 1)
                         slider.minimumValue = 0
                         slider.tintColor = Colors.bothGreenColor
-                        slider.isContinuous = false
+                        slider.isContinuous = true // live updates while dragging; snapping is done in durationSliderDidChange
+                        // Follow the in-app language explicitly (Arabic: shortest time on the right),
+                        // so the drag direction and the green fill always agree.
+                        slider.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
                         slider.tag = 111
                         slider.setThumbImage(UIImage(named: "chatSetting_slider"), for: .normal)
                         slider.value = Float(disappearingMessagesConfiguration!.durationIndex)
+                        self.lastSliderIndex = Int(disappearingMessagesConfiguration!.durationIndex)
                         slider.addTarget(self, action: #selector(durationSliderDidChange(_:)), for: .valueChanged)
                         cell.bottomView.addSubview(slider)
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)

@@ -32,8 +32,8 @@ final class LanguageSelectionViewController: BaseVC {
         view.addSubview(tableView)
         
         tableView.pin(.top, to: .top, of: view, withInset: 15)
-        tableView.pin(.leading, to: .leading, of: view, withInset: 16)
-        tableView.pin(.trailing, to: .trailing, of: view, withInset: -16)
+        tableView.pin(.leading, to: .leading, of: view, withInset: 0)
+        tableView.pin(.trailing, to: .trailing, of: view, withInset: 0)
         tableView.pin(.bottom, to: .bottom, of: view)
     }
     

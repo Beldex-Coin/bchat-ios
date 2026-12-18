@@ -116,14 +116,14 @@ final class ContextMenuVC : UIViewController {
         }
         if snapshot.height > 440 {
             if frame.origin.x < 30 {
-                snapshot.pin(.leading, to: .leading, of: view, withInset: frame.origin.x)
+                snapshot.pin(.left, to: .left, of: view, withInset: frame.origin.x)
             } else {
-                snapshot.pin(.leading, to: .leading, of: view, withInset: (UIScreen.main.bounds.width/2) - 16)
+                snapshot.pin(.left, to: .left, of: view, withInset: (UIScreen.main.bounds.width/2) - 16)
             }
             snapshot.set(.width, to: UIScreen.main.bounds.width/2)
             snapshot.set(.height, to: 440)
         } else {
-            snapshot.pin(.leading, to: .leading, of: view, withInset: frame.origin.x)
+            snapshot.pin(.left, to: .left, of: view, withInset: frame.origin.x)
             snapshot.set(.width, to: frame.width)
             snapshot.set(.height, to: frame.height)
         }

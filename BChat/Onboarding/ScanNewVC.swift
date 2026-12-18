@@ -22,7 +22,7 @@ class ScanNewVC: BaseVC, AVCaptureMetadataOutputObjectsDelegate, UIImagePickerCo
         let logoImage = isLightMode ? "ic_scanimge_dark" : "ic_scanlogo_New"
         let image = UIImage(named: logoImage)?.scaled(to: CGSize(width: 15, height: 15))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 9)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 9).mirrorForInAppLanguage
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = .clear

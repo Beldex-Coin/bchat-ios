@@ -13,7 +13,7 @@
 "SIDE_MENU_NOTIFICATION" = "Уведомления";
 "SIDE_MENU_MESSAGE_REQUESTS" = "Запросы сообщений";
 "SIDE_MENU_RECOVERY_SEED" = "Восстановительная фраза";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "Язык";
 "SIDE_MENU_REPORT_ISSUE" = "Сообщить о проблеме";
 "SIDE_MENU_HELP" = "Помощь";
 "SIDE_MENU_INVITE" = "Пригласить";
@@ -636,7 +636,7 @@
 "OK" = "ОК";
 
 // My Account Settings . About BNS screens.
-"MY_ACCOUNT_HOPS" = "Хопы (Hops)";
+"MY_ACCOUNT_HOPS" = "Хопы";
 "MY_ACCOUNT_CHANGE_PASSWORD" = "Изменить пароль";
 "MY_ACCOUNT_BLOCKED_CONTACTS" = "Заблокированные контакты";
 "MY_ACCOUNT_CLEAR_DATA" = "Очистить данные";
@@ -1472,3 +1472,6 @@
 "ALERT_ERROR_TITLE" = "Ошибка";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Улучшены push-уведомления";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Добавлен 6-значный PIN";
+
+"MEDIA_IMAGE" = "Изображение";
+"MEDIA_VIDEO" = "Видео";

@@ -13,7 +13,7 @@
 "SIDE_MENU_NOTIFICATION" = "Bildirimler";
 "SIDE_MENU_MESSAGE_REQUESTS" = "Mesaj İstekleri";
 "SIDE_MENU_RECOVERY_SEED" = "Kurtarma Tohumu";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "Dil";
 "SIDE_MENU_REPORT_ISSUE" = "Sorun Bildir";
 "SIDE_MENU_HELP" = "Yardım";
 "SIDE_MENU_INVITE" = "Davet Et";
@@ -1494,3 +1494,6 @@
 "ALERT_ERROR_TITLE" = "Hata";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Anlık bildirimler iyileştirildi";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "6 haneli PIN eklendi";
+
+"MEDIA_IMAGE" = "Görsel";
+"MEDIA_VIDEO" = "Video";

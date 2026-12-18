@@ -394,6 +394,7 @@ public class MediaTileViewController: UIViewController, MediaGalleryDataSourceDe
     // Date formate for document
     func formatDate(_ date: Date) -> String {
         let dateFormatter = DateFormatter()
+        dateFormatter.locale = AppLocalization.currentLocale // month names and AM/PM in the app language
         dateFormatter.dateFormat = "d MMMM yyyy, h:mm a"
         return dateFormatter.string(from: date)
     }

@@ -12,7 +12,7 @@
 "SIDE_MENU_NOTIFICATION" = "الإشعارات";
 "SIDE_MENU_MESSAGE_REQUESTS" = "طلب الرسائل";
 "SIDE_MENU_RECOVERY_SEED" = "عبارة الاسترداد";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "اللغة";
 "SIDE_MENU_REPORT_ISSUE" = "الإبلاغ عن مشكلة";
 "SIDE_MENU_HELP" = "المساعدة";
 "SIDE_MENU_INVITE" = "دعوة";
@@ -1466,3 +1466,6 @@
 "ALERT_ERROR_TITLE" = "خطأ";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "تحسين الإشعارات الفورية";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "إضافة رمز PIN من 6 أرقام";
+
+"MEDIA_IMAGE" = "صورة";
+"MEDIA_VIDEO" = "فيديو";

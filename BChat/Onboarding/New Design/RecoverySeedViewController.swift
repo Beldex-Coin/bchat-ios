@@ -56,7 +56,7 @@ class RecoverySeedViewController: BaseVC {
         button.setTitle(NSLocalizedString("COPY", comment: ""), for: .normal)
         let image = UIImage(named: "ic_copy_recovery")?.scaled(to: CGSize(width: 18.0, height: 18.0))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 4, left: 12, bottom: 0, right: 0)
+        button.imageEdgeInsets = UIEdgeInsets(top: 4, left: 12, bottom: 0, right: 0).mirrorForInAppLanguage
         button.semanticContentAttribute = AppLanguage.manager.current.isRTL ? .forceLeftToRight : .forceRightToLeft
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false

@@ -71,7 +71,7 @@ final class VoiceMessageRecordingView : UIView {
     private lazy var chevronImageView: UIImageView = {
         let chevronSize = VoiceMessageRecordingView.chevronSize
         let chevronColor = (isLightMode ? UIColor.black : UIColor.white).withAlphaComponent(Values.mediumOpacity)
-        let result = UIImageView(image: UIImage(named: "small_chevron_left")!.withTint(chevronColor))
+        let result = UIImageView(image: UIImage(named: "small_chevron_left")!.bchatFlippedIfRTL().withTint(chevronColor))
         result.contentMode = .scaleAspectFit
         result.set(.width, to: chevronSize)
         result.set(.height, to: chevronSize)
@@ -135,7 +135,7 @@ final class VoiceMessageRecordingView : UIView {
         result.backgroundColor = Colors.bothGreenColor
         result.layer.cornerRadius = 20
         result.addTarget(self, action: #selector(handleSendButtonTapped), for: .touchUpInside)
-        let image = UIImage(named: "ic_sendMessage_new")?.withTint(.white)
+        let image = UIImage(named: "ic_sendMessage_new")?.bchatFlippedIfRTL().withTint(.white)
         result.setImage(image, for: .normal)
         result.set(.width, to: 40)
         result.set(.height, to: 40)
@@ -322,7 +322,12 @@ final class VoiceMessageRecordingView : UIView {
         durationStackView.addArrangedSubview(dotView)
         durationStackView.addArrangedSubview(durationLabel)
         addSubview(durationStackView)
-        durationStackView.pin(.left, to: .left, of: self, withInset: Values.largeSpacing)
+        if AppLocalization.isRTL {
+            // Arabic: the mic is on the left, so start the timer just after it
+            durationStackView.pin(.left, to: .right, of: circleView, withInset: Values.mediumSpacing)
+        } else {
+            durationStackView.pin(.left, to: .left, of: self, withInset: Values.largeSpacing)
+        }
         durationStackView.center(.vertical, in: iconImageView)
         // Lock view
         addSubview(lockView)
@@ -453,9 +458,9 @@ final class VoiceMessageRecordingView : UIView {
 
     // MARK: Interaction
     func handleLongPressMoved(to location: CGPoint) {
-        if location.x < bounds.center.x {
+        if AppLocalization.isRTL ? location.x > bounds.center.x : location.x < bounds.center.x {
             let translationX = location.x - bounds.center.x
-            let sign: CGFloat = -1
+            let sign: CGFloat = AppLocalization.isRTL ? 1 : -1
             let chevronDamping: CGFloat = 4
             let labelDamping: CGFloat = 3
             let chevronX = (chevronDamping * (sqrt(abs(translationX)) / sqrt(chevronDamping))) * sign

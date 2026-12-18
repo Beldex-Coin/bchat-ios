@@ -118,13 +118,13 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
         // Create an UIImageView and set its image for search icon
         var searchImageView = UIImageView()
         searchImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchImageView.frame = CGRect(x: 16, y: 0, width: 16, height: 16)
+        searchImageView.frame = CGRect(x: AppLocalization.isRTL ? 13 :16, y: 0, width: 16, height: 16) // same gap from the edge in Arabic
         searchImageView.contentMode = .scaleAspectFit
         paddingViewLeft.addSubview(searchImageView)
         
         // Create an UIImageView for close icon initially hidden
         searchCloseImageView = UIImageView(image: UIImage(named: "ic_closeNew"))
-        searchCloseImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 14)
+        searchCloseImageView.frame = CGRect(x: AppLocalization.isRTL ? 10 : 0, y: 0, width: 20, height: 14) // keep the "x" off the edge in Arabic
         searchCloseImageView.contentMode = .scaleAspectFit
         searchCloseImageView.isHidden = true
         paddingViewRight.addSubview(searchCloseImageView)

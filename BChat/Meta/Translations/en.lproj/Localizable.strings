@@ -1823,3 +1823,6 @@
 "ALERT_ERROR_TITLE" = "Error";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "Improved push notifications";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "Introduced 6-digit PIN";
+
+"MEDIA_IMAGE" = "Image";
+"MEDIA_VIDEO" = "Video";

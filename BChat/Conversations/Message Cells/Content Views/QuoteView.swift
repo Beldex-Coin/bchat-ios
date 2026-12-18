@@ -212,9 +212,11 @@ final class QuoteView : UIView {
             let isImage = MIMETypeUtil.isImage(attachments.first!.contentType ?? "")
             let isVideo = MIMETypeUtil.isVideo(attachments.first!.contentType ?? "")
             if (body ?? "").isEmpty {
-                body = (thumbnail != nil) ? "Image" : (isAudio ? NSLocalizedString("CONVERSATION_AUDIO", comment: "") : (isImage ? "Image" : (isVideo ? "Video" : NSLocalizedString("DOCUMENT", comment: ""))))
+                let imageText = NSLocalizedString("MEDIA_IMAGE", comment: "")
+                let videoText = NSLocalizedString("MEDIA_VIDEO", comment: "")
+                body = (thumbnail != nil) ? imageText : (isAudio ? NSLocalizedString("CONVERSATION_AUDIO", comment: "") : (isImage ? imageText : (isVideo ? videoText : NSLocalizedString("DOCUMENT", comment: ""))))
                 if thumbnailType?.lowercased().range(of:"video") != nil {
-                    body = "Video"
+                    body = videoText
                 }
             }
         }

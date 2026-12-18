@@ -334,7 +334,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         let label = UILabel()
         label.text = sectionNames[section]
         label.textColor = Colors.bothGreenColor
-        label.frame = CGRect(x: 30, y: 10, width: tableView.frame.width - 30, height: 40)
+        label.frame = CGRect(x: 30, y: 10, width: tableView.frame.width - 60, height: 40)
         label.font = Fonts.semiOpenSans(ofSize: 16)
         footerView.addSubview(label)
         return footerView

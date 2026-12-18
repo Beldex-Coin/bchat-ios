@@ -11,7 +11,7 @@
 "SIDE_MENU_NOTIFICATION" = "通知";
 "SIDE_MENU_MESSAGE_REQUESTS" = "消息请求";
 "SIDE_MENU_RECOVERY_SEED" = "恢复助记词";
-"SIDE_MENU_LANGUAGE" = "Language";
+"SIDE_MENU_LANGUAGE" = "语言";
 "SIDE_MENU_REPORT_ISSUE" = "报告问题";
 "SIDE_MENU_HELP" = "帮助";
 "SIDE_MENU_INVITE" = "邀请";
@@ -639,7 +639,7 @@
 
 // My Account language settings
 
-"MY_ACCOUNT_HOPS" = "Hops";
+"MY_ACCOUNT_HOPS" = "节点跳数";
 
 "MY_ACCOUNT_CHANGE_PASSWORD" = "修改密码";
 
@@ -1495,3 +1495,7 @@
 "ALERT_ERROR_TITLE" = "错误";
 "CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS" = "改进推送通知";
 "CHANGELOG_ITEM_SIX_DIGIT_PIN" = "新增 6 位 PIN";
+
+
+"MEDIA_IMAGE" = "图片";
+"MEDIA_VIDEO" = "视频";

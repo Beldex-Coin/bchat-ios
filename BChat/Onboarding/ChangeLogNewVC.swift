@@ -51,8 +51,10 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
     
     /// Builds the localized bullet text for a version row
     private func localizedDescription(at index: Int) -> String {
+        // Changelog content stays in English in every language (product decision)
+        let english = AppLanguage.manager.bundle(for: .english) ?? Bundle.main
         return descKeys[index]
-            .map { "\u{2022} " + NSLocalizedString($0, comment: "") }
+            .map { "\u{2022} " + english.localizedString(forKey: $0, value: nil, table: nil) }
             .joined(separator: "\n")
     }
     var expandedRowArray = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
@@ -68,6 +70,8 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
         setUpTopCornerRadius()
         
         view.addSubview(tableView)
+        view.semanticContentAttribute = .forceLeftToRight
+        tableView.semanticContentAttribute = .forceLeftToRight
         NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: view.topAnchor, constant: 10),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0),
@@ -96,7 +100,20 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
             let logoImage = isLightMode ? "ic_dropdown_changelog_black" : "ic_dropdown_arrowNew"
             cell.expandArrowImage.image = UIImage(named: logoImage)
             cell.titleLabel.text = versionArray[indexPath.row]
-            cell.subTitleLabel.text = localizedDescription(at: indexPath.row)
+            // Always English and left-to-right, even in Arabic: set the direction on the text itself,
+            // because the label's paragraph style would otherwise follow the app language.
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.alignment = .left
+            paragraph.baseWritingDirection = .leftToRight
+            paragraph.paragraphSpacingBefore = 10
+            cell.subTitleLabel.attributedText = NSAttributedString(
+                string: localizedDescription(at: indexPath.row),
+                attributes: [
+                    .paragraphStyle: paragraph,
+                    .font: cell.subTitleLabel.font as Any,
+                    .foregroundColor: cell.subTitleLabel.textColor as Any
+                ]
+            )
             cell.expandArrowImage.tag = indexPath.row
             let tapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(expandArrowTapped(_:)))
             cell.expandArrowImage.addGestureRecognizer(tapGestureRecognizer)
@@ -173,7 +190,8 @@ class ChangeLogTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.aboutContentLabelColor
         result.font = Fonts.boldOpenSans(ofSize: 18)
-        result.textAlignment = .natural
+        result.textAlignment = .left
+        result.semanticContentAttribute = .forceLeftToRight
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -183,27 +201,30 @@ class ChangeLogTableCell: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         // Add subviews to the cell
+        semanticContentAttribute = .forceLeftToRight
+        contentView.semanticContentAttribute = .forceLeftToRight
         contentView.addSubview(backGroundView)
         backGroundView.addSubview(circularView)
         backGroundView.addSubview(titleLabel)
         backGroundView.addSubview(arrowImage)
         
+        // Changelog stays left-to-right in every language: physical left/right anchors, not leading/trailing
         NSLayoutConstraint.activate([
             backGroundView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 5),
-            backGroundView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 10),
+            backGroundView.leftAnchor.constraint(equalTo: contentView.leftAnchor, constant: 10),
             backGroundView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -5),
-            backGroundView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -10),
+            backGroundView.rightAnchor.constraint(equalTo: contentView.rightAnchor, constant: -10),
             circularView.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 25),
             circularView.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -25),
-            circularView.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 15),
+            circularView.leftAnchor.constraint(equalTo: backGroundView.leftAnchor, constant: 15),
             circularView.widthAnchor.constraint(equalToConstant: 8),
             circularView.heightAnchor.constraint(equalToConstant: 8),
             circularView.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
-            titleLabel.leadingAnchor.constraint(equalTo: circularView.trailingAnchor, constant: 20),
+            titleLabel.leftAnchor.constraint(equalTo: circularView.rightAnchor, constant: 20),
             titleLabel.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
             arrowImage.widthAnchor.constraint(equalToConstant: 22),
             arrowImage.heightAnchor.constraint(equalToConstant: 22),
-            arrowImage.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -14),
+            arrowImage.rightAnchor.constraint(equalTo: backGroundView.rightAnchor, constant: -14),
             arrowImage.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
         ])
     }
@@ -243,7 +264,8 @@ class ChangeLogTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.aboutContentLabelColor
         result.font = Fonts.boldOpenSans(ofSize: 18)
-        result.textAlignment = .natural
+        result.textAlignment = .left
+        result.semanticContentAttribute = .forceLeftToRight
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -251,7 +273,8 @@ class ChangeLogTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.aboutContentLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .natural
+        result.textAlignment = .left
+        result.semanticContentAttribute = .forceLeftToRight
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         // Set up attributed text with space before the text
@@ -272,30 +295,33 @@ class ChangeLogTableCell2: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         // Add subviews to the cell
+        semanticContentAttribute = .forceLeftToRight
+        contentView.semanticContentAttribute = .forceLeftToRight
         contentView.addSubview(backGroundView)
         backGroundView.addSubview(circularView)
         backGroundView.addSubview(titleLabel)
         backGroundView.addSubview(expandArrowImage)
         backGroundView.addSubview(subTitleLabel)
         
+        // Changelog stays left-to-right in every language: physical left/right anchors, not leading/trailing
         NSLayoutConstraint.activate([
             backGroundView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 5),
-            backGroundView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 10),
+            backGroundView.leftAnchor.constraint(equalTo: contentView.leftAnchor, constant: 10),
             backGroundView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -5),
-            backGroundView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -10),
+            backGroundView.rightAnchor.constraint(equalTo: contentView.rightAnchor, constant: -10),
             circularView.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 25),
-            circularView.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 15),
+            circularView.leftAnchor.constraint(equalTo: backGroundView.leftAnchor, constant: 15),
             circularView.widthAnchor.constraint(equalToConstant: 8),
             circularView.heightAnchor.constraint(equalToConstant: 8),
-            titleLabel.leadingAnchor.constraint(equalTo: circularView.trailingAnchor, constant: 20),
+            titleLabel.leftAnchor.constraint(equalTo: circularView.rightAnchor, constant: 20),
             titleLabel.centerYAnchor.constraint(equalTo: circularView.centerYAnchor),
             expandArrowImage.widthAnchor.constraint(equalToConstant: 22),
             expandArrowImage.heightAnchor.constraint(equalToConstant: 22),
-            expandArrowImage.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -14),
+            expandArrowImage.rightAnchor.constraint(equalTo: backGroundView.rightAnchor, constant: -14),
             expandArrowImage.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 18),
             subTitleLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 12),
-            subTitleLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
-            subTitleLabel.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -18),
+            subTitleLabel.leftAnchor.constraint(equalTo: titleLabel.leftAnchor),
+            subTitleLabel.rightAnchor.constraint(equalTo: backGroundView.rightAnchor, constant: -18),
             subTitleLabel.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -25),
             
         ])
