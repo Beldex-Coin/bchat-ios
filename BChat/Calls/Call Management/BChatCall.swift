@@ -198,6 +198,7 @@ public final class BChatCall: NSObject, WebRTCBChatDelegate {
     func didReceiveRemoteSDP(sdp: RTCSessionDescription) {
         SNLog("[Calls] Did receive remote sdp.")
         remoteSDP = sdp
+        setupTimeoutTimer()
         if hasStartedConnecting {
             webRTCBChat.handleRemoteSDP(sdp, from: bchatID) // This sends an answer message internally
         }
@@ -233,6 +234,7 @@ public final class BChatCall: NSObject, WebRTCBChatDelegate {
     func answerBChatCall() {
         guard case .answer = mode else { return }
         hasStartedConnecting = true
+        setupTimeoutTimer()
         if let sdp = remoteSDP {
             webRTCBChat.handleRemoteSDP(sdp, from: bchatID) // This sends an answer message internally
         }
@@ -246,6 +248,8 @@ public final class BChatCall: NSObject, WebRTCBChatDelegate {
     @objc
     func endBChatCall() {
         guard !hasEnded else { return }
+        SNLog("[Calls] endBChatCall: this device is ending the call and notifying the peer (hasStartedConnecting=\(hasStartedConnecting), hasConnected=\(hasConnected), isOutgoing=\(isOutgoing)).")
+        invalidateTimers()
         webRTCBChat.hangUp()
         Storage.write { transaction in
             self.webRTCBChat.endCall(with: self.bchatID, using: transaction)
@@ -253,7 +257,6 @@ public final class BChatCall: NSObject, WebRTCBChatDelegate {
         hasEnded = true
         NotificationCenter.default.post(name: .connectingCallHideViewNotification, object: nil)
     }
-    
     // MARK: Update call message
     func updateCallMessage(mode: EndCallMode) {
         guard let callMessageID = callMessageID else { return }
@@ -367,12 +370,25 @@ public final class BChatCall: NSObject, WebRTCBChatDelegate {
     public func setupTimeoutTimer() {
         invalidateTimeoutTimer()
         let timeInterval: TimeInterval = hasConnected ? 60 : 30
-        timeOutTimer = Timer.scheduledTimerOnMainThread(withTimeInterval: timeInterval, repeats: false) { _ in
+        timeOutTimer = Timer.scheduledTimerOnMainThread(withTimeInterval: timeInterval, repeats: false) { [weak self] _ in
+            guard let self = self, !self.hasEnded else { return }
+            SNLog("[Calls] Timeout fired (connected: \(self.hasConnected)).")
             self.didTimeout = true
             AppEnvironment.shared.callManager.endCall(self) { error in
                 self.timeOutTimer = nil
+                // CallKit no longer knows this call: finish it locally, but only if it is still the active call.
+                if error != nil, AppEnvironment.shared.callManager.currentCall === self {
+                    self.endBChatCall()
+                    AppEnvironment.shared.callManager.reportCurrentCallEnded(reason: .unanswered)
+                }
             }
         }
+    }
+    
+    func invalidateTimers() {
+        invalidateTimeoutTimer()
+        reconnectTimer?.invalidate()
+        reconnectTimer = nil
     }
     
     public func invalidateTimeoutTimer() {

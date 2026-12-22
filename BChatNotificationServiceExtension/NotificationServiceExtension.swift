@@ -4,24 +4,29 @@ import BChatMessagingKit
 import SignalUtilitiesKit
 import CallKit
 import PromiseKit
+import os
 
 public final class NotificationServiceExtension : UNNotificationServiceExtension {
     private var didPerformSetup = false
     private var areVersionMigrationsComplete = false
     private var contentHandler: ((UNNotificationContent) -> Void)?
     private var request: UNNotificationRequest?
-
+    
     public static let isFromRemoteKey = "remote"
     public static let threadIdKey = "Signal.AppNotificationsUserInfoKey.threadId"
     public static let threadNotificationCounter = "BChat.AppNotificationsUserInfoKey.threadNotificationCounter"
-
+    
     // MARK: Did receive a remote push notification request
     
     override public func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void) {
+        NSLog("[Push Debug][NSE] didReceive invoked. userInfo keys: %@",
+              request.content.userInfo.keys.map { "\($0)" }.joined(separator: ", "))
+        let log = Logger(subsystem: "com.beldex.bchat.ShareExtension", category: "push")
+        log.info("Received payload: \(request.content.userInfo)")
         self.contentHandler = contentHandler
         self.request = request
         guard let notificationContent = request.content.mutableCopy() as? UNMutableNotificationContent else { return self.completeSilenty() }
-
+        
         // Abort if the main app is running
         var isMainAppAndActive = false
         var isCallOngoing = false
@@ -30,10 +35,10 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
             isCallOngoing = sharedUserDefaults.bool(forKey: "isCallOngoing")
         }
         guard !isMainAppAndActive else { return self.completeSilenty() }
-
+        
         // Perform main setup
         DispatchQueue.main.sync { self.setUpIfNecessary() { } }
-
+        
         // Handle the push notification
         AppReadiness.runNowOrWhenAppDidBecomeReady {
             let openGorupPollingPromises = self.pollForOpenGroups()
@@ -43,7 +48,7 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
                 }
             }
             guard let base64EncodedData = notificationContent.userInfo["ENCRYPTED_DATA"] as! String?, let data = Data(base64Encoded: base64EncodedData),
-                let envelope = try? MessageWrapper.unwrap(data: data), let envelopeAsData = try? envelope.serializedData() else {
+                  let envelope = try? MessageWrapper.unwrap(data: data), let envelopeAsData = try? envelope.serializedData() else {
                 return self.handleFailure(for: notificationContent)
             }
             // HACK: It is important to use writeSync() here to avoid a race condition
@@ -52,56 +57,67 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
             Storage.writeSync { transaction in // Intentionally capture self
                 do {
                     let (message, proto) = try MessageReceiver.parse(envelopeAsData, openGroupMessageServerID: nil, using: transaction)
+                    if let visibleMessage = message as? VisibleMessage {
+                        let decryptedText = visibleMessage.text
+                        ?? "<no text: attachment, reaction, payment, or other message type>"
+                    }
                     switch message {
-                        case let visibleMessage as VisibleMessage:
-                            let tsMessageID = try MessageReceiver.handleVisibleMessage(visibleMessage, associatedWithProto: proto, openGroupID: nil, isBackgroundPoll: false, using: transaction)
-                            
-                            // Remove the notificaitons if there is an outgoing messages from a linked device
-                            if let tsMessage = TSMessage.fetch(uniqueId: tsMessageID, transaction: transaction), tsMessage.isKind(of: TSOutgoingMessage.self), let threadID = tsMessage.thread(with: transaction).uniqueId {
-                                let semaphore = DispatchSemaphore(value: 0)
-                                let center = UNUserNotificationCenter.current()
-                                center.getDeliveredNotifications { notifications in
-                                    let matchingNotifications = notifications.filter({ $0.request.content.userInfo[NotificationServiceExtension.threadIdKey] as? String == threadID})
-                                    center.removeDeliveredNotifications(withIdentifiers: matchingNotifications.map({ $0.request.identifier }))
-                                    // Hack: removeDeliveredNotifications seems to be async,need to wait for some time before the delivered notifications can be removed.
-                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { semaphore.signal() }
-                                }
-                                semaphore.wait()
+                    case let visibleMessage as VisibleMessage:
+                        let tsMessageID = try MessageReceiver.handleVisibleMessage(visibleMessage, associatedWithProto: proto, openGroupID: nil, isBackgroundPoll: false, using: transaction)
+                        
+                        // Remove the notificaitons if there is an outgoing messages from a linked device
+                        if let tsMessage = TSMessage.fetch(uniqueId: tsMessageID, transaction: transaction), tsMessage.isKind(of: TSOutgoingMessage.self), let threadID = tsMessage.thread(with: transaction).uniqueId {
+                            let semaphore = DispatchSemaphore(value: 0)
+                            let center = UNUserNotificationCenter.current()
+                            center.getDeliveredNotifications { notifications in
+                                let matchingNotifications = notifications.filter({ $0.request.content.userInfo[NotificationServiceExtension.threadIdKey] as? String == threadID})
+                                center.removeDeliveredNotifications(withIdentifiers: matchingNotifications.map({ $0.request.identifier }))
+                                // Hack: removeDeliveredNotifications seems to be async,need to wait for some time before the delivered notifications can be removed.
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { semaphore.signal() }
                             }
-                            
-                        case let unsendRequest as UnsendRequest:
-                            MessageReceiver.handleUnsendRequest(unsendRequest, using: transaction)
-                        case let closedGroupControlMessage as ClosedGroupControlMessage:
-                            MessageReceiver.handleClosedGroupControlMessage(closedGroupControlMessage, using: transaction)
-                        case let callMessage as CallMessage:
-                            MessageReceiver.handleCallMessage(callMessage, using: transaction)
-                            guard case .preOffer = callMessage.kind else { return self.completeSilenty() }
-                            if !SSKPreferences.areCallsEnabled {
-                                if let sender = callMessage.sender, let thread = TSContactThread.fetch(for: sender, using: transaction), !thread.isMessageRequest(using: transaction) {
-                                    self.insertCallInfoMessage(for: callMessage, in: thread, reason: .permissionDenied, using: transaction)
-                                }
-                                break
+                            semaphore.wait()
+                        }
+                        
+                    case let unsendRequest as UnsendRequest:
+                        MessageReceiver.handleUnsendRequest(unsendRequest, using: transaction)
+                    case let closedGroupControlMessage as ClosedGroupControlMessage:  // New code added.
+                        MessageReceiver.handleClosedGroupControlMessage(closedGroupControlMessage, using: transaction)
+                        if case let .new(_, name, _, _, _, _) = closedGroupControlMessage.kind {
+                            notificationContent.title = "BChat"
+                            notificationContent.body = "You have been added to the secret group \"\(name)\""
+                            self.handleSuccess(for: notificationContent)
+                        } else {
+                            self.completeSilenty()   // other group updates: no alert
+                        }
+                    case let callMessage as CallMessage:
+                        MessageReceiver.handleCallMessage(callMessage, using: transaction)
+                        guard case .preOffer = callMessage.kind else { return self.completeSilenty() }
+                        if !SSKPreferences.areCallsEnabled {
+                            if let sender = callMessage.sender, let thread = TSContactThread.fetch(for: sender, using: transaction), !thread.isMessageRequest(using: transaction) {
+                                self.insertCallInfoMessage(for: callMessage, in: thread, reason: .permissionDenied, using: transaction)
                             }
-                            if isCallOngoing {
-                                if let sender = callMessage.sender, let thread = TSContactThread.fetch(for: sender, using: transaction), !thread.isMessageRequest(using: transaction) {
-                                    // Handle call in busy state
-                                    let message = CallMessage()
-                                    message.uuid = callMessage.uuid
-                                    message.kind = .endCall
-                                    SNLog("[Calls] Sending end call message because there is an ongoing call.")
-                                    MessageSender.sendNonDurably(message, in: thread, using: transaction).retainUntilComplete()
-                                    self.insertCallInfoMessage(for: callMessage, in: thread, reason: .missed, using: transaction)
-                                }
-                                break
+                            break
+                        }
+                        if isCallOngoing {
+                            if let sender = callMessage.sender, let thread = TSContactThread.fetch(for: sender, using: transaction), !thread.isMessageRequest(using: transaction) {
+                                // Handle call in busy state
+                                let message = CallMessage()
+                                message.uuid = callMessage.uuid
+                                message.kind = .endCall
+                                SNLog("[Calls] Sending end call message because there is an ongoing call.")
+                                MessageSender.sendNonDurably(message, in: thread, using: transaction).retainUntilComplete()
+                                self.insertCallInfoMessage(for: callMessage, in: thread, reason: .missed, using: transaction)
                             }
-                            self.handleSuccessForIncomingCall(for: callMessage, using: transaction)
-                        default: break
+                            break
+                        }
+                        self.handleSuccessForIncomingCall(for: callMessage, using: transaction)
+                    default: break
                     }
                 } catch {
                     if let error = error as? MessageReceiver.Error, error.isRetryable {
                         switch error {
-                            case .invalidGroupPublicKey, .noGroupKeyPair: self.completeSilenty()
-                            default: self.handleFailure(for: notificationContent)
+                        case .invalidGroupPublicKey, .noGroupKeyPair: self.completeSilenty()
+                        default: self.handleFailure(for: notificationContent)
                         }
                     }
                 }
@@ -120,33 +136,33 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
             Storage.shared.setReceivedCalls(to: receivedCalls, for: sender, using: transaction)
         }
     }
-
+    
     // MARK: Setup
-
+    
     private func setUpIfNecessary(completion: @escaping () -> Void) {
         AssertIsOnMainThread()
-
+        
         // The NSE will often re-use the same process, so if we're
         // already set up we want to do nothing; we're already ready
         // to process new messages.
         guard !didPerformSetup else { return }
-
+        
         didPerformSetup = true
-
+        
         // This should be the first thing we do.
         SetCurrentAppContext(NotificationServiceExtensionContext())
-
+        
         _ = AppVersion.sharedInstance()
-
+        
         Cryptography.seedRandom()
-
+        
         // We should never receive a non-voip notification on an app that doesn't support
         // app extensions since we have to inform the service we wanted these, so in theory
         // this path should never occur. However, the service does have our push token
         // so it is possible that could change in the future. If it does, do nothing
         // and don't disturb the user. Messages will be processed when they open the app.
         guard OWSPreferences.isReadyForAppExtensions() else { return completeSilenty() }
-
+        
         AppSetup.setupEnvironment(
             appSpecificSingletonBlock: {
                 SSKEnvironment.shared.notificationsManager = NSENotificationPresenter()
@@ -156,58 +172,61 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
                 completion()
             }
         )
-
+        
         NotificationCenter.default.addObserver(self, selector: #selector(storageIsReady), name: .StorageIsReady, object: nil)
     }
     
     @objc
     private func versionMigrationsDidComplete(needsConfigSync: Bool) {
         AssertIsOnMainThread()
-
+        
         areVersionMigrationsComplete = true
         
         // If we need a config sync then trigger it now
         if needsConfigSync {
             MessageSender.syncConfiguration(forceSyncNow: true).retainUntilComplete()
         }
-
+        
         checkIsAppReady()
     }
-
+    
     @objc
     private func storageIsReady() {
         AssertIsOnMainThread()
-
+        
         checkIsAppReady()
     }
-
+    
     @objc
     private func checkIsAppReady() {
         AssertIsOnMainThread()
-
+        
         // Only mark the app as ready once.
         guard !AppReadiness.isAppReady() else { return }
-
+        
         // App isn't ready until storage is ready AND all version migrations are complete.
         guard OWSStorage.isStorageReady() && areVersionMigrationsComplete else { return }
-
+        
         SignalUtilitiesKit.Configuration.performMainSetup()
-
+        
         // Note that this does much more than set a flag; it will also run all deferred blocks.
         AppReadiness.setAppIsReady()
     }
     
     // MARK: Handle completion
-    
     override public func serviceExtensionTimeWillExpire() {
-        // Called just before the extension will be terminated by the system.
-        // Use this as an opportunity to deliver your "best attempt" at modified content, otherwise the original push payload will be used.
-        completeSilenty()
+        // Time's up: deliver our best attempt (the generic alert) instead of dropping it.
+        guard let contentHandler = contentHandler, let request = request,
+              let content = request.content.mutableCopy() as? UNMutableNotificationContent else { return }
+        self.contentHandler = nil
+        handleFailure(for: content)
     }
     
     private func completeSilenty() {
         SNLog("Complete silenty")
-        self.contentHandler!(.init())
+        guard let contentHandler = contentHandler else { return }
+        self.contentHandler = nil
+        contentHandler(.init())   // empty content = suppress; the real alert was already posted locally
     }
     
     private func handleSuccessForIncomingCall(for callMessage: CallMessage, using transaction: YapDatabaseReadWriteTransaction) {
@@ -257,17 +276,18 @@ public final class NotificationServiceExtension : UNNotificationServiceExtension
         semaphore.wait()
         SNLog("Add remote notification request")
     }
-
+    
     private func handleSuccess(for content: UNMutableNotificationContent) {
         contentHandler!(content)
     }
-
+    
     private func handleFailure(for content: UNMutableNotificationContent) {
         content.body = "You've got a new message"
         content.title = "BChat"
-        let userInfo: [String:Any] = [ NotificationServiceExtension.isFromRemoteKey : true ]
-        content.userInfo = userInfo
-        contentHandler!(content)
+        content.userInfo = [ NotificationServiceExtension.isFromRemoteKey : true ]
+        guard let contentHandler = contentHandler else { return }
+        self.contentHandler = nil
+        contentHandler(content)
     }
     
     // MARK: Poll for open groups
