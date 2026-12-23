@@ -308,7 +308,7 @@ extension MessageSender {
         thread.setGroupModel(newGroupModel, with: transaction)
         // Notify the user
         let updateInfo = group.getInfoStringAboutUpdate(to: newGroupModel)
-        if updateInfo != "Group updated." {
+        if updateInfo != NSLocalizedString("GROUP_UPDATED", comment: "") {
             let infoMessage = TSInfoMessage(timestamp: NSDate.ows_millisecondTimeStamp(), in: thread, messageType: .groupCurrentUserLeft, customMessage: updateInfo)
             infoMessage.save(with: transaction)
         }

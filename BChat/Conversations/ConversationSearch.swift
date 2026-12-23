@@ -152,6 +152,12 @@ public final class SearchResultsBar : UIView {
         result.text = ""
         result.font = Fonts.boldOpenSans(ofSize: Values.smallFontSize)
         result.textColor = Colors.text
+        result.textAlignment = .center
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.7
+        result.lineBreakMode = .byTruncatingTail
+        result.setContentCompressionResistancePriority(.required, for: .horizontal)
         return result
     }()
     
@@ -216,8 +222,10 @@ public final class SearchResultsBar : UIView {
         mainStackView.pin(.top, to: .bottom, of: separator)
         mainStackView.pin([ UIView.HorizontalEdge.leading, UIView.HorizontalEdge.trailing ], to: self)
         mainStackView.pin(.bottom, to: .bottom, of: self, withInset: -2)
-        // Remaining constraints
-        label.center(.horizontal, in: self)
+        // Centre when it fits; otherwise let long translations use the free space on the right
+        let labelCenterX = label.centerXAnchor.constraint(equalTo: centerXAnchor)
+        labelCenterX.priority = .defaultHigh
+        labelCenterX.isActive = true
     }
     
     @objc

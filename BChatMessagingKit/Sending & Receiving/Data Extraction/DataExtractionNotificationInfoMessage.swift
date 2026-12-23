@@ -20,7 +20,7 @@ public final class DataExtractionNotificationInfoMessage : TSInfoMessage {
         let displayName = Storage.shared.getContact(with: bchatID)?.displayName(for: .regular) ?? bchatID
         switch messageType {
         case .ownScreenshotNotification: 
-            return String(format: NSLocalizedString("screenshot_taken", comment: ""), "You")
+            return String(format: NSLocalizedString("screenshot_taken", comment: ""), NSLocalizedString("YOU", comment: ""))
         case .screenshotNotification:
             return String(format: NSLocalizedString("screenshot_taken", comment: ""), displayName.capitalized)
         case .mediaSavedNotification:

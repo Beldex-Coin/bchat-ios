@@ -509,7 +509,7 @@
 "NO_DOCUMENT_ITEMS" = "Nenhum item de documento para mostrar";
 
 // Search
-"NO_MATCHES_FOUND" = "Nenhuma correspondência encontrada!";
+"NO_MATCHES_FOUND" = "Nenhum resultado encontrado!";
 
 // Forward
 "FORWARD" = "Encaminhar";
@@ -643,7 +643,7 @@
 "MY_ACCOUNT_CHANGE_PASSWORD" = "Alterar Senha";
 "MY_ACCOUNT_BLOCKED_CONTACTS" = "Contatos Bloqueados";
 "MY_ACCOUNT_CLEAR_DATA" = "Limpar Dados";
-"MY_ACCOUNT_FEEDBACK" = "Feedback";
+"MY_ACCOUNT_FEEDBACK" = "Opinião";
 "MY_ACCOUNT_FAQ" = "Preguntas frecuentes(FAQ)";
 "MY_ACCOUNT_CHANGELOG" = "Registro de Alterações";
 //"MY_ACCOUNT_SELECT_LANGUAGE_TITLE" = "Seleccionar idioma";

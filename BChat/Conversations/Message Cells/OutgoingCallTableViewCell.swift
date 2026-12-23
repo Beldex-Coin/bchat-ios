@@ -92,6 +92,8 @@ final class OutgoingCallTableViewCell: UITableViewCell {
         result.textColor = Colors.callCellTitle
         result.font = Fonts.boldOpenSans(ofSize: 11)
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.8
         result.text = NSLocalizedString("VOICE_CALL", comment: "")
         return result
     }()
@@ -169,7 +171,7 @@ final class OutgoingCallTableViewCell: UITableViewCell {
             titleLabel.leadingAnchor.constraint(equalTo: iconImageView.trailingAnchor, constant: 8),
             titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: containerView.trailingAnchor, constant: -18),
             titleLabel.centerYAnchor.constraint(equalTo: iconImageView.centerYAnchor),
-            titleLabel.widthAnchor.constraint(equalToConstant: 61),
+//            titleLabel.widthAnchor.constraint(equalToConstant: 61),
             
             timeLabel.trailingAnchor.constraint(equalTo: mainContainerView.trailingAnchor, constant: -16),
             timeLabel.bottomAnchor.constraint(equalTo: mainContainerView.bottomAnchor, constant: -7),
@@ -198,7 +200,7 @@ final class OutgoingCallTableViewCell: UITableViewCell {
             mainContainerView.widthAnchor.constraint(equalToConstant: 124).isActive = true
             
             containerView.widthAnchor.constraint(equalToConstant: 112).isActive = true
-            titleLabel.widthAnchor.constraint(equalToConstant: 21).isActive = true
+//            titleLabel.widthAnchor.constraint(equalToConstant: 21).isActive = true
             
             titleLabel.text = NSLocalizedString("CALL_MSG_CALL", comment: "")
             icon = UIImage(named: "call_outgoing")

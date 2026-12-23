@@ -1436,7 +1436,7 @@
 "ONION_ROUTING" = "توجيه البصل";
 "ONION_ROUTING_HOPS_TITLE" = "القفزات";
 "ONION_ROUTING_NO_HOPS" = "بدون قفزات";
-"ONION_ROUTING_ONE_HOP" = "قفزة واحدة (افتراضي)";
+"ONION_ROUTING_ONE_HOP" = "1 قفزة (افتراضي)";
 "ONION_ROUTING_THREE_HOPS" = "3 قفزات";
 "ONION_ROUTING_NO_HOPS_DESCRIPTION" = "عند اختيار هذا الخيار، سيتم إرسال الرسائل مباشرة إلى مجموعة عُقد المستلم دون المرور عبر عُقد وسيطة.";
 "ONION_ROUTING_ONE_HOP_DESCRIPTION" = "عند اختيار هذا الخيار، يتم توجيه الرسائل عبر عقدة وسيطة واحدة.";
@@ -1447,7 +1447,7 @@
 "ONION_ROUTING_DESTINATION" = "الوجهة";
 "ONION_ROUTING_RESOLVING" = "جارٍ التحديد…";
 "ONION_ROUTING_HOPS_TITLE_DIRECT" = "القفزات (رسالة مباشرة)";
-"ONION_ROUTING_HOPS_TITLE_ONE" = "القفزات (قفزة واحدة)";
+"ONION_ROUTING_HOPS_TITLE_ONE" = "القفزات (1 قفزة)";
 "ONION_ROUTING_HOPS_TITLE_THREE" = "القفزات (3 قفزات)";
 "ONION_ROUTING_HOPS_INFO_THREE" = "يتم توجيه رسائلك عبر ثلاث Masternodes وسيطة من Beldex قبل وصولها إلى الوجهة.";
 "ONION_ROUTING_HOPS_INFO_ONE" = "يتم توجيه رسائلك عبر Masternode وسيطة واحدة من Beldex قبل وصولها إلى الوجهة.";

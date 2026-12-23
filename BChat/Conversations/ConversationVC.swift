@@ -31,6 +31,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     var focusedMessageIndexPath: IndexPath?
     var initialUnreadCount: UInt = 0
     var unreadViewItems: [ConversationViewItem] = []
+    var lastScreenshotNotificationTime: TimeInterval = 0
     var scrollButtonBottomConstraint: NSLayoutConstraint?
     var scrollButtonMessageRequestsBottomConstraint: NSLayoutConstraint?
     var messageRequestsViewBotomConstraint: NSLayoutConstraint?
@@ -59,7 +60,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     // Reaction
     var showingReactionListForMessageId: String?
     var isInputViewShow: Bool = true
-    
+    var wasAtBottomBeforeDisappear = false
+    /// Set when the input bar is hidden because a call screen opens; cleared when the bar comes back.
+    var keepsInputBarSpaceForCall = false
     var audioSession: OWSAudioSession { Environment.shared.audioSession }
     var dbConnection: YapDatabaseConnection { OWSPrimaryStorage.shared().uiDatabaseConnection }
     var viewItems: [ConversationViewItem] { viewModel.viewState.viewItems }
@@ -616,6 +619,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             callView.isHidden = false
         }
         
+        NotificationCenter.default.removeObserver(self, name: UIApplication.userDidTakeScreenshotNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(sendScreenshotNotificationIfNeeded), name: UIApplication.userDidTakeScreenshotNotification, object: nil)
     }
     
@@ -623,6 +627,12 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         super.viewDidAppear(animated)
         
         highlightFocusedMessageIfNeeded()
+        if wasAtBottomBeforeDisappear {
+            wasAtBottomBeforeDisappear = false
+            DispatchQueue.main.async { [weak self] in
+                self?.scrollToBottom(isAnimated: false)
+            }
+        }
         didFinishInitialLayout = true
         markAllAsRead()
         recoverInputView()
@@ -649,6 +659,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         super.viewWillDisappear(animated)
         
         self.backAPI = false
+        wasAtBottomBeforeDisappear = isCloseToBottom
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 0.1) {
             CustomSlideView.isFromExpandAttachment = false
         }
@@ -715,6 +726,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         if AppEnvironment.shared.callManager.currentCall == nil && isInputViewShow && !thread.isBlocked() {
             recoverInputView()
             snInputView.isHidden = false
+            restoreBottomInsetAfterInputBarShown()
         } else {
             snInputView.isHidden = true
         }
@@ -784,6 +796,20 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         snInputView.isHidden = false
         self.recoverInputView()
         self.showInputAccessoryView()
+        restoreBottomInsetAfterInputBarShown()
+    }
+    
+    /// After the input bar is shown again (e.g. after a call), redo the bottom space and keep the last message above the bar.
+    func restoreBottomInsetAfterInputBarShown() {
+        // The space for the bar is kept during the call, so this normally changes nothing on screen.
+        // It runs straight away and without animation, only as a safety net.
+        let wasNearBottom = isCloseToBottom
+        keepsInputBarSpaceForCall = false
+        view.layoutIfNeeded()
+        refreshBottomInsetFromInputBar()
+        if wasNearBottom {
+            scrollToBottom(isAnimated: false)
+        }
     }
     
     @objc private func cancelVoiceMessageRecordingWhenDeviceLock() {
@@ -1219,7 +1245,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         self.isKeyboardPresented = false
         self.lastKeyboardOverlap = 0
         // Don't measure here: the bar is still at the top of the keyboard. Use the bar-only value; keyboardDidHide re-measures.
-        let restingOffset = hasVisibleInputBar ? 70 + Values.veryLargeSpacing : Values.mediumSpacing
+        let restingOffset = (hasVisibleInputBar || isInputBarHiddenForCall) ? 70 + Values.veryLargeSpacing : Values.mediumSpacing
         
         UIView.animate(
             withDuration: duration,
@@ -1259,10 +1285,17 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         return !bar.isHidden && bar.alpha > 0
     }
 
+    /// True while the input bar is only hidden for a call. The list keeps the bar's space, so new call cards
+    /// land above the bar and nothing moves when the bar comes back.
+    private var isInputBarHiddenForCall: Bool {
+        guard inputAccessoryView != nil, isInputViewShow, !thread.isBlocked() else { return false }
+        return keepsInputBarSpaceForCall || AppEnvironment.shared.callManager.currentCall != nil || presentedViewController is CallVC
+    }
+
     /// Bottom offset using the same rules as handleKeyboardWillChangeFrameNotification.
     /// If measuring fails, falls back to the last keyboard value (0 = bar only), so the list always gets the resting space.
     private func currentBottomOffset() -> CGFloat {
-        guard hasVisibleInputBar else { return Values.mediumSpacing }
+        guard hasVisibleInputBar || isInputBarHiddenForCall else { return Values.mediumSpacing }
         let obstruction = measuredBottomObstruction() ?? lastKeyboardOverlap
         let insetBottom = max(70, obstruction - view.safeAreaInsets.bottom)
         return insetBottom + Values.veryLargeSpacing
@@ -1275,7 +1308,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     }
 
     /// Sets the list's bottom space, and the scroll button / message-request bar positions, from the input bar.
-    @objc private func refreshBottomInsetFromInputBar() {
+    @objc func refreshBottomInsetFromInputBar() {
         let offset = currentBottomOffset()
         let newInset = offset + Values.mediumSpacing
         #if DEBUG
@@ -1308,27 +1341,33 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             return messagesTableView.reloadData()
         }
         var shouldScrollToBottom = false
+        let wasNearBottom = self.isCloseToBottom
+        let lastRowIndex = self.messagesTableView.numberOfRows(inSection: 0) - 1
         let batchUpdates: () -> Void = {
             for update in conversationUpdate.updateItems! {
                 switch update.updateItemType {
                     case .delete:
                         self.messagesTableView.deleteRows(at: [ IndexPath(row: Int(update.oldIndex), section: 0) ], with: .none)
                         self.audioPlayer?.stop()
-                        self.audioPlayer = nil
-                    case .insert:
-                        // Perform inserts before updates
-                        self.messagesTableView.insertRows(at: [ IndexPath(row: Int(update.newIndex), section: 0) ], with: .none)
-                        if update.viewItem?.interaction is TSOutgoingMessage {
-                            shouldScrollToBottom = true
-                        } else {
-                            shouldScrollToBottom = self.isCloseToBottom
-                        }
-                    case .update:
-                        self.messagesTableView.reloadRows(at: [ IndexPath(row: Int(update.oldIndex), section: 0) ], with: .none)
-                        if update.viewItem?.interaction.uniqueId == self.showingReactionListForMessageId {
-                            NotificationCenter.default.post(name: .emojiReactsUpdated, object: nil)
-                        }
-                    default: preconditionFailure()
+                    self.audioPlayer = nil
+                case .insert:
+                    // Perform inserts before updates
+                    self.messagesTableView.insertRows(at: [ IndexPath(row: Int(update.newIndex), section: 0) ], with: .none)
+                    if update.viewItem?.interaction is TSOutgoingMessage
+                        || (update.viewItem?.interaction as? TSInfoMessage)?.messageType == .call {
+                        shouldScrollToBottom = true
+                    } else {
+                        shouldScrollToBottom = self.isCloseToBottom
+                    }
+                case .update:
+                    self.messagesTableView.reloadRows(at: [ IndexPath(row: Int(update.oldIndex), section: 0) ], with: .none)
+                    if Int(update.oldIndex) == lastRowIndex && wasNearBottom {
+                        shouldScrollToBottom = true
+                    }
+                    if update.viewItem?.interaction.uniqueId == self.showingReactionListForMessageId {
+                        NotificationCenter.default.post(name: .emojiReactsUpdated, object: nil)
+                    }
+                default: preconditionFailure()
                 }
                 
                 // Update the nav items if the message request was approved

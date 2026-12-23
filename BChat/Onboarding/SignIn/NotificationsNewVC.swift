@@ -233,6 +233,9 @@ class NotificationTableCell: UITableViewCell {
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
         result.textAlignment = .natural
+        result.numberOfLines = 0
+        result.lineBreakMode = .byWordWrapping
+        result.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -283,17 +286,22 @@ class NotificationTableCell: UITableViewCell {
             backGroundView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 10),
             backGroundView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -0),
             backGroundView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -10),
-            logoImage.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 24),
+            logoImage.topAnchor.constraint(greaterThanOrEqualTo: backGroundView.topAnchor, constant: 24),
             logoImage.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 24),
             logoImage.widthAnchor.constraint(equalToConstant: 18),
             logoImage.heightAnchor.constraint(equalToConstant: 18),
-            logoImage.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -24),
+            logoImage.bottomAnchor.constraint(lessThanOrEqualTo: backGroundView.bottomAnchor, constant: -24),
+            logoImage.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
             toggleSwitch.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -20),
             toggleSwitch.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
             resultTitleLabel.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -20),
             resultTitleLabel.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
             titleLabel.leadingAnchor.constraint(equalTo: logoImage.trailingAnchor, constant: 20),
             titleLabel.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
+            titleLabel.topAnchor.constraint(greaterThanOrEqualTo: backGroundView.topAnchor, constant: 16),
+            titleLabel.bottomAnchor.constraint(lessThanOrEqualTo: backGroundView.bottomAnchor, constant: -16),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: toggleSwitch.leadingAnchor, constant: -12),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: resultTitleLabel.leadingAnchor, constant: -12),
         ])
     }
     
@@ -329,6 +337,7 @@ class NotificationTableCell2: UITableViewCell {
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
         result.textAlignment = .natural
+        result.setContentCompressionResistancePriority(.required, for: .horizontal)
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()

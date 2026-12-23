@@ -17,6 +17,8 @@ class ArchiveChatsSettingTableviewCell: UITableViewCell {
         result.font = Fonts.regularOpenSans(ofSize: 16)
         result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.numberOfLines = 0
+        result.lineBreakMode = .byWordWrapping
         return result
     }()
     
@@ -36,6 +38,8 @@ class ArchiveChatsSettingTableviewCell: UITableViewCell {
         toggle.isEnabled = true
         toggle.onTintColor = Colors.switchBackgroundColor
         toggle.transform = CGAffineTransform(scaleX: 0.80, y: 0.75)
+        toggle.setContentCompressionResistancePriority(.required, for: .horizontal)
+        toggle.setContentHuggingPriority(.required, for: .horizontal)
         return toggle
     }()
     
@@ -75,7 +79,7 @@ class ArchiveChatsSettingTableviewCell: UITableViewCell {
             backGroundView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: 0),
             
             toggleSwitch.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -8),
-            toggleSwitch.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor),
+            toggleSwitch.centerYAnchor.constraint(equalTo: titleLabel.firstBaselineAnchor, constant: -5),
             stackView.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 22),
             stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             stackView.trailingAnchor.constraint(equalTo: toggleSwitch.leadingAnchor, constant: -8),

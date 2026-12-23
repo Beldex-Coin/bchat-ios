@@ -75,6 +75,9 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
         button.titleLabel!.font = Fonts.semiOpenSans(ofSize: 14)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
+        button.titleLabel?.lineBreakMode = .byClipping
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.setTitleColor(Colors.bothWhiteColor, for: .normal)
         button.addTarget(self, action: #selector(doneButtonTapped), for: .touchUpInside)
         return button
@@ -113,7 +116,7 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
         
         view.backgroundColor = Colors.mainBackGroundColor2
         self.title = NSLocalizedString("EDIT_GROUP", comment: "")
-        
+        navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
         view.addSubViews(profilePictureImageView, displayNameLabel, tableView, nameTextField, editIconImage, bottomButtonView, doneButton)
         bottomButtonView.addSubview(applyChangesButton)
         
@@ -180,7 +183,7 @@ class EditGroupViewController: BaseVC, UITableViewDelegate, UITableViewDataSourc
             applyChangesButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -21),
             applyChangesButton.heightAnchor.constraint(equalToConstant: 58),
             
-            doneButton.widthAnchor.constraint(equalToConstant: 66.7),
+            doneButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 66.7),
             doneButton.heightAnchor.constraint(equalToConstant: 26),
             doneButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 16),
             doneButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -15.3),

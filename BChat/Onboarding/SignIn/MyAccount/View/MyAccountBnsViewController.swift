@@ -486,6 +486,8 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         button.backgroundColor = Colors.bothGreenColor
         button.setTitleColor(.white, for: .normal)
         button.titleLabel!.font = Fonts.boldOpenSans(ofSize: 16)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 24, bottom: 0, right: 24 + 25)
+        button.titleLabel?.lineBreakMode = .byClipping
         button.addTarget(self, action: #selector(shareButtonTapped(_:)), for: .touchUpInside)
         return button
     }()
@@ -525,6 +527,9 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         button.backgroundColor = Colors.cellGroundColor2
         button.setTitleColor(Colors.bothGreenColor, for: .normal)
         button.titleLabel!.font = Fonts.semiOpenSans(ofSize: 12)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 10)
+        button.titleLabel?.lineBreakMode = .byClipping
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.addTarget(self, action: #selector(editButtonTapped(_:)), for: .touchUpInside)
         return button
     }()
@@ -537,6 +542,9 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         button.backgroundColor = Colors.bothGreenColor
         button.setTitleColor(Colors.bothWhiteColor, for: .normal)
         button.titleLabel!.font = Fonts.semiOpenSans(ofSize: 14)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
+        button.titleLabel?.lineBreakMode = .byClipping
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.addTarget(self, action: #selector(doneButtonTapped(_:)), for: .touchUpInside)
         return button
     }()
@@ -738,7 +746,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         
         shareButton.addRightIcon(image: UIImage(named: "ic_black_share")!.withRenderingMode(.alwaysTemplate))
         shareButton.tintColor = .white
-        
+        shareButton.titleEdgeInsets = .zero
         view.addSubview(topBackGroundView)
         topBackGroundView.addSubview(shadowBackgroundImage)
         topBackGroundView.addSubview(profilePictureImage)
@@ -845,12 +853,12 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
             editButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
             editButton.bottomAnchor.constraint(equalTo: topBackGroundView.topAnchor, constant: -7),
             editButton.heightAnchor.constraint(equalToConstant: 24),
-            editButton.widthAnchor.constraint(equalToConstant: 49),
+            editButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 49),
             
             doneButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
             doneButton.bottomAnchor.constraint(equalTo: topBackGroundView.topAnchor, constant: -14),
             doneButton.heightAnchor.constraint(equalToConstant: 26),
-            doneButton.widthAnchor.constraint(equalToConstant: 66.7),
+            doneButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 66.7),
             
             profilePictureImage.topAnchor.constraint(equalTo: view.topAnchor, constant: 16),
             profilePictureImage.widthAnchor.constraint(equalToConstant: 86),
@@ -1048,7 +1056,9 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
             qrCodeImage.trailingAnchor.constraint(equalTo: qrBackgroundView.trailingAnchor, constant: -10),
             qrCodeImage.bottomAnchor.constraint(equalTo: qrBackgroundView.bottomAnchor, constant: -10),
             
-            shareButton.widthAnchor.constraint(equalToConstant: 150),
+            shareButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 150),
+            shareButton.leadingAnchor.constraint(greaterThanOrEqualTo: showQRExpandView.leadingAnchor, constant: 20),
+            shareButton.trailingAnchor.constraint(lessThanOrEqualTo: showQRExpandView.trailingAnchor, constant: -20),
             shareButton.heightAnchor.constraint(equalToConstant: 48),
             shareButton.centerXAnchor.constraint(equalTo: qrBackgroundView.centerXAnchor),
             shareButton.topAnchor.constraint(equalTo: qrBackgroundView.bottomAnchor, constant: 19),

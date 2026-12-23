@@ -89,6 +89,9 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
         button.titleLabel!.font = Fonts.semiOpenSans(ofSize: 14)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
+        button.titleLabel?.lineBreakMode = .byClipping
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.setTitleColor(Colors.bothWhiteColor, for: .normal)
         button.addTarget(self, action: #selector(doneButtonTapped), for: .touchUpInside)
         return button
@@ -274,7 +277,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
             editIconImage.leadingAnchor.constraint(equalTo: displayNameLabel.trailingAnchor, constant: 4),
             editIconImage.centerYAnchor.constraint(equalTo: displayNameLabel.centerYAnchor),
             
-            doneButton.widthAnchor.constraint(equalToConstant: 66.7),
+            doneButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 66.7),
             doneButton.heightAnchor.constraint(equalToConstant: 26),
             doneButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 16),
             doneButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -15.3),
@@ -364,14 +367,15 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     }
     
     override func viewWillDisappear(_ animated: Bool) {
-        
+        super.viewWillDisappear(animated)
+        if isOpenGroup() { return }
         if (disappearingMessagesConfiguration!.isNewRecord && !disappearingMessagesConfiguration!.isEnabled) {
             // don't save defaults, else we'll unintentionally save the configuration and notify the contact.
             return
         }
         
         // Initial default is 0 second for disappearslider
-        if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+        if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
             return
         }
         
@@ -1154,7 +1158,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
         
         if self.isOpenGroup() {
             if indexPath.row == 4 {
-                return 84
+                return UITableView.automaticDimension
             }
         }
         
@@ -1163,11 +1167,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 return 65
             }
             if indexPath.row == 3 {
-                if self.disappearingMessagesConfiguration?.isEnabled ?? false {
-                    return 98 + 21 + 26 + 26
-                } else {
-                    return 98
-                }
+                return UITableView.automaticDimension
             }
         }
         
@@ -1176,25 +1176,17 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 return 65
             }
             if indexPath.row == 3 {
-                if self.disappearingMessagesConfiguration?.isEnabled ?? false {
-                    return 98 + 21 + 26 + 26
-                } else {
-                    return 98
-                }
+                return UITableView.automaticDimension
             }
         }
         
         if self.isClosedGroup() {
             if indexPath.section == 0 {
                 if indexPath.row == 2 {
-                    if self.disappearingMessagesConfiguration?.isEnabled ?? false {
-                        return 98 + 21 + 26 + 26
-                    } else {
-                        return 98
-                    }
+                    return UITableView.automaticDimension
                 }
                 if indexPath.row == 5 {
-                    return 84
+                    return UITableView.automaticDimension
                 }
             } else {
                 return 66
@@ -1364,7 +1356,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         if self.disappearingMessagesConfiguration!.isEnabled {
                             let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                             self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
-                            if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+                            if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
                                 let numberOfSeconds = self.disappearingMessagesDurations![10]
                                 self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
                                 let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
@@ -1396,6 +1388,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
                         slider.autoPinEdge(.trailing, to: .trailing, of: cell.rightTitleLabelForSlider)
                         slider.autoPinEdge(.top, to: .bottom, of: cell.titleLabelForSlider, withOffset: 10)
+                        let sliderBottom = slider.autoPinEdge(.bottom, to: .bottom, of: cell.bottomView, withOffset: -12)
+                        sliderBottom.priority = UILayoutPriority(999)
                         
                         
                         
@@ -1464,7 +1458,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         if self.disappearingMessagesConfiguration!.isEnabled {
                             let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                             self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
-                            if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+                            if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
                                 let numberOfSeconds = self.disappearingMessagesDurations![10]
                                 self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
                                 let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
@@ -1496,6 +1490,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
                         slider.autoPinEdge(.trailing, to: .trailing, of: cell.rightTitleLabelForSlider)
                         slider.autoPinEdge(.top, to: .bottom, of: cell.titleLabelForSlider, withOffset: 10)
+                        let sliderBottom = slider.autoPinEdge(.bottom, to: .bottom, of: cell.bottomView, withOffset: -12)
+                        sliderBottom.priority = UILayoutPriority(999)
                         
                         
                     } else {
@@ -1618,7 +1614,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         if self.disappearingMessagesConfiguration!.isEnabled {
                             let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                             self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
-                            if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+                            if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
                                 let numberOfSeconds = self.disappearingMessagesDurations![10]
                                 self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
                                 let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
@@ -1650,6 +1646,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
                         slider.autoPinEdge(.trailing, to: .trailing, of: cell.rightTitleLabelForSlider)
                         slider.autoPinEdge(.top, to: .bottom, of: cell.titleLabelForSlider, withOffset: 10)
+                        let sliderBottom = slider.autoPinEdge(.bottom, to: .bottom, of: cell.bottomView, withOffset: -12)
+                        sliderBottom.priority = UILayoutPriority(999)
                         
                         
                     } else {

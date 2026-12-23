@@ -272,6 +272,8 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
         result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
+        result.setContentCompressionResistancePriority(.required, for: .horizontal)
+        result.setContentHuggingPriority(.required, for: .horizontal)
         return result
     }()
     
@@ -279,7 +281,13 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.chatSettingsGrayColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .natural
+        result.textAlignment = AppLocalization.isRTL ? .left : .right
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
+        result.lineBreakMode = .byTruncatingTail
+        result.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        result.setContentHuggingPriority(.defaultLow, for: .horizontal)
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -333,9 +341,10 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
             leftIconImageViewForSlider.topAnchor.constraint(equalTo: bottomView.topAnchor, constant: 0),
             titleLabelForSlider.leadingAnchor.constraint(equalTo: leftIconImageViewForSlider.trailingAnchor, constant: 26),
             titleLabelForSlider.topAnchor.constraint(equalTo: bottomView.topAnchor, constant: 0),
-            titleLabelForSlider.trailingAnchor.constraint(equalTo: bottomView.trailingAnchor, constant: -70),
+            titleLabelForSlider.trailingAnchor.constraint(lessThanOrEqualTo: rightTitleLabelForSlider.leadingAnchor, constant: -12),
             rightTitleLabelForSlider.trailingAnchor.constraint(equalTo: bottomView.trailingAnchor, constant: -18),
             rightTitleLabelForSlider.centerYAnchor.constraint(equalTo: titleLabelForSlider.centerYAnchor),
+            rightTitleLabelForSlider.leadingAnchor.constraint(greaterThanOrEqualTo: titleLabelForSlider.trailingAnchor, constant: 12),
         ])
         
         if rightSwitch.isOn == true {

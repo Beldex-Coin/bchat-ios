@@ -619,6 +619,8 @@ class BChatSettingsTableCell: UITableViewCell {
         result.font = Fonts.regularOpenSans(ofSize: 14)
         result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.numberOfLines = 0
+        result.lineBreakMode = .byWordWrapping
         return result
     }()
     lazy var titleDescriptionLabel: UILabel = {
@@ -636,6 +638,7 @@ class BChatSettingsTableCell: UITableViewCell {
         toggle.isEnabled = true
         toggle.onTintColor = Colors.switchBackgroundColor
         toggle.transform = CGAffineTransform(scaleX: 0.80, y: 0.75)
+        toggle.setContentCompressionResistancePriority(.required, for: .horizontal)
         return toggle
     }()
     private lazy var stackView: UIStackView = {
@@ -671,6 +674,8 @@ class BChatSettingsTableCell: UITableViewCell {
         result.alignment = .center
         result.spacing = 8
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.setContentCompressionResistancePriority(.required, for: .horizontal)
+        result.setContentHuggingPriority(.required, for: .horizontal)
         return result
     }()
     /// Vertically centres the trailing content for the switch rows.

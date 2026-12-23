@@ -96,6 +96,8 @@ final class CallTableViewCell: UITableViewCell {
         result.textColor = Colors.callCellTitle
         result.font = Fonts.boldOpenSans(ofSize: 11)
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.numberOfLines = 2
+        result.lineBreakMode = .byWordWrapping
         result.text = NSLocalizedString("VOICE_CALL", comment: "")
         return result
     }()
@@ -105,6 +107,8 @@ final class CallTableViewCell: UITableViewCell {
         result.textColor = Colors.noDataLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 10)
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.numberOfLines = 2
+        result.lineBreakMode = .byWordWrapping
         result.text = NSLocalizedString("CALL_MSG_TAP_TO_CALL_BACK", comment: "")
         return result
     }()
@@ -180,8 +184,8 @@ final class CallTableViewCell: UITableViewCell {
             
             iconImageView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 6),
             iconImageView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
-            iconImageView.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 5),
-            iconImageView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor, constant: -5),
+            iconImageView.topAnchor.constraint(greaterThanOrEqualTo: containerView.topAnchor, constant: 5),
+            iconImageView.bottomAnchor.constraint(lessThanOrEqualTo: containerView.bottomAnchor, constant: -5),
             
             stackViewContainer.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 5),
             stackViewContainer.leadingAnchor.constraint(equalTo: iconImageView.trailingAnchor, constant: 8),
@@ -256,7 +260,7 @@ final class CallTableViewCell: UITableViewCell {
         containerView.backgroundColor = Colors.smallBackGroundViewCellColor
         
         containerView.widthAnchor.constraint(equalToConstant: 112).isActive = true
-        titleLabel.widthAnchor.constraint(equalToConstant: 21).isActive = true
+//        titleLabel.widthAnchor.constraint(equalToConstant: 21).isActive = true
         
         timeLabel.textColor = UIColor(hex: 0xA7A7BA)
         titleLabel.textColor = Colors.messageTimeLabelColor
@@ -271,7 +275,7 @@ final class CallTableViewCell: UITableViewCell {
         mainContainerView.widthAnchor.constraint(equalToConstant: 159).isActive = true
         
         containerView.widthAnchor.constraint(equalToConstant: 147).isActive = true
-        titleLabel.widthAnchor.constraint(equalToConstant: 61).isActive = true
+//        titleLabel.widthAnchor.constraint(equalToConstant: 61).isActive = true
         
         mainContainerView.backgroundColor = Colors.incomingMessageColor
         containerView.backgroundColor = Colors.smallBackGroundViewCellColor

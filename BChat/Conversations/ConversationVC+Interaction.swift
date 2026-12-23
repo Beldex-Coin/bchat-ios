@@ -78,6 +78,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                 let call = BChatCall(for: contactBChatID, uuid: UUID().uuidString.lowercased(), mode: .offer, outgoing: true)
                 let callVC = CallVC(for: call)
                 callVC.conversationVC = self
+                keepsInputBarSpaceForCall = true
                 hideInputAccessoryView()
                 present(callVC, animated: true, completion: nil)
             } else {
@@ -887,6 +888,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
             let call = BChatCall(for: contactBChatID, uuid: UUID().uuidString.lowercased(), mode: .offer, outgoing: true)
             let callVC = CallVC(for: call)
             callVC.conversationVC = self
+            keepsInputBarSpaceForCall = true
             snInputView.isHidden = true
             hideInputAccessoryView(self.inputAccessoryView)
             if let viewController = callVC.conversationVC {
@@ -1751,6 +1753,10 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     
     // MARK: - Data Extraction Notifications
     @objc func sendScreenshotNotificationIfNeeded() {
+        guard viewIfLoaded?.window != nil else { return }
+        let now = Date().timeIntervalSince1970
+        guard now - lastScreenshotNotificationTime > 1 else { return }
+        lastScreenshotNotificationTime = now
         guard let thread = thread as? TSContactThread else { return }
             if thread.isNoteToSelf() { return }
             let publicKey = thread.contactBChatID()
@@ -2164,6 +2170,8 @@ extension ConversationVC {
         UIView.animate(withDuration: 0.25, animations: {
             self.inputAccessoryView?.isHidden = false
             self.inputAccessoryView?.alpha = 1
+        }, completion: { _ in
+            self.restoreBottomInsetAfterInputBarShown()
         })
     }
 
