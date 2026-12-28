@@ -40,6 +40,21 @@ final class LanguageTableViewCell: UITableViewCell {
         label.font = Fonts.regularOpenSans(ofSize: 16)
         return label
     }()
+    
+    private let subtitleLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = Colors.chatSettingsGrayColor
+        label.font = Fonts.regularOpenSans(ofSize: 12)
+        return label
+    }()
+    
+    private lazy var labelsStackView: UIStackView = {
+        let stack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
+        stack.axis = .vertical
+        stack.alignment = .leading
+        stack.spacing = 2
+        return stack
+    }()
 
     // MARK: - Init
 
@@ -63,12 +78,12 @@ final class LanguageTableViewCell: UITableViewCell {
         contentView.addSubview(containerView)
         containerView.addSubview(radioOuterView)
         radioOuterView.addSubview(radioInnerView)
-        containerView.addSubview(titleLabel)
+        containerView.addSubview(labelsStackView)
 
         containerView.translatesAutoresizingMaskIntoConstraints = false
         radioOuterView.translatesAutoresizingMaskIntoConstraints = false
         radioInnerView.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+        labelsStackView.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
 
@@ -92,17 +107,19 @@ final class LanguageTableViewCell: UITableViewCell {
             radioInnerView.heightAnchor.constraint(equalToConstant: 11),
 
             // Label
-            titleLabel.leadingAnchor.constraint(equalTo: radioOuterView.trailingAnchor, constant: 16),
-            titleLabel.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
-            titleLabel.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16)
+            labelsStackView.leadingAnchor.constraint(equalTo: radioOuterView.trailingAnchor, constant: 16),
+            labelsStackView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+            labelsStackView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor, constant: -16)
         ])
     }
 
     // MARK: - Configure
 
-    func configure(with title: String, isSelected: Bool) {
+    func configure(with title: String, subtitle: String?, isSelected: Bool) {
 
         titleLabel.text = title
+        subtitleLabel.text = subtitle
+        subtitleLabel.isHidden = (subtitle == nil)
 
         if isSelected {
             containerView.layer.borderColor = Colors.bothGreenColor.cgColor

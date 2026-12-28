@@ -815,7 +815,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
             self.bottomView.isHidden = false
             self.backButton.isHidden = false
             self.voiceCallLabel.text = self.bChatCall.isVideoEnabled
-                ? "Video Call"
+                ? NSLocalizedString("video_call", comment: "")
                 : NSLocalizedString("VOICE_CALL", comment: "")
                 
             NotificationCenter.default.post(name: .connectingCallShowViewNotification, object: nil)

@@ -205,6 +205,9 @@ class LinkBNSVC: BaseVC {
         if let centerConstraint = backGroundViewCenterYConstraint {
             startKeyboardAvoidingForCenteredView(backGroundView, centerYConstraint: centerConstraint, minimumBottomPadding: 12)
         }
+        
+        view.gestureRecognizers?.compactMap { $0 as? UITapGestureRecognizer }.forEach{ $0.delegate = self}
+        
     }
     
     /// <#Description#>
@@ -222,6 +225,7 @@ class LinkBNSVC: BaseVC {
     /// <#Description#>
     /// - Parameter sender: <#sender description#>
     @objc private func verifyButtonTapped(_ sender: UIButton) {
+        view.endEditing(true)
         showLoader(true)
         // No Border
         bnsNameTextField.layer.borderWidth = 0
@@ -289,7 +293,7 @@ class LinkBNSVC: BaseVC {
             verifyButton.setTitle(NSLocalizedString("LINK_BNS_VERIFIED", comment: ""), for: .normal)
             let image = UIImage(named: "ic_verified_new")?.scaled(to: CGSize(width: 14.42, height: 13.93))
             verifyButton.setImage(image, for: .normal)
-            verifyButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: 7, bottom: 0, right: 0)
+            verifyButton.imageEdgeInsets =  AppLanguage.manager.current.isRTL ? UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 7) : UIEdgeInsets(top: 0, left: 7, bottom: 0, right: 0)
             verifyButton.semanticContentAttribute = AppLanguage.manager.current.isRTL ? .forceLeftToRight : .forceRightToLeft
             
             bnsNameTextField.textColor = Colors.bothGreenColor
@@ -347,5 +351,11 @@ extension LinkBNSVC: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
+    }
+}
+
+extension LinkBNSVC: UIGestureRecognizerDelegate {
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        return !(touch.view is UIControl)
     }
 }

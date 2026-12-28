@@ -156,8 +156,8 @@ public final class SearchResultsBar : UIView {
         result.numberOfLines = 1
         result.adjustsFontSizeToFitWidth = true
         result.minimumScaleFactor = 0.7
-        result.lineBreakMode = .byTruncatingTail
-        result.setContentCompressionResistancePriority(.required, for: .horizontal)
+        result.lineBreakMode = .byClipping
+        result.setContentCompressionResistancePriority(UILayoutPriority(800), for: .horizontal)
         return result
     }()
     
@@ -212,6 +212,12 @@ public final class SearchResultsBar : UIView {
         // Button containers
         let upButtonContainer = UIView(wrapping: upButton, withInsets: UIEdgeInsets(top: 2, left: 0, bottom: 0, right: 0))
         let downButtonContainer = UIView(wrapping: downButton, withInsets: UIEdgeInsets(top: 0, left: 0, bottom: 2, right: 0))
+        // Fixed-size arrows so a long "No matches found!" translation can't squeeze them
+        for container in [upButtonContainer, downButtonContainer] {
+            container.widthAnchor.constraint(equalToConstant: 24).isActive = true
+            container.setContentCompressionResistancePriority(.required, for: .horizontal)
+            container.setContentHuggingPriority(.required, for: .horizontal)
+        }
         // Main stack view
         let mainStackView = UIStackView(arrangedSubviews: [ upButtonContainer, downButtonContainer, spacer1, label, spacer2 ])
         mainStackView.axis = .horizontal

@@ -40,7 +40,28 @@ final class LanguageSelectionViewController: BaseVC {
     private func reloadApp() {
         guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
         appDelegate.reloadRootViewController()
+        
+        // This Rebuilt Screens cvover the floating call view , so bring the call UI back
+        DispatchQueue.main.async {
+            LanguageSelectionViewController.restoreCallUIIfNeeded()
+        }
     }
+    
+    /// After a language change, make sure an ongoing call can still be reached.
+       static func restoreCallUIIfNeeded() {
+           guard let call = AppEnvironment.shared.callManager.currentCall else { return }
+
+           // Mini call view already exists (user minimised the call before changing language): put it back on top
+           if let miniCallView = MiniCallView.current, let window = miniCallView.superview {
+               window.bringSubviewToFront(miniCallView)
+               return
+           }
+
+           // No mini call view (call was reached through the in-chat call bar): create one for the running call
+           let callVC = CallVC(for: call)
+           let miniCallView = MiniCallView(from: callVC)
+           miniCallView.show()
+       }
     
     private func isSelectedLanguage(_ language: AppLanguage.Lang) -> Bool {
         return AppLanguage.manager.current == language
@@ -59,6 +80,7 @@ extension LanguageSelectionViewController: UITableViewDataSource, UITableViewDel
         let language = languages[indexPath.row]
         cell.configure(
             with: language.displayName,
+            subtitle: language == .english ? nil : language.englishName,
             isSelected: isSelectedLanguage(language)
         )
         

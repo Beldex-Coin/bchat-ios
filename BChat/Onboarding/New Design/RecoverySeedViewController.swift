@@ -22,7 +22,7 @@ class RecoverySeedViewController: BaseVC {
         result.font = Fonts.semiOpenSans(ofSize: 18)
         result.translatesAutoresizingMaskIntoConstraints = false
         result.text = NSLocalizedString("COPY_RECOVERY_SEED_DESCRIPTION", comment: "")
-        result.adjustsFontSizeToFitWidth = true
+        result.lineBreakMode = .byWordWrapping
         result.numberOfLines = 0
         result.textAlignment = .center
         return result
@@ -108,7 +108,8 @@ class RecoverySeedViewController: BaseVC {
         NSLayoutConstraint.activate([
             iconImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             iconImageView.topAnchor.constraint(equalTo: view.topAnchor, constant: 60),
-            infoLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            infoLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
+            infoLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
             infoLabel.topAnchor.constraint(equalTo: iconImageView.bottomAnchor, constant: 33),
             seedView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 19),
             seedView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),

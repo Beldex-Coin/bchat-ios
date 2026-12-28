@@ -84,6 +84,23 @@ final class AppLanguage: NSObject {
                 return "Tiếng Việt"
             }
         }
+        
+        // Kept English on purpose.
+        var englishName: String {
+            switch self {
+            case .english: return "English"
+            case .spanish: return "Spanish"
+            case .german: return "German"
+            case .japanese: return "Japanese"
+            case .arabic: return "Arabic"
+            case .portuguese: return "Portuguese"
+            case .russian: return "Russian"
+            case .turkish: return "Turkish"
+            case .chinese: return "Chinese"
+            case .korean: return "Korean"
+            case .vietnamese: return "Vietnamese"
+            }
+        }
 
         var bundleIdentifier: String {
             rawValue

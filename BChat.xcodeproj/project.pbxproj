@@ -308,6 +308,7 @@
 		819CA2282CB7C5D8001D388B /* NewChatPopUpVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 819CA2272CB7C5D8001D388B /* NewChatPopUpVC.swift */; };
 		819CA22A2CB7E623001D388B /* MessageTailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 819CA2292CB7E623001D388B /* MessageTailView.swift */; };
 		81FBC2442B4D555A00B2CA3D /* NewSettingsTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81FBC2432B4D555A00B2CA3D /* NewSettingsTableViewCell.swift */; };
+		84027A7E30E247A7008BA136 /* ShareAppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84027A7D30E247A7008BA136 /* ShareAppLanguage.swift */; };
 		8435F04C2D00554A00458D70 /* ArchiveViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8435F04B2D00554A00458D70 /* ArchiveViewCell.swift */; };
 		8475A8DC3092E392000EA319 /* TSRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 8475A8D23092E392000EA319 /* TSRequest.m */; };
 		8475A8DD3092E392000EA319 /* String+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8475A8B03092E392000EA319 /* String+Localization.swift */; };
@@ -1444,6 +1445,7 @@
 		819CA2292CB7E623001D388B /* MessageTailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTailView.swift; sourceTree = "<group>"; };
 		81FBC2432B4D555A00B2CA3D /* NewSettingsTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSettingsTableViewCell.swift; sourceTree = "<group>"; };
 		82D559BBCC63345CF68B6CD8 /* Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit.app store release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit.app store release.xcconfig"; path = "Target Support Files/Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit/Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit.app store release.xcconfig"; sourceTree = "<group>"; };
+		84027A7D30E247A7008BA136 /* ShareAppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareAppLanguage.swift; sourceTree = "<group>"; };
 		841827CE2F4C628400E2EC9B /* AFNetworking.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = AFNetworking.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8435F04B2D00554A00458D70 /* ArchiveViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveViewCell.swift; sourceTree = "<group>"; };
 		8475A8843092E392000EA319 /* AESGCM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AESGCM.swift; sourceTree = "<group>"; };
@@ -2321,6 +2323,7 @@
 				C3ADC66026426688005F1414 /* ShareViewController.swift */,
 				B817AD9B26436F73009DF825 /* ThreadPickerVC.swift */,
 				B817AD9926436593009DF825 /* SimplifiedConversationCell.swift */,
+				84027A7D30E247A7008BA136 /* ShareAppLanguage.swift */,
 			);
 			path = BChatShareExtension;
 			sourceTree = "<group>";
@@ -5195,6 +5198,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B817AD9A26436593009DF825 /* SimplifiedConversationCell.swift in Sources */,
+				84027A7E30E247A7008BA136 /* ShareAppLanguage.swift in Sources */,
 				C3ADC66126426688005F1414 /* ShareViewController.swift in Sources */,
 				7BAF54D427ACCF01003D12F8 /* SAEScreenLockViewController.swift in Sources */,
 				B817AD9C26436F73009DF825 /* ThreadPickerVC.swift in Sources */,
@@ -7276,7 +7280,7 @@
 				CODE_SIGN_ENTITLEMENTS = BChat/Meta/Signal.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 3X33AB44S7;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -7365,7 +7369,7 @@
 				CODE_SIGN_ENTITLEMENTS = BChat/Meta/Signal.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 3X33AB44S7;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FRAMEWORK_SEARCH_PATHS = (

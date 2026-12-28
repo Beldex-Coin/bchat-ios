@@ -20,6 +20,9 @@ final class ShareViewController : UINavigationController, ShareViewDelegate, App
     
     override func loadView() {
         super.loadView()
+        
+        // Use the language chosen in Bchat (not the phone's iOS language)
+        ShareAppLanguage.install()
 
         // This should be the first thing we do.
         let appContext = ShareAppExtensionContext(rootViewController: self)
