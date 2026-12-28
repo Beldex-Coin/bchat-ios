@@ -22,31 +22,44 @@ extension MessageSender {
         let thread = TSGroupThread.getOrCreateThread(with: group, transaction: transaction)
         thread.save(with: transaction)
         // Send a closed group update message to all members individually
-        var promises: [Promise<Void>] = []
+//        var promises: [Promise<Void>] = []
+//        for member in members {
+//            let thread = TSContactThread.getOrCreateThread(withContactBChatID: member, transaction: transaction)
+//            thread.save(with: transaction)
+//            let closedGroupControlMessageKind = ClosedGroupControlMessage.Kind.new(publicKey: Data(hex: groupPublicKey), name: name,
+//                encryptionKeyPair: encryptionKeyPair, members: membersAsData, admins: adminsAsData, expirationTimer: 0)
+//            let closedGroupControlMessage = ClosedGroupControlMessage(kind: closedGroupControlMessageKind)
+//            // Sending this non-durably is okay because we show a loader to the user. If they close the app while the
+//            // loader is still showing, it's within expectation that the group creation might be incomplete.
+//            let promise = MessageSender.sendNonDurably(closedGroupControlMessage, in: thread, using: transaction)
+//            promises.append(promise)
+//        }
+        // Send a closed group update message to all members individually.
+        // Sent durably (MessageSendJob, retried with back-off) so one slow or failed onion request
+        // doesn't fail the whole group creation; the group already exists locally at this point.
         for member in members {
             let thread = TSContactThread.getOrCreateThread(withContactBChatID: member, transaction: transaction)
             thread.save(with: transaction)
             let closedGroupControlMessageKind = ClosedGroupControlMessage.Kind.new(publicKey: Data(hex: groupPublicKey), name: name,
                 encryptionKeyPair: encryptionKeyPair, members: membersAsData, admins: adminsAsData, expirationTimer: 0)
             let closedGroupControlMessage = ClosedGroupControlMessage(kind: closedGroupControlMessageKind)
-            // Sending this non-durably is okay because we show a loader to the user. If they close the app while the
-            // loader is still showing, it's within expectation that the group creation might be incomplete.
-            let promise = MessageSender.sendNonDurably(closedGroupControlMessage, in: thread, using: transaction)
-            promises.append(promise)
+            MessageSender.send(closedGroupControlMessage, in: thread, using: transaction)
         }
         // Add the group to the user's set of public keys to poll for
         Storage.shared.addClosedGroupPublicKey(groupPublicKey, using: transaction)
         // Store the key pair
         Storage.shared.addClosedGroupEncryptionKeyPair(encryptionKeyPair, for: groupPublicKey, using: transaction)
         // Notify the PN server
-        promises.append(PushNotificationAPI.performOperation(.subscribe, for: groupPublicKey, publicKey: userPublicKey))
+        //promises.append(PushNotificationAPI.performOperation(.subscribe, for: groupPublicKey, publicKey: userPublicKey))
+        PushNotificationAPI.performOperation(.subscribe, for: groupPublicKey, publicKey: userPublicKey)
         // Notify the user
         let infoMessage = TSInfoMessage(timestamp: NSDate.ows_millisecondTimeStamp(), in: thread, messageType: .groupCreated)
         infoMessage.save(with: transaction)
         // Start polling
         ClosedGroupPoller.shared.startPolling(for: groupPublicKey)
         // Return
-        return when(fulfilled: promises).map2 { thread }
+//        return when(fulfilled: promises).map2 { thread }
+        return Promise { $0.fulfill(thread) }
     }
 
     /// Generates and distributes a new encryption key pair for the group with the given `groupPublicKey`. This sends a `ENCRYPTION_KEY_PAIR` message to the group. The

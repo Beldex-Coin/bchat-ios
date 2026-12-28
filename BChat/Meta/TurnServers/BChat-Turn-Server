@@ -1,8 +1,8 @@
 {
-    "urls": ["turn:turn.call.beldex.io",
-             "turn:turn.call1.beldex.io",
-             "turn:turn.call2.beldex.io",
-             "turn:turn.call3.beldex.io"],
-    "username": "test",
-    "password": "test@123"
+    "urls": ["turn.communication",
+             "turn.communication1",
+             "turn.communication2",
+             "turn.communication3"],
+    "username": "communication",
+    "password": "communication@123"
 }

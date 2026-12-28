@@ -145,12 +145,18 @@ class NewRestoreSeedVC: BaseVC, UITextFieldDelegate, OptionViewDelegate {
     }()
     
     var seedcopy = false
+    var hidesBackNavigation = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
         
         view.backgroundColor = Colors.mainBackGroundColor2
-        navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
+        if hidesBackNavigation {
+            navigationItem.hidesBackButton = true
+            navigationItem.leftBarButtonItem = nil
+        } else {
+            navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
+        }
         self.title = "Recovery Seed"
         setUpTopCornerRadius()
         

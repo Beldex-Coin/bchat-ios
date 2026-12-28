@@ -16,12 +16,8 @@ var isAudioRecording = false
 
 final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversationSettingsViewDelegate, ConversationSearchControllerDelegate, UITableViewDataSource, UITableViewDelegate {
     func conversationSettingsDidRequestConversationSearch(_ conversationSettingsViewController: ChatSettingsVC) {
-        showSearchUI()
         popAllConversationSettingsViews {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { // Without this delay the search bar doesn't show
-                self.searchController.uiSearchController.searchBar.becomeFirstResponder()
-                self.searchController.uiSearchController.searchBar.showsCancelButton = true
-            }
+                self.showSearchUI()
         }
     }
     
@@ -293,6 +289,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     private var daemonBlockChainHeight: UInt64 = 0
     lazy var conncetingState = { return Observable<Bool>(false) }()
     var isKeyboardPresented = false
+    /// Last keyboard + input bar overlap seen in keyboardWillChangeFrame (0 when only the bar is showing).
+    private var lastKeyboardOverlap: CGFloat = 0
     var backAPI = false
     var hashArray = [RecipientDomainSchema]()
     var recipientAddressON = false
@@ -366,44 +364,6 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         stackView.translatesAutoresizingMaskIntoConstraints = false
         stackView.backgroundColor = Colors.mainBackGroundColor2
         return stackView
-    }()
-    
-    
-    lazy var deleteAudioView: UIView = {
-        let stackView = UIView()
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        stackView.backgroundColor = Colors.incomingMessageColor
-        stackView.layer.cornerRadius = 18
-        return stackView
-    }()
-    
-    lazy var deleteAudioImageView: UIImageView = {
-        let result = UIImageView()
-        result.image = UIImage(named: "ic_delete_record")
-        result.set(.width, to: 14)
-        result.set(.height, to: 14)
-        result.layer.masksToBounds = true
-        result.contentMode = .scaleAspectFit
-        return result
-    }()
-    
-    lazy var deleteAudioLabel: UILabel = {
-        let result = UILabel()
-        result.textColor = Colors.titleColor3
-        result.font = Fonts.semiOpenSans(ofSize: 11)
-        result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Delete"
-        result.adjustsFontSizeToFitWidth = true
-        return result
-    }()
-    
-    lazy var deleteAudioButton: UIButton = {
-        let button = UIButton()
-        button.setTitle("", for: .normal)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        button.backgroundColor = .clear
-        button.addTarget(self, action: #selector(deleteAudioButtonTapped), for: .touchUpInside)
-        return button
     }()
     
     lazy var callView: CallView = {
@@ -572,28 +532,13 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         unreadCountView.centerYAnchor.constraint(equalTo: scrollButton.topAnchor).isActive = true
         unreadCountView.center(.horizontal, in: scrollButton)
         updateUnreadCountView()
-        
-        
-        view.addSubview(deleteAudioView)
-        deleteAudioView.addSubViews(deleteAudioImageView, deleteAudioLabel)
-        deleteAudioView.addSubview(deleteAudioButton)
-        deleteAudioView.heightAnchor.constraint(equalToConstant: 36).isActive = true
-        deleteAudioView.bottomAnchor.constraint(equalTo: scrollButton.bottomAnchor, constant: 6).isActive = true
-        deleteAudioView.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-        NSLayoutConstraint.activate([
-            deleteAudioImageView.centerYAnchor.constraint(equalTo: deleteAudioView.centerYAnchor),
-            deleteAudioImageView.leadingAnchor.constraint(equalTo: deleteAudioView.leadingAnchor, constant: 14),
-            deleteAudioLabel.centerYAnchor.constraint(equalTo: deleteAudioView.centerYAnchor),
-            deleteAudioLabel.leadingAnchor.constraint(equalTo: deleteAudioImageView.trailingAnchor, constant: 5),
-            deleteAudioLabel.trailingAnchor.constraint(equalTo: deleteAudioView.trailingAnchor, constant: -15)
-        ])
-        deleteAudioButton.pin(to: deleteAudioView)
-        deleteAudioView.isHidden = true
                 
         // Notifications
         let notificationCenter = NotificationCenter.default
         notificationCenter.addObserver(self, selector: #selector(handleKeyboardWillChangeFrameNotification(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
         notificationCenter.addObserver(self, selector: #selector(handleKeyboardWillHideNotification(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(refreshBottomInsetFromInputBar), name: UIResponder.keyboardDidChangeFrameNotification, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(refreshBottomInsetFromInputBar), name: UIResponder.keyboardDidHideNotification, object: nil)
         notificationCenter.addObserver(self, selector: #selector(handleAudioDidFinishPlayingNotification(_:)), name: .SNAudioDidFinishPlaying, object: nil)
         notificationCenter.addObserver(self, selector: #selector(addOrRemoveBlockedBanner), name: .contactBlockedStateChanged, object: nil)
         notificationCenter.addObserver(self, selector: #selector(handleGroupUpdatedNotification), name: .groupThreadUpdated, object: nil)
@@ -651,6 +596,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             self.showToast(message: "Please check your internet connection", seconds: 1.0)
         }
 
+        updateNavBarButtons()
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 0.1) {
             CustomSlideView.isFromExpandAttachment = false
         }
@@ -660,6 +606,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         self.showInputAccessoryView()
         self.isInputViewShow = true
         hideInputViewForBlockedContact()
+        refreshBottomInsetFromInputBar()
         
         if AppEnvironment.shared.callManager.currentCall == nil {
             callView.isHidden = true
@@ -673,22 +620,26 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        if backAPI == true {
-            let vc = InitiatingTransactionVC()
-            vc.modalPresentationStyle = .overFullScreen
-            vc.modalTransitionStyle = .crossDissolve
-            self.present(vc, animated: true, completion: nil)
-        }
         highlightFocusedMessageIfNeeded()
         didFinishInitialLayout = true
         markAllAsRead()
         recoverInputView()
+        refreshBottomInsetFromInputBar()
+        DispatchQueue.main.async { [weak self] in
+            self?.refreshBottomInsetFromInputBar()
+        }
         if backAPI == true {
             DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 0.1) {
                 CustomSlideView.isFromExpandAttachment = false
             }
             navigationController?.navigationBar.isHidden = false
             snInputView.isUserInteractionEnabled = true
+        }
+        
+        if #available(iOS 26.0, *) {
+            navigationController?.interactiveContentPopGestureRecognizer?.isEnabled = false
+        } else {
+            // Fallback on earlier versions
         }
     }
     
@@ -705,6 +656,11 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         view.layoutIfNeeded()
         hideOpenURLView()
         NotificationCenter.default.removeObserver(self, name: UIApplication.userDidTakeScreenshotNotification, object: nil)
+        
+        // end voice recording
+        if isAudioRecording {
+            endVoiceMessageRecording()
+        }
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -744,29 +700,12 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
                 self.scrollButton.alpha = self.getScrollButtonOpacity()
             }
         }
-        
-        var constraintValue: CGFloat = 4
-        let inputTextViewLines = snInputView.inputTextView.numberOfVisibleLines
-        if inputTextViewLines >= 2 {
-            constraintValue = inputTextViewLines == 3 ? 16 :
-                                inputTextViewLines >= 4 ? 28 : constraintValue
-        }
-        
-        if snInputView.quoteDraftInfo != nil {
-            let msg: VisibleMessage = VisibleMessage()
-            msg.quote = VisibleMessage.Quote.from(snInputView.quoteDraftInfo?.model)
-            if let quoteText = msg.quote?.text {
-                constraintValue += quoteText.count >= 100 ? 78 : 68
-            } else {
-                constraintValue += 68
-            }
-        }
-
-        DispatchQueue.main.async {
-            UIView.animate(withDuration: 0.25) {
-                bottomConstraintOfAttachmentButton = constraintValue
-            }
-        }
+        updateAttachmentButtonLayout()
+    }
+    
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        refreshBottomInsetFromInputBar()
     }
     
     override func appDidBecomeActive(_ notification: Notification) {
@@ -1004,6 +943,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     @objc func openURLViewCopyButtonTapped() {
         hideOpenURLView()
         UIPasteboard.general.string = urlToOpen!.absoluteString
+        showToast(message: "Copied to clipboard", seconds: 1.0)
     }
     
     
@@ -1049,17 +989,6 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         return UITableView.automaticDimension
     }
     
-    func getProfilePicture(of size: CGFloat, for publicKey: String) -> UIImage? {
-        guard !publicKey.isEmpty else { return nil }
-        if let profilePicture = OWSProfileManager.shared().profileAvatar(forRecipientId: publicKey) {
-            return profilePicture
-        } else {
-            // TODO: Pass in context?
-            let displayName = Storage.shared.getContact(with: publicKey)?.name ?? publicKey
-            return Identicon.generatePlaceholderIcon(seed: publicKey, text: displayName, size: size)
-        }
-    }
-    
     // MARK: Updating
     
     func updateNavBarButtons() {
@@ -1073,12 +1002,12 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         if let contactThread: TSContactThread = (thread as? TSContactThread) {
             let publicKey = contactThread.contactBChatID()
             let button: UIButton = UIButton(type: .custom)
-            button.widthAnchor.constraint(equalToConstant: 42).isActive = true
-            button.heightAnchor.constraint(equalToConstant: 42).isActive = true
-            button.setImage(getProfilePicture(of: 42, for: publicKey), for: .normal)
-            button.frame = CGRectMake(0, 0, 42, 42)
-            button.layer.cornerRadius = 21
-            button.layer.masksToBounds = true            
+            button.widthAnchor.constraint(equalToConstant: 36).isActive = true
+            button.heightAnchor.constraint(equalToConstant: 36).isActive = true
+            button.setImage(getProfilePicture(of: 36, for: publicKey), for: .normal)
+            button.frame = CGRectMake(0, 0, 36, 36)
+            button.layer.cornerRadius = 18
+            button.layer.masksToBounds = true
             button.layer.borderColor = Colors.bothGreenColor.cgColor
 
             lazy var verifiedImageView: UIImageView = {
@@ -1094,8 +1023,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
                 let View = UIView()
                 View.translatesAutoresizingMaskIntoConstraints = false
                 View.backgroundColor = .clear
-                View.widthAnchor.constraint(equalToConstant: 42).isActive = true
-                View.heightAnchor.constraint(equalToConstant: 42).isActive = true
+                View.widthAnchor.constraint(equalToConstant: 36).isActive = true
+                View.heightAnchor.constraint(equalToConstant: 36).isActive = true
                 return View
             }()
             outerView.addSubViews(button, verifiedImageView)
@@ -1117,22 +1046,24 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             button.addTarget(self, action: #selector(handleProfileTap), for: .touchUpInside)
         } else {
             let iconImageView = ProfilePictureView()
-            iconImageView.update(for: self.thread)
-            let profilePictureViewSize = CGFloat(42)
+            let profilePictureViewSize = CGFloat(36)
             iconImageView.set(.width, to: profilePictureViewSize)
             iconImageView.set(.height, to: profilePictureViewSize)
             iconImageView.size = profilePictureViewSize
             iconImageView.layer.masksToBounds = true
-            iconImageView.layer.cornerRadius = 21
+            iconImageView.layer.cornerRadius = 18
+            iconImageView.update(for: self.thread)
+            
             let button: UIButton = UIButton(type: UIButton.ButtonType.custom)
-            button.widthAnchor.constraint(equalToConstant: 42).isActive = true
-            button.heightAnchor.constraint(equalToConstant: 42).isActive = true
-            button.frame = CGRectMake(0, 0, 42, 42)
-            button.layer.cornerRadius = 21
+            button.widthAnchor.constraint(equalToConstant: 36).isActive = true
+            button.heightAnchor.constraint(equalToConstant: 36).isActive = true
+            button.frame = CGRectMake(0, 0, 36, 36)
+            button.layer.cornerRadius = 18
             button.layer.masksToBounds = true
             if let thread = thread as? TSGroupThread {
                 if thread.groupModel.groupType == .closedGroup {
                     button.addSubview(iconImageView)
+                    iconImageView.pin(to: button)
                 } else {
                     button.setImage(iconImageView.getProfilePicture(), for: .normal)
                 }
@@ -1142,8 +1073,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
                 let View = UIView()
                 View.translatesAutoresizingMaskIntoConstraints = false
                 View.backgroundColor = .clear
-                View.widthAnchor.constraint(equalToConstant: 42).isActive = true
-                View.heightAnchor.constraint(equalToConstant: 42).isActive = true
+                View.widthAnchor.constraint(equalToConstant: 36).isActive = true
+                View.heightAnchor.constraint(equalToConstant: 36).isActive = true
                 return View
             }()
             
@@ -1204,12 +1135,6 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
                         rightBarButtonItems.append(disappearMessageButtonBarItem)
                     }
                 }
-                else {
-                    // Note: Adding 2 empty buttons because without it the title alignment is busted (Note: The size was
-                    // taken from the layout inspector for the back button in Xcode
-                    rightBarButtonItems.append(UIBarButtonItem(customView: UIView(frame: CGRect(x: 0, y: 0, width: Values.verySmallProfilePictureSize, height: 44))))
-                    rightBarButtonItems.append(UIBarButtonItem(customView: UIView(frame: CGRect(x: 0, y: 0, width: 44, height: 44))))
-                }
             }
             else {
                 
@@ -1231,7 +1156,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         handleTitleViewTapped()
     }
     
-    private func highlightFocusedMessageIfNeeded() {
+    internal func highlightFocusedMessageIfNeeded() {
         if let indexPath = focusedMessageIndexPath, let cell = messagesTableView.cellForRow(at: indexPath) as? VisibleMessageCell {
             cell.highlight()
             focusedMessageIndexPath = nil
@@ -1239,103 +1164,130 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     }
     
     @objc func handleKeyboardWillChangeFrameNotification(_ notification: Notification) {
-        // Please refer to https://github.com/mapbox/mapbox-navigation-ios/issues/1600
-        // and https://stackoverflow.com/a/25260930 to better understand what we are
-        // doing with the UIViewAnimationOptions
-        let userInfo: [AnyHashable: Any] = (notification.userInfo ?? [:])
-        let duration = ((userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval) ?? 0)
-        let curveValue: Int = ((userInfo[UIResponder.keyboardAnimationCurveUserInfoKey] as? Int) ?? Int(UIView.AnimationOptions.curveEaseInOut.rawValue))
-        let options: UIView.AnimationOptions = UIView.AnimationOptions(rawValue: UInt(curveValue << 16))
-        let keyboardRect: CGRect = ((userInfo[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? CGRect.zero)
         
-        // Calculate new positions (Need the ensure the 'messageRequestView' has been layed out as it's
-        // needed for proper calculations, so force an initial layout if it doesn't have a size)
-        var hasDoneLayout: Bool = true
+        guard let userInfo = notification.userInfo,
+              let keyboardFrame =
+                userInfo[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
         
-        if messageRequestView.bounds.height <= CGFloat.leastNonzeroMagnitude {
-            hasDoneLayout = false
-            
-            UIView.performWithoutAnimation {
-                self.view.layoutIfNeeded()
-            }
-        }
+        let duration = userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval ?? 0.25
+        let curveValue = userInfo[UIResponder.keyboardAnimationCurveUserInfoKey] as? Int ?? 7
+        let options = UIView.AnimationOptions(rawValue: UInt(curveValue << 16))
+        let keyboardFrameInView = view.convert(keyboardFrame, from: nil)
         
-        let keyboardTop = (UIScreen.main.bounds.height - keyboardRect.minY)
-        if keyboardTop <= 100 {
-            messageRequestView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -45).isActive = true
-            self.isKeyboardPresented = false
+        var keyboardHeight: CGFloat
+        if keyboardFrameInView.intersects(view.bounds) {
+            keyboardHeight = max(0, view.bounds.maxY - keyboardFrameInView.minY)
         } else {
-            self.isKeyboardPresented = true
-        }
-        let messageRequestsOffset: CGFloat = (messageRequestView.isHidden ? 0 : messageRequestView.bounds.height + 16)
-        let oldContentInset: UIEdgeInsets = messagesTableView.contentInset
-        let newContentInset: UIEdgeInsets = UIEdgeInsets(
-            top: 0,
-            leading: 0,
-            bottom: (Values.mediumSpacing + keyboardTop + messageRequestsOffset),
-            trailing: 0
-        )
-        let newContentOffsetY: CGFloat = (messagesTableView.contentOffset.y + (newContentInset.bottom - oldContentInset.bottom))
-        let changes = { [weak self] in
-            self?.scrollButtonBottomConstraint?.constant = -(keyboardTop + 16)
-            self?.messageRequestsViewBotomConstraint?.constant = -(keyboardTop + 16)
-            self?.messagesTableView.contentInset = newContentInset
-            self?.messagesTableView.contentOffset.y = newContentOffsetY
-            
-            let scrollButtonOpacity: CGFloat = (self?.getScrollButtonOpacity() ?? 0)
-            self?.scrollButton.alpha = scrollButtonOpacity
-            
-            self?.view.setNeedsLayout()
-            self?.view.layoutIfNeeded()
+            keyboardHeight = 0
         }
         
-        // Perform the changes (don't animate if the initial layout hasn't been completed)
-        guard hasDoneLayout else {
-            UIView.performWithoutAnimation {
-                changes()
+        self.isKeyboardPresented = keyboardHeight > 0
+        self.lastKeyboardOverlap = keyboardHeight
+        
+        let safeBottom = view.safeAreaInsets.bottom
+        let insetBottom = max(70, keyboardHeight - safeBottom)
+        let offset = insetBottom > 0 ? insetBottom + Values.veryLargeSpacing : Values.mediumSpacing
+        let newInset = offset + Values.mediumSpacing
+        
+        // If the last message was in view before the keyboard moved, keep it in view after.
+        // Checked before the inset changes; skipped if the space doesn't change (e.g. repeated notifications).
+        let shouldStickToBottom = isScrolledToBottom && abs(messagesTableView.contentInset.bottom - newInset) > 0.5
+        
+        UIView.animate(withDuration: duration, delay: 0, options: options) {
+            self.messageRequestsViewBotomConstraint?.constant = -offset
+            self.scrollButtonBottomConstraint?.constant = -offset
+            self.messagesTableView.contentInset.bottom = newInset
+            
+            self.view.layoutIfNeeded()
+            
+            // Scrolling inside the animation block makes the list move up together with the keyboard.
+            if shouldStickToBottom {
+                self.scrollToBottom(isAnimated: false)
             }
-            return
         }
-        
-        UIView.animate(
-            withDuration: duration,
-            delay: 0,
-            options: options,
-            animations: changes,
-            completion: nil
-        )
     }
     
     @objc func handleKeyboardWillHideNotification(_ notification: Notification) {
-        // Please refer to https://github.com/mapbox/mapbox-navigation-ios/issues/1600
-        // and https://stackoverflow.com/a/25260930 to better understand what we are
-        // doing with the UIViewAnimationOptions
-        let userInfo: [AnyHashable: Any] = (notification.userInfo ?? [:])
-        let duration = ((userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval) ?? 0)
-        let curveValue: Int = ((userInfo[UIResponder.keyboardAnimationCurveUserInfoKey] as? Int) ?? Int(UIView.AnimationOptions.curveEaseInOut.rawValue))
-        let options: UIView.AnimationOptions = UIView.AnimationOptions(rawValue: UInt(curveValue << 16))
         
-        let keyboardRect: CGRect = ((userInfo[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? CGRect.zero)
-        let keyboardTop = (UIScreen.main.bounds.height - keyboardRect.minY)
+        guard let userInfo = notification.userInfo else { return }
+        let duration = userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval ?? 0.25
+        let curveValue = userInfo[UIResponder.keyboardAnimationCurveUserInfoKey] as? Int ?? 7
+        let options = UIView.AnimationOptions(rawValue: UInt(curveValue << 16))
+        
         self.isKeyboardPresented = false
+        self.lastKeyboardOverlap = 0
+        // Don't measure here: the bar is still at the top of the keyboard. Use the bar-only value; keyboardDidHide re-measures.
+        let restingOffset = hasVisibleInputBar ? 70 + Values.veryLargeSpacing : Values.mediumSpacing
         
         UIView.animate(
             withDuration: duration,
             delay: 0,
             options: options,
             animations: { [weak self] in
-                self?.scrollButtonBottomConstraint?.constant = -(keyboardTop + 16)
-                self?.messageRequestsViewBotomConstraint?.constant = -(keyboardTop + 16)
+                guard let self else { return }
                 
-                let scrollButtonOpacity: CGFloat = (self?.getScrollButtonOpacity() ?? 0)
-                self?.scrollButton.alpha = scrollButtonOpacity
-                self?.unreadCountView.alpha = scrollButtonOpacity
+                // Keyboard hidden, but the input bar is still on screen → keep room for it
+                self.scrollButtonBottomConstraint?.constant = -restingOffset
+                self.messageRequestsViewBotomConstraint?.constant = -restingOffset
+                self.messagesTableView.contentInset.bottom = restingOffset + Values.mediumSpacing
                 
-                self?.view.setNeedsLayout()
-                self?.view.layoutIfNeeded()
+                let scrollButtonOpacity = self.getScrollButtonOpacity()
+                self.scrollButton.alpha = scrollButtonOpacity
+                self.unreadCountView.alpha = scrollButtonOpacity
+                
+                self.view.layoutIfNeeded()
             },
-            completion: nil         )
+            completion: nil
+        )
     }
+    
+    /// How much of the screen bottom the input bar (and keyboard, if open) covers, measured on screen.
+    /// nil if it can't be measured (e.g. bar not in a window yet).
+    private func measuredBottomObstruction() -> CGFloat? {
+        guard view.window != nil,
+              let bar = inputAccessoryView, bar.window != nil, !bar.isHidden, bar.bounds.height > 0 else { return nil }
+        let barFrame = view.convert(bar.convert(bar.bounds, to: nil), from: nil)
+        guard barFrame.intersects(view.bounds) else { return nil }
+        return max(0, view.bounds.maxY - barFrame.minY)
+    }
+
+    /// True when there is an input bar the list must stay above.
+    private var hasVisibleInputBar: Bool {
+        guard let bar = inputAccessoryView else { return false }
+        return !bar.isHidden && bar.alpha > 0
+    }
+
+    /// Bottom offset using the same rules as handleKeyboardWillChangeFrameNotification.
+    /// If measuring fails, falls back to the last keyboard value (0 = bar only), so the list always gets the resting space.
+    private func currentBottomOffset() -> CGFloat {
+        guard hasVisibleInputBar else { return Values.mediumSpacing }
+        let obstruction = measuredBottomObstruction() ?? lastKeyboardOverlap
+        let insetBottom = max(70, obstruction - view.safeAreaInsets.bottom)
+        return insetBottom + Values.veryLargeSpacing
+    }
+
+    /// True when the last message is in view (within 40 pt), so we keep it in view after the space changes.
+    private var isScrolledToBottom: Bool {
+        let visibleBottom = messagesTableView.contentOffset.y + messagesTableView.bounds.height - messagesTableView.contentInset.bottom
+        return visibleBottom >= messagesTableView.contentSize.height - 40
+    }
+
+    /// Sets the list's bottom space, and the scroll button / message-request bar positions, from the input bar.
+    @objc private func refreshBottomInsetFromInputBar() {
+        let offset = currentBottomOffset()
+        let newInset = offset + Values.mediumSpacing
+        #if DEBUG
+        print("[ChatInset] measured=\(String(describing: measuredBottomObstruction())) lastKb=\(lastKeyboardOverlap) safe=\(view.safeAreaInsets.bottom) -> inset=\(newInset)")
+        #endif
+        guard abs(messagesTableView.contentInset.bottom - newInset) > 0.5 else { return }
+        let wasAtBottom = isScrolledToBottom
+        messageRequestsViewBotomConstraint?.constant = -offset
+        scrollButtonBottomConstraint?.constant = -offset
+        messagesTableView.contentInset.bottom = newInset
+        view.layoutIfNeeded()
+        if wasAtBottom { scrollToBottom(isAnimated: false) }
+    }
+    
     
     func conversationViewModelWillUpdate() {
         // Not currently in use
@@ -1463,8 +1415,10 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     func recoverInputView() {
         // This is a workaround for an issue where the textview is not scrollable
         // after the app goes into background and goes back in foreground.
-        DispatchQueue.main.async {
-            self.snInputView.text = self.snInputView.text
+        if !isAudioRecording {
+            DispatchQueue.main.async {
+                self.snInputView.text = self.snInputView.text
+            }
         }
     }
     
@@ -1524,13 +1478,33 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         }
     }
     
-    func popAllConversationSettingsViews(completion completionBlock: (() -> Void)? = nil) {
+    func popAllConversationSettingsViews(completion: (() -> Void)? = nil) {
+
+        guard let nav = navigationController else {
+            completion?()
+            return
+        }
+
+        let performPop = {
+            nav.popToViewController(self, animated: true)
+
+            if let coordinator = nav.transitionCoordinator {
+                coordinator.animate(alongsideTransition: nil) { _ in
+                    completion?()
+                }
+            } else {
+                DispatchQueue.main.async {
+                    completion?()
+                }
+            }
+        }
+
         if presentedViewController != nil {
             dismiss(animated: true) {
-                self.navigationController!.popToViewController(self, animated: true, completion: completionBlock)
+                performPop()
             }
         } else {
-            navigationController!.popToViewController(self, animated: true, completion: completionBlock)
+            performPop()
         }
     }
     
@@ -1548,8 +1522,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         searchBarContainer.set(.width, to: UIScreen.main.bounds.width - 32)
         searchBarContainer.addSubview(searchBar)
         navigationItem.titleView = searchBarContainer
+        searchBar.showsCancelButton = true
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             searchBar.becomeFirstResponder()
         }
         
@@ -1569,8 +1544,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             searchBar.autoPinEdgesToSuperviewMargins()
         }
         
-        // Nav bar buttons
-        updateNavBarButtons()
+        navigationItem.hidesBackButton = true
+        navigationItem.leftBarButtonItem = nil
+        navigationItem.rightBarButtonItems = []
         
         if navigationController!.navigationBar as? OWSNavigationBar != nil{
             let navBar = navigationController!.navigationBar as! OWSNavigationBar
@@ -1579,6 +1555,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     }
     
     @objc func hideSearchUI(_ sender: Any? = nil) {
+        if searchController.uiSearchController.isActive {
+            searchController.uiSearchController.isActive = false
+        }
         isShowingSearchUI = false
         searchController.uiSearchController.searchBar.searchTextField.text = ""
         navigationItem.titleView = titleView

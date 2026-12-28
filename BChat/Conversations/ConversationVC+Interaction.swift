@@ -41,7 +41,9 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         let settingsVC = ChatSettingsVC()
         settingsVC.configure(with: thread, viewItems: viewItems, uiDatabaseConnection: OWSPrimaryStorage.shared().uiDatabaseConnection)
         settingsVC.conversationSettingsViewDelegate = self
-        navigationController!.pushViewController(settingsVC, animated: true, completion: nil)
+        navigationController!.pushViewController(settingsVC, animated: true) {
+            self.cancelVoiceMessageRecording()
+        }
     }
 
     func handleScrollToBottomButtonTapped() {
@@ -120,6 +122,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                     },
                     completion: {
                         self.snInputView.isHidden = false
+                        self.showInputAccessoryView()
                         if let clearChatButtonStackView = self.view.viewWithTag(111) {
                             clearChatButtonStackView.removeFromSuperview()
                         }
@@ -262,6 +265,14 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         }
     }
     
+    func handleExpandingAttachmentButtonTapped() {
+        if snInputView.attachmentsButton.isExpanded {
+            snInputView.hideMentionsUI()
+        } else {
+            inputTextViewDidChangeContent(snInputView.inputTextView)
+        }
+    }
+    
     func didCancelGifPicker() {
         isInputViewShow = true
     }
@@ -272,6 +283,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     }
     
     func handleDocumentButtonTapped() {
+        snInputView.resignFirstResponder()
         // UIDocumentPickerModeImport copies to a temp file within our container.
         // It uses more memory than "open" but lets us avoid working with security scoped URLs.
         let documentPickerVC = UIDocumentPickerViewController(forOpeningContentTypes: [.item],
@@ -362,10 +374,11 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     
     func sendMessage(hasPermissionToSendSeed: Bool = false, address: [String]? = nil, name: [String]? = nil) {
         guard !showBlockedModalIfNeeded() else { return }
-        let text = replaceMentions(in: snInputView.text.trimmingCharacters(in: .whitespacesAndNewlines))
+        var text = replaceMentions(in: snInputView.text.trimmingCharacters(in: .whitespacesAndNewlines))
         let thread = self.thread
         guard !text.isEmpty || address != nil else { return }
-        
+        text = getSanitizedMessage(from: text)
+
         if text.contains(mnemonic) && !thread.isNoteToSelf() && !hasPermissionToSendSeed {
             // Warn the user if they're about to send their seed to someone
             hideInputAccessoryView()
@@ -462,7 +475,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                 // flags appropriately
                 let oldThreadShouldBeVisible: Bool = thread.shouldBeVisible
                 let linkPreviewDraft = snInputView.linkPreviewInfo?.draft
-                let tsMessage = TSOutgoingMessage.from(message, associatedWith: thread)
+                let tsMessage = TSOutgoingMessage.from(message, quotedMessage: nil, associatedWith: thread)
                 
                 let promise: Promise<Void> = self.approveMessageRequestIfNeeded(
                     for: self.thread,
@@ -563,7 +576,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         // use it to determine if the user is creating a new thread and update the 'isApproved'
         // flags appropriately
         let oldThreadShouldBeVisible: Bool = thread.shouldBeVisible
-        let tsMessage = TSOutgoingMessage.from(message, associatedWith: thread)
+        let tsMessage = TSOutgoingMessage.from(message, quotedMessage: nil, associatedWith: thread)
         
         let promise: Promise<Void> = self.approveMessageRequestIfNeeded(
             for: self.thread,
@@ -621,6 +634,13 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                 ),
                 message: nil
             )
+            
+            if !SSKPreferences.keepChatArchive {
+                if thread.isArchived {
+                    thread.isArchived = false
+                    thread.save()
+                }
+            }
         }
         
         self.markAllAsRead()
@@ -641,8 +661,17 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         if !newText.isEmpty {
             SSKEnvironment.shared.typingIndicators.didStartTypingOutgoingInput(inThread: thread)
         }
-        inputTextView.textColor = Colors.text
+        updateAttachmentButtonLayout()
         if !thread.isGroupThread() { return }
+        if let pastedText = inputTextView.pendingPasteText {
+            inputTextView.pendingPasteText = nil
+            currentMentionStartIndex = nil
+            snInputView.hideMentionsUI()
+            syncPastedMentions(in: pastedText)
+            applyColorToMentionedUsers(text: newText)
+            oldText = newText
+            return
+        }
         updateMentions(for: newText)
         applyColorToMentionedUsers(text: newText)
     }
@@ -693,9 +722,16 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                     let candidates = MentionsManager.getMentionCandidates(for: query, in: thread.uniqueId!)
                     snInputView.showMentionsUI(for: candidates, in: thread)
                 } else {
-                    if newText.hasPrefix("@") {
+                    if newText.hasPrefix("@") && lastCharacter.isWhitespace {
                         let query = newText.replacingOccurrences(of: "@", with: "", options: NSString.CompareOptions.literal, range: nil)
                         let candidates = MentionsManager.getMentionCandidates(for: query, in: thread.uniqueId!)
+                        snInputView.showMentionsUI(for: candidates, in: thread)
+                    }
+                    let currentText = newText
+                    let formattedMentionPattern = #"[\*_~]@[\*_~]"#
+                    if let _ = currentText.range(of: formattedMentionPattern, options: .regularExpression) {
+                        let candidates = MentionsManager.getMentionCandidates(for: "", in: thread.uniqueId!)
+                        currentMentionStartIndex = lastCharacterIndex
                         snInputView.showMentionsUI(for: candidates, in: thread)
                     }
                 }
@@ -705,33 +741,49 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     }
     
     func applyColorToMentionedUsers(text : String) {
+        guard !text.isEmpty else { return }
+        guard text.contains("@") || !mentions.isEmpty else { return }
+        
         let attributes: [NSAttributedString.Key: Any] = [
             .font: Fonts.regularOpenSans(ofSize: Values.mediumFontSize),
             .foregroundColor: Colors.text
         ]
         let attributedString = NSMutableAttributedString(string: text, attributes: attributes)
-        let words = text.split(separator: " ")
+        attributedString.addAttributesPreservingColor(clearText: false)
+        
         let mentionColor = Colors.bothGreenColor
-        for word in words {
-            if word.hasPrefix("@") {
-                if let range = text.range(of: String(word)) {
-                    let nsRange = NSRange(range, in: text)
-                    attributedString.addAttribute(.foregroundColor, value: mentionColor, range: nsRange)
-                }
-                
-                UIView.performWithoutAnimation {
-                    let selectedRange = snInputView.inputTextView.selectedRange
-                    snInputView.inputTextView.attributedText = attributedString
-                    snInputView.inputTextView.selectedRange = selectedRange
-                }
+        let fullRange = NSRange(location: 0, length: (text as NSString).length)
+        
+        for mention in mentions {
+            let token = "@\(mention.displayName)"
+            let escaped = NSRegularExpression.escapedPattern(for: token)
+            let regex = try? NSRegularExpression(pattern: escaped, options: [])
+            regex?.enumerateMatches(in: text, options: [], range: fullRange) { match, _, _ in
+                guard let range = match?.range, range.location != NSNotFound else { return }
+                attributedString.addAttribute(.foregroundColor, value: mentionColor, range: range)
             }
         }
+      // Don't Remove this lines
+        /*if let typingRegex = try? NSRegularExpression(pattern: "(?<!\\S)@[^\\s]+", options: []) {
+            typingRegex.enumerateMatches(in: text, options: [], range: fullRange) { match, _, _ in
+                guard let range = match?.range, range.location != NSNotFound else { return }
+                attributedString.addAttribute(.foregroundColor, value: mentionColor, range: range)
+            }
+        }*/
+        
+        UIView.performWithoutAnimation {
+            let selectedRange = snInputView.inputTextView.selectedRange
+            snInputView.inputTextView.attributedText = attributedString
+            snInputView.inputTextView.selectedRange = selectedRange
+        }
+        snInputView.inputTextView.setNeedsDisplay()
     }
 
     func resetMentions() {
         oldText = ""
         currentMentionStartIndex = nil
         mentions = []
+        snInputView.hideMentionsUI()
     }
 
     func replaceMentions(in text: String) -> String {
@@ -743,25 +795,61 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         return result
     }
 
+    private func syncPastedMentions(in text: String) {
+        guard let threadID = thread.uniqueId else { return }
+
+        MentionsManager.populateUserPublicKeyCacheIfNeeded(for: threadID)
+
+        let existingPublicKeys = Set(mentions.map { $0.publicKey })
+        let candidates = MentionsManager.getMentionCandidates(for: "", in: threadID)
+            .sorted { $0.displayName.count > $1.displayName.count }
+
+        for candidate in candidates {
+            guard !existingPublicKeys.contains(candidate.publicKey) else { continue }
+            guard text.containsMentionToken(for: candidate.displayName) else { continue }
+            mentions.append(candidate)
+        }
+    }
+
     func handleMentionSelected(_ mention: Mention, from view: MentionSelectionView) {
-        guard let currentMentionStartIndex = currentMentionStartIndex else { return }
-        mentions.append(mention)
-        let oldText = snInputView.text
-        let newText = oldText.replacingCharacters(in: currentMentionStartIndex..., with: "@\(mention.displayName) ")
-        snInputView.text = newText
-        self.currentMentionStartIndex = nil
-        snInputView.hideMentionsUI()
-        self.oldText = newText
+        if let start = currentMentionStartIndex,
+           let cursor = snInputView.inputTextView.selectedTextRange {
+            
+            mentions.append(mention)
+            let oldText = snInputView.text
+
+            // Compute integer offsets in the UITextView's text from the UITextRange
+            let textView = snInputView.inputTextView
+            let location = textView.offset(from: textView.beginningOfDocument, to: cursor.start)
+
+            // Derive integer offset for the current mention start from String.Index
+            let startOffset = oldText.distance(from: oldText.startIndex, to: start)
+
+            // Clamp indices to valid bounds
+            let safeStart = max(0, min(startOffset, oldText.count))
+            let safeEnd = max(safeStart, min(location, oldText.count))
+
+            // Convert integer offsets to String.Index
+            let startIndex = oldText.index(oldText.startIndex, offsetBy: safeStart)
+            let endIndex = oldText.index(oldText.startIndex, offsetBy: safeEnd)
+            
+            let mentionName = "@\(mention.displayName) "
+            let newText = oldText.replacingCharacters(in: startIndex..<endIndex, with: mentionName)
+
+            snInputView.text = newText
+            self.currentMentionStartIndex = nil
+            snInputView.hideMentionsUI()
+            self.oldText = newText
+        }
     }
 
     // MARK: View Item Interaction
     func handleViewItemLongPressed(_ viewItem: ConversationViewItem) {
-        hideSearchUI()
         // if message is not sent then no need long press
         guard let message = viewItem.interaction as? TSMessage else { return }
         if let messageOutgoing = message as? TSOutgoingMessage {
             let status = MessageRecipientStatusUtils.recipientStatus(outgoingMessage: messageOutgoing)
-            if status == .sent || status == .delivered || status == .skipped {} else { return }
+            if status == .sent || status == .delivered || status == .skipped || status == .uploading || status == .sending {} else { return }
         }
         
         // Show the context menu if applicable
@@ -890,6 +978,8 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                 if location.y < 65 || (viewItem.messageCellType == .mediaMessage && location.y < 80 && isTrusted) {
                     guard let indexPath = viewModel.ensureLoadWindowContainsQuotedReply(reply) else { return }
                     messagesTableView.scrollToRow(at: indexPath, at: UITableView.ScrollPosition.middle, animated: true)
+                    focusedMessageIndexPath = indexPath
+                    highlightFocusedMessageIfNeeded()
                     return
                 }
             }
@@ -915,6 +1005,8 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                         if (location.y < 125 && viewItem.mediaAlbumItems?.first?.attachment.contentType == "image/gif") || (location.y < 125 && message?.sharedContactMessage != nil) {
                             guard let indexPath = viewModel.ensureLoadWindowContainsQuotedReply(reply) else { return }
                             messagesTableView.scrollToRow(at: indexPath, at: UITableView.ScrollPosition.middle, animated: true)
+                            focusedMessageIndexPath = indexPath
+                            highlightFocusedMessageIfNeeded()
                             return
                         }
                     }
@@ -978,6 +1070,8 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
                         // Scroll to the source of the reply
                         guard let indexPath = viewModel.ensureLoadWindowContainsQuotedReply(reply) else { return }
                         messagesTableView.scrollToRow(at: indexPath, at: UITableView.ScrollPosition.middle, animated: true)
+                        focusedMessageIndexPath = indexPath
+                        highlightFocusedMessageIfNeeded()
                     } else if let message = viewItem.interaction as? TSIncomingMessage, let name = message.openGroupInvitationName,
                         let url = message.openGroupInvitationURL {
                         hideInputAccessoryView()
@@ -1124,7 +1218,6 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     }
     
     func reply(_ viewItem: ConversationViewItem) {
-        if isAudioRecording { return }
         
         if isShowingSearchUI {
             hideSearchUI()
@@ -1393,6 +1486,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         bottomConstraintOfAttachmentButton = 4
         resetAttachmentOptions()
         snInputView.quoteDraftInfo = nil
+        updateFrame(false)
         view.layoutIfNeeded()
     }
     
@@ -1426,6 +1520,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     }
     func handleReplyButtonTapped(for viewItem: ConversationViewItem) {
         reply(viewItem)
+        updateFrame(true)
     }
     
     func resetAttachmentOptions() {
@@ -1437,6 +1532,7 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     }
     
     func showUserDetails(for bchatID: String) {
+        hideInputAccessoryView()
         let userDetailsSheet = UserDetailsSheet(for: bchatID)
         userDetailsSheet.modalPresentationStyle = .overFullScreen
         userDetailsSheet.modalTransitionStyle = .crossDissolve
@@ -1609,23 +1705,22 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
         stopVoiceMessageRecording()
         audioRecorder = nil
         audioPlayer = nil
-        deleteAudioView.isHidden = true
         hideAttachmentExpandedButtons()
         isAudioRecording = false
     }
     
     func pauseRecording() {
-        deleteAudioView.isHidden = false
         audioRecorder?.stop()
-    }
-    
-    func showDeleteAudioView() {
-        deleteAudioView.isHidden = false
     }
     
     func resumeAudioRecording() {
         // For Resume Audio Don't Delete
 //        audioRecorder?.record()
+    }
+    
+    func deleteRecording() {
+        isAudioRecording = false
+        cancelVoiceMessageRecording()
     }
     
     func showAlertForAudioRecordingIsOn() {
@@ -1652,13 +1747,6 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
     func stopVoiceMessageRecording() {
         audioRecorder?.stop()
         audioSession.endAudioActivity(recordVoiceMessageActivity)
-        deleteAudioView.isHidden = true
-    }
-    
-    @objc func deleteAudioButtonTapped() {
-        isAudioRecording = false
-        deleteAudioView.isHidden = true
-        cancelVoiceMessageRecording()
     }
     
     // MARK: - Data Extraction Notifications
@@ -1702,6 +1790,37 @@ extension ConversationVC : InputViewDelegate, MessageCellDelegate, ContextMenuAc
 extension ConversationVC: UIDocumentInteractionControllerDelegate {
     func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
         return self
+    }
+}
+
+private extension String {
+    func containsMentionToken(for displayName: String) -> Bool {
+        let token = "@\(displayName)"
+        guard let range = range(of: token) else { return false }
+
+        if range.lowerBound > startIndex {
+            let before = self[index(before: range.lowerBound)]
+            if before.isMentionBoundary == false {
+                return false
+            }
+        }
+
+        if range.upperBound < endIndex {
+            let after = self[range.upperBound]
+            if after.isMentionBoundary == false {
+                return false
+            }
+        }
+
+        return true
+    }
+}
+
+private extension Character {
+    var isMentionBoundary: Bool {
+        unicodeScalars.allSatisfy { scalar in
+            CharacterSet.alphanumerics.contains(scalar) == false
+        }
     }
 }
 
@@ -2063,6 +2182,77 @@ extension ConversationVC {
         attributedString.addAttributes(boldFontAttribute, range: (string as NSString).range(of: "\(name)"))
         // The attributed string
         return attributedString
+    }
+    
+    func updateAttachmentButtonLayout() {
+        var constraintValue: CGFloat = 4
+        let inputTextViewLines = snInputView.inputTextView.numberOfVisibleLines
+        if inputTextViewLines >= 2 {
+            constraintValue = inputTextViewLines == 3 ? 16 :
+            inputTextViewLines >= 4 ? 28 : constraintValue
+        }
+        
+        if snInputView.quoteDraftInfo != nil {
+            let msg: VisibleMessage = VisibleMessage()
+            msg.quote = VisibleMessage.Quote.from(snInputView.quoteDraftInfo?.model)
+            if let quoteText = msg.quote?.text {
+                constraintValue += quoteText.count >= 100 ? 78 : 68
+            } else {
+                constraintValue += 68
+            }
+        }
+        
+        DispatchQueue.main.async {
+            UIView.animate(withDuration: 0.25) {
+                bottomConstraintOfAttachmentButton = constraintValue
+            }
+        }
+    }
+    
+    func updateFrame(_ isUpdate: Bool) {
+        if !isKeyboardPresented {
+            UIView.animate(withDuration: 0.25) {
+                self.messageRequestsViewBotomConstraint?.constant = isUpdate ? -170 : -105
+                self.scrollButtonBottomConstraint?.constant = isUpdate ? -170 : -105
+                self.messagesTableView.contentInset.bottom = isUpdate ? 170 : 121
+            }
+        }
+    }
+    
+    // MARK: - Sanitized Message
+    
+    func getSanitizedMessage(from text: String) -> String {
+        let lines = text.components(separatedBy: "\n")
+        
+        let cleanedLines = lines.compactMap { line -> String? in
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            
+            // Case 1: Bullet (•)
+            if trimmed == "•" {
+                // Convert back to original trigger ("-" or "*")
+                return snInputView.inputTextView.lastBulletSymbol
+            }
+            
+            if trimmed.hasPrefix("•") {
+                let content = trimmed.dropFirst().trimmingCharacters(in: .whitespaces)
+                
+                // Empty bullet → convert to "-" or "*"
+                if content.isEmpty {
+                    return snInputView.inputTextView.lastBulletSymbol
+                }
+                
+                return "• \(content)"
+            }
+            
+            // Case 2: Raw symbols (* or -) without formatting
+            if trimmed == "*" || trimmed == "-" {
+                return trimmed
+            }
+            
+            return line
+        }
+        
+        return cleanedLines.joined(separator: "\n")
     }
 }
 

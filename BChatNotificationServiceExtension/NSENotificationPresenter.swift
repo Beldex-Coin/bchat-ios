@@ -110,9 +110,6 @@ public class NSENotificationPresenter: NSObject, NotificationsProtocol {
         } else {
             trigger = nil
         }
-        
-        addNotifcationRequest(identifier: identifier, notificationContent: notificationContent, trigger: trigger)
-
         let request = UNNotificationRequest(identifier: identifier, content: notificationContent, trigger: trigger)
         SNLog("Add remote notification request: \(notificationContent.body)")
         let semaphore = DispatchSemaphore(value: 0)
@@ -150,9 +147,6 @@ public class NSENotificationPresenter: NSObject, NotificationsProtocol {
         if callInfoMessage.callState == .permissionDenied {
             notificationContent.body = String(format: "modal_call_missed_tips_explanation".localized(), thread.name(with: transaction))
         }
-        
-        addNotifcationRequest(identifier: UUID().uuidString, notificationContent: notificationContent, trigger: nil)
-        
         // Add request
         let identifier = UUID().uuidString
         let request = UNNotificationRequest(identifier: identifier, content: notificationContent, trigger: nil)
@@ -170,22 +164,32 @@ public class NSENotificationPresenter: NSObject, NotificationsProtocol {
     
     public func notifyUser(forReaction reactMessage: ReactMessage, in thread: TSThread, transaction: YapDatabaseReadTransaction) {
         guard !thread.isMuted else { return }
-        guard !thread.isGroupThread() else { return } // We do NOT notify emoji reacts in groups
+        if let groupThread = thread as? TSGroupThread {
+            // Secret (closed) groups only; social/open groups still don't notify reactions.
+            guard groupThread.groupModel.groupType == .closedGroup else { return }
+            guard !groupThread.isOnlyNotifyingForMentions else { return }
+        }
         guard !thread.isMessageRequest(using: transaction) else { return }
         guard let sender = reactMessage.authorId, let emoji = reactMessage.emoji else { return }
+        guard sender != GeneralUtilities.getUserPublicKey() else { return }
         guard let threadID = thread.uniqueId else { return }
         
         let context = Contact.context(for: thread)
         let senderName = Storage.shared.getContact(with: sender, using: transaction)?.displayName(for: context) ?? sender
         
-        let notificationTitle = senderName
+        var notificationTitle = senderName
+        if thread.isGroupThread() {
+            var groupName = thread.name(with: transaction)
+            if groupName.isEmpty { groupName = MessageStrings.newGroupDefaultTitle }
+            notificationTitle = String(format: NotificationStrings.incomingGroupMessageTitleFormat, senderName, groupName)
+        }
         var notificationBody = String(format: "EMOJI_REACTS_NOTIFICATION".localized(), emoji)
         let notificationsPreference = Environment.shared.preferences!.notificationPreviewType()
         switch notificationsPreference {
-            case .namePreview: break
-            default: notificationBody = NotificationStrings.incomingMessageBody
+        case .namePreview: break
+        default: notificationBody = NotificationStrings.incomingMessageBody
         }
-
+        
         var userInfo: [String:Any] = [ NotificationServiceExtension.isFromRemoteKey : true ]
         userInfo[NotificationServiceExtension.threadIdKey] = threadID
         

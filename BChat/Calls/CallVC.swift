@@ -646,6 +646,7 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
             self.hangUpButtonSecond.isHidden = false
             self.callDurationLabel.isHidden = false
             self.bottomView.isHidden = false
+            if !bChatCall.hasConnected { self.callDurationLabel.text = "Connecting..." }
         }
     }
     
@@ -1125,17 +1126,6 @@ final class CallVC: BaseVC, VideoPreviewDelegate, RTCVideoViewDelegate {
                 debugPrint("Audio session woke from sleep.")
             @unknown default:
                 debugPrint("Unknown audio route change.")
-        }
-    }
-
-    func getProfilePicture(of size: CGFloat, for publicKey: String) -> UIImage? {
-        guard !publicKey.isEmpty else { return nil }
-        if let profilePicture = OWSProfileManager.shared().profileAvatar(forRecipientId: publicKey) {
-            return profilePicture
-        } else {
-            // TODO: Pass in context?
-            let displayName = Storage.shared.getContact(with: publicKey)?.name ?? publicKey
-            return Identicon.generatePlaceholderIcon(seed: publicKey, text: displayName, size: size)
         }
     }
     

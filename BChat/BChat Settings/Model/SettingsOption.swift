@@ -1,6 +1,7 @@
 // Copyright © 2025 Beldex International Limited OU. All rights reserved.
 
 import Foundation
+import BChatMessagingKit
 
 enum SettingsSection: String, CaseIterable {
     case appAccess = "App Access"
@@ -14,6 +15,7 @@ struct SettingItem {
     var isEnabled: Bool = true
     var isToggleSwitch: Bool = true
     let iconName: String
+    var detailText: String?
 }
 
 // MARK: - Setting item
@@ -38,6 +40,9 @@ enum SettingInfo {
     /// Indicated Voice and video calls
     case voiceAndVideoCalls
     
+    /// Indicated Onion routing hops
+    case onionRouting
+    
     /// Indicated Clear conversation History
     case clearConversationHistory
     
@@ -59,6 +64,8 @@ enum SettingInfo {
             title = "Send link previews"
         case .voiceAndVideoCalls:
             title = "Voice and video calls"
+        case .onionRouting:
+            title = "Onion Routing"
         case .clearConversationHistory:
             title = "Clear conversation History"
         }
@@ -81,6 +88,8 @@ enum SettingInfo {
             subTitle = "Previews are supported for Imgur, Instagram, Pinterest, Reddit, and YouTube links"
         case .voiceAndVideoCalls:
             subTitle = "Allow access to accept voice and video calls from other users"
+        case .onionRouting:
+            subTitle = "If enabled, onion routing will be used to deliver your messages"
         case .clearConversationHistory:
             subTitle = ""
         }
@@ -103,6 +112,8 @@ enum SettingInfo {
                 imageName = "ic_send_linkNew"
             case .voiceAndVideoCalls:
                 imageName = "ic_video_callNew"
+            case .onionRouting:
+                imageName = "ic_hops"
             case .clearConversationHistory:
                 imageName = "ic_clear_imgaes"
         }

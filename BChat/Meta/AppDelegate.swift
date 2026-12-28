@@ -3,6 +3,7 @@ import WebRTC
 import BChatUIKit
 import UIKit
 import BChatMessagingKit
+import BChatSnodeKit
 
 extension AppDelegate {
 
@@ -61,8 +62,10 @@ extension AppDelegate {
         var receivedCalls = Storage.shared.getReceivedCalls(for: sender, using: transaction)
         guard !receivedCalls.contains(uuid) else { return nil }
         let thread = TSContactThread.getOrCreateThread(withContactBChatID: message.sender!, transaction: transaction)
-        if thread.isArchived {
-            thread.isArchived = false
+        if !SSKPreferences.keepChatArchive {
+            if thread.isArchived {
+                thread.isArchived = false
+            }
         }
         let infoMessage = TSInfoMessage.from(message, associatedWith: thread)
         infoMessage.save(with: transaction)
@@ -176,6 +179,25 @@ extension AppDelegate {
         }
     }
     
+    // MARK: Onion routing
+    /// One-time migration that forces the default three-hop onion routing path for existing users.
+    ///
+    /// Runs exactly once (guarded by a persisted flag), so it never overrides a later explicit user
+    /// choice. Invoked from `-[AppDelegate versionMigrationsDidCompleteNeedingConfigSync:]`.
+    @objc(runOnionRoutingForcedThreeHopMigrationIfNeeded)
+    func runOnionRoutingForcedThreeHopMigrationIfNeeded() {
+        guard !OnionRequestAPI.hasCompletedOnionRoutingForcedMigration else { return }
+        // Fresh install (nothing stored): keep the default, just mark the migration as done.
+        if OnionRequestAPI.hasStoredPathCount {
+            let currentHopCount = OnionRequestAPI.onionRoutingPathCount
+            if currentHopCount != 3 {
+                OnionRequestAPI.onionRoutingPathCount = 3
+                OnionRequestAPI.onionRoutingEnabled = true
+            }
+        }
+        OnionRequestAPI.hasCompletedOnionRoutingForcedMigration = true
+    }
+
     // MARK: Configuration message
     @objc(syncConfigurationIfNeeded)
     func syncConfigurationIfNeeded() {
@@ -199,7 +221,6 @@ extension AppDelegate {
         guard OWSIdentityManager.shared().identityKeyPair() != nil else { return }
         ClosedGroupPoller.shared.start()
     }
-
     @objc func stopClosedGroupPoller() {
         ClosedGroupPoller.shared.stop()
     }
@@ -230,6 +251,7 @@ extension AppDelegate {
     }
 }
 
+@objc
 extension UIWindow {
     static var keyWindow: UIWindow? {
         if #available(iOS 13, *) {

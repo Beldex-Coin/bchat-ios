@@ -1,5 +1,6 @@
 import PromiseKit
 import WebRTC
+import BChatSnodeKit
 
 public protocol WebRTCBChatDelegate : AnyObject {
     var videoCapturer: RTCVideoCapturer { get }
@@ -19,11 +20,19 @@ public final class WebRTCBChat : NSObject, RTCPeerConnectionDelegate {
     private let contactBChatID: String
     private var queuedICECandidates: [RTCIceCandidate] = []
     private var iceCandidateSendTimer: Timer?
+
+    internal var pendingRemoteICECandidates: [RTCIceCandidate] = []
+    internal var hasSetRemoteDescription = false
     
     private lazy var defaultICEServer: TurnServerInfo? = {
-        let url = Bundle.main.url(forResource: "BChat-Turn-Server", withExtension: nil)!
-        let data = try! Data(contentsOf: url)
-        let json = try! JSONSerialization.jsonObject(with: data, options: [ .fragmentsAllowed ]) as! JSON
+        guard
+            let url = Bundle.main.url(forResource: "BChat-Turn-Server", withExtension: nil),
+            let data = try? Data(contentsOf: url),
+            let json = (try? JSONSerialization.jsonObject(with: data, options: [ .fragmentsAllowed ])) as? JSON
+        else {
+            SNLog("[Calls] Couldn't load BChat-Turn-Server config.")
+            return nil
+        }
         return TurnServerInfo(attributes: json, random: 2)
     }()
     
@@ -40,8 +49,10 @@ public final class WebRTCBChat : NSObject, RTCPeerConnectionDelegate {
         let configuration = RTCConfiguration()
         if let defaultICEServer = defaultICEServer {
             configuration.iceServers = [ RTCIceServer(urlStrings: defaultICEServer.urls, username: defaultICEServer.username, credential: defaultICEServer.password) ]
+          
         }
         configuration.sdpSemantics = .unifiedPlan
+        configuration.iceTransportPolicy = .all
         let constraints = RTCMediaConstraints(mandatoryConstraints: [:], optionalConstraints: [:])
         return factory.peerConnection(with: configuration, constraints: constraints, delegate: self)
     }()
@@ -186,18 +197,21 @@ public final class WebRTCBChat : NSObject, RTCPeerConnectionDelegate {
     }
     
     private func queueICECandidateForSending(_ candidate: RTCIceCandidate) {
-        queuedICECandidates.append(candidate)
         DispatchQueue.main.async {
+            self.queuedICECandidates.append(candidate)
             self.iceCandidateSendTimer?.invalidate()
             self.iceCandidateSendTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { _ in
                 self.sendICECandidates()
             }
         }
     }
-    
+
     private func sendICECandidates() {
+        // Runs on the main thread (timer). Take and clear the queue here so nothing is lost.
+        let candidates = self.queuedICECandidates.filter { $0.sdpMid != nil }
+        self.queuedICECandidates.removeAll()
+        guard !candidates.isEmpty else { return }
         Storage.write { transaction in
-            let candidates = self.queuedICECandidates
             guard let thread = TSContactThread.fetch(for: self.contactBChatID, using: transaction) else { return }
             SNLog("[Calls] Batch sending \(candidates.count) ICE candidates.")
             let message = CallMessage()
@@ -207,7 +221,6 @@ public final class WebRTCBChat : NSObject, RTCPeerConnectionDelegate {
             message.uuid = self.uuid
             message.kind = .iceCandidates(sdpMLineIndexes: sdpMLineIndexes, sdpMids: sdpMids)
             message.sdps = sdps
-            self.queuedICECandidates.removeAll()
             MessageSender.sendNonDurably(message, in: thread, using: transaction).retainUntilComplete()
         }
     }
@@ -261,11 +274,13 @@ public final class WebRTCBChat : NSObject, RTCPeerConnectionDelegate {
     
     public func peerConnection(_ peerConnection: RTCPeerConnection, didChange state: RTCIceConnectionState) {
         SNLog("[Calls] ICE connection state changed to: \(state).")
-        if state == .connected {
-            delegate?.webRTCIsConnected()
-        } else if state == .disconnected {
-            if self.peerConnection?.signalingState == .stable {
-                delegate?.reconnectIfNeeded()
+        DispatchQueue.main.async {
+            if state == .connected {
+                self.delegate?.webRTCIsConnected()
+            } else if state == .disconnected || state == .failed {
+                if self.peerConnection?.signalingState == .stable {
+                    self.delegate?.reconnectIfNeeded()
+                }
             }
         }
     }

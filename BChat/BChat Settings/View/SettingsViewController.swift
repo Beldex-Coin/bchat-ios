@@ -4,6 +4,10 @@ import Foundation
 import BChatUIKit
 import SignalUtilitiesKit
 import AVFAudio
+import BChatMessagingKit
+import BChatSnodeKit
+
+typealias HopsSelectionVC = HopsSelectionViewController
 
 final class SettingsViewController: BaseVC {
     
@@ -127,12 +131,60 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
         let section = SettingsSection.allCases[indexPath.section]
         if let item = viewModel.settings[section]?[indexPath.row] {
-            if item.title == SettingInfo.clearConversationHistory.title {
+            switch item.title {
+            case SettingInfo.clearConversationHistory.title:
                 clearConversations()
+            case SettingInfo.onionRouting.title:
+                presentHopsSelection()
+            default:
+                break
             }
         }
+    }
+    
+    private func presentHopsSelection() {
+        let popup = HopsSelectionVC(selectedHops: SSKPreferences.onionRoutingHops)
+        popup.onConfirm = { [weak self] (hops: OnionRoutingHops) in
+            guard let self = self else { return }
+            // Turning onion routing off from an enabled state requires confirmation.
+            if hops == .noHops, OnionRequestAPI.onionRoutingEnabled {
+                self.showOnionRoutingDisableConfirmation { [weak self] in
+                    self?.applyOnionRoutingHops(hops)
+                }
+            } else {
+                self.applyOnionRoutingHops(hops)
+            }
+        }
+        present(popup, animated: true, completion: nil)
+    }
+    
+    private func showOnionRoutingDisableConfirmation(onConfirm: @escaping () -> Void) {
+        let alert = UIAlertController(
+            title: "Onion Routing",
+            message: "Turning off onion routing exposes your IP address to the masternode and reveals to network observers that you're using BChat. Your messages remain encrypted either way. Turn off anyway ?",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in onConfirm() })
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        present(alert, animated: true, completion: nil)
+    }
+    
+    private func applyOnionRoutingHops(_ hops: OnionRoutingHops) {
+        viewModel.selectOnionRoutingHops(hops) { [weak self] in
+            self?.reloadOnionRoutingRow()
+        }
+    }
+    
+    private func reloadOnionRoutingRow() {
+        let section = SettingsSection.communication
+        guard let sectionIndex = SettingsSection.allCases.firstIndex(of: section),
+              let row = viewModel.settings[section]?.firstIndex(where: { $0.title == SettingInfo.onionRouting.title }) else {
+            return
+        }
+        tableView.reloadRows(at: [IndexPath(row: row, section: sectionIndex)], with: .none)
     }
 }
 
