@@ -102,8 +102,8 @@
 	<string>com.beldex.bchat</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>BChat needs access to your microphone to record media.</string>
-    <key>NSLocalNetworkUsageDescription</key>
-    <string>BChat uses your local network to connect voice and video calls directly when both devices are on the same Wi-Fi.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>BChat uses your local network to connect voice and video calls directly when both devices are on the same Wi-Fi.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>BChat needs access to your library to save photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -112,6 +112,9 @@
 	<true/>
 	<key>UIAppFonts</key>
 	<array>
+		<string>RobotoMono-Light.ttf</string>
+		<string>RobotoMono-SemiBold.ttf</string>
+		<string>RobotoMono-Regular.ttf</string>
 		<string>ElegantIcons.ttf</string>
 		<string>OpenSans-Bold.ttf</string>
 		<string>OpenSans-Regular.ttf</string>

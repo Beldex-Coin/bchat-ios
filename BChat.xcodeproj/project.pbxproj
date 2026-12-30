@@ -308,6 +308,12 @@
 		819CA2282CB7C5D8001D388B /* NewChatPopUpVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 819CA2272CB7C5D8001D388B /* NewChatPopUpVC.swift */; };
 		819CA22A2CB7E623001D388B /* MessageTailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 819CA2292CB7E623001D388B /* MessageTailView.swift */; };
 		81FBC2442B4D555A00B2CA3D /* NewSettingsTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81FBC2432B4D555A00B2CA3D /* NewSettingsTableViewCell.swift */; };
+		84027A8030E4C768008BA136 /* RobotoMono-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84027A7F30E4C768008BA136 /* RobotoMono-Light.ttf */; };
+		84027A8130E4C768008BA136 /* RobotoMono-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84027A7F30E4C768008BA136 /* RobotoMono-Light.ttf */; };
+		84027A8330E4C786008BA136 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84027A8230E4C786008BA136 /* RobotoMono-Regular.ttf */; };
+		84027A8430E4C786008BA136 /* RobotoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84027A8230E4C786008BA136 /* RobotoMono-Regular.ttf */; };
+		84027A8630E4C791008BA136 /* RobotoMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84027A8530E4C791008BA136 /* RobotoMono-SemiBold.ttf */; };
+		84027A8730E4C791008BA136 /* RobotoMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84027A8530E4C791008BA136 /* RobotoMono-SemiBold.ttf */; };
 		8435F04C2D00554A00458D70 /* ArchiveViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8435F04B2D00554A00458D70 /* ArchiveViewCell.swift */; };
 		8475A8DC3092E392000EA319 /* TSRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 8475A8D23092E392000EA319 /* TSRequest.m */; };
 		8475A8DD3092E392000EA319 /* String+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8475A8B03092E392000EA319 /* String+Localization.swift */; };
@@ -1442,6 +1448,9 @@
 		819CA2292CB7E623001D388B /* MessageTailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTailView.swift; sourceTree = "<group>"; };
 		81FBC2432B4D555A00B2CA3D /* NewSettingsTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSettingsTableViewCell.swift; sourceTree = "<group>"; };
 		82D559BBCC63345CF68B6CD8 /* Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit.app store release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit.app store release.xcconfig"; path = "Target Support Files/Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit/Pods-GlobalDependencies-FrameworkAndExtensionDependencies-ExtendedDependencies-SignalUtilitiesKit.app store release.xcconfig"; sourceTree = "<group>"; };
+		84027A7F30E4C768008BA136 /* RobotoMono-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "RobotoMono-Light.ttf"; sourceTree = "<group>"; };
+		84027A8230E4C786008BA136 /* RobotoMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "RobotoMono-Regular.ttf"; sourceTree = "<group>"; };
+		84027A8530E4C791008BA136 /* RobotoMono-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "RobotoMono-SemiBold.ttf"; sourceTree = "<group>"; };
 		841827CE2F4C628400E2EC9B /* AFNetworking.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = AFNetworking.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8435F04B2D00554A00458D70 /* ArchiveViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveViewCell.swift; sourceTree = "<group>"; };
 		8475A8843092E392000EA319 /* AESGCM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AESGCM.swift; sourceTree = "<group>"; };
@@ -2293,6 +2302,9 @@
 				604BA2D429F63F5600C9A7A4 /* OpenSans-Regular.ttf */,
 				84C831DB2F7BA5AC00947954 /* OpenSans-Italic.ttf */,
 				B8D07404265C683300F77E07 /* ElegantIcons.ttf */,
+				84027A7F30E4C768008BA136 /* RobotoMono-Light.ttf */,
+				84027A8230E4C786008BA136 /* RobotoMono-Regular.ttf */,
+				84027A8530E4C791008BA136 /* RobotoMono-SemiBold.ttf */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -4835,10 +4847,13 @@
 				8A7E89CF2E05332C00E3B914 /* publicnode1.der in Resources */,
 				8AF3E7192E09845800A24C21 /* bchatlogo_animation.gif in Resources */,
 				4535186E1FC635DD00210559 /* MainInterface.storyboard in Resources */,
+				84027A8630E4C791008BA136 /* RobotoMono-SemiBold.ttf in Resources */,
+				84027A8030E4C768008BA136 /* RobotoMono-Light.ttf in Resources */,
 				347850551FD749C0007B8332 /* Localizable.strings in Resources */,
 				B8D07406265C683A00F77E07 /* ElegantIcons.ttf in Resources */,
 				3478504C1FD7496D007B8332 /* Images.xcassets in Resources */,
 				8AF3E7182E097C8B00A24C21 /* Colors.xcassets in Resources */,
+				84027A8430E4C786008BA136 /* RobotoMono-Regular.ttf in Resources */,
 				8A7E89D02E05333C00E3B914 /* publicnode5.der in Resources */,
 				8A7E89D12E05333C00E3B914 /* publicnode4.der in Resources */,
 				8A7E89D22E05333C00E3B914 /* publicnode3.der in Resources */,
@@ -4898,6 +4913,7 @@
 				4C63CC00210A620B003AE45C /* SignalTSan.supp in Resources */,
 				6042B17F29EE548C005FC06B /* note-quiet.aifc in Resources */,
 				819CA2242CB7B408001D388B /* publicnode1.der in Resources */,
+				84027A8130E4C768008BA136 /* RobotoMono-Light.ttf in Resources */,
 				6042B17029EE548C005FC06B /* popcorn-quiet.aifc in Resources */,
 				60376BE72B4E694B004A602F /* OpenSans-Semibold.ttf in Resources */,
 				4C6F527C20FFE8400097DEEE /* SignalUBSan.supp in Resources */,
@@ -4915,6 +4931,7 @@
 				B66DBF4A19D5BBC8006EA940 /* Images.xcassets in Resources */,
 				819CA2232CB7B408001D388B /* publicnode4.der in Resources */,
 				C3CA3AB4255CDAE600F4C6D4 /* japanese.txt in Resources */,
+				84027A8330E4C786008BA136 /* RobotoMono-Regular.ttf in Resources */,
 				6042B17229EE548C005FC06B /* ringing.mp3 in Resources */,
 				6042B16529EE548C005FC06B /* aurora.aifc in Resources */,
 				6007B5DA28ABC75B0004BD61 /* bchatlogo_animation.gif in Resources */,
@@ -4934,6 +4951,7 @@
 				6042B17529EE548C005FC06B /* bamboo.aifc in Resources */,
 				6042B16729EE548C005FC06B /* complete.aifc in Resources */,
 				6042B18329EE548C005FC06B /* make-quiet.sh in Resources */,
+				84027A8730E4C791008BA136 /* RobotoMono-SemiBold.ttf in Resources */,
 				6042B17329EE548C005FC06B /* synth.aifc in Resources */,
 				6042B17829EE548C005FC06B /* circles.aifc in Resources */,
 				819CA2252CB7B408001D388B /* publicnode5.der in Resources */,

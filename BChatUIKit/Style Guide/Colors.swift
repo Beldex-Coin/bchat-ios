@@ -208,4 +208,30 @@ public final class Colors : NSObject {
     @objc public static var WhiteBlackWithAlpha60: UIColor { UIColor(named: "FFFFFF-333333-Alpha")! }
     @objc public static var chatSettingsSeperatorColor: UIColor { UIColor(named: "353544-8A8A9D")! }
     @objc public static var emojiBackgroundColor: UIColor { UIColor(named: "2D2D2D-FFFFFF")! }
+    
+    // MARK: - Design revamp 2026
+    // Surfaces
+    @objc public static var revampBackground: UIColor { UIColor(named: "revamp_background")! }
+    @objc public static var revampNavBar: UIColor { UIColor(named: "revamp_nav_bar")! }
+    @objc public static var revampNavBorder: UIColor { UIColor(named: "revamp_nav_border")! }
+    @objc public static var revampCell: UIColor { UIColor(named: "revamp_cell")! }
+    @objc public static var revampCellPinned: UIColor { UIColor(named: "revamp_cell_pinned")! }
+    @objc public static var revampCellBorder: UIColor { UIColor(named: "revamp_cell_border")! }
+    @objc public static var revampCellBorderSoft: UIColor { UIColor(named: "revamp_cell_border_soft")! }
+    @objc public static var revampMenu: UIColor { UIColor(named: "revamp_menu")! }
+    @objc public static var revampMenuItem: UIColor { UIColor(named: "revamp_menu_item")! }
+    @objc public static var revampBanner: UIColor { UIColor(named: "revamp_banner")! }
+    // Brand & accents
+    @objc public static var revampPrimary: UIColor { UIColor(named: "revamp_primary")! }
+    @objc public static var revampPrimaryTint: UIColor { UIColor(named: "revamp_primary_tint")! }
+    @objc public static var revampSwitchOn: UIColor { UIColor(named: "revamp_switch_on")! }
+    @objc public static var revampSwitchOff: UIColor { UIColor(named: "revamp_switch_off")! }
+    @objc public static var revampDestructive: UIColor { UIColor(named: "revamp_destructive")! }
+    @objc public static var revampChip: UIColor { UIColor(named: "revamp_chip")! }
+    @objc public static var revampChipBorder: UIColor { UIColor(named: "revamp_chip_border")! }
+    // Text
+    @objc public static var revampTextPrimary: UIColor { UIColor(named: "revamp_text_primary")! }
+    @objc public static var revampTextSecondary: UIColor { UIColor(named: "revamp_text_secondary")! }
+    @objc public static var revampTextTertiary: UIColor { UIColor(named: "revamp_text_tertiary")! }
+    @objc public static var revampTextOnPrimary: UIColor { UIColor(named: "revamp_text_on_primary")! }
 }

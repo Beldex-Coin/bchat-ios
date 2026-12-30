@@ -21,5 +21,18 @@ public final class Fonts: NSObject {
     @objc public static func lightOpenSans(ofSize size: CGFloat) -> UIFont {
         return UIFont(name: "OpenSans-Light", size: size) ?? .systemFont(ofSize: size, weight: .light)
     }
+    
+    // MARK: - Design revamp 2026 (Roboto Mono)
+    @objc public static func regularRobotoMono(ofSize size: CGFloat) -> UIFont {
+        return UIFont(name: "RobotoMono-Regular", size: size) ?? .systemFont(ofSize: size, weight: .regular)
+    }
+    
+    @objc public static func semiBoldRobotoMono(ofSize size: CGFloat) -> UIFont {
+        return UIFont(name: "RobotoMono-SemiBold", size: size) ?? .systemFont(ofSize: size, weight: .semibold)
+    }
+    
+    @objc public static func lightRobotoMono(ofSize size: CGFloat) -> UIFont {
+        return UIFont(name: "RobotoMono-Light", size: size) ?? .systemFont(ofSize: size, weight: .light)
+    }
 }
 
