@@ -159,15 +159,14 @@ public struct GalleryDate: Hashable, Comparable, Equatable {
 
     static let thisYearFormatter: DateFormatter = {
         let formatter = DateFormatter()
+        formatter.locale = AppLocalization.currentLocale
         formatter.dateFormat = "MMMM"
-
         return formatter
     }()
 
     static let olderFormatter: DateFormatter = {
         let formatter = DateFormatter()
-
-        // FIXME localize for RTL, or is there a built in way to do this?
+        formatter.locale = AppLocalization.currentLocale
         formatter.dateFormat = "MMMM yyyy"
 
         return formatter

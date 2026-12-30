@@ -69,7 +69,7 @@ class HomeTableViewCell: UITableViewCell {
        let result = UILabel()
         result.textColor = Colors.titleColor3
        result.font = Fonts.boldOpenSans(ofSize: 14)
-       result.textAlignment = .left
+       result.textAlignment = .natural
        result.translatesAutoresizingMaskIntoConstraints = false
        return result
    }()
@@ -78,7 +78,7 @@ class HomeTableViewCell: UITableViewCell {
        let result = UILabel()
         result.textColor = Colors.textFieldPlaceHolderColor
        result.font = Fonts.regularOpenSans(ofSize: 12)
-       result.textAlignment = .left
+       result.textAlignment = .natural
        result.translatesAutoresizingMaskIntoConstraints = false
        return result
    }()
@@ -383,7 +383,7 @@ class HomeTableViewCell: UITableViewCell {
     private func getMessageAuthorName(message: TSMessage) -> String? {
         guard threadViewModel.isGroupThread else { return nil }
         if let incomingMessage = message as? TSIncomingMessage {
-            return Storage.shared.getContact(with: incomingMessage.authorId)?.displayName(for: .regular) ?? "Anonymous"
+            return Storage.shared.getContact(with: incomingMessage.authorId)?.displayName(for: .regular) ?? NSLocalizedString("COMMON_ANONYMOUS", comment: "")
         }
         return nil
     }
@@ -403,7 +403,7 @@ class HomeTableViewCell: UITableViewCell {
     
     private func getDisplayName() -> String {
         if threadViewModel.isGroupThread {
-            return threadViewModel.name.isEmpty ? "Unknown Group" : threadViewModel.name
+            return threadViewModel.name.isEmpty ? NSLocalizedString("COMMON_UNKNOWN_GROUP", comment: "") : threadViewModel.name
         }
         else {
             if threadViewModel.threadRecord.isNoteToSelf() {
@@ -481,11 +481,10 @@ class HomeTableViewCell: UITableViewCell {
 
         var textAttrString = NSAttributedString(string: processedText, attributes: [.font: font, .foregroundColor: Colors.textFieldPlaceHolderColor])
         let namesArray = textAttrString.string.toStringArrayFromJSON()
-        let other = namesArray?.count == 2 ? "other" : "others"
         if namesArray?.count ?? 0 <= 1 {
             textAttrString = NSAttributedString(string: convertJSONStringToCommaSeparatedString(textAttrString.string) ?? "", attributes: [.font: font, .foregroundColor: Colors.textFieldPlaceHolderColor])
         } else {
-            textAttrString = NSAttributedString(string: "\(namesArray?.first ?? "") and \((namesArray?.count ?? 0) - 1) \(other)", attributes: [.font: font, .foregroundColor: Colors.textFieldPlaceHolderColor])
+            textAttrString = NSAttributedString(string: String(format: NSLocalizedString("HOME_NAME_AND_OTHERS_FORMAT", comment: ""), namesArray?.first ?? "", "\((namesArray?.count ?? 0) - 1)"), attributes: [.font: font, .foregroundColor: Colors.textFieldPlaceHolderColor])
         }
 
         let finalString = NSMutableAttributedString()

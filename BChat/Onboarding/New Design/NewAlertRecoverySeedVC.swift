@@ -30,8 +30,9 @@ class NewAlertRecoverySeedVC: BaseVC {
         result.textColor = Colors.titleColor3
         result.font = Fonts.boldOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Important"
-        result.adjustsFontSizeToFitWidth = true
+        result.text = NSLocalizedString("IMPORTANT", comment: "")
+        result.numberOfLines = 0
+        result.textAlignment = .center
         return result
     }()
     
@@ -40,8 +41,10 @@ class NewAlertRecoverySeedVC: BaseVC {
         result.textColor = Colors.titleColor
         result.font = Fonts.boldOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = NSLocalizedString("NEVER_SHARE_YOUR_SEED_WITH_ANYONE", comment: "")
-        result.adjustsFontSizeToFitWidth = true
+        result.text = NSLocalizedString("NEVER_SHARE_SEED", comment: "")
+        result.numberOfLines = 0
+        result.lineBreakMode = .byWordWrapping
+        result.textAlignment = .center
         return result
     }()
     
@@ -50,7 +53,7 @@ class NewAlertRecoverySeedVC: BaseVC {
         result.textColor = Colors.cancelButtonTitleColor
         result.font = Fonts.regularOpenSans(ofSize: 12)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = NSLocalizedString("RECOVERY_SEED_DISCRIPTION", comment: "")
+        result.text = NSLocalizedString("SEED_WARNING", comment: "")
         result.adjustsFontSizeToFitWidth = true
         result.lineBreakMode = .byWordWrapping
         result.numberOfLines = 0
@@ -63,7 +66,7 @@ class NewAlertRecoverySeedVC: BaseVC {
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = NSLocalizedString("RECOVERY_SEED_DISCRIPTION2", comment: "")
+        result.text = NSLocalizedString("SURROUNDINGS_WARNING", comment: "")
         result.adjustsFontSizeToFitWidth = true
         result.lineBreakMode = .byWordWrapping
         result.numberOfLines = 0
@@ -73,11 +76,14 @@ class NewAlertRecoverySeedVC: BaseVC {
     
     private lazy var nextButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Yes, I’m Safe :)", for: .normal)
+        button.setTitle(NSLocalizedString("YES_IM_SAFE", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
         button.titleLabel!.font = Fonts.regularOpenSans(ofSize: 14)
+        button.titleLabel?.numberOfLines = 0
+        button.titleLabel?.textAlignment = .center
+        button.contentEdgeInsets = UIEdgeInsets(top: 8, left: 16, bottom: 8, right: 16)
         button.setTitleColor(Colors.bothWhiteColor, for: .normal)
         button.addTarget(self, action: #selector(nextButtonTapped), for: .touchUpInside)
         return button
@@ -89,7 +95,7 @@ class NewAlertRecoverySeedVC: BaseVC {
 
         view.backgroundColor = Colors.cancelButtonBackgroundColor
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Recovery Seed"
+        self.title = NSLocalizedString("RECOVERY_SEED", comment: "")
         
         view.addSubview(backGroundView)
         backGroundView.addSubViews(iconImageView, importantLabel, label1, label2, label3, nextButton)
@@ -102,9 +108,12 @@ class NewAlertRecoverySeedVC: BaseVC {
             iconImageView.centerXAnchor.constraint(equalTo: backGroundView.centerXAnchor),
             importantLabel.topAnchor.constraint(equalTo: iconImageView.bottomAnchor, constant: 7),
             importantLabel.centerXAnchor.constraint(equalTo: backGroundView.centerXAnchor),
+            importantLabel.leadingAnchor.constraint(greaterThanOrEqualTo: backGroundView.leadingAnchor, constant: 21),
+            importantLabel.trailingAnchor.constraint(lessThanOrEqualTo: backGroundView.trailingAnchor, constant: -21),
             label1.topAnchor.constraint(equalTo: importantLabel.bottomAnchor, constant: 26),
-            label1.centerXAnchor.constraint(equalTo: backGroundView.centerXAnchor),
-            label2.topAnchor.constraint(equalTo: label1.bottomAnchor, constant: 0),
+            label1.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 21),
+            label1.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -21),
+            label2.topAnchor.constraint(equalTo: label1.bottomAnchor, constant: 6),
             label2.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 26),
             label2.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -21),
             label3.topAnchor.constraint(equalTo: label2.bottomAnchor, constant: 24),
@@ -113,8 +122,10 @@ class NewAlertRecoverySeedVC: BaseVC {
             nextButton.topAnchor.constraint(equalTo: label3.bottomAnchor, constant: 19),
             nextButton.centerXAnchor.constraint(equalTo: backGroundView.centerXAnchor),
             nextButton.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -42),
-            nextButton.heightAnchor.constraint(equalToConstant: 48),
-            nextButton.widthAnchor.constraint(equalToConstant: 180)
+            nextButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 48),
+            nextButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 180),
+            nextButton.leadingAnchor.constraint(greaterThanOrEqualTo: backGroundView.leadingAnchor, constant: 24),
+            nextButton.trailingAnchor.constraint(lessThanOrEqualTo: backGroundView.trailingAnchor, constant: -24)
             ])
     }
 

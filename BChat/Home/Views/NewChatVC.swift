@@ -9,14 +9,14 @@ class NewChatVC: BaseVC, UITextFieldDelegate {
         result.textColor = Colors.titleColor3
         result.font = Fonts.semiOpenSans(ofSize: 20)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "New"
+        result.text = NSLocalizedString("NEW", comment: "")
         return result
     }()
     
     private lazy var searchTextField: UITextField = {
         let result = UITextField()
         result.attributedPlaceholder = NSAttributedString(
-            string: "Search people and groups",
+            string: NSLocalizedString("SEARCH_PEOPLE_AND_GROUPS", comment: ""),
             attributes: [NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor]
         )
         result.font = Fonts.regularOpenSans(ofSize: 14)
@@ -26,7 +26,7 @@ class NewChatVC: BaseVC, UITextFieldDelegate {
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 0
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 17 + 16 + 10, height: 16))
@@ -40,13 +40,13 @@ class NewChatVC: BaseVC, UITextFieldDelegate {
         
         // Create an UIImageView and set its image for search icon
         let searchIconImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchIconImageView.frame = CGRect(x: 17, y: 0, width: 16, height: 16)
+        searchIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 10 : 17, y: 0, width: 16, height: 16)
         searchIconImageView.contentMode = .scaleAspectFit
         paddingViewLeft.addSubview(searchIconImageView)
         
         // Create an UIImageView for close icon initially hidden
         let closeIconImageView = UIImageView(image: UIImage(named: "ic_closeNew"))
-        closeIconImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 14)
+        closeIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 10 : 0, y: 0, width: 20, height: 14)
         closeIconImageView.contentMode = .scaleAspectFit
         closeIconImageView.tag = 1 // Set a tag to distinguish it from the search icon
         closeIconImageView.isHidden = true
@@ -105,7 +105,14 @@ class NewChatVC: BaseVC, UITextFieldDelegate {
         tableView.reloadData()
     }
     
-    var titleArray = ["New Chat", "Secret Group", "Social Group", "Note to Self", "Contact list", "Invite a friend"]
+    var titleArray = [
+        NSLocalizedString("NEW_CHAT", comment: ""),
+        NSLocalizedString("SECRET_GROUP", comment: ""),
+        NSLocalizedString("SOCIAL_GROUP", comment: ""),
+        NSLocalizedString("NOTE_TO_SELF", comment: ""),
+        NSLocalizedString("CONTACT_LIST", comment: ""),
+        NSLocalizedString("INVITE_A_FRIEND", comment: "")
+    ]
     var imageArray = ["new_chat", "scrt_grp", "social_grp", "ic_newNote", "", "ic_inviteFriend"]
     
     
@@ -115,7 +122,7 @@ class NewChatVC: BaseVC, UITextFieldDelegate {
         view.backgroundColor = Colors.mainBackGroundColor2
         
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "New"
+        self.title = NSLocalizedString("NEW", comment: "")
         
         view.addSubviews([ searchTextField])
         

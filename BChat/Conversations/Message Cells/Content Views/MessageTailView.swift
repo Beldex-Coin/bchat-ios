@@ -7,6 +7,11 @@ class LeftTriangleView: UIView {
 
     override func draw(_ rect: CGRect) {
         guard let context = UIGraphicsGetCurrentContext() else { return }
+        // Mirror the tail in right-to-left languages (the bubble sides are flipped)
+        if AppLocalization.isRTL {
+            context.translateBy(x: rect.width, y: 0)
+            context.scaleBy(x: -1, y: 1)
+        }
         
         // Define the points for the right triangle
         let topRight = CGPoint(x: rect.width, y: 0)
@@ -38,6 +43,11 @@ class RightTriangleView: UIView {
     
     override func draw(_ rect: CGRect) {
         guard let context = UIGraphicsGetCurrentContext() else { return }
+        // Mirror the tail in right-to-left languages (the bubble sides are flipped)
+        if AppLocalization.isRTL {
+            context.translateBy(x: rect.width, y: 0)
+            context.scaleBy(x: -1, y: 1)
+        }
         
         let topRight = CGPoint(x: 0, y: 0)
         let bottomRight = CGPoint(x: rect.width, y: rect.height)

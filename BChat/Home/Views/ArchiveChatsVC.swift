@@ -44,7 +44,7 @@ class ArchiveChatsVC: BaseVC {
         super.viewDidLoad()
         
         view.backgroundColor = Colors.mainBackGroundColor2
-        self.title = "Archived Chats"
+        self.title = NSLocalizedString("ARCHIVED_CHATS", comment: "")
         setUpTopCornerRadius()
         view.addSubview(infoLabel)
         NSLayoutConstraint.activate([
@@ -87,10 +87,34 @@ class ArchiveChatsVC: BaseVC {
         }
     }
     
+//    override func viewWillAppear(_ animated: Bool) {
+//        let status = SSKPreferences.keepChatArchive ? NSLocalizedString("ARCHIVE_STATUS_ARCHIVED", comment: "") : NSLocalizedString("ARCHIVE_STATUS_UNARCHIVED", comment: "")
+//        infoLabel.text = String(format: NSLocalizedString("ARCHIVE_INFO_FORMAT", comment: ""), status)
+//        reload()
+//    }
+    
     override func viewWillAppear(_ animated: Bool) {
-        let status = SSKPreferences.keepChatArchive ? "archived" : "unarchived"
-        infoLabel.text = "These chats stay \(status) when new messages are received. Tap to change"
+        super.viewWillAppear(animated)
+        let status = SSKPreferences.keepChatArchive ? NSLocalizedString("ARCHIVE_STATUS_ARCHIVED", comment: "") : NSLocalizedString("ARCHIVE_STATUS_UNARCHIVED", comment: "")
+        infoLabel.text = String(format: NSLocalizedString("ARCHIVE_INFO_FORMAT", comment: ""), status)
         reload()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // iOS 26: the full-width back swipe takes the same drag as the row swipe in Arabic
+        // (the Unarchive action is on the left, revealed by dragging left-to-right).
+        // The edge back swipe still works.
+        if #available(iOS 26.0, *), AppLocalization.isRTL {
+            navigationController?.interactiveContentPopGestureRecognizer?.isEnabled = false
+        }
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if #available(iOS 26.0, *) {
+            navigationController?.interactiveContentPopGestureRecognizer?.isEnabled = true
+        }
     }
     
     func thread(at index: Int) -> TSThread? {
@@ -189,12 +213,13 @@ extension ArchiveChatsVC: UITableViewDataSource, UITableViewDelegate {
         
         // UnArchive
         let isArchived = thread.isArchived
-        let unarchive = UIContextualAction(style: .destructive, title: "UnArchive", handler: { (action, view, success) in
+        let unarchive = UIContextualAction(style: .destructive, title: NSLocalizedString("ARCHIVE_UNARCHIVE", comment: ""), handler: { [weak self] (action, view, success) in
+            guard let self = self else { success(false); return }
             thread.isArchived = false
             thread.save()
             self.threadViewModelCache.removeValue(forKey: thread.uniqueId!)
-            tableView.reloadRows(at: [indexPath], with: .fade)
-            self.reload()
+            success(true)   // tell iOS the action finished so the swipe closes cleanly
+            self.reload()   // the row leaves the archived list
         })
         unarchive.backgroundColor = Colors.mainBackGroundColor2
         unarchive.image = UIImage(named: "ic_unarchive")

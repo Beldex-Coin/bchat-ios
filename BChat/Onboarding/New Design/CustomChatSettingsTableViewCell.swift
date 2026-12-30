@@ -23,7 +23,7 @@ class CustomChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -40,7 +40,7 @@ class CustomChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.chatSettingsGrayColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -70,11 +70,11 @@ class CustomChatSettingsTableViewCell: UITableViewCell {
     
     func setUPCellUI() {
         contentView.addSubViews(leftIconImageView, titleLabel, rightIconImageView, rightTitleLabel, rightSwitch)
-        titleLabel.text = "Search Conversation"
-        rightTitleLabel.text = "Default"
+        titleLabel.text = NSLocalizedString("CONVERSATION_SETTINGS_SEARCH", comment: "")
+        rightTitleLabel.text = NSLocalizedString("CHAT_SETTINGS_DEFAULT", comment: "")
         leftIconImageView.image = UIImage(named: "ic_search_setting")
         
-        rightIconImageView.image = UIImage(named: "chatSetting_rightArrow")?.withRenderingMode(.alwaysTemplate)
+        rightIconImageView.image = UIImage(named: "chatSetting_rightArrow")?.withRenderingMode(.alwaysTemplate).bchatFlippedIfRTL()
         rightIconImageView.tintColor = isLightMode ? UIColor(hex: 0x333333) :UIColor(hex: 0xEBEBEB)
 
         NSLayoutConstraint.activate([
@@ -84,7 +84,7 @@ class CustomChatSettingsTableViewCell: UITableViewCell {
             leftIconImageView.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
             titleLabel.leadingAnchor.constraint(equalTo: leftIconImageView.trailingAnchor, constant: 26),
             titleLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
-            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -63),
+            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -80),
             rightIconImageView.heightAnchor.constraint(equalToConstant: 25),
             rightIconImageView.widthAnchor.constraint(equalToConstant: 25),
             rightIconImageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -18),
@@ -124,7 +124,7 @@ class NotifyChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -134,7 +134,7 @@ class NotifyChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.chatSettingsGrayColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -172,7 +172,7 @@ class NotifyChatSettingsTableViewCell: UITableViewCell {
             leftIconImageView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 11),
             titleLabel.leadingAnchor.constraint(equalTo: leftIconImageView.trailingAnchor, constant: 26),
             titleLabel.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 10),
-            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -63),
+            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -80),
             rightSwitch.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             rightSwitch.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor),
             discriptionLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
@@ -207,7 +207,7 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -217,7 +217,7 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.chatSettingsGrayColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -269,9 +269,11 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
+        result.setContentCompressionResistancePriority(.required, for: .horizontal)
+        result.setContentHuggingPriority(.required, for: .horizontal)
         return result
     }()
     
@@ -279,7 +281,13 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.chatSettingsGrayColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .left : .right
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
+        result.lineBreakMode = .byTruncatingTail
+        result.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        result.setContentHuggingPriority(.defaultLow, for: .horizontal)
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -305,8 +313,8 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
         topView.addSubViews(leftIconImageView, titleLabel, discriptionLabel, rightSwitch)
         bottomView.addSubViews(leftIconImageViewForSlider, titleLabelForSlider, rightTitleLabelForSlider)
         leftIconImageViewForSlider.image = UIImage(named: "chatSetting_disSlider")
-        titleLabelForSlider.text = "Disappear"
-        rightTitleLabelForSlider.text = "after 1 day"
+        titleLabelForSlider.text = NSLocalizedString("CHAT_SETTINGS_DISAPPEAR", comment: "")
+        rightTitleLabelForSlider.text = NSLocalizedString("CHAT_SETTINGS_AFTER_1_DAY", comment: "")
         
         NSLayoutConstraint.activate([
             stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
@@ -320,7 +328,7 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
             
             titleLabel.leadingAnchor.constraint(equalTo: leftIconImageView.trailingAnchor, constant: 26),
             titleLabel.topAnchor.constraint(equalTo: topView.topAnchor, constant: 10),
-            titleLabel.trailingAnchor.constraint(equalTo: topView.trailingAnchor, constant: -63),
+            titleLabel.trailingAnchor.constraint(equalTo: topView.trailingAnchor, constant: -80),
             rightSwitch.trailingAnchor.constraint(equalTo: topView.trailingAnchor, constant: -20),
             rightSwitch.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor),
             discriptionLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
@@ -333,9 +341,10 @@ class DisappearingChatSettingsTableViewCell: UITableViewCell {
             leftIconImageViewForSlider.topAnchor.constraint(equalTo: bottomView.topAnchor, constant: 0),
             titleLabelForSlider.leadingAnchor.constraint(equalTo: leftIconImageViewForSlider.trailingAnchor, constant: 26),
             titleLabelForSlider.topAnchor.constraint(equalTo: bottomView.topAnchor, constant: 0),
-            titleLabelForSlider.trailingAnchor.constraint(equalTo: bottomView.trailingAnchor, constant: -70),
+            titleLabelForSlider.trailingAnchor.constraint(lessThanOrEqualTo: rightTitleLabelForSlider.leadingAnchor, constant: -12),
             rightTitleLabelForSlider.trailingAnchor.constraint(equalTo: bottomView.trailingAnchor, constant: -18),
             rightTitleLabelForSlider.centerYAnchor.constraint(equalTo: titleLabelForSlider.centerYAnchor),
+            rightTitleLabelForSlider.leadingAnchor.constraint(greaterThanOrEqualTo: titleLabelForSlider.trailingAnchor, constant: 12),
         ])
         
         if rightSwitch.isOn == true {

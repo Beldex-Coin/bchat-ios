@@ -21,7 +21,7 @@ class AboutBNSViewController: BaseVC {
         paragraphStyle.tabStops = [NSTextTab(textAlignment: .left, location: 20, options: [:])]
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.backgroundColor = .clear
         result.isEditable = false
@@ -34,7 +34,7 @@ class AboutBNSViewController: BaseVC {
 
         view.backgroundColor = Colors.setUpScreenBackgroundColor
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "About BNS"
+        self.title = NSLocalizedString("MY_ACCOUNT_ABOUT_BNS", comment: "")
         setUpTopCornerRadius()
         
         view.addSubview(backgroundView)
@@ -68,20 +68,36 @@ class AboutBNSViewController: BaseVC {
         
         let attributedString = NSMutableAttributedString()
         
-        let title = NSAttributedString(string: "BNS: Your Decentralized Identity in the Beldex Ecosystem\n\n", attributes: titleAttributes)
-        let subtitle = NSAttributedString(string: "BNS (Beldex Name Service) is your gateway to a seamless experience within the Beldex ecosystem. With BNS, you can create a unique, easy-to-remember name that links to your various Beldex identities.\n\n", attributes: normalAttributes)
-        let benefitsTitle = NSAttributedString(string: "Key Benefits:\n\n", attributes: titleAttributes)
+        let title_Lang = NSLocalizedString("MY_ACCOUNT_BNS_HEADLINE", comment: "")
+        let title = NSAttributedString(string: "\(title_Lang)\n", attributes: titleAttributes)
+        
+        let subtitle_Lang = NSLocalizedString("MY_ACCOUNT_BNS_HEADLINE_CONTENT", comment: "")
+        let subtitle = NSAttributedString(string: "\(subtitle_Lang)\n\n", attributes: normalAttributes)
+        let keyBenefits_Lang = NSLocalizedString("MY_ACCOUNT_KEY_BENEFITS", comment: "")
+        let benefitsTitle = NSAttributedString(string: "\(keyBenefits_Lang):\n\n", attributes: titleAttributes)
+        let unifiedTitle = NSLocalizedString("MY_ACCOUNT_UNIFIED_IDENTITY", comment: "")
+        let unified_content = NSLocalizedString("MY_ACCOUNT_UNIFIED_IDENTITY_CONTENT", comment: "")
+        let easeTitle = NSLocalizedString("MY_ACCOUNT_EASE_OF_USE", comment: "")
+        let easeContent = NSLocalizedString("MY_ACCOUNT_EASE_OF_USE_CONTENT", comment: "")
+        let badgeTitle = NSLocalizedString("MY_ACCOUNT_BADGE", comment: "")
+        let badgeContent = NSLocalizedString("MY_ACCOUNT_BADGE_CONTENT", comment: "")
         let benefits = NSAttributedString(string: """
-            \u{2022}  Unified Identity: Connect your BChat ID, Beldex Wallet Address, and BelNet ID to a single BNS name. This simplifies your interactions across the Beldex ecosystem.\n
-            \u{2022}  Ease of Use: Say goodbye to complicated alphanumeric strings. With your BNS name, messaging and transactions become straightforward and user-friendly.\n
-            \u{2022}  Badge of Trust: Link your BChat ID to your BNS name and complete the verification process to earn a BNS badge. This badge adds a layer of trust and recognition within the community.\n\n
+            \u{2022}  \(unifiedTitle): \(unified_content).\n
+            \u{2022}  \(easeTitle): \(easeTitle).\n
+            \u{2022}  \(badgeTitle): \(badgeContent).\n\n
             """, attributes: normalAttributes)
-        let pricingTitle = NSAttributedString(string: "Pricing: ", attributes: titleAttributes)
-        let pricing1 = NSAttributedString(string: "Users can register their BNS names for 1, 2, 5, and 10 years for as low as ", attributes: normalAttributes)
-        let pricing2 = NSAttributedString(string: "650 BDX, 1000 BDX, 2000 BDX, and 4000 BDX", attributes: titleAttributes)
-        let pricing3 = NSAttributedString(string: "respectively.\n\n", attributes: normalAttributes)
-        let privacyTitle = NSAttributedString(string: "Using BNS names enhances your privacy, security, and convenience. Whether you’re sending a message, making a transaction, or using decentralized services, your BNS name ensures a consistent and simplified experience.\n\n", attributes: normalAttributes)
-        let getStarted = NSAttributedString(string: "Get started with your BNS name today and enjoy the benefits of a decentralized identity across all your Beldex services!", attributes: normalAttributes)
+        let pricingTitle_Lang = NSLocalizedString("MY_ACCOUNT_PRICING", comment: "")
+        let pricing1_Lang = NSLocalizedString("MY_ACCOUNT_PRICING_1", comment: "")
+        let pricing2_Lang = NSLocalizedString("MY_ACCOUNT_PRICING_2", comment: "")
+        let pricing3_Lang = NSLocalizedString("MY_ACCOUNT_PRICING_3", comment: "")
+        let pricingTitle = NSAttributedString(string: "\(pricingTitle_Lang): ", attributes: titleAttributes)
+        let pricing1 = NSAttributedString(string: "\(pricing1_Lang)", attributes: normalAttributes)
+        let pricing2 = NSAttributedString(string: "\(pricing2_Lang)", attributes: titleAttributes)
+        let pricing3 = NSAttributedString(string: "\(pricing3_Lang).\n\n", attributes: normalAttributes)
+        let privacyTitle_Content = NSLocalizedString("MY_ACCOUNT_USING_BNS_CONTENT", comment: "")
+        let privacyTitle = NSAttributedString(string: "\(privacyTitle_Content).\n\n", attributes: normalAttributes)
+        let getStarted_Lang = NSLocalizedString("MY_ACCOUNT_USING_BNS_CONTENT", comment: "")
+        let getStarted = NSAttributedString(string: "\(getStarted_Lang)", attributes: normalAttributes)
         
         attributedString.append(title)
         attributedString.append(subtitle)

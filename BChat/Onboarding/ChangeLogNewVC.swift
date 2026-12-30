@@ -18,32 +18,45 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
         return result
     }()
     
-    var versionArray = ["1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.4.0", "1.4.1", "1.4.2", "1.4.4", "1.4.5", "1.5.0", "1.6.0", "1.6.1", "1.6.2", "1.7.0", "1.7.1", "1.7.2", "1.7.3", "1.7.4", "1.7.5", "1.7.6", "1.7.7"]
-    var descArray = ["\u{2022} Initial release\n\u{2022} Added changelog",
-                     "\u{2022} Message request implementation\n\u{2022} Link Preview will be turn on by default\n\u{2022} Add the images for SwipeActionsConfiguration",
-                     "\u{2022} Call Feature Added\n\u{2022} Blocked Contact list added\n\u{2022} Minor Bug Fixes",
-                     "\u{2022} Introduced Report issue feature\n\u{2022} Added support for inchat payment card\n\u{2022} Added font size customization for Chat\n\u{2022} BChat Font changed to standard font 'Open Sans' across all platforms\n\u{2022} User won't be allowed to call blocked contacts\n\u{2022} Fixed the block pop-up in the conversation screen for unblocked user\n\u{2022} Updated validation of seed for restore process\n\u{2022} Minor Bug Fixes",
-                     "\u{2022} Wallet Integration Beta release\n\u{2022} Introduced Address book of contacts in Wallet\n\u{2022} Improved UI and Content\n\u{2022} Minor Bug fixes",
-                     "\u{2022} Feature Pay as you chat\n\u{2022} Fix Crash issues in wallet\n\u{2022} Minor Bug fixes",
-                     "\u{2022} Update for Hardfork 18\n\u{2022} Minor bug fixes",
-                     "\u{2022} Minor bug fixes",
-                     "\u{2022} Fixed message delay issue\n\u{2022} Introduced BNS feature for starting new chat and sending funds\n\u{2022} Fixed missing payment ID details for integrated address transaction\n\u{2022} Updated Node list\n\u{2022} Minor Bug fixes",
-                     "\u{2022} New design implemented\n\u{2022} Minor bug fixes",
-                     "\u{2022} Revamped User experience \n\u{2022} User can link their BNS name and get verified badge \n\u{2022} Improved node connectivity for better synchronization \n\u{2022} Improved overall performance of the app \n\u{2022} Fixed minor issues in social group \n\u{2022} Minor bug fixes",
-                     "\u{2022} Added BNS feature to start new chats \n\u{2022} Updated App Content \n\u{2022} Minor bug fixes",
-                     "\u{2022} New design revamp \n\u{2022} Minor bug fixes",
-                     "\u{2022} Revamped User experience \n\u{2022} User can link their BNS name and get verified badge \n\u{2022} Improved node connectivity for better synchronization \n\u{2022} Improved overall performance of the app \n\u{2022} Improved search functionality in home screen \n\u{2022} User can block a user on message request \n\u{2022} Minor bug fixes",
-                     "\u{2022} Introducing emoji reaction feature \n\u{2022} Added message archive - unarchive functionality \n\u{2022} Updated secret group info \n\u{2022} User can swap the videos in video calls \n\u{2022} Fixes crash in calls \n\u{2022} Minor bug fixes",
-                     "\u{2022} Users can now share Media from any apps to BChat \n\u{2022} Introduced GIF Feature \n\u{2022} Fixed bugs in message request flow \n\u{2022} Fixed issues in chat screen \n\u{2022} Minor bug fixes",
-                     "\u{2022} Minor bug fixes",
-                     "\u{2022} Introduced share contact feature \n\u{2022} Introduced screenshot notify feature \n\u{2022} Minor bug fixes",
-                     "\u{2022} Minor bug fixes",
-                     "\u{2022} Update for Hardfork 20 \n\u{2022} Minor bug fixes",
-                     "\u{2022} Removed Wallet feature \n\u{2022} Minor bug fixes",
-                     "\u{2022} Minor bug fixes",
-                     "\u{2022} Introduced Text formatting feature \n\u{2022} Minor bug fixes",
-                     "\u{2022} Crash and ANR fixes \n\u{2022} Text-formatting bug fixes \n\u{2022} Minor bug fixes",
-                     "\u{2022} Minor bug fixes"]
+    var versionArray = ["1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.1", "1.3.2", "1.3.3", "1.4.0", "1.4.1", "1.4.2", "1.4.4", "1.4.5", "1.5.0", "1.6.0", "1.6.1", "1.6.2", "1.7.0", "1.7.1", "1.7.2", "1.7.3", "1.7.4", "1.7.5", "1.7.6", "1.7.7", "1.7.9"]
+    /// Localization keys for each version's bullet points (same order as versionArray)
+    var descKeys: [[String]] = [
+        ["CHANGELOG_ITEM_INITIAL_RELEASE", "CHANGELOG_ITEM_ADDED_CHANGELOG"],
+        ["CHANGELOG_ITEM_MESSAGE_REQUEST", "CHANGELOG_ITEM_LINK_PREVIEW_DEFAULT", "CHANGELOG_ITEM_SWIPE_IMAGES"],
+        ["CHANGELOG_ITEM_CALL_FEATURE", "CHANGELOG_ITEM_BLOCKED_CONTACTS_LIST", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_REPORT_ISSUE", "CHANGELOG_ITEM_INCHAT_PAYMENT_CARD", "CHANGELOG_ITEM_FONT_SIZE", "CHANGELOG_ITEM_FONT_OPEN_SANS", "CHANGELOG_ITEM_NO_CALL_BLOCKED", "CHANGELOG_ITEM_FIX_BLOCK_POPUP", "CHANGELOG_ITEM_SEED_VALIDATION", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_WALLET_BETA", "CHANGELOG_ITEM_WALLET_ADDRESS_BOOK", "CHANGELOG_ITEM_IMPROVED_UI_CONTENT", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_PAY_AS_YOU_CHAT", "CHANGELOG_ITEM_FIX_WALLET_CRASH", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_HARDFORK_18", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_FIX_MESSAGE_DELAY", "CHANGELOG_ITEM_BNS_NEW_CHAT_FUNDS", "CHANGELOG_ITEM_FIX_PAYMENT_ID", "CHANGELOG_ITEM_UPDATED_NODE_LIST", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_NEW_DESIGN", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_REVAMPED_UX", "CHANGELOG_ITEM_LINK_BNS_BADGE", "CHANGELOG_ITEM_NODE_CONNECTIVITY", "CHANGELOG_ITEM_OVERALL_PERFORMANCE", "CHANGELOG_ITEM_FIX_SOCIAL_GROUP", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_BNS_START_CHAT", "CHANGELOG_ITEM_UPDATED_APP_CONTENT", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_NEW_DESIGN_REVAMP", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_REVAMPED_UX", "CHANGELOG_ITEM_LINK_BNS_BADGE", "CHANGELOG_ITEM_NODE_CONNECTIVITY", "CHANGELOG_ITEM_OVERALL_PERFORMANCE", "CHANGELOG_ITEM_IMPROVED_SEARCH", "CHANGELOG_ITEM_BLOCK_ON_REQUEST", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_EMOJI_REACTION", "CHANGELOG_ITEM_ARCHIVE", "CHANGELOG_ITEM_SECRET_GROUP_INFO", "CHANGELOG_ITEM_SWAP_VIDEOS", "CHANGELOG_ITEM_FIX_CALL_CRASH", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_SHARE_MEDIA", "CHANGELOG_ITEM_GIF", "CHANGELOG_ITEM_FIX_REQUEST_FLOW", "CHANGELOG_ITEM_FIX_CHAT_SCREEN", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_SHARE_CONTACT", "CHANGELOG_ITEM_SCREENSHOT_NOTIFY", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_HARDFORK_20", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_REMOVED_WALLET", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_TEXT_FORMATTING", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_CRASH_ANR_FIXES", "CHANGELOG_ITEM_TEXT_FORMATTING_FIXES", "CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_MINOR_BUG_FIXES"],
+        ["CHANGELOG_ITEM_IMPROVED_PUSH_NOTIFICATIONS", "CHANGELOG_ITEM_SIX_DIGIT_PIN", "CHANGELOG_ITEM_MINOR_BUG_FIXES"]
+    ]
+    
+    /// Builds the localized bullet text for a version row
+    private func localizedDescription(at index: Int) -> String {
+        // Changelog content stays in English in every language (product decision)
+        let english = AppLanguage.manager.bundle(for: .english) ?? Bundle.main
+        return descKeys[index]
+            .map { "\u{2022} " + english.localizedString(forKey: $0, value: nil, table: nil) }
+            .joined(separator: "\n")
+    }
     var expandedRowArray = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
     
     
@@ -53,10 +66,12 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
         // Do any additional setup after loading the view.
         view.backgroundColor = Colors.viewBackgroundColorNew
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Changelog"
+        self.title = NSLocalizedString("CHANGELOG", comment: "")
         setUpTopCornerRadius()
         
         view.addSubview(tableView)
+        view.semanticContentAttribute = .forceLeftToRight
+        tableView.semanticContentAttribute = .forceLeftToRight
         NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: view.topAnchor, constant: 10),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0),
@@ -85,7 +100,20 @@ class ChangeLogNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate{
             let logoImage = isLightMode ? "ic_dropdown_changelog_black" : "ic_dropdown_arrowNew"
             cell.expandArrowImage.image = UIImage(named: logoImage)
             cell.titleLabel.text = versionArray[indexPath.row]
-            cell.subTitleLabel.text = descArray[indexPath.row]
+            // Always English and left-to-right, even in Arabic: set the direction on the text itself,
+            // because the label's paragraph style would otherwise follow the app language.
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.alignment = .left
+            paragraph.baseWritingDirection = .leftToRight
+            paragraph.paragraphSpacingBefore = 10
+            cell.subTitleLabel.attributedText = NSAttributedString(
+                string: localizedDescription(at: indexPath.row),
+                attributes: [
+                    .paragraphStyle: paragraph,
+                    .font: cell.subTitleLabel.font as Any,
+                    .foregroundColor: cell.subTitleLabel.textColor as Any
+                ]
+            )
             cell.expandArrowImage.tag = indexPath.row
             let tapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(expandArrowTapped(_:)))
             cell.expandArrowImage.addGestureRecognizer(tapGestureRecognizer)
@@ -163,6 +191,7 @@ class ChangeLogTableCell: UITableViewCell {
         result.textColor = Colors.aboutContentLabelColor
         result.font = Fonts.boldOpenSans(ofSize: 18)
         result.textAlignment = .left
+        result.semanticContentAttribute = .forceLeftToRight
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -172,27 +201,30 @@ class ChangeLogTableCell: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         // Add subviews to the cell
+        semanticContentAttribute = .forceLeftToRight
+        contentView.semanticContentAttribute = .forceLeftToRight
         contentView.addSubview(backGroundView)
         backGroundView.addSubview(circularView)
         backGroundView.addSubview(titleLabel)
         backGroundView.addSubview(arrowImage)
         
+        // Changelog stays left-to-right in every language: physical left/right anchors, not leading/trailing
         NSLayoutConstraint.activate([
             backGroundView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 5),
-            backGroundView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 10),
+            backGroundView.leftAnchor.constraint(equalTo: contentView.leftAnchor, constant: 10),
             backGroundView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -5),
-            backGroundView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -10),
+            backGroundView.rightAnchor.constraint(equalTo: contentView.rightAnchor, constant: -10),
             circularView.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 25),
             circularView.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -25),
-            circularView.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 15),
+            circularView.leftAnchor.constraint(equalTo: backGroundView.leftAnchor, constant: 15),
             circularView.widthAnchor.constraint(equalToConstant: 8),
             circularView.heightAnchor.constraint(equalToConstant: 8),
             circularView.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
-            titleLabel.leadingAnchor.constraint(equalTo: circularView.trailingAnchor, constant: 20),
+            titleLabel.leftAnchor.constraint(equalTo: circularView.rightAnchor, constant: 20),
             titleLabel.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
             arrowImage.widthAnchor.constraint(equalToConstant: 22),
             arrowImage.heightAnchor.constraint(equalToConstant: 22),
-            arrowImage.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -14),
+            arrowImage.rightAnchor.constraint(equalTo: backGroundView.rightAnchor, constant: -14),
             arrowImage.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
         ])
     }
@@ -233,6 +265,7 @@ class ChangeLogTableCell2: UITableViewCell {
         result.textColor = Colors.aboutContentLabelColor
         result.font = Fonts.boldOpenSans(ofSize: 18)
         result.textAlignment = .left
+        result.semanticContentAttribute = .forceLeftToRight
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -241,6 +274,7 @@ class ChangeLogTableCell2: UITableViewCell {
         result.textColor = Colors.aboutContentLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 16)
         result.textAlignment = .left
+        result.semanticContentAttribute = .forceLeftToRight
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         // Set up attributed text with space before the text
@@ -261,30 +295,33 @@ class ChangeLogTableCell2: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         // Add subviews to the cell
+        semanticContentAttribute = .forceLeftToRight
+        contentView.semanticContentAttribute = .forceLeftToRight
         contentView.addSubview(backGroundView)
         backGroundView.addSubview(circularView)
         backGroundView.addSubview(titleLabel)
         backGroundView.addSubview(expandArrowImage)
         backGroundView.addSubview(subTitleLabel)
         
+        // Changelog stays left-to-right in every language: physical left/right anchors, not leading/trailing
         NSLayoutConstraint.activate([
             backGroundView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 5),
-            backGroundView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 10),
+            backGroundView.leftAnchor.constraint(equalTo: contentView.leftAnchor, constant: 10),
             backGroundView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -5),
-            backGroundView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -10),
+            backGroundView.rightAnchor.constraint(equalTo: contentView.rightAnchor, constant: -10),
             circularView.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 25),
-            circularView.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 15),
+            circularView.leftAnchor.constraint(equalTo: backGroundView.leftAnchor, constant: 15),
             circularView.widthAnchor.constraint(equalToConstant: 8),
             circularView.heightAnchor.constraint(equalToConstant: 8),
-            titleLabel.leadingAnchor.constraint(equalTo: circularView.trailingAnchor, constant: 20),
+            titleLabel.leftAnchor.constraint(equalTo: circularView.rightAnchor, constant: 20),
             titleLabel.centerYAnchor.constraint(equalTo: circularView.centerYAnchor),
             expandArrowImage.widthAnchor.constraint(equalToConstant: 22),
             expandArrowImage.heightAnchor.constraint(equalToConstant: 22),
-            expandArrowImage.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -14),
+            expandArrowImage.rightAnchor.constraint(equalTo: backGroundView.rightAnchor, constant: -14),
             expandArrowImage.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 18),
             subTitleLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 12),
-            subTitleLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
-            subTitleLabel.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -18),
+            subTitleLabel.leftAnchor.constraint(equalTo: titleLabel.leftAnchor),
+            subTitleLabel.rightAnchor.constraint(equalTo: backGroundView.rightAnchor, constant: -18),
             subTitleLabel.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -25),
             
         ])

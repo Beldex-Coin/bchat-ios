@@ -66,7 +66,7 @@ class PinViewController: BaseVC {
     
     private lazy var nextButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Next", for: .normal)
+        button.setTitle(NSLocalizedString("NEXT", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
@@ -289,23 +289,23 @@ class PinViewController: BaseVC {
         switch flowStep {
         case .createPin:
             flowStep = .createPin
-            title = "Create Password"
-            pinLabel.text = "Enter your PIN"
+            title = NSLocalizedString("CREATE_PASSWORD", comment: "")
+            pinLabel.text = NSLocalizedString("ENTER_PIN", comment: "")
             selectedPinLength = .four
             setPinLengthToggleVisible(true)
             
         case .enterNewPin:
             flowStep = .enterOldPin
-            title = "Change Password"
-            pinLabel.text = "Enter Old PIN"
+            title = NSLocalizedString("CHANGE_PASSWORD", comment: "")
+            pinLabel.text = NSLocalizedString("ENTER_OLD_PIN", comment: "")
             selectedPinLength = storedPinLength()
             setPinLengthToggleVisible(false)
             
         case .verifyPin:
             flowStep = .verifyPin
-            title = "Verify PIN"
+            title = NSLocalizedString("VERIFY_PIN", comment: "")
             selectedPinLength = storedPinLength()
-            pinLabel.text = "Enter your \(pinLength) digit PIN"
+            pinLabel.text = String(format: NSLocalizedString("ENTER_N_DIGIT_PIN", comment: ""), Int32(pinLength))
             setPinLengthToggleVisible(false)
             
         case .enterOldPin, .confirmNewPin, .confirmCreatePin:
@@ -328,7 +328,7 @@ class PinViewController: BaseVC {
     }
     
     private func updatePinLengthToggleTitle() {
-        pinLengthToggleButton.setTitle("\(selectedPinLength.other.rawValue) Digit PIN →", for: .normal)
+        pinLengthToggleButton.setTitle(String(format: NSLocalizedString("PIN_LENGTH_TOGGLE_FORMAT", comment: ""), Int32(selectedPinLength.other.rawValue)), for: .normal)
     }
     
     /// Returns the user to the "enter a new PIN" step with the length toggle available again.
@@ -407,7 +407,7 @@ class PinViewController: BaseVC {
         case .enterNewPin:
             firstPinEntry = currentPin
             flowStep = .confirmNewPin
-            pinLabel.text = "Re-enter your PIN"
+            pinLabel.text = NSLocalizedString("RE_ENTER_PIN", comment: "")
             setPinLengthToggleVisible(false)   // length is locked once the first entry is captured
             resetPinUI()
             
@@ -417,7 +417,7 @@ class PinViewController: BaseVC {
         case .createPin:
             firstPinEntry = currentPin
             flowStep = .confirmCreatePin
-            pinLabel.text = "Re-enter your PIN"
+            pinLabel.text = NSLocalizedString("RE_ENTER_PIN", comment: "")
             setPinLengthToggleVisible(false)
             resetPinUI()
             
@@ -441,7 +441,7 @@ class PinViewController: BaseVC {
         if currentPin == SaveUserDefaultsData.BChatPassword {
             gotoSeedView()
         } else {
-            showErrorMessage(Alert.Alert_BChat_Enter_Pin_Message2)
+            showErrorMessage(NSLocalizedString(Alert.Alert_BChat_Enter_Pin_Message2, comment: ""))
             resetPinUI()
         }
     }
@@ -450,9 +450,9 @@ class PinViewController: BaseVC {
     private func validateOldPin() {
         if currentPin == SaveUserDefaultsData.BChatPassword {
             selectedPinLength = .four   // new PIN starts at 4; the user may switch to 6
-            restartNewPinEntry(step: .enterNewPin, labelText: "Enter New PIN")
+            restartNewPinEntry(step: .enterNewPin, labelText: NSLocalizedString("ENTER_NEW_PIN", comment: ""))
         } else {
-            showErrorMessage(Alert.Alert_BChat_Enter_Pin_Message2)
+            showErrorMessage(NSLocalizedString(Alert.Alert_BChat_Enter_Pin_Message2, comment: ""))
             resetPinUI()
         }
     }
@@ -462,17 +462,17 @@ class PinViewController: BaseVC {
         guard let firstPin = firstPinEntry else { return }
         
         if currentPin == SaveUserDefaultsData.BChatPassword {
-            showErrorMessage("New password should not be same as old password.")
-            restartNewPinEntry(step: .enterNewPin, labelText: "Enter New PIN")
+            showErrorMessage(NSLocalizedString("NEW_PASSWORD_NOT_SAME", comment: ""))
+            restartNewPinEntry(step: .enterNewPin, labelText: NSLocalizedString("ENTER_NEW_PIN", comment: ""))
             return
         }
         
         if currentPin == firstPin {
             SaveUserDefaultsData.BChatPassword = currentPin
-            showConfirmationModal("Your password has been changed successfully!")
+            showConfirmationModal(NSLocalizedString("PASSWORD_CHANGED_SUCCESSFULLY", comment: ""))
         } else {
-            showErrorMessage("PIN do not match.")
-            restartNewPinEntry(step: .enterNewPin, labelText: "Enter New PIN")
+            showErrorMessage(NSLocalizedString("PASSWORD_DOES_NOT_MATCH", comment: ""))
+            restartNewPinEntry(step: .enterNewPin, labelText: NSLocalizedString("ENTER_NEW_PIN", comment: ""))
         }
     }
     
@@ -482,7 +482,7 @@ class PinViewController: BaseVC {
         
         if currentPin == firstPin {
             SaveUserDefaultsData.BChatPassword = currentPin
-            showConfirmationModal("Your password has been set up successfully!")
+            showConfirmationModal(NSLocalizedString("PIN_SETUP_SUCCESS", comment: ""))
             
             switch createPinDestination {
             case .restoreSeed:
@@ -491,8 +491,8 @@ class PinViewController: BaseVC {
                 gotoHome()
             }
         } else {
-            showErrorMessage("PIN do not match.")
-            restartNewPinEntry(step: .createPin, labelText: "Enter your PIN")
+            showErrorMessage(NSLocalizedString("PASSWORD_DOES_NOT_MATCH", comment: ""))
+            restartNewPinEntry(step: .createPin, labelText: NSLocalizedString("ENTER_PIN", comment: ""))
         }
     }
     
@@ -529,7 +529,7 @@ class PinViewController: BaseVC {
     
     // Show error msg
     private func showErrorMessage(_ message: String) {
-        _ = CustomAlertController.alert(title: Alert.Alert_BChat_title, message: String(format: message) , acceptMessage:NSLocalizedString(Alert.Alert_BChat_Ok, comment: "") , acceptBlock: { })
+        _ = CustomAlertController.alert(title: NSLocalizedString(Alert.Alert_BChat_title, comment: ""), message: String(format: message) , acceptMessage:NSLocalizedString(Alert.Alert_BChat_Ok, comment: "") , acceptBlock: { })
     }
     
     // Show confirmation modal
@@ -541,7 +541,7 @@ class PinViewController: BaseVC {
                 body: .text(""),
                 showCondition: .disabled,
                 confirmEnabled: false,
-                cancelTitle: "OK",
+                cancelTitle: NSLocalizedString("OK", comment: ""),
                 cancelEnabled: true,
                 onConfirm: { _ in
                 }, dismissHandler: {

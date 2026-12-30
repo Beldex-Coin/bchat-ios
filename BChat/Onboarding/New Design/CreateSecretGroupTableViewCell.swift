@@ -56,7 +56,7 @@ class CreateSecretGroupTableViewCell: UITableViewCell {
        let result = UILabel()
         result.textColor = Colors.titleColor3
        result.font = Fonts.regularOpenSans(ofSize: 16)
-       result.textAlignment = .left
+       result.textAlignment = .natural
        result.translatesAutoresizingMaskIntoConstraints = false
        return result
    }()

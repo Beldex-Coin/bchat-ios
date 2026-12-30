@@ -37,7 +37,7 @@ final class TypingIndicatorCell : MessageCell {
         super.setUpViewHierarchy()
         // Bubble view
         addSubview(bubbleView)
-        bubbleView.pin(.left, to: .left, of: self, withInset: VisibleMessageCell.contactThreadHSpacing)
+        bubbleView.pin(.leading, to: .leading, of: self, withInset: VisibleMessageCell.contactThreadHSpacing)
         bubbleView.pin(.top, to: .top, of: self, withInset: 1)
         // Typing indicator view
         bubbleView.addSubview(typingIndicatorView)

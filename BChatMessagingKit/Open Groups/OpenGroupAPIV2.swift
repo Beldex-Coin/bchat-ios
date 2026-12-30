@@ -55,11 +55,11 @@ public final class OpenGroupAPIV2 : NSObject {
         
         public var errorDescription: String? {
             switch self {
-            case .generic: return "An error occurred."
-            case .parsingFailed: return "Invalid response."
+            case .generic: return NSLocalizedString("ERROR_AN_ERROR_OCCURRED", comment: "")
+            case .parsingFailed: return NSLocalizedString("ERROR_INVALID_RESPONSE", comment: "")
             case .decryptionFailed: return "Couldn't decrypt response."
             case .signingFailed: return "Couldn't sign message."
-            case .invalidURL: return "Invalid URL."
+            case .invalidURL: return NSLocalizedString("ERROR_INVALID_URL", comment: "")
             case .noPublicKey: return "Couldn't find server public key."
             }
         }

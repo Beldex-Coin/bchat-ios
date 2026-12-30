@@ -93,9 +93,9 @@ final class ContactView : UIView {
         }()
         
         addSubview(backGroundView)
-        backGroundView.pin(.right, to: .right, of: self, withInset: -6)
+        backGroundView.pin(.trailing, to: .trailing, of: self, withInset: -6)
         backGroundView.pin(.top, to: .top, of: self, withInset: 6)
-        backGroundView.pin(.left, to: .left, of: self, withInset: 6)
+        backGroundView.pin(.leading, to: .leading, of: self, withInset: 6)
         backGroundView.pin(.bottom, to: .bottom, of: self, withInset: 0)
         backGroundView.set(.width, to: (UIScreen.main.bounds.width / 2) + 50 )
         
@@ -106,24 +106,24 @@ final class ContactView : UIView {
         
         backGroundView.addSubViews([contactImageView, contactVerifiedImageView, profileImageView, verifiedImageView, contactNameLabel, contactIconImageView, addressLabel])
         profileImageView.pin(.top, to: .top, of: backGroundView, withInset: 10)
-        profileImageView.pin(.right, to: .right, of: backGroundView, withInset: -10)
+        profileImageView.pin(.trailing, to: .trailing, of: backGroundView, withInset: -10)
         profileImageView.pin(.bottom, to: .bottom, of: backGroundView, withInset: -10)
         
         contactImageView.pin(.top, to: .top, of: backGroundView, withInset: 8)
-        contactImageView.pin(.right, to: .right, of: backGroundView, withInset: -5)
+        contactImageView.pin(.trailing, to: .trailing, of: backGroundView, withInset: -5)
         
         contactNameLabel.pin(.top, to: .top, of: backGroundView, withInset: 11)
-        contactNameLabel.pin(.left, to: .left, of: contactIconImageView, withInset: 16)
-        contactNameLabel.pin(.right, to: .left, of: profileImageView, withInset: -16)
+        contactNameLabel.pin(.leading, to: .leading, of: contactIconImageView, withInset: 16)
+        contactNameLabel.pin(.trailing, to: .leading, of: profileImageView, withInset: -16)
     
         contactIconImageView.pin(.top, to: .top, of: contactNameLabel, withInset: 3)
-        contactIconImageView.pin(.left, to: .left, of: backGroundView, withInset: 13)
+        contactIconImageView.pin(.leading, to: .leading, of: backGroundView, withInset: 13)
         
         addressLabel.pin(.top, to: .bottom, of: contactNameLabel, withInset: 4)
-        addressLabel.pin(.left, to: .left, of: backGroundView, withInset: 13)
-        addressLabel.pin(.left, to: .right, of: contactIconImageView, withInset: 4)
+        addressLabel.pin(.leading, to: .leading, of: backGroundView, withInset: 13)
+        addressLabel.pin(.leading, to: .trailing, of: contactIconImageView, withInset: 4)
         addressLabel.pin(.bottom, to: .bottom, of: backGroundView, withInset: -10)
-        addressLabel.pin(.right, to: .left, of: profileImageView, withInset: -16)
+        addressLabel.pin(.trailing, to: .leading, of: profileImageView, withInset: -16)
         
         verifiedImageView.pin(.trailing, to: .trailing, of: profileImageView, withInset: 2)
         verifiedImageView.pin(.bottom, to: .bottom, of: profileImageView, withInset: 3)

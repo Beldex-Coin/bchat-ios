@@ -47,11 +47,11 @@ public enum Mnemonic {
         
         public var errorDescription: String? {
             switch self {
-            case .generic: return NSLocalizedString("Something went wrong. Please check your recovery phrase and try again.", comment: "")
-            case .inputTooShort: return NSLocalizedString("Looks like you didn't enter enough words. Please check your recovery phrase and try again.", comment: "")
-            case .missingLastWord: return NSLocalizedString("You seem to be missing the last word of your recovery phrase. Please check what you entered and try again.", comment: "")
-            case .invalidWord: return NSLocalizedString("There appears to be an invalid word in your recovery phrase. Please check what you entered and try again.", comment: "")
-            case .verificationFailed: return NSLocalizedString("Your recovery phrase couldn't be verified. Please check what you entered and try again.", comment: "")
+            case .generic: return NSLocalizedString("MNEMONIC_ERROR_GENERIC", comment: "")
+            case .inputTooShort: return NSLocalizedString("MNEMONIC_ERROR_INPUT_TOO_SHORT", comment: "")
+            case .missingLastWord: return NSLocalizedString("MNEMONIC_ERROR_MISSING_LAST_WORD", comment: "")
+            case .invalidWord: return NSLocalizedString("MNEMONIC_ERROR_INVALID_WORD", comment: "")
+            case .verificationFailed: return NSLocalizedString("MNEMONIC_ERROR_VERIFICATION_FAILED", comment: "")
             }
         }
     }

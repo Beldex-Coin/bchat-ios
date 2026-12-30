@@ -27,26 +27,26 @@ class UserInfoPopUp: BaseVC {
     
     private lazy var messageButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Message to ", for: .normal)
+        button.setTitle(NSLocalizedString("MESSAGE_TO", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = .clear
         button.titleLabel!.font = Fonts.regularOpenSans(ofSize: 18)
         button.setTitleColor(Colors.titleColor, for: .normal)
-        button.contentHorizontalAlignment = .left
+        button.contentHorizontalAlignment = .leading // left in English, right in Arabic
         button.addTarget(self, action: #selector(messageButtonTapped), for: .touchUpInside)
         return button
     }()
     
     private lazy var copyButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Copy BChat ID", for: .normal)
+        button.setTitle(NSLocalizedString("COPY_BCHAT_ID", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = .clear
         button.titleLabel!.font = Fonts.regularOpenSans(ofSize: 18)
         button.setTitleColor(Colors.titleColor, for: .normal)
-        button.contentHorizontalAlignment = .left
+        button.contentHorizontalAlignment = .leading // left in English, right in Arabic
         button.addTarget(self, action: #selector(copyButtonTapped), for: .touchUpInside)
         return button
     }()
@@ -92,7 +92,7 @@ class UserInfoPopUp: BaseVC {
             
         ])
         
-        messageButton.setTitle("Message to \(name ?? "")", for: .normal)
+        messageButton.setTitle(NSLocalizedString("MESSAGE_TO", comment: "") + " " + "\(name ?? "")" , for: .normal)
         
     }
     
@@ -126,7 +126,7 @@ class UserInfoPopUp: BaseVC {
     
     @objc private func copyButtonTapped(_ sender: UIButton) {
         UIPasteboard.general.string = thread!.contactBChatID()
-        let toast = UIAlertController(title: nil, message: "Your BChat ID copied to clipboard", preferredStyle: .alert)
+        let toast = UIAlertController(title: nil, message: NSLocalizedString("BCHAT_ID_COPIED_NEW", comment: ""), preferredStyle: .alert)
         present(toast, animated: true)
         
         let duration = Int(1.0)

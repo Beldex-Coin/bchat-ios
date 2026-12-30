@@ -406,47 +406,15 @@ public class AttachmentApprovalViewController: UIPageViewController, UIPageViewC
                 self?.navigationController?.popViewController(animated: true)
             }
 
-            // Nudge closer to the left edge to match default back button item.
-            let kExtraLeftPadding: CGFloat = isRTL ? +0 : -8
-
-            // Give some extra hit area to the back button. This is a little smaller
-            // than the default back button, but makes sense for our left aligned title
-            // view in the MessagesViewController
-            let kExtraRightPadding: CGFloat = isRTL ? -0 : +10
-
-            // Extra hit area above/below
-            let kExtraHeightPadding: CGFloat = 4
-
-            // Matching the default backbutton placement is tricky.
-            // We can't just adjust the imageEdgeInsets on a UIBarButtonItem directly,
-            // so we adjust the imageEdgeInsets on a UIButton, then wrap that
-            // in a UIBarButtonItem.
-
-            backButton.contentHorizontalAlignment = .left
-
-            // Default back button is 1.5 pixel lower than our extracted image.
-            let kTopInsetPadding: CGFloat = 1.5
-            backButton.imageEdgeInsets = UIEdgeInsets(
-                top: kTopInsetPadding,
-                left: kExtraLeftPadding,
-                bottom: 0,
-                right: 0
-            )
-
-            var backImageSize = CGSize.zero
-            if let backImage = UIImage(named: imageName) {
-                backImageSize = backImage.size
-            }
-            else {
-                owsFailDebug("Missing backImage.")
-            }
-            backButton.frame = CGRect(
-                origin: .zero,
-                size: CGSize(
-                    width: backImageSize.width + kExtraRightPadding,
-                    height: backImageSize.height + kExtraHeightPadding
-                )
-            )
+            // Centre the arrow in a standard 44 x 44 pt button.
+            // (The old left nudge / left alignment pushed the arrow off-centre
+            // inside the round glass background that iOS 26 adds to bar buttons.)
+            backButton.contentHorizontalAlignment = .center
+            backButton.contentVerticalAlignment = .center
+            backButton.imageEdgeInsets = .zero
+            backButton.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
+            backButton.widthAnchor.constraint(equalToConstant: 44).isActive = true
+            backButton.heightAnchor.constraint(equalToConstant: 44).isActive = true
 
             // Note: using a custom leftBarButtonItem breaks the interactive pop gesture.
             navigationItem.leftBarButtonItem = UIBarButtonItem(customView: backButton)

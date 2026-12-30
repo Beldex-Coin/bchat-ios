@@ -167,15 +167,18 @@ NSString *const ReportedApplicationStateDidChangeNotification = @"ReportedApplic
 
 - (BOOL)isRTL
 {
-    // FIXME: We should try to remove this as we've had to add a hack to ensure the first call to this runs on the main thread
-    static BOOL isRTL = NO;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        isRTL = [[UIApplication sharedApplication] userInterfaceLayoutDirection]
-            == UIUserInterfaceLayoutDirectionRightToLeft;
-    });
-    return isRTL;
+//    // FIXME: We should try to remove this as we've had to add a hack to ensure the first call to this runs on the main thread
+//    static BOOL isRTL = NO;
+//    static dispatch_once_t onceToken;
+//    dispatch_once(&onceToken, ^{
+//        isRTL = [[UIApplication sharedApplication] userInterfaceLayoutDirection]
+//            == UIUserInterfaceLayoutDirectionRightToLeft;
+//    });
+//    return isRTL;
+    // Replaced with below. // Follows the language chosen inside the app, not the iOS device language
+    return [AppLocalization isRTL];
 }
+
 
 - (void)setStatusBarHidden:(BOOL)isHidden animated:(BOOL)isAnimated
 {

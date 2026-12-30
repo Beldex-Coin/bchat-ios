@@ -212,7 +212,7 @@ typedef void (^ProfileManagerFailureBlock)(NSError *error);
                 }
             }
         }
-        failureBlock(OWSErrorWithCodeDescription(OWSErrorCodeAvatarWriteFailed, @"Avatar write failed."));
+        failureBlock(OWSErrorWithCodeDescription(OWSErrorCodeAvatarWriteFailed, NSLocalizedString(@"ERROR_AVATAR_WRITE_FAILED", @"")));
     });
 }
 

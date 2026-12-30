@@ -23,13 +23,29 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         return result
     }()
     
-    let sectionNames = ["App Access", "Communication"]
+    let sectionNames = [NSLocalizedString("APP_ACCESS", comment: ""), NSLocalizedString("COMMUNICATION", comment: "")]
     
-    var appAccessTitleArray = ["Screen Lock","Disable Preview in app switcher"]
-    var appAccessDescArray = ["Require Touch ID, Face ID or your device passcode to unlock BChat’s screen. You can still receive notifications when Screen Lock is enabled. Use BChat’s notification settings to customise the information displayed in notifications.","Prevent BChat previews from appearing in the app switcher."]
+    var appAccessTitleArray = [NSLocalizedString("SETTINGS_SCREEN_LOCK_TITLE", comment: ""), NSLocalizedString("SETTINGS_DISABLE_PREVIEW_APP_SWITCHER", comment: "")]
+    var appAccessDescArray = [NSLocalizedString("SETTINGS_SCREEN_LOCK_DESCRIPTION", comment: ""), NSLocalizedString("SETTINGS_DISABLE_PREVIEW_APP_SWITCHER_DESCRIPTION", comment: "")]
     
-    var communicationTitleArray = ["Read receipts","Type indicators","Send link previews","Voice and video calls","Onion Routing","Keep chats archived","Clear conversation History"]
-    var communicationDescArray = ["if read receipts are disabled, you won’t be able to see read receipts from others","if typing indicators are disabled, you won’t be able to see typing indicators from others.","Previews are supported for imgur, instagram, pinterest, Reddit, and Youtube links.","Allow access to accept voice and video calls from other users.", "If enabled, onion routing will be used to deliver your messages", "Archived chats will remain archived when you receive a new message", ""]
+    var communicationTitleArray = [
+        NSLocalizedString("READ_RECEIPTS", comment: ""),
+        NSLocalizedString("TYPING_INDICATORS", comment: ""),
+        NSLocalizedString("SEND_LINK_PREVIEWS", comment: ""),
+        NSLocalizedString("VOICE_VIDEO_CALLS", comment: ""),
+        NSLocalizedString("ONION_ROUTING", comment: ""),
+        NSLocalizedString("KEEP_CHATS_ARCHIVED", comment: ""),
+        NSLocalizedString("CLEAR_CONVERSATION_HISTORY", comment: "")
+    ]
+    var communicationDescArray = [
+        NSLocalizedString("READ_RECEIPTS_DESCRIPTION", comment: ""),
+        NSLocalizedString("TYPING_INDICATORS_DESCRIPTION", comment: ""),
+        NSLocalizedString("LINK_PREVIEWS_DESCRIPTION", comment: ""),
+        NSLocalizedString("VOICE_VIDEO_CALLS_DESCRIPTION", comment: ""),
+        NSLocalizedString("ONION_ROUTING_DESCRIPTION", comment: ""),
+        NSLocalizedString("KEEP_CHATS_ARCHIVED_DESCRIPTION", comment: ""),
+        ""
+    ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -38,7 +54,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         
         view.backgroundColor = Colors.viewBackgroundColorNew
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Settings"
+        self.title = NSLocalizedString("SETTINGS", comment: "")
         
         NotificationCenter.default.addObserver(self, selector: #selector(handleCallPermissionCancelTapped), name: .reloadSettingScreenTableNotification, object: nil)
         
@@ -89,8 +105,8 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
                 cell.backgroundColor = .clear
                 cell.selectionStyle = .none
                 cell.resultTitleLabel.isHidden = true
-                cell.titleLabel.text = "Screen Lock"
-                cell.titleDescriptionLabel.text = "Require Touch ID, Face ID or your device passcode to unlock BChat’s screen. You can still receive notifications when Screen Lock is enabled. Use BChat’s notification settings to customise the information displayed in notifications."
+                cell.titleLabel.text = NSLocalizedString("SETTINGS_SCREEN_LOCK_TITLE", comment: "")
+                cell.titleDescriptionLabel.text = NSLocalizedString("SETTINGS_SCREEN_LOCK_DESCRIPTION", comment: "")
                 let logoImage = isLightMode ? "ic_screenLock_dark" : "ic_Screen_securityNew"
                 cell.logoImage.image = UIImage(named: logoImage)
                 //screen Lock
@@ -122,8 +138,8 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
                 cell.backgroundColor = .clear
                 cell.selectionStyle = .none
                 cell.resultTitleLabel.isHidden = true
-                cell.titleLabel.text = "Disable Preview in app switcher"
-                cell.titleDescriptionLabel.text = "Prevent BChat previews from appearing in the app switcher."
+                cell.titleLabel.text = NSLocalizedString("SETTINGS_DISABLE_PREVIEW_APP_SWITCHER", comment: "")
+                cell.titleDescriptionLabel.text = NSLocalizedString("SETTINGS_DISABLE_PREVIEW_APP_SWITCHER_DESCRIPTION", comment: "")
                 let logoImage = isLightMode ? "ic_Disable_preview_dark" : "ic_Disable_preview_white"
                 cell.logoImage.image = UIImage(named: logoImage)
                 //disable Preview in App Switcher
@@ -264,7 +280,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
                     }
                     alert.addAction(action)
                 }
-                let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: "Cancel button title"),
+                let cancelAction = UIAlertAction(title: NSLocalizedString("CANCEL", comment: "Cancel button title"),
                                                  style: .cancel,
                                                  handler: nil)
                 alert.addAction(cancelAction)
@@ -292,7 +308,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
             if indexPath.row == 6 { // Clear Conversation History
                 let alert = UIAlertController(
                     title: nil,
-                    message: NSLocalizedString("Are you sure? This cannot be undone.", comment: "Alert message before user confirms clearing history"),
+                    message: NSLocalizedString("CLEAR_CONVERSATION_HISTORY_CONFIRMATION", comment: "Alert message before user confirms clearing history"),
                     preferredStyle: .alert
                 )
                 alert.addAction(OWSAlerts.cancelAction)
@@ -318,7 +334,7 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         let label = UILabel()
         label.text = sectionNames[section]
         label.textColor = Colors.bothGreenColor
-        label.frame = CGRect(x: 30, y: 10, width: tableView.frame.width - 30, height: 40)
+        label.frame = CGRect(x: 30, y: 10, width: tableView.frame.width - 60, height: 40)
         label.font = Fonts.semiOpenSans(ofSize: 16)
         footerView.addSubview(label)
         return footerView
@@ -428,12 +444,12 @@ class BChatSettingsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
     // MARK: Onion Routing
     private func showOnionRoutingDisableConfirmation(onConfirm: @escaping () -> Void) {
         let alert = UIAlertController(
-            title: "Onion Routing",
-            message: "Turning off onion routing exposes your IP address to the masternode and reveals to network observers that you're using BChat. Your messages remain encrypted either way. Turn off anyway ?",
+            title: NSLocalizedString("ONION_ROUTING", comment: ""),
+            message: NSLocalizedString("ONION_ROUTING_DISABLE_WARNING", comment: ""),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in onConfirm() })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in onConfirm() })
+        alert.addAction(UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: .cancel, handler: nil))
         present(alert, animated: true, completion: nil)
     }
     
@@ -601,15 +617,17 @@ class BChatSettingsTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.numberOfLines = 0
+        result.lineBreakMode = .byWordWrapping
         return result
     }()
     lazy var titleDescriptionLabel: UILabel = {
         let result = UILabel()
         result.textColor = Colors.settingsDescriptionCellLabelColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -620,6 +638,7 @@ class BChatSettingsTableCell: UITableViewCell {
         toggle.isEnabled = true
         toggle.onTintColor = Colors.switchBackgroundColor
         toggle.transform = CGAffineTransform(scaleX: 0.80, y: 0.75)
+        toggle.setContentCompressionResistancePriority(.required, for: .horizontal)
         return toggle
     }()
     private lazy var stackView: UIStackView = {
@@ -643,7 +662,7 @@ class BChatSettingsTableCell: UITableViewCell {
     }()
     /// Chevron shown on the right of the row, next to `valueLabel`.
     private lazy var arrowImageView: UIImageView = {
-        let result = UIImageView(image: UIImage(named: "ic_arrow"))
+        let result = UIImageView(image: UIImage(named: "ic_arrow")?.bchatFlippedIfRTL()) // points left in Arabic
         result.contentMode = .scaleAspectFit
         result.translatesAutoresizingMaskIntoConstraints = false
         result.isHidden = true
@@ -655,6 +674,8 @@ class BChatSettingsTableCell: UITableViewCell {
         result.alignment = .center
         result.spacing = 8
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.setContentCompressionResistancePriority(.required, for: .horizontal)
+        result.setContentHuggingPriority(.required, for: .horizontal)
         return result
     }()
     /// Vertically centres the trailing content for the switch rows.
@@ -760,15 +781,16 @@ class BChatSettingsTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
+        result.numberOfLines = 0
         return result
     }()
     lazy var resultTitleLabel: UILabel = {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -776,7 +798,7 @@ class BChatSettingsTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsDescriptionCellLabelColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -831,7 +853,7 @@ class BChatSettingsTableCell2: UITableViewCell {
             resultTitleLabel.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -20),
             resultTitleLabel.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
             titleLabel.leadingAnchor.constraint(equalTo: logoImage.trailingAnchor, constant: 20),
-            titleLabel.trailingAnchor.constraint(equalTo: toggleSwitch.leadingAnchor, constant: -20),
+            titleLabel.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -28 - toggleSwitch.width()),
             titleLabel.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
             titleDescriptionLabel.leadingAnchor.constraint(equalTo: logoImage.leadingAnchor),
             titleDescriptionLabel.trailingAnchor.constraint(equalTo: toggleSwitch.trailingAnchor),
@@ -858,8 +880,8 @@ class ScreenLockTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
-        result.text = "Screen Lock Timeout"
+        result.textAlignment = .natural
+        result.text = NSLocalizedString("SETTINGS_SCREEN_LOCK_ACTIVITY_TIMEOUT", comment: "")
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -867,7 +889,7 @@ class ScreenLockTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()

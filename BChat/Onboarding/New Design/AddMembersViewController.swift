@@ -7,7 +7,7 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
     private lazy var searchTextField: UITextField = {
         let result = UITextField()
         result.attributedPlaceholder = NSAttributedString(
-            string: "Search Contact",
+            string: NSLocalizedString("SEARCH_CONTACT", comment: ""),
             attributes: [NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor]
         )
         result.font = Fonts.regularOpenSans(ofSize: 14)
@@ -17,7 +17,7 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 1
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 23, height: result.frame.size.height))
@@ -31,13 +31,13 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
         
         // Create an UIImageView and set its image for search icon
         let searchIconImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchIconImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 12)
+        searchIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 20 : 0, y: 0, width: 20, height: 12)
         searchIconImageView.contentMode = .scaleAspectFit
         paddingViewRight.addSubview(searchIconImageView)
         
         // Create an UIImageView for close icon initially hidden
         let closeIconImageView = UIImageView(image: UIImage(named: "ic_closeNew"))
-        closeIconImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 12)
+        closeIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 20 : 0, y: 0, width: 20, height: 12)
         closeIconImageView.contentMode = .scaleAspectFit
         closeIconImageView.tag = 1 // Set a tag to distinguish it from the search icon
         closeIconImageView.isHidden = true
@@ -66,7 +66,7 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
     
     private lazy var addButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Add", for: .normal)
+        button.setTitle(NSLocalizedString("ADD", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.unlockButtonBackgroundColor
@@ -78,7 +78,7 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
     
     let noResultLabel: UILabel = {
         let label = UILabel()
-        label.text = "No result found"
+        label.text = NSLocalizedString("NO_RESULTS_FOUND", comment: "")
         label.textAlignment = .center
         label.textColor = UIColor(hex: 0x6E6E7C)
         label.font = Fonts.regularOpenSans(ofSize: 14)
@@ -121,7 +121,7 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
 
         view.backgroundColor = Colors.viewBackgroundColorSocialGroup
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Add members"
+        self.title = NSLocalizedString("ADD_MEMBERS", comment: "")
         
         view.addSubViews(searchTextField, bottomButtonView)
         bottomButtonView.addSubview(addButton)
@@ -130,9 +130,9 @@ class AddMembersViewController: BaseVC, UITextFieldDelegate, UITableViewDelegate
         
         searchTextField.delegate = self
         
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 14.0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14.0).isActive = true
         tableView.topAnchor.constraint(equalTo: searchTextField.bottomAnchor, constant: 14.0).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -14.0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14.0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: bottomButtonView.topAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self

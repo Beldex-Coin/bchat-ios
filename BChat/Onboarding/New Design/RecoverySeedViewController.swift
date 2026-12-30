@@ -21,8 +21,8 @@ class RecoverySeedViewController: BaseVC {
         result.textColor = Colors.yellowColor
         result.font = Fonts.semiOpenSans(ofSize: 18)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Copy your Recovery Seed and\nkeep it safe."
-        result.adjustsFontSizeToFitWidth = true
+        result.text = NSLocalizedString("COPY_RECOVERY_SEED_DESCRIPTION", comment: "")
+        result.lineBreakMode = .byWordWrapping
         result.numberOfLines = 0
         result.textAlignment = .center
         return result
@@ -53,11 +53,11 @@ class RecoverySeedViewController: BaseVC {
     
     private lazy var copyButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Copy", for: .normal)
+        button.setTitle(NSLocalizedString("COPY", comment: ""), for: .normal)
         let image = UIImage(named: "ic_copy_recovery")?.scaled(to: CGSize(width: 18.0, height: 18.0))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 4, left: 12, bottom: 0, right: 0)
-        button.semanticContentAttribute = .forceRightToLeft
+        button.imageEdgeInsets = UIEdgeInsets(top: 4, left: 12, bottom: 0, right: 0).mirrorForInAppLanguage
+        button.semanticContentAttribute = AppLanguage.manager.current.isRTL ? .forceLeftToRight : .forceRightToLeft
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
@@ -93,7 +93,7 @@ class RecoverySeedViewController: BaseVC {
 
         view.backgroundColor = Colors.mainBackGroundColor2
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Recovery Seed"
+        self.title = NSLocalizedString("RECOVERY_SEED", comment: "")
         setUpTopCornerRadius()
         let image = UIImage(named: "NavBarBack")?.withRenderingMode(.alwaysTemplate)
         let leftBarItem = UIBarButtonItem(image: image, style: .plain, target: self, action: #selector(backToHomeScreen))
@@ -108,7 +108,8 @@ class RecoverySeedViewController: BaseVC {
         NSLayoutConstraint.activate([
             iconImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             iconImageView.topAnchor.constraint(equalTo: view.topAnchor, constant: 60),
-            infoLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            infoLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
+            infoLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
             infoLabel.topAnchor.constraint(equalTo: iconImageView.bottomAnchor, constant: 33),
             seedView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 19),
             seedView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
@@ -175,7 +176,7 @@ class RecoverySeedViewController: BaseVC {
         UIPasteboard.general.string = mnemonic
         copyButton.isUserInteractionEnabled = false
         UIView.transition(with: copyButton, duration: 0.25, options: .transitionCrossDissolve, animations: {
-            self.copyButton.setTitle(NSLocalizedString("Copied", comment: ""), for: UIControl.State.normal)
+            self.copyButton.setTitle(NSLocalizedString("COPIED_TO_CLIPBOARD", comment: ""), for: UIControl.State.normal)
         }, completion: nil)
         Timer.scheduledTimer(timeInterval: 4, target: self, selector: #selector(enableCopyButton), userInfo: nil, repeats: false)
     }
@@ -183,7 +184,7 @@ class RecoverySeedViewController: BaseVC {
     @objc private func enableCopyButton() {
         copyButton.isUserInteractionEnabled = true
         UIView.transition(with: copyButton, duration: 0.25, options: .transitionCrossDissolve, animations: {
-            self.copyButton.setTitle(NSLocalizedString("Copy", comment: ""), for: UIControl.State.normal)
+            self.copyButton.setTitle(NSLocalizedString("COPY", comment: ""), for: UIControl.State.normal)
         }, completion: nil)
     }
     

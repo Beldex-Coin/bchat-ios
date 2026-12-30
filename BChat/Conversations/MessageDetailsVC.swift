@@ -16,7 +16,7 @@ class MessageDetailsVC: BaseVC {
     
     private lazy var failedLabel: UILabel = {
         let result = UILabel()
-        result.text = "Failed"
+        result.text = NSLocalizedString("MESSAGE_STATUS_FAILED_SHORT", comment: "")
         result.textColor = Colors.bothRedColor
         result.font = Fonts.semiOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -35,7 +35,7 @@ class MessageDetailsVC: BaseVC {
     
     private lazy var errorTitleLabel: UILabel = {
         let result = UILabel()
-        result.text = "Error"
+        result.text = NSLocalizedString("ERROR_MSG", comment: "")
         result.textColor = Colors.titleColor3
         result.font = Fonts.semiOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -44,7 +44,7 @@ class MessageDetailsVC: BaseVC {
     
     private lazy var errorTypeLabel: UILabel = {
         let result = UILabel()
-        result.text = "No network connection"
+        result.text = NSLocalizedString("MSG_DETAILS_NO_NETWORK", comment: "")
         result.textColor = Colors.textFieldPlaceHolderColor
         result.font = Fonts.semiOpenSans(ofSize: 14)
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -54,7 +54,7 @@ class MessageDetailsVC: BaseVC {
     
     private lazy var resendButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Resend", for: .normal)
+        button.setTitle(NSLocalizedString("COMMON_RESEND", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
@@ -76,7 +76,7 @@ class MessageDetailsVC: BaseVC {
     
     private lazy var sentLabel: UILabel = {
         let result = UILabel()
-        result.text = "Sent"
+        result.text = NSLocalizedString("SENT", comment: "")
         result.textColor = Colors.titleColor3
         result.font = Fonts.semiOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -111,7 +111,7 @@ class MessageDetailsVC: BaseVC {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.title = "Message Detail"
+        self.title = NSLocalizedString("MESSAGE_DETAILS", comment: "")
         view.backgroundColor = Colors.mainBackGroundColor2
         
         view.addSubViews(failedView, successView)
@@ -167,7 +167,7 @@ class MessageDetailsVC: BaseVC {
                 self.successView.isHidden = false
                 self.timeLabelSuccessView.text = self.customDateFormate(message: message)
                 if message.messageState == .sending {
-                    self.sentLabel.text = "Sending"
+                    self.sentLabel.text = NSLocalizedString("MSG_DETAILS_SENDING", comment: "")
                 }
             }
         }

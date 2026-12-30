@@ -3,6 +3,7 @@
 //
 
 #import "DateUtil.h"
+#import "BChat-Swift.h"
 #import <SignalCoreKit/NSDate+OWS.h>
 #import <SignalUtilitiesKit/OWSFormat.h>
 #import <BChatUtilitiesKit/NSString+SSK.h>
@@ -14,7 +15,7 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
 @implementation DateUtil
 
 + (NSString *)getHourFormat {
-    NSString *format = [NSDateFormatter dateFormatFromTemplate:@"j" options:0 locale:[NSLocale currentLocale]];
+    NSString *format = [NSDateFormatter dateFormatFromTemplate:@"j" options:0 locale:[AppLocalization currentLocale]];
     NSRange range = [format rangeOfString:@"a"];
     BOOL is12HourTime = (range.location != NSNotFound);
     return (is12HourTime) ? @"h:mm a" : @"HH:mm";
@@ -25,10 +26,11 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         [formatter setTimeStyle:NSDateFormatterNoStyle];
         [formatter setDateStyle:NSDateFormatterShortStyle];
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -38,11 +40,12 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        formatter.locale = [NSLocale currentLocale];
+        formatter.locale = [AppLocalization currentLocale];
         // 9:10 am
         formatter.dateFormat = [self getHourFormat];
     });
 
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -52,11 +55,12 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        formatter.locale = [NSLocale currentLocale];
+        formatter.locale = [AppLocalization currentLocale];
         // Mon 11:36 pm
         formatter.dateFormat = [NSString stringWithFormat:@"EEE %@", [self getHourFormat]];
     });
 
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -67,11 +71,12 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        formatter.locale = [NSLocale currentLocale];
+        formatter.locale = [AppLocalization currentLocale];
         // Mon 11:36 pm
         formatter.dateFormat = [NSString stringWithFormat:@"d/MM/yy"];
     });
 
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -81,11 +86,12 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        formatter.locale = [NSLocale currentLocale];
+        formatter.locale = [AppLocalization currentLocale];
         // Jun 6 10:12 am
         formatter.dateFormat = [NSString stringWithFormat:@"MMM d %@", [self getHourFormat]];
     });
 
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -95,12 +101,13 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        formatter.locale = [NSLocale currentLocale];
+        formatter.locale = [AppLocalization currentLocale];
         formatter.dateStyle = NSDateFormatterMediumStyle;
         formatter.timeStyle = NSDateFormatterShortStyle;
         formatter.doesRelativeDateFormatting = YES;
     });
 
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -109,9 +116,10 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         [formatter setDateFormat:DATE_FORMAT_WEEKDAY];
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -120,10 +128,11 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         [formatter setTimeStyle:NSDateFormatterShortStyle];
         [formatter setDateStyle:NSDateFormatterNoStyle];
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -133,9 +142,10 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         formatter.dateFormat = @"MMM d";
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -145,9 +155,10 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         formatter.dateFormat = @"E";
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -402,9 +413,10 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         [formatter setDateFormat:@"MMM d, yyyy"];
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -414,9 +426,10 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         [formatter setDateFormat:@"MMM d"];
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 
@@ -426,9 +439,10 @@ static NSString *const DATE_FORMAT_WEEKDAY = @"EEEE";
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [NSDateFormatter new];
-        [formatter setLocale:[NSLocale currentLocale]];
+        [formatter setLocale:[AppLocalization currentLocale]];
         [formatter setDateFormat:@"E"];
     });
+    formatter.locale = [AppLocalization currentLocale];
     return formatter;
 }
 

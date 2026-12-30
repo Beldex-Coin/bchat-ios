@@ -40,10 +40,10 @@ final class CallMessageCell : MessageCell {
         label.autoCenterInSuperview()
         result.addSubview(iconImageView)
         iconImageView.autoVCenterInSuperview()
-        iconImageView.pin(.left, to: .left, of: result, withInset: CallMessageCell.inset)
+        iconImageView.pin(.leading, to: .leading, of: result, withInset: CallMessageCell.inset)
         result.addSubview(infoImageView)
         infoImageView.autoVCenterInSuperview()
-        infoImageView.pin(.right, to: .right, of: result, withInset: -CallMessageCell.inset)
+        infoImageView.pin(.trailing, to: .trailing, of: result, withInset: -CallMessageCell.inset)
         label.leadingAnchor.constraint(equalTo: iconImageView.trailingAnchor, constant: 8).isActive = true
         label.trailingAnchor.constraint(equalTo: infoImageView.leadingAnchor, constant: -8).isActive = true
         return result
@@ -93,9 +93,9 @@ final class CallMessageCell : MessageCell {
         rightLineView.leadingAnchor.constraint(equalTo: container.trailingAnchor).isActive = true
         
         container.autoPinWidthToSuperview()
-        stackView.pin(.left, to: .left, of: self, withInset: CallMessageCell.margin)
+        stackView.pin(.leading, to: .leading, of: self, withInset: CallMessageCell.margin)
         stackView.pin(.top, to: .top, of: self, withInset: CallMessageCell.inset)
-        stackView.pin(.right, to: .right, of: self, withInset: -CallMessageCell.margin)
+        stackView.pin(.trailing, to: .trailing, of: self, withInset: -CallMessageCell.margin)
         stackView.pin(.bottom, to: .bottom, of: self, withInset: -CallMessageCell.inset)
     }
     

@@ -64,7 +64,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
             NSAttributedString.Key.foregroundColor: Colors.titleColor,
             NSAttributedString.Key.font: Fonts.regularOpenSans(ofSize: 18)
         ]
-        result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("Display name", comment: ""), attributes: attributes)
+        result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("DISPLAY_NAME", comment: ""), attributes: attributes)
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = Fonts.boldOpenSans(ofSize: 18)
         result.backgroundColor = .clear
@@ -84,11 +84,14 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     
     private lazy var doneButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Done", for: .normal)
+        button.setTitle(NSLocalizedString("DONE", comment: ""), for: .normal)
         button.layer.cornerRadius = 13
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
         button.titleLabel!.font = Fonts.semiOpenSans(ofSize: 14)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
+        button.titleLabel?.lineBreakMode = .byClipping
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.setTitleColor(Colors.bothWhiteColor, for: .normal)
         button.addTarget(self, action: #selector(doneButtonTapped), for: .touchUpInside)
         return button
@@ -102,17 +105,35 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         return t
     }()
     
-    
-    var socialGroupTitleArray = ["All Media", "Add Members", "Search Conversation", "Message Sound", "Notify for Mentions Only", "Mute"]
+    var socialGroupTitleArray = [NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: ""),
+                                 NSLocalizedString("CONTACT_INFO_ADD_MEMBERS", comment: "") ,
+                                 NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: ""),
+                                 NSLocalizedString("CONTACT_INFO_MESSAGE_SOUND", comment: ""),
+                                 NSLocalizedString("CONTACT_INFO_NOTIFY_MENTIONS_ONLY", comment: ""),
+                                 NSLocalizedString("CONTACT_INFO_MUTE", comment: "")]
     var socialGroupLeftImageArray = ["ic_allmedia", "chatSettings_addmember", "ic_search_settingnew", "ic_message_sound", "chatSetting_notify", "chatSetting_mute"]
     
-    var noteToSelfTitleArray = ["", "All Media", "Search Conversation"]
+    var noteToSelfTitleArray = ["", NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: "")]
     var noteToSelfImageArray = ["bchat_chat_setting", "ic_allmedia", "ic_search_settingnew", "ic_disappearing_setting"]
     
-    var contactTitleArray = ["", "All Media", "Search Conversation", "Disappearing Messages", "Message Sound", "Mute", "Block This User", "Report Name"]
+    var contactTitleArray = ["", NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: ""),
+                             NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: ""),
+                             NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES", comment: ""),
+                             NSLocalizedString("CONTACT_INFO_MESSAGE_SOUND", comment: ""),
+                             NSLocalizedString("CONTACT_INFO_MUTE", comment: ""),
+                             NSLocalizedString("CONTACT_INFO_BLOCK_USER", comment: ""),
+                             NSLocalizedString("CONTACT_INFO_REPORT_USER", comment: "")]
     var contactImageArray = ["bchat_chat_setting", "ic_allmedia", "ic_search_settingnew", "ic_disappearing_setting", "ic_message_sound", "chatSetting_mute", "chatSetting_block", "chatSetting_report"]
     
-    var closeGroupTitleArray = ["All Media", "Search Conversation", "Disappearing Messages", "Edit Group", "Message Sound", "Notify for Mentions Only", "Mute", "Leave Group"]
+    var closeGroupTitleArray = [NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_EDIT_GROUP", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_MESSAGE_SOUND", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_NOTIFY_MENTIONS_ONLY", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_MUTE", comment: ""),
+                                NSLocalizedString("CONTACT_INFO_LEAVE_GROUP", comment: "")]
     var closeGroupImageArray = ["ic_allmedia", "ic_search_settingnew", "ic_disappearing_setting", "chatSetting_editGroup", "ic_message_sound", "chatSetting_notify", "chatSetting_mute", "chatSetting_leaveGroup"]
     
     
@@ -129,6 +150,8 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     var isEditingDisplayName: Bool = false
     
     var sliderDurationText = ""
+    /// Step the disappearing-messages slider is on, so work runs only when the step actually changes.
+    private var lastSliderIndex: Int = -1
     
     weak var conversationSettingsViewDelegate: OWSConversationSettingsViewDelegate?
     
@@ -175,19 +198,19 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         self.title = ""
         
         if self.thread!.isKind(of: TSContactThread.self) {
-            self.title = "Contact Info"
+            self.title = NSLocalizedString("CONTACT_INFO_TITLE", comment: "")
         } else {
-            self.title = "Group Info"
+            self.title = NSLocalizedString("GROUP_INFO", comment: "")
         }
         if self.thread?.isNoteToSelf() == true {
-            self.title = "Note to self"
+            self.title = NSLocalizedString("NOTE_TO_SELF", comment: "")
         }
         
         let placeholderAttributes: [NSAttributedString.Key: Any] = [
             .font: Fonts.regularOpenSans(ofSize: 16),
             .foregroundColor: Colors.titleColor
         ]
-        let attributedPlaceholder = NSAttributedString(string: "Display name", attributes: placeholderAttributes)
+        let attributedPlaceholder = NSAttributedString(string: NSLocalizedString("NAME_TITLE_NEW", comment: ""), attributes: placeholderAttributes)
         nameTextField.attributedPlaceholder = attributedPlaceholder
         nameTextField.font = Fonts.boldOpenSans(ofSize: 18)
         setUpTopCornerRadius()
@@ -221,9 +244,9 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         
         profilePictureImageView.update(for: self.thread!)
         
-        self.displayNameLabel.text = (self.threadName()!.count > 0) ? self.threadName()! : "Anonymous"
+        self.displayNameLabel.text = (self.threadName()!.count > 0) ? self.threadName()! : NSLocalizedString("COMMON_ANONYMOUS", comment: "")
         self.displayNameLabel.isHidden = true
-        self.nameTextField.text = (self.threadName()!.count > 0) ? self.threadName()! : "Anonymous"
+        self.nameTextField.text = (self.threadName()!.count > 0) ? self.threadName()! : NSLocalizedString("COMMON_ANONYMOUS", comment: "")
         
         
         NSLayoutConstraint.activate([
@@ -254,7 +277,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
             editIconImage.leadingAnchor.constraint(equalTo: displayNameLabel.trailingAnchor, constant: 4),
             editIconImage.centerYAnchor.constraint(equalTo: displayNameLabel.centerYAnchor),
             
-            doneButton.widthAnchor.constraint(equalToConstant: 66.7),
+            doneButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 66.7),
             doneButton.heightAnchor.constraint(equalToConstant: 26),
             doneButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 16),
             doneButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -15.3),
@@ -344,14 +367,15 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     }
     
     override func viewWillDisappear(_ animated: Bool) {
-        
+        super.viewWillDisappear(animated)
+        if isOpenGroup() { return }
         if (disappearingMessagesConfiguration!.isNewRecord && !disappearingMessagesConfiguration!.isEnabled) {
             // don't save defaults, else we'll unintentionally save the configuration and notify the contact.
             return
         }
         
         // Initial default is 0 second for disappearslider
-        if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+        if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
             return
         }
         
@@ -407,7 +431,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         if self.thread is TSContactThread {
             let thread = self.thread as? TSContactThread
             let bchatID = thread?.contactBChatID()
-            let contactName = Storage.shared.getContact(with: thread!.contactBChatID())?.displayName(for: Contact.Context.regular) ?? "Anonymous"
+            let contactName = Storage.shared.getContact(with: thread!.contactBChatID())?.displayName(for: Contact.Context.regular) ?? NSLocalizedString("COMMON_ANONYMOUS", comment: "")
             return contactName == bchatID ? bchatID?.truncateMiddle(with: 4, suffixLength: 4) : contactName
         } else if threadName!.count == 0 && isGroupThread() {
             threadName = MessageStrings.newGroupDefaultTitle
@@ -512,7 +536,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     
     func copyBChatID() {
         UIPasteboard.general.string = (thread as! TSContactThread).contactBChatID()
-        let toast = UIAlertController(title: nil, message: "Your BChat ID copied to clipboard", preferredStyle: .alert)
+        let toast = UIAlertController(title: nil, message: NSLocalizedString("BCHAT_ID_COPIED_NEW", comment: ""), preferredStyle: .alert)
         present(toast, animated: true)
         
         let duration = Int(1.0)
@@ -564,7 +588,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     
     @objc func disAppearSwitchValueDidChange(_ sender: UISwitch) {
         if let thread = self.thread as? TSContactThread, thread.isBlocked() {
-            showError(title: "This contact is blocked, If you want to change this, please unblock them.")
+            showError(title: NSLocalizedString("CHAT_SETTINGS_CONTACT_BLOCKED", comment: ""))
             toggleDisappearingMessages(false)
             return
         }
@@ -608,7 +632,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         var message: String
         
         if groupThread.groupModel.groupAdminIds.contains(userPublicKey) {
-            message = NSLocalizedString("Because you are the creator of this group it will be deleted for everyone. This cannot be undone.", comment: "")
+            message = NSLocalizedString("CHAT_SETTINGS_DELETE_GROUP_CREATOR", comment: "")
         } else {
             message = NSLocalizedString("CONFIRM_LEAVE_GROUP_DESCRIPTION", comment: "Alert body")
         }
@@ -617,10 +641,10 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
         let confirmationModal: ConfirmationModal = ConfirmationModal(
             info: ConfirmationModal.Info(
                 modalType: .leaveGroup,
-                title: "Leave Group?",
+                title: NSLocalizedString("CONTACT_INFO_LEAVE_GROUP", comment: ""),
                 body: .text(message),
                 showCondition: .disabled,
-                confirmTitle: "Leave",
+                confirmTitle: NSLocalizedString("LEAVE", comment: ""),
                 onConfirm: { _ in
                     self.leaveGroup()
                 }, dismissHandler: {
@@ -655,19 +679,36 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     }
     
     @objc func durationSliderDidChange(_ slider: UISlider) {
-        let index = Int(slider.value + 0.5)
-        slider.setValue(Float(index), animated: true)
+        // The slider is continuous: snap the thumb to the nearest step while the finger moves (no animation),
+        // so it moves step by step and there is no jump or bounce when the finger is lifted.
+        let maxIndex = (self.disappearingMessagesDurations?.count ?? 1) - 1
+        let index = min(max(Int(slider.value.rounded()), 0), maxIndex)
+        if slider.value != Float(index) {
+            slider.value = Float(index)
+        }
+        // Only update when the step changes, with a light tick like iOS pickers
+        guard index != lastSliderIndex else { return }
+        lastSliderIndex = index
+        UISelectionFeedbackGenerator().selectionChanged()
         
         let numberOfSeconds = self.disappearingMessagesDurations![index]
         self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
         
         if self.disappearingMessagesConfiguration!.isEnabled {
-            let keepForFormat = NSLocalizedString("Disappear after %@", comment: "Format for disappearing messages duration label")
+            let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
             self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
         } else {
             self.sliderDurationText = NSLocalizedString("KEEP_MESSAGES_FOREVER", comment: "Slider label when disappearing messages is off")
         }
-        self.tableView.reloadData()
+        // Update only the duration label in place. Reloading the whole table here recreated the slider
+        // on every change, which made the screen blink and interrupted the drag.
+        var parent = slider.superview
+        while let view = parent, !(view is DisappearingChatSettingsTableViewCell) { parent = view.superview }
+        if let cell = parent as? DisappearingChatSettingsTableViewCell {
+            cell.rightTitleLabelForSlider.text = self.sliderDurationText
+        } else {
+            self.tableView.reloadData()
+        }
     }
     
     func disappearingMessagesSwitchValueDidChange(_ sender: UISwitch?) {
@@ -693,7 +734,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
             return
         }
         
-        let title = ((threadName()!.isEmpty == false) ? threadName() : "Anonymous")!
+        let title = ((threadName()!.isEmpty == false) ? threadName() : NSLocalizedString("COMMON_ANONYMOUS", comment: ""))!
         let profilePictureVC = ProfilePictureVC(image: image, title: title)
         let navController = UINavigationController(rootViewController: profilePictureVC)
         navController.modalPresentationStyle = .fullScreen
@@ -804,7 +845,7 @@ class ChatSettingsVC: BaseVC, SheetViewControllerDelegate, UITextFieldDelegate {
     
     func showError(title: String, message: String = "") {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
         presentAlert(alert)
     }
     
@@ -1117,7 +1158,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
         
         if self.isOpenGroup() {
             if indexPath.row == 4 {
-                return 84
+                return UITableView.automaticDimension
             }
         }
         
@@ -1126,11 +1167,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 return 65
             }
             if indexPath.row == 3 {
-                if self.disappearingMessagesConfiguration?.isEnabled ?? false {
-                    return 98 + 21 + 26 + 26
-                } else {
-                    return 98
-                }
+                return UITableView.automaticDimension
             }
         }
         
@@ -1139,25 +1176,17 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 return 65
             }
             if indexPath.row == 3 {
-                if self.disappearingMessagesConfiguration?.isEnabled ?? false {
-                    return 98 + 21 + 26 + 26
-                } else {
-                    return 98
-                }
+                return UITableView.automaticDimension
             }
         }
         
         if self.isClosedGroup() {
             if indexPath.section == 0 {
                 if indexPath.row == 2 {
-                    if self.disappearingMessagesConfiguration?.isEnabled ?? false {
-                        return 98 + 21 + 26 + 26
-                    } else {
-                        return 98
-                    }
+                    return UITableView.automaticDimension
                 }
                 if indexPath.row == 5 {
-                    return 84
+                    return UITableView.automaticDimension
                 }
             } else {
                 return 66
@@ -1171,7 +1200,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
         if isSearchEnable {
             if indexPath.row == 0 {
                 let cell = tableView.dequeueReusableCell(withIdentifier: "ChatSettingsSearchTableViewCell") as! ChatSettingsSearchTableViewCell
-                cell.memberCountLabel.text = membersAndZombies.count > 1 ? "\(membersAndZombies.count) members" : "\(membersAndZombies.count) member"
+                cell.memberCountLabel.text = membersAndZombies.count > 1 ? "\(membersAndZombies.count) \(NSLocalizedString("MEMBERS", comment: ""))" : "\(membersAndZombies.count) \(NSLocalizedString("MEMBER", comment: ""))"
                 
                 return cell
         
@@ -1206,32 +1235,32 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 cell.titleLabel.text = self.socialGroupTitleArray[indexPath.row]
                 cell.leftIconImageView.image = UIImage(named: self.socialGroupLeftImageArray[indexPath.row])
                 
-                if cell.titleLabel.text == "All Media" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                 }
-                if cell.titleLabel.text == "Add Members" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_ADD_MEMBERS", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                 }
-                if cell.titleLabel.text == "Search Conversation" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                 }
-                if cell.titleLabel.text == "Message Sound" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_MESSAGE_SOUND", comment: "") {
                     cell.rightTitleLabel.isHidden = false
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.isHidden = true
                 }
-                if cell.titleLabel.text == "Notify for Mentions Only" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_NOTIFY_MENTIONS_ONLY", comment: "") {
                     cell.rightSwitch.isHidden = false
                     cell.rightIconImageView.isHidden = true
                     cell.rightTitleLabel.isHidden = true
                 }
-                if cell.titleLabel.text == "Mute" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_MUTE", comment: "") {
                     cell.rightSwitch.isHidden = false
                     cell.rightIconImageView.isHidden = true
                     cell.rightTitleLabel.isHidden = true
@@ -1261,8 +1290,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 if indexPath.row == 4 {
                     let cell = tableView.dequeueReusableCell(withIdentifier: "NotifyChatSettingsTableViewCell") as! NotifyChatSettingsTableViewCell
                     cell.leftIconImageView.image = UIImage(named: "chatSetting_notify")
-                    cell.titleLabel.text = "Notify for Mentions Only"
-                    cell.discriptionLabel.text = "When enabled,you’ll only be notified for messages mentioning you."
+                    cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_NOTIFY_MENTIONS_ONLY", comment: "")
+                    cell.discriptionLabel.text = NSLocalizedString("vc_conversation_settings_notify_for_mentions_only_explanation", comment: "")
                     let groupThread = self.thread as? TSGroupThread
                     let isOnlyNotifyingForMentions = groupThread?.isOnlyNotifyingForMentions ?? false
                     cell.rightSwitch.isOn = isOnlyNotifyingForMentions
@@ -1280,7 +1309,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 
             }
             
-            let rightIconImage = UIImage(named: "chatSetting_rightArrow")?.withRenderingMode(.alwaysTemplate)
+            let rightIconImage = UIImage(named: "chatSetting_rightArrow")?.withRenderingMode(.alwaysTemplate).bchatFlippedIfRTL()
             cell.rightIconImageView.tintColor = isLightMode ? UIColor(hex: 0x333333) :UIColor(hex: 0xEBEBEB)
             
             // Note to self
@@ -1298,13 +1327,13 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 } else {
                     cell.titleLabel.font = Fonts.regularOpenSans(ofSize: 16)
                 }
-                if cell.titleLabel.text == "All Media" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.image = rightIconImage
                 }
-                if cell.titleLabel.text == "Search Conversation" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
@@ -1314,8 +1343,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 if indexPath.row == 3 {
                     let cell = tableView.dequeueReusableCell(withIdentifier: "DisappearingChatSettingsTableViewCell") as! DisappearingChatSettingsTableViewCell
                     cell.leftIconImageView.image = UIImage(named: "ic_disappearing_setting")
-                    cell.titleLabel.text = "Disappearing Messages"
-                    cell.discriptionLabel.text = "When enabled, messages between you and the group will disappear after they have been seen."
+                    cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES", comment: "")
+                    cell.discriptionLabel.text = NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION", comment: "")
                     
                     //                cell.rightSwitch.isOn = self.isDisAppearMessageSwitchOn
                     cell.rightSwitch.isOn = self.disappearingMessagesConfiguration?.isEnabled ?? false
@@ -1325,12 +1354,12 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         cell.bottomView.isHidden = false
                         
                         if self.disappearingMessagesConfiguration!.isEnabled {
-                            let keepForFormat = NSLocalizedString("Disappear after %@", comment: "Format for disappearing messages duration label")
+                            let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                             self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
-                            if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+                            if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
                                 let numberOfSeconds = self.disappearingMessagesDurations![10]
                                 self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
-                                let keepForFormat = NSLocalizedString("Disappear after %@", comment: "Format for disappearing messages duration label")
+                                let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                                 self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
                             }
                         } else {
@@ -1346,15 +1375,21 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.maximumValue = Float(disappearingMessagesDurations!.count - 1)
                         slider.minimumValue = 0
                         slider.tintColor = Colors.bothGreenColor
-                        slider.isContinuous = false
+                        slider.isContinuous = true // live updates while dragging; snapping is done in durationSliderDidChange
+                        // Follow the in-app language explicitly (Arabic: shortest time on the right),
+                        // so the drag direction and the green fill always agree.
+                        slider.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
                         slider.tag = 111
                         slider.setThumbImage(UIImage(named: "chatSetting_slider"), for: .normal)
                         slider.value = Float(disappearingMessagesConfiguration!.durationIndex)
+                        self.lastSliderIndex = Int(disappearingMessagesConfiguration!.durationIndex)
                         slider.addTarget(self, action: #selector(durationSliderDidChange(_:)), for: .valueChanged)
                         cell.bottomView.addSubview(slider)
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
                         slider.autoPinEdge(.trailing, to: .trailing, of: cell.rightTitleLabelForSlider)
                         slider.autoPinEdge(.top, to: .bottom, of: cell.titleLabelForSlider, withOffset: 10)
+                        let sliderBottom = slider.autoPinEdge(.bottom, to: .bottom, of: cell.bottomView, withOffset: -12)
+                        sliderBottom.priority = UILayoutPriority(999)
                         
                         
                         
@@ -1386,24 +1421,24 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 } else {
                     cell.titleLabel.font = Fonts.regularOpenSans(ofSize: 16)
                 }
-                if cell.titleLabel.text == "All Media" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.image = rightIconImage
                 }
-                if cell.titleLabel.text == "Search Conversation" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.image = rightIconImage
                 }
-                if cell.titleLabel.text == "Message Sound" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_MESSAGE_SOUND", comment: "") {
                     cell.rightTitleLabel.isHidden = false
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.isHidden = true
                 }
-                if cell.titleLabel.text == "Mute" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_MUTE", comment: "") {
                     cell.rightSwitch.isHidden = false
                     cell.rightIconImageView.isHidden = true
                     cell.rightTitleLabel.isHidden = true
@@ -1412,8 +1447,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 if indexPath.row == 3 {
                     let cell = tableView.dequeueReusableCell(withIdentifier: "DisappearingChatSettingsTableViewCell") as! DisappearingChatSettingsTableViewCell
                     cell.leftIconImageView.image = UIImage(named: "ic_disappearing_setting")
-                    cell.titleLabel.text = "Disappearing Messages"
-                    cell.discriptionLabel.text = "When enabled, messages between you and the group will disappear after they have been seen."
+                    cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES", comment: "")
+                    cell.discriptionLabel.text = NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION", comment: "")
                     
                     cell.rightSwitch.isOn = self.disappearingMessagesConfiguration?.isEnabled ?? false
                     if cell.rightSwitch.isOn {
@@ -1421,12 +1456,12 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         cell.bottomView.isHidden = false
                         
                         if self.disappearingMessagesConfiguration!.isEnabled {
-                            let keepForFormat = NSLocalizedString("Disappear after %@", comment: "Format for disappearing messages duration label")
+                            let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                             self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
-                            if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+                            if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
                                 let numberOfSeconds = self.disappearingMessagesDurations![10]
                                 self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
-                                let keepForFormat = NSLocalizedString("Disappear after %@", comment: "Format for disappearing messages duration label")
+                                let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                                 self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
                             }
                         } else {
@@ -1442,15 +1477,21 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.maximumValue = Float(disappearingMessagesDurations!.count - 1)
                         slider.minimumValue = 0
                         slider.tintColor = Colors.bothGreenColor
-                        slider.isContinuous = false
+                        slider.isContinuous = true // live updates while dragging; snapping is done in durationSliderDidChange
+                        // Follow the in-app language explicitly (Arabic: shortest time on the right),
+                        // so the drag direction and the green fill always agree.
+                        slider.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
                         slider.tag = 111
                         slider.setThumbImage(UIImage(named: "chatSetting_slider"), for: .normal)
                         slider.value = Float(disappearingMessagesConfiguration!.durationIndex)
+                        self.lastSliderIndex = Int(disappearingMessagesConfiguration!.durationIndex)
                         slider.addTarget(self, action: #selector(durationSliderDidChange(_:)), for: .valueChanged)
                         cell.bottomView.addSubview(slider)
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
                         slider.autoPinEdge(.trailing, to: .trailing, of: cell.rightTitleLabelForSlider)
                         slider.autoPinEdge(.top, to: .bottom, of: cell.titleLabelForSlider, withOffset: 10)
+                        let sliderBottom = slider.autoPinEdge(.bottom, to: .bottom, of: cell.bottomView, withOffset: -12)
+                        sliderBottom.priority = UILayoutPriority(999)
                         
                         
                     } else {
@@ -1493,10 +1534,10 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                     cell.titleLabel.textColor = Colors.bothRedColor
                     let thread = self.thread as? TSContactThread
                     if thread!.isBlocked() {
-                        cell.titleLabel.text = "UnBlock This User"
+                        cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_UNBLOCK_THIS_USER", comment: "")
                         self.disappearingMessagesConfiguration?.isEnabled = false
                     } else {
-                        cell.titleLabel.text = "Block This User"
+                        cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_BLOCK_USER", comment: "")
                     }
                 } else {
                     cell.titleLabel.textColor = Colors.titleColor
@@ -1505,9 +1546,10 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 if indexPath.row == 7 {
                     let thread = self.thread as? TSContactThread
                     let bchatID = thread?.contactBChatID()
-                    let contactName = Storage.shared.getContact(with: thread!.contactBChatID())?.displayName(for: Contact.Context.regular) ?? "Anonymous"
+                    let contactName = Storage.shared.getContact(with: thread!.contactBChatID())?.displayName(for: Contact.Context.regular) ?? NSLocalizedString("COMMON_ANONYMOUS", comment: "")
                     let displayName = contactName == bchatID ? bchatID?.truncateMiddle(with: 4, suffixLength: 4) : contactName
-                    cell.titleLabel.text = "Report" + " \(displayName ?? "")"
+//                    cell.titleLabel.text = "Report" + " \(displayName ?? "")"
+                    cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_REPORT_USER", comment: "") + " \(displayName ?? "")"
                 }
             }
             
@@ -1517,35 +1559,35 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 cell.leftIconImageView.image = UIImage(named: self.closeGroupImageArray[indexPath.row])
                 
                 
-                if cell.titleLabel.text == "All Media" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_ALL_MEDIA", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.image = rightIconImage
                 }
-                if cell.titleLabel.text == "Search Conversation" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_SEARCH_CONVERSATION", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.image = rightIconImage
                 }
-                if cell.titleLabel.text == "Message Sound" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_MESSAGE_SOUND", comment: "") {
                     cell.rightTitleLabel.isHidden = false
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.isHidden = true
                 }
-                if cell.titleLabel.text == "Mute" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_MUTE", comment: "") {
                     cell.rightSwitch.isHidden = false
                     cell.rightIconImageView.isHidden = true
                     cell.rightTitleLabel.isHidden = true
                 }
-                if cell.titleLabel.text == "Edit Group" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_EDIT_GROUP", comment: "") {
                     cell.rightIconImageView.isHidden = false
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
                     cell.rightIconImageView.image = rightIconImage
                 }
-                if cell.titleLabel.text == "Leave Group" {
+                if cell.titleLabel.text == NSLocalizedString("CONTACT_INFO_LEAVE_GROUP", comment: "") {
                     cell.rightIconImageView.isHidden = true
                     cell.rightTitleLabel.isHidden = true
                     cell.rightSwitch.isHidden = true
@@ -1557,8 +1599,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 if indexPath.row == 2 {
                     let cell = tableView.dequeueReusableCell(withIdentifier: "DisappearingChatSettingsTableViewCell") as! DisappearingChatSettingsTableViewCell
                     cell.leftIconImageView.image = UIImage(named: "ic_disappearing_setting")
-                    cell.titleLabel.text = "Disappearing Messages"
-                    cell.discriptionLabel.text = "When enabled, messages between you and the group will disappear after they have been seen."
+                    cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES", comment: "")
+                    cell.discriptionLabel.text = NSLocalizedString("CONTACT_INFO_DISAPPEARING_MESSAGES_DESCRIPTION", comment: "")
                     
                     let groupThread = self.thread as? TSGroupThread
                     if !groupThread!.isCurrentUserMemberInGroup() {
@@ -1570,12 +1612,12 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         cell.bottomView.isHidden = false
                         
                         if self.disappearingMessagesConfiguration!.isEnabled {
-                            let keepForFormat = NSLocalizedString("Disappear after %@", comment: "Format for disappearing messages duration label")
+                            let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                             self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
-                            if self.disappearingMessagesConfiguration!.durationString == "0 seconds" {
+                            if self.disappearingMessagesConfiguration!.durationSeconds == 0 {
                                 let numberOfSeconds = self.disappearingMessagesDurations![10]
                                 self.disappearingMessagesConfiguration!.durationSeconds = UInt32(numberOfSeconds.uintValue)
-                                let keepForFormat = NSLocalizedString("Disappear after %@", comment: "Format for disappearing messages duration label")
+                                let keepForFormat = NSLocalizedString("CONV_SETTINGS_DISAPPEAR_AFTER_FORMAT", comment: "Format for disappearing messages duration label")
                                 self.sliderDurationText = String(format: keepForFormat, self.disappearingMessagesConfiguration!.durationString)
                             }
                         } else {
@@ -1591,15 +1633,21 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                         slider.maximumValue = Float(disappearingMessagesDurations!.count - 1)
                         slider.minimumValue = 0
                         slider.tintColor = Colors.bothGreenColor
-                        slider.isContinuous = false
+                        slider.isContinuous = true // live updates while dragging; snapping is done in durationSliderDidChange
+                        // Follow the in-app language explicitly (Arabic: shortest time on the right),
+                        // so the drag direction and the green fill always agree.
+                        slider.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
                         slider.tag = 111
                         slider.setThumbImage(UIImage(named: "chatSetting_slider"), for: .normal)
                         slider.value = Float(disappearingMessagesConfiguration!.durationIndex)
+                        self.lastSliderIndex = Int(disappearingMessagesConfiguration!.durationIndex)
                         slider.addTarget(self, action: #selector(durationSliderDidChange(_:)), for: .valueChanged)
                         cell.bottomView.addSubview(slider)
                         slider.autoPinEdge(.leading, to: .leading, of: cell.titleLabelForSlider)
                         slider.autoPinEdge(.trailing, to: .trailing, of: cell.rightTitleLabelForSlider)
                         slider.autoPinEdge(.top, to: .bottom, of: cell.titleLabelForSlider, withOffset: 10)
+                        let sliderBottom = slider.autoPinEdge(.bottom, to: .bottom, of: cell.bottomView, withOffset: -12)
+                        sliderBottom.priority = UILayoutPriority(999)
                         
                         
                     } else {
@@ -1642,8 +1690,8 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                 if indexPath.row == 5 {
                     let cell = tableView.dequeueReusableCell(withIdentifier: "NotifyChatSettingsTableViewCell") as! NotifyChatSettingsTableViewCell
                     cell.leftIconImageView.image = UIImage(named: "chatSetting_notify")
-                    cell.titleLabel.text = "Notify for Mentions Only"
-                    cell.discriptionLabel.text = "When enabled,you’ll only be notified for messages mentioning you."
+                    cell.titleLabel.text = NSLocalizedString("CONTACT_INFO_NOTIFY_MENTIONS_ONLY", comment: "")
+                    cell.discriptionLabel.text = NSLocalizedString("vc_conversation_settings_notify_for_mentions_only_explanation", comment: "")
                     let groupThread = self.thread as? TSGroupThread
                     let isOnlyNotifyingForMentions = groupThread?.isOnlyNotifyingForMentions ?? false
                     if !groupThread!.isCurrentUserMemberInGroup() {
@@ -1679,7 +1727,7 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
             
             if indexPath.row == 0 {
                 let cell = tableView.dequeueReusableCell(withIdentifier: "ChatSettingsSearchTableViewCell") as! ChatSettingsSearchTableViewCell
-                cell.memberCountLabel.text = membersAndZombies.count > 1 ? "\(membersAndZombies.count) members" : "\(membersAndZombies.count) member"
+                cell.memberCountLabel.text = membersAndZombies.count > 1 ? "\(membersAndZombies.count) \(NSLocalizedString("MEMBERS", comment: ""))" : "\(membersAndZombies.count) \(NSLocalizedString("MEMBER", comment: ""))"
                 
                 cell.searchCallback = {
                     let vc = SearchGroupMemberVC()
@@ -1784,15 +1832,15 @@ extension ChatSettingsVC: UITableViewDelegate, UITableViewDataSource {
                     if let thread = self.thread as? TSContactThread {
                         if let contact = Storage.shared.getContact(with: thread.contactBChatID()) {
                             let displayName = contact.displayName(for: Contact.Context.regular)
-                            let fullDisplayName = String(format: NSLocalizedString("Report %@ ", comment: ""), displayName!)
+                            let fullDisplayName = String(format: NSLocalizedString("CHAT_SETTINGS_REPORT_USER_FORMAT", comment: ""), displayName!)
                             
-                            let alert = UIAlertController(title: fullDisplayName, message: NSLocalizedString("This user will be reported to BChat Team.", comment: ""), preferredStyle: .alert)
+                            let alert = UIAlertController(title: fullDisplayName, message: NSLocalizedString("CHAT_SETTINGS_REPORT_USER_MESSAGE", comment: ""), preferredStyle: .alert)
                             
                             // Add Buttons
-                            let yesButton = UIAlertAction(title: NSLocalizedString("Ok", comment: ""), style: .default) { _ in
+                            let yesButton = UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in
                                 // Handle your 'Ok' button action here
                             }
-                            let noButton = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .default) { _ in
+                            let noButton = UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: .default) { _ in
                                 // Handle 'Cancel' button action here
                             }
                             

@@ -31,6 +31,10 @@ final class CallTableViewCell: UITableViewCell {
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
+        // Follow the in-app language (Arabic = right-to-left), like the other message cells
+        let direction: UISemanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
+        semanticContentAttribute = direction
+        contentView.semanticContentAttribute = direction
         
         setUpViewHierarchy()
         setUpGestureRecognizers()
@@ -92,7 +96,9 @@ final class CallTableViewCell: UITableViewCell {
         result.textColor = Colors.callCellTitle
         result.font = Fonts.boldOpenSans(ofSize: 11)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Voice call"
+        result.numberOfLines = 2
+        result.lineBreakMode = .byWordWrapping
+        result.text = NSLocalizedString("VOICE_CALL", comment: "")
         return result
     }()
     
@@ -101,7 +107,9 @@ final class CallTableViewCell: UITableViewCell {
         result.textColor = Colors.noDataLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 10)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Tap to call back"
+        result.numberOfLines = 2
+        result.lineBreakMode = .byWordWrapping
+        result.text = NSLocalizedString("CALL_MSG_TAP_TO_CALL_BACK", comment: "")
         return result
     }()
     
@@ -176,8 +184,8 @@ final class CallTableViewCell: UITableViewCell {
             
             iconImageView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor, constant: 6),
             iconImageView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
-            iconImageView.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 5),
-            iconImageView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor, constant: -5),
+            iconImageView.topAnchor.constraint(greaterThanOrEqualTo: containerView.topAnchor, constant: 5),
+            iconImageView.bottomAnchor.constraint(lessThanOrEqualTo: containerView.bottomAnchor, constant: -5),
             
             stackViewContainer.topAnchor.constraint(equalTo: containerView.topAnchor, constant: 5),
             stackViewContainer.leadingAnchor.constraint(equalTo: iconImageView.trailingAnchor, constant: 8),
@@ -187,7 +195,7 @@ final class CallTableViewCell: UITableViewCell {
             timeLabel.trailingAnchor.constraint(equalTo: mainContainerView.trailingAnchor, constant: -16),
             timeLabel.bottomAnchor.constraint(equalTo: mainContainerView.bottomAnchor, constant: -7),
         ])
-        messageTailLeftView.pin(.left, to: .left, of: mainContainerView, withInset: 0)
+        messageTailLeftView.pin(.leading, to: .leading, of: mainContainerView, withInset: 0)
         messageTailLeftView.pin(.top, to: .bottom, of: mainContainerView, withInset: 0)
     }
     
@@ -252,11 +260,11 @@ final class CallTableViewCell: UITableViewCell {
         containerView.backgroundColor = Colors.smallBackGroundViewCellColor
         
         containerView.widthAnchor.constraint(equalToConstant: 112).isActive = true
-        titleLabel.widthAnchor.constraint(equalToConstant: 21).isActive = true
+//        titleLabel.widthAnchor.constraint(equalToConstant: 21).isActive = true
         
         timeLabel.textColor = UIColor(hex: 0xA7A7BA)
         titleLabel.textColor = Colors.messageTimeLabelColor
-        self.titleLabel.text = "Call"
+        self.titleLabel.text = NSLocalizedString("CALL_MSG_CALL", comment: "")
     }
     
     /// Missed Call View
@@ -267,7 +275,7 @@ final class CallTableViewCell: UITableViewCell {
         mainContainerView.widthAnchor.constraint(equalToConstant: 159).isActive = true
         
         containerView.widthAnchor.constraint(equalToConstant: 147).isActive = true
-        titleLabel.widthAnchor.constraint(equalToConstant: 61).isActive = true
+//        titleLabel.widthAnchor.constraint(equalToConstant: 61).isActive = true
         
         mainContainerView.backgroundColor = Colors.incomingMessageColor
         containerView.backgroundColor = Colors.smallBackGroundViewCellColor
@@ -275,12 +283,12 @@ final class CallTableViewCell: UITableViewCell {
         timeLabel.textColor = UIColor(hex: 0xA7A7BA)
         titleLabel.textColor = Colors.titleColor
         
-        self.titleLabel.text = "Missed call"
+        self.titleLabel.text = NSLocalizedString("MISSED_CALL", comment: "")
     }
     
     
     private func updateBubbleViewCorners() {
-        let cornersToRound = getCornersToRound()
+        let cornersToRound = getCornersToRound().mirroredForInAppLanguage // square corner follows the tail in Arabic
         let maskPath = UIBezierPath(roundedRect: mainContainerView.bounds, byRoundingCorners: cornersToRound,
                                     cornerRadii: CGSize(width: VisibleMessageCell.largeCornerRadius, height: VisibleMessageCell.largeCornerRadius))
         mainContainerView.layer.cornerRadius = VisibleMessageCell.largeCornerRadius
