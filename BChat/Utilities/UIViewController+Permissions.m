@@ -40,8 +40,8 @@ NS_ASSUME_NONNULL_BEGIN
     AVAuthorizationStatus status = [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
     if (status == AVAuthorizationStatusDenied) {
         UIAlertController *alert = [UIAlertController
-            alertControllerWithTitle:NSLocalizedString(@"BChat needs camera access to scan QR codes.", @"")
-                             message:NSLocalizedString(@"You can enable camera access in your device settings.", @"")
+            alertControllerWithTitle:NSLocalizedString(@"PERMISSION_CAMERA_QR", @"")
+                             message:NSLocalizedString(@"PERMISSION_CAMERA_ENABLE_HINT", @"")
                       preferredStyle:UIAlertControllerStyleAlert];
 
         UIAlertAction *openSettingsAction =

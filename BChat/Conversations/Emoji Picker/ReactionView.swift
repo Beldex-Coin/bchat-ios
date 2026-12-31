@@ -107,7 +107,7 @@ final class ExpandingReactionButton: UIView {
             
             addSubview(container)
             container.pin([ UIView.VerticalEdge.top, UIView.VerticalEdge.bottom ], to: self)
-            container.pin(.right, to: .right, of: self, withInset: -rightMargin)
+            container.pin(.trailing, to: .trailing, of: self, withInset: -rightMargin)
             rightMargin += margin
         }
         

@@ -16,7 +16,7 @@ final class ReactionListCell : UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result
@@ -85,7 +85,9 @@ final class ReactionListCell : UITableViewCell {
     func update() {
         profilePictureView.publicKey = publicKey
         profilePictureView.update()
-        displayNameLabel.text = publicKey == getUserHexEncodedPublicKey() ? "You \nTap to remove" : Storage.shared.getContact(with: publicKey)?.displayName(for: .regular) ?? publicKey
+        displayNameLabel.text = publicKey == getUserHexEncodedPublicKey()
+            ? "\(NSLocalizedString("YOU", comment: "")) \n\(NSLocalizedString("TAP_TO_REMOVE", comment: ""))"
+            : Storage.shared.getContact(with: publicKey)?.displayName(for: .regular) ?? publicKey
         emojiLabel.text = emoji
     }
 }

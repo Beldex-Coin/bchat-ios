@@ -26,7 +26,7 @@ final class SettingsViewController: BaseVC {
     }
     
     private func setupUI() {
-        title = "Settings"
+        title = NSLocalizedString("SETTINGS", comment: "")
         view.backgroundColor = Colors.viewBackgroundColorNew
         
         tableView.dataSource = self
@@ -59,7 +59,7 @@ final class SettingsViewController: BaseVC {
     private func clearConversations() {
         let alert = UIAlertController(
             title: nil,
-            message: NSLocalizedString("Are you sure? This cannot be undone.", comment: "Alert message before user confirms clearing history"),
+            message: NSLocalizedString("CLEAR_CONVERSATION_HISTORY_CONFIRMATION", comment: "Alert message before user confirms clearing history"),
             preferredStyle: .alert
         )
         alert.addAction(OWSAlerts.cancelAction)
@@ -116,7 +116,7 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
         
         let titleLabel = UILabel()
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.text = SettingsSection.allCases[section].rawValue
+        titleLabel.text = SettingsSection.allCases[section].title
         titleLabel.font = Fonts.semiOpenSans(ofSize: 16)
         titleLabel.textColor = Colors.bothGreenColor
         
@@ -163,12 +163,12 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
     
     private func showOnionRoutingDisableConfirmation(onConfirm: @escaping () -> Void) {
         let alert = UIAlertController(
-            title: "Onion Routing",
-            message: "Turning off onion routing exposes your IP address to the masternode and reveals to network observers that you're using BChat. Your messages remain encrypted either way. Turn off anyway ?",
+            title: NSLocalizedString("ONION_ROUTING", comment: ""),
+            message: NSLocalizedString("ONION_ROUTING_DISABLE_WARNING", comment: ""),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in onConfirm() })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in onConfirm() })
+        alert.addAction(UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: .cancel, handler: nil))
         present(alert, animated: true, completion: nil)
     }
     

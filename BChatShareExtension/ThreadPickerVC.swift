@@ -205,7 +205,7 @@ final class ThreadPickerVC: UIViewController, UITableViewDataSource, UITableView
         }
         
         if thread.isBlocked() {
-            showError(title: "This contact is blocked, If you want to send message, please unblock them.")
+            showError(title: NSLocalizedString("SHARE_EXT_CONTACT_BLOCKED", comment: ""))
             return
         }
         
@@ -318,7 +318,7 @@ final class ThreadPickerVC: UIViewController, UITableViewDataSource, UITableView
     
     func showError(title: String, message: String = "") {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
         presentAlert(alert)
     }
 }

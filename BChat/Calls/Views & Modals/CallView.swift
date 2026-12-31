@@ -18,7 +18,7 @@ class CallView : UIView {
         result.textColor = Colors.bothWhiteColor
         result.font = Fonts.semiOpenSans(ofSize: 10)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = "Tap to Return to the Call"
+        result.text = NSLocalizedString("CALL_TAP_TO_RETURN", comment: "")
         return result
     }()
     
@@ -69,7 +69,7 @@ class CallView : UIView {
     @objc func connectingCallShowViewTapped(notification: NSNotification) {
        guard let currentCall = AppEnvironment.shared.callManager.currentCall else { return }
         if Int(currentCall.duration) != 0 {
-            callInfoLabel.text = currentCall.duration.stringFromTimeInterval() + " Call inprogress"
+            callInfoLabel.text = currentCall.duration.stringFromTimeInterval() + " " + NSLocalizedString("CALL_IN_PROGRESS", comment: "")
             callIconImageView.image = UIImage(named: "End_Call_new")
             callIconImageView.set(.width, to: 18)
             callIconImageView.set(.height, to: 18)

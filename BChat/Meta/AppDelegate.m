@@ -186,6 +186,7 @@ static NSTimeInterval launchStartedAt;
         }];
 
     [SNConfiguration performMainSetup];
+    [AppLocalization bootstrap];
 
     [SNAppearance switchToBChatAppearance];
     
@@ -238,7 +239,7 @@ static NSTimeInterval launchStartedAt;
     [self getAppStoreVersionWithCompletion:^(NSString *appStoreVersion) {
         if (appStoreVersion && [currentVersion compare:appStoreVersion options:NSNumericSearch] == NSOrderedAscending) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                [self promptForUpdate];
+//                [self promptForUpdate];
             });
         }
     }];
@@ -270,11 +271,11 @@ static NSTimeInterval launchStartedAt;
 
 - (void)promptForUpdate {
     UIAlertController *alertController = [UIAlertController
-                                          alertControllerWithTitle:NSLocalizedString(@"Update Required", @"Title for the update alert")
-                                          message:NSLocalizedString(@"A new version of the app is available. Please update to the latest version to continue using the app.", @"Message for the update alert")
+                                          alertControllerWithTitle:NSLocalizedString(@"APP_UPDATE_REQUIRED_TITLE", @"Title for the update alert")
+                                          message:NSLocalizedString(@"APP_UPDATE_REQUIRED_MESSAGE", @"Message for the update alert")
                                           preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction *updateAction = [UIAlertAction
-                                   actionWithTitle:NSLocalizedString(@"Update", @"Title for the update button")
+                                   actionWithTitle:NSLocalizedString(@"APP_UPDATE_BUTTON", @"Title for the update button")
                                    style:UIAlertActionStyleDefault
                                    handler:^(UIAlertAction *action) {
         [self openAppStore];
@@ -701,6 +702,13 @@ static NSTimeInterval launchStartedAt;
     navigationController.navigationBarHidden = navigationBarHidden;
     self.window.rootViewController = navigationController;
     [UIViewController attemptRotationToDeviceOrientation];
+}
+
+- (void)reloadRootViewController
+{
+    OWSAssertIsOnMainThread();
+    self.hasInitialRootViewController = NO;
+    [self ensureRootViewController];
 }
 
 #pragma mark - Notifications

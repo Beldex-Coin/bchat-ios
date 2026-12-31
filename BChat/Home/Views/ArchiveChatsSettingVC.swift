@@ -17,7 +17,7 @@ class ArchiveChatsSettingVC: BaseVC {
         super.viewDidLoad()
         
         view.backgroundColor = Colors.mainBackGroundColor2
-        self.title = "Archive Settings"
+        self.title = NSLocalizedString("ARCHIVE_SETTINGS_TITLE", comment: "")
         setUpTopCornerRadius()
         
         // Table view
@@ -48,8 +48,8 @@ extension ArchiveChatsSettingVC: UITableViewDataSource, UITableViewDelegate {
         let cell = tableView.dequeueReusableCell(withIdentifier: "ArchiveChatsSettingTableviewCell") as! ArchiveChatsSettingTableviewCell
         cell.backgroundColor = .clear
         cell.selectionStyle = .none
-        cell.titleLabel.text = "Keep chats archived"
-        cell.titleDescriptionLabel.text = "Archived chats will remain archived when you receive a new message"
+        cell.titleLabel.text = NSLocalizedString("KEEP_CHATS_ARCHIVED", comment: "")
+        cell.titleDescriptionLabel.text = NSLocalizedString("KEEP_CHATS_ARCHIVED_DESCRIPTION", comment: "")
         let keepChatArchive = SSKPreferences.keepChatArchive
         if keepChatArchive {
             cell.toggleSwitch.isOn = true

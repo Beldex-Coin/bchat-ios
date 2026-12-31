@@ -152,6 +152,12 @@ public final class SearchResultsBar : UIView {
         result.text = ""
         result.font = Fonts.boldOpenSans(ofSize: Values.smallFontSize)
         result.textColor = Colors.text
+        result.textAlignment = .center
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.7
+        result.lineBreakMode = .byClipping
+        result.setContentCompressionResistancePriority(UILayoutPriority(800), for: .horizontal)
         return result
     }()
     
@@ -206,6 +212,12 @@ public final class SearchResultsBar : UIView {
         // Button containers
         let upButtonContainer = UIView(wrapping: upButton, withInsets: UIEdgeInsets(top: 2, left: 0, bottom: 0, right: 0))
         let downButtonContainer = UIView(wrapping: downButton, withInsets: UIEdgeInsets(top: 0, left: 0, bottom: 2, right: 0))
+        // Fixed-size arrows so a long "No matches found!" translation can't squeeze them
+        for container in [upButtonContainer, downButtonContainer] {
+            container.widthAnchor.constraint(equalToConstant: 24).isActive = true
+            container.setContentCompressionResistancePriority(.required, for: .horizontal)
+            container.setContentHuggingPriority(.required, for: .horizontal)
+        }
         // Main stack view
         let mainStackView = UIStackView(arrangedSubviews: [ upButtonContainer, downButtonContainer, spacer1, label, spacer2 ])
         mainStackView.axis = .horizontal
@@ -216,8 +228,10 @@ public final class SearchResultsBar : UIView {
         mainStackView.pin(.top, to: .bottom, of: separator)
         mainStackView.pin([ UIView.HorizontalEdge.leading, UIView.HorizontalEdge.trailing ], to: self)
         mainStackView.pin(.bottom, to: .bottom, of: self, withInset: -2)
-        // Remaining constraints
-        label.center(.horizontal, in: self)
+        // Centre when it fits; otherwise let long translations use the free space on the right
+        let labelCenterX = label.centerXAnchor.constraint(equalTo: centerXAnchor)
+        labelCenterX.priority = .defaultHigh
+        labelCenterX.isActive = true
     }
     
     @objc
@@ -297,7 +311,7 @@ public final class SearchResultsBar : UIView {
 
         switch resultSet.messages.count {
         case 0:
-            label.text = NSLocalizedString("CONVERSATION_SEARCH_NO_RESULTS", comment: "keyboard toolbar label when no messages match the search string")
+            label.text = NSLocalizedString("NO_MATCHES_FOUND", comment: "keyboard toolbar label when no messages match the search string")
         case 1:
             label.text = NSLocalizedString("CONVERSATION_SEARCH_ONE_RESULT", comment: "keyboard toolbar label when exactly 1 message matches the search string")
         default:

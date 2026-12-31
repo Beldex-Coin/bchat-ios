@@ -60,14 +60,14 @@ class NewBlockContactTableViewCell: UITableViewCell {
        let result = UILabel()
         result.textColor = Colors.titleColor
        result.font = Fonts.semiOpenSans(ofSize: 14)
-       result.textAlignment = .left
+       result.textAlignment = .natural
        result.translatesAutoresizingMaskIntoConstraints = false
        return result
    }()
     
     lazy var unblockButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Unblock", for: .normal)
+        button.setTitle(NSLocalizedString("UNBLOCK", comment: ""), for: .normal)
         button.titleLabel?.font = Fonts.regularOpenSans(ofSize: 12)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.unlockButtonBackgroundColor2

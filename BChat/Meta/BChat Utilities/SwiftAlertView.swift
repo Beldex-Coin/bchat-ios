@@ -479,7 +479,7 @@ extension SwiftAlertView {
         validationLabel.lineBreakMode = .byWordWrapping
         validationLabel.textColor = .red
         validationLabel.font = Fonts.regularOpenSans(ofSize: 13)
-        validationLabel.textAlignment = .left
+        validationLabel.textAlignment = .natural
         
         var i = 0
         for button in buttons {

@@ -31,6 +31,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     var focusedMessageIndexPath: IndexPath?
     var initialUnreadCount: UInt = 0
     var unreadViewItems: [ConversationViewItem] = []
+    var lastScreenshotNotificationTime: TimeInterval = 0
     var scrollButtonBottomConstraint: NSLayoutConstraint?
     var scrollButtonMessageRequestsBottomConstraint: NSLayoutConstraint?
     var messageRequestsViewBotomConstraint: NSLayoutConstraint?
@@ -59,7 +60,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     // Reaction
     var showingReactionListForMessageId: String?
     var isInputViewShow: Bool = true
-    
+    var wasAtBottomBeforeDisappear = false
+    /// Set when the input bar is hidden because a call screen opens; cleared when the bar comes back.
+    var keepsInputBarSpaceForCall = false
     var audioSession: OWSAudioSession { Environment.shared.audioSession }
     var dbConnection: YapDatabaseConnection { OWSPrimaryStorage.shared().uiDatabaseConnection }
     var viewItems: [ConversationViewItem] { viewModel.viewState.viewItems }
@@ -136,6 +139,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         result.dataSource = self
         result.delegate = self
         result.contentInsetAdjustmentBehavior = .never
+        // Table views pass their direction to their cells; match the in-app language (Arabic = right-to-left).
+        result.semanticContentAttribute = AppLocalization.isRTL ? .forceRightToLeft : .forceLeftToRight
         result.contentInset = UIEdgeInsets(
             top: 0,
             leading: 0,
@@ -196,7 +201,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         let result: UILabel = UILabel()
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = Fonts.boldOpenSans(ofSize: 18)
-        result.text = NSLocalizedString("Message request", comment: "")
+        result.text = NSLocalizedString("MESSAGE_REQUEST", comment: "")
         result.textColor = Colors.titleColor
         result.textAlignment = .center
         return result
@@ -206,7 +211,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         let result: UILabel = UILabel()
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.text = NSLocalizedString("Sending a message to this user will automatically accept their message request and reveal your BChat ID.", comment: "")
+        result.text = NSLocalizedString("MESSAGE_REQUEST_INFO", comment: "")
         result.textColor = Colors.titleColor
         result.textAlignment = .center
         result.numberOfLines = 3
@@ -218,7 +223,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         result.translatesAutoresizingMaskIntoConstraints = false
         result.clipsToBounds = true
         result.titleLabel?.font = Fonts.boldOpenSans(ofSize: 16)
-        result.setTitle(NSLocalizedString("TXT_DELETE_ACCEPT", comment: ""), for: .normal)
+        result.setTitle(NSLocalizedString("ACCEPT", comment: ""), for: .normal)
         result.setTitleColor(Colors.bchatHeading, for: .normal)
         result.layer.cornerRadius = 26
         result.setTitleColor(Colors.bothWhiteColor, for: .normal)
@@ -232,7 +237,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         result.translatesAutoresizingMaskIntoConstraints = false
         result.clipsToBounds = true
         result.titleLabel?.font = Fonts.boldOpenSans(ofSize: 16)
-        result.setTitle(NSLocalizedString("Decline", comment: ""), for: .normal)
+        result.setTitle(NSLocalizedString("DECLINE", comment: ""), for: .normal)
         result.setTitleColor(Colors.destructive, for: .normal)
         result.layer.cornerRadius = 26
         result.setTitleColor(Colors.bothRedColor, for: .normal)
@@ -299,7 +304,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     
     private lazy var clearChatButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Delete Chat", for: .normal)
+        button.setTitle(NSLocalizedString("CONVERSATION_DELETE_CHAT_TITLE", comment: ""), for: .normal)
         button.setTitleColor(Colors.bothRedColor, for: .normal)
         button.layer.cornerRadius = 23.5
         button.translatesAutoresizingMaskIntoConstraints = false
@@ -308,13 +313,13 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.addTarget(self, action: #selector(clearChatButtonTapped), for: .touchUpInside)
         let image = UIImage(named: "ic_clear_chat")?.scaled(to: CGSize(width: 18, height: 18))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5).mirrorForInAppLanguage
         return button
     }()
     
     private lazy var unblockButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Unblock", for: .normal)
+        button.setTitle(NSLocalizedString("UNBLOCK", comment: ""), for: .normal)
         button.setTitleColor(Colors.bothWhiteColor, for: .normal)
         button.layer.cornerRadius = 23.5
         button.translatesAutoresizingMaskIntoConstraints = false
@@ -322,7 +327,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.titleLabel!.font = Fonts.boldOpenSans(ofSize: 13)
         let image = UIImage(named: "ic_unblock_chat")?.scaled(to: CGSize(width: 18, height: 18))
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 5).mirrorForInAppLanguage
         button.addTarget(self, action: #selector(unblockButtonTapped), for: .touchUpInside)
         return button
     }()
@@ -389,7 +394,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         result.textColor = Colors.titleColor3
         result.font = Fonts.extraBoldOpenSans(ofSize: 16)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = NSLocalizedString("modal_open_url_title", comment: "")
+        result.text = NSLocalizedString("OPEN_URL", comment: "")
         return result
     }()
     
@@ -398,7 +403,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
         result.translatesAutoresizingMaskIntoConstraints = false
-        result.text = String(format: NSLocalizedString("modal_open_url_explanation", comment: ""))
+        result.text = String(format: NSLocalizedString("OPEN_URL_CONFIRMATION", comment: ""))
         result.numberOfLines = 0
         result.textAlignment = .center
         result.lineBreakMode = .byWordWrapping
@@ -407,7 +412,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     
     lazy var openURLViewOpenButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Open", for: .normal)
+        button.setTitle(NSLocalizedString("OPEN", comment: ""), for: .normal)
         button.layer.cornerRadius = 26
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
@@ -416,13 +421,13 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.addTarget(self, action: #selector(openURLViewOpenButtonTapped), for: .touchUpInside)
         let image = UIImage(named: "ic_openUrl")
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0).mirrorForInAppLanguage
         return button
     }()
     
     lazy var openURLViewCopyButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Copy", for: .normal)
+        button.setTitle(NSLocalizedString("COPY", comment: ""), for: .normal)
         button.layer.cornerRadius = 26
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.homeScreenFloatingbackgroundColor
@@ -431,7 +436,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         button.addTarget(self, action: #selector(openURLViewCopyButtonTapped), for: .touchUpInside)
         let image = UIImage(named: "ic_coprUrl")
         button.setImage(image, for: .normal)
-        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0).mirrorForInAppLanguage
         return button
     }()
     
@@ -473,15 +478,15 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         view.addSubview(messagesTableView)
         tableViewTopConstraint = messagesTableView.pin(.top, to: .top, of: view, withInset: 14)
         messagesTableView.pin(.bottom, to: .bottom, of: view, withInset: 0)
-        messagesTableView.pin(.left, to: .left, of: view, withInset: 0)
-        messagesTableView.pin(.right, to: .right, of: view, withInset: 0)
+        messagesTableView.pin(.leading, to: .leading, of: view, withInset: 0)
+        messagesTableView.pin(.trailing, to: .trailing, of: view, withInset: 0)
         messagesTableView.layer.cornerRadius = 20
         messagesTableView.layer.maskedCorners = [.layerMaxXMinYCorner, .layerMinXMinYCorner]
         
         view.addSubview(callView)
         callView.pin(.top, to: .top, of: view, withInset: 14)
-        callView.pin(.left, to: .left, of: view, withInset: 0)
-        callView.pin(.right, to: .right, of: view, withInset: 0)
+        callView.pin(.leading, to: .leading, of: view, withInset: 0)
+        callView.pin(.trailing, to: .trailing, of: view, withInset: 0)
         callView.isHidden = true
         
         // Message requests view & scroll to bottom
@@ -496,9 +501,9 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         messageRequestView.addSubview(messageRequestDescriptionLabel)
         messageRequestView.addSubview(messageRequestAcceptButton)
         messageRequestView.addSubview(messageRequestDeleteButton)
-        scrollButton.pin(.right, to: .right, of: view, withInset: -20)
-        messageRequestView.pin(.left, to: .left, of: view, withInset: 14)
-        messageRequestView.pin(.right, to: .right, of: view, withInset: -14)
+        scrollButton.pin(.trailing, to: .trailing, of: view, withInset: -20)
+        messageRequestView.pin(.leading, to: .leading, of: view, withInset: 14)
+        messageRequestView.pin(.trailing, to: .trailing, of: view, withInset: -14)
         self.messageRequestsViewBotomConstraint = messageRequestView.pin(.bottom, to: .bottom, of: view, withInset: -10)
         self.scrollButtonBottomConstraint = scrollButton.pin(.bottom, to: .bottom, of: view, withInset: -16)
         self.scrollButtonBottomConstraint?.isActive = false // Note: Need to disable this to avoid a conflict with the other bottom constraint
@@ -507,18 +512,18 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         self.scrollButtonBottomConstraint?.isActive = !thread.isMessageRequest()
         
         messageRequestTitleLabel.pin(.top, to: .top, of: messageRequestView, withInset: 20)
-        messageRequestTitleLabel.pin(.left, to: .left, of: messageRequestView, withInset: 25)
-        messageRequestTitleLabel.pin(.right, to: .right, of: messageRequestView, withInset: -25)
+        messageRequestTitleLabel.pin(.leading, to: .leading, of: messageRequestView, withInset: 25)
+        messageRequestTitleLabel.pin(.trailing, to: .trailing, of: messageRequestView, withInset: -25)
         messageRequestDescriptionLabel.pin(.top, to: .bottom, of: messageRequestTitleLabel, withInset: 9)
-        messageRequestDescriptionLabel.pin(.left, to: .left, of: messageRequestView, withInset: 25)
-        messageRequestDescriptionLabel.pin(.right, to: .right, of: messageRequestView, withInset: -25)
+        messageRequestDescriptionLabel.pin(.leading, to: .leading, of: messageRequestView, withInset: 25)
+        messageRequestDescriptionLabel.pin(.trailing, to: .trailing, of: messageRequestView, withInset: -25)
         messageRequestDeleteButton.pin(.top, to: .bottom, of: messageRequestDescriptionLabel, withInset: 20)
-        messageRequestDeleteButton.pin(.left, to: .left, of: messageRequestView, withInset: 17)
+        messageRequestDeleteButton.pin(.leading, to: .leading, of: messageRequestView, withInset: 17)
         messageRequestDeleteButton.pin(.bottom, to: .bottom, of: messageRequestView, withInset: -13)
         messageRequestDeleteButton.set(.height, to: 52)
         messageRequestAcceptButton.pin(.top, to: .bottom, of: messageRequestDescriptionLabel, withInset: 20)
-        messageRequestAcceptButton.pin(.left, to: .right, of: messageRequestDeleteButton, withInset: UIDevice.current.isIPad ? Values.iPadButtonSpacing : 7)
-        messageRequestAcceptButton.pin(.right, to: .right, of: messageRequestView, withInset: -17)
+        messageRequestAcceptButton.pin(.leading, to: .trailing, of: messageRequestDeleteButton, withInset: UIDevice.current.isIPad ? Values.iPadButtonSpacing : 7)
+        messageRequestAcceptButton.pin(.trailing, to: .trailing, of: messageRequestView, withInset: -17)
         messageRequestAcceptButton.pin(.bottom, to: .bottom, of: messageRequestView, withInset: -13)
         messageRequestAcceptButton.set(.width, to: .width, of: messageRequestDeleteButton)
         messageRequestAcceptButton.set(.height, to: 52)
@@ -593,7 +598,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         super.viewWillAppear(animated)
             
         if !NetworkReachabilityStatus.isConnectedToNetworkSignal() {
-            self.showToast(message: "Please check your internet connection", seconds: 1.0)
+            self.showToast(message: NSLocalizedString("CHECK_INTERNET_CONNECTION", comment: ""), seconds: 1.0)
         }
 
         updateNavBarButtons()
@@ -614,6 +619,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             callView.isHidden = false
         }
         
+        NotificationCenter.default.removeObserver(self, name: UIApplication.userDidTakeScreenshotNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(sendScreenshotNotificationIfNeeded), name: UIApplication.userDidTakeScreenshotNotification, object: nil)
     }
     
@@ -621,6 +627,12 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         super.viewDidAppear(animated)
         
         highlightFocusedMessageIfNeeded()
+        if wasAtBottomBeforeDisappear {
+            wasAtBottomBeforeDisappear = false
+            DispatchQueue.main.async { [weak self] in
+                self?.scrollToBottom(isAnimated: false)
+            }
+        }
         didFinishInitialLayout = true
         markAllAsRead()
         recoverInputView()
@@ -647,6 +659,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         super.viewWillDisappear(animated)
         
         self.backAPI = false
+        wasAtBottomBeforeDisappear = isCloseToBottom
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 0.1) {
             CustomSlideView.isFromExpandAttachment = false
         }
@@ -713,6 +726,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         if AppEnvironment.shared.callManager.currentCall == nil && isInputViewShow && !thread.isBlocked() {
             recoverInputView()
             snInputView.isHidden = false
+            restoreBottomInsetAfterInputBarShown()
         } else {
             snInputView.isHidden = true
         }
@@ -782,6 +796,20 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         snInputView.isHidden = false
         self.recoverInputView()
         self.showInputAccessoryView()
+        restoreBottomInsetAfterInputBarShown()
+    }
+    
+    /// After the input bar is shown again (e.g. after a call), redo the bottom space and keep the last message above the bar.
+    func restoreBottomInsetAfterInputBarShown() {
+        // The space for the bar is kept during the call, so this normally changes nothing on screen.
+        // It runs straight away and without animation, only as a safety net.
+        let wasNearBottom = isCloseToBottom
+        keepsInputBarSpaceForCall = false
+        view.layoutIfNeeded()
+        refreshBottomInsetFromInputBar()
+        if wasNearBottom {
+            scrollToBottom(isAnimated: false)
+        }
     }
     
     @objc private func cancelVoiceMessageRecordingWhenDeviceLock() {
@@ -823,8 +851,8 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
                 blockedBannerLabel.leadingAnchor.constraint(greaterThanOrEqualTo: blockedBannerView.leadingAnchor, constant: 12),
                 blockedBannerLabel.trailingAnchor.constraint(lessThanOrEqualTo: blockedBannerView.trailingAnchor, constant: -12),
             ])
-            let userName = Storage.shared.getContact(with: thread.contactBChatID())?.displayName(for: Contact.Context.regular) ?? "Anonymous"
-            blockedBannerLabel.text = "You Blocked \(userName)! Click here to Unblock."
+            let userName = Storage.shared.getContact(with: thread.contactBChatID())?.displayName(for: Contact.Context.regular) ?? NSLocalizedString("COMMON_ANONYMOUS", comment: "")
+            blockedBannerLabel.text = String(format: NSLocalizedString("CONVERSATION_YOU_BLOCKED_FORMAT", comment: ""), userName)
         }
     }
         
@@ -846,10 +874,10 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         let confirmationModal: ConfirmationModal = ConfirmationModal(
             info: ConfirmationModal.Info(
                 modalType: .clearChat,
-                title: "Delete Chat",
-                body: .text("Are you sure you want to delete this chat from this contact?"),
+                title: NSLocalizedString("CONVERSATION_DELETE_CHAT_TITLE", comment: ""),
+                body: .text(NSLocalizedString("CONVERSATION_DELETE_CHAT_CONFIRM", comment: "")),
                 showCondition: .disabled,
-                confirmTitle: "Delete",
+                confirmTitle: NSLocalizedString("DELETE", comment: ""),
                 onConfirm: { _ in
                     self.clearChat()
                 }, dismissHandler: {
@@ -885,7 +913,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         openURLViewStackView.addArrangedSubview(openURLViewCopyButton)
         openURLViewStackView.addArrangedSubview(openURLViewOpenButton)
         
-        let string = String(format: NSLocalizedString("modal_open_url_explanation", comment: ""), urlToOpen!.absoluteString)
+        let string = String(format: NSLocalizedString("OPEN_URL_CONFIRMATION", comment: "")) + "\n" + urlToOpen!.absoluteString
         let attributedString = NSMutableAttributedString(string: string)
         let boldFontAttribute: [NSAttributedString.Key: Any] = [NSAttributedString.Key.font: Fonts.boldOpenSans(ofSize: 14)]
         attributedString.addAttributes(boldFontAttribute, range: (string as NSString).range(of: urlToOpen!.absoluteString))
@@ -943,7 +971,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     @objc func openURLViewCopyButtonTapped() {
         hideOpenURLView()
         UIPasteboard.general.string = urlToOpen!.absoluteString
-        showToast(message: "Copied to clipboard", seconds: 1.0)
+        showToast(message: NSLocalizedString("COPIED_TO_CLIPBOARD", comment: ""), seconds: 1.0)
     }
     
     
@@ -1217,7 +1245,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         self.isKeyboardPresented = false
         self.lastKeyboardOverlap = 0
         // Don't measure here: the bar is still at the top of the keyboard. Use the bar-only value; keyboardDidHide re-measures.
-        let restingOffset = hasVisibleInputBar ? 70 + Values.veryLargeSpacing : Values.mediumSpacing
+        let restingOffset = (hasVisibleInputBar || isInputBarHiddenForCall) ? 70 + Values.veryLargeSpacing : Values.mediumSpacing
         
         UIView.animate(
             withDuration: duration,
@@ -1257,10 +1285,17 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         return !bar.isHidden && bar.alpha > 0
     }
 
+    /// True while the input bar is only hidden for a call. The list keeps the bar's space, so new call cards
+    /// land above the bar and nothing moves when the bar comes back.
+    private var isInputBarHiddenForCall: Bool {
+        guard inputAccessoryView != nil, isInputViewShow, !thread.isBlocked() else { return false }
+        return keepsInputBarSpaceForCall || AppEnvironment.shared.callManager.currentCall != nil || presentedViewController is CallVC
+    }
+
     /// Bottom offset using the same rules as handleKeyboardWillChangeFrameNotification.
     /// If measuring fails, falls back to the last keyboard value (0 = bar only), so the list always gets the resting space.
     private func currentBottomOffset() -> CGFloat {
-        guard hasVisibleInputBar else { return Values.mediumSpacing }
+        guard hasVisibleInputBar || isInputBarHiddenForCall else { return Values.mediumSpacing }
         let obstruction = measuredBottomObstruction() ?? lastKeyboardOverlap
         let insetBottom = max(70, obstruction - view.safeAreaInsets.bottom)
         return insetBottom + Values.veryLargeSpacing
@@ -1273,7 +1308,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
     }
 
     /// Sets the list's bottom space, and the scroll button / message-request bar positions, from the input bar.
-    @objc private func refreshBottomInsetFromInputBar() {
+    @objc func refreshBottomInsetFromInputBar() {
         let offset = currentBottomOffset()
         let newInset = offset + Values.mediumSpacing
         #if DEBUG
@@ -1306,27 +1341,33 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
             return messagesTableView.reloadData()
         }
         var shouldScrollToBottom = false
+        let wasNearBottom = self.isCloseToBottom
+        let lastRowIndex = self.messagesTableView.numberOfRows(inSection: 0) - 1
         let batchUpdates: () -> Void = {
             for update in conversationUpdate.updateItems! {
                 switch update.updateItemType {
                     case .delete:
                         self.messagesTableView.deleteRows(at: [ IndexPath(row: Int(update.oldIndex), section: 0) ], with: .none)
                         self.audioPlayer?.stop()
-                        self.audioPlayer = nil
-                    case .insert:
-                        // Perform inserts before updates
-                        self.messagesTableView.insertRows(at: [ IndexPath(row: Int(update.newIndex), section: 0) ], with: .none)
-                        if update.viewItem?.interaction is TSOutgoingMessage {
-                            shouldScrollToBottom = true
-                        } else {
-                            shouldScrollToBottom = self.isCloseToBottom
-                        }
-                    case .update:
-                        self.messagesTableView.reloadRows(at: [ IndexPath(row: Int(update.oldIndex), section: 0) ], with: .none)
-                        if update.viewItem?.interaction.uniqueId == self.showingReactionListForMessageId {
-                            NotificationCenter.default.post(name: .emojiReactsUpdated, object: nil)
-                        }
-                    default: preconditionFailure()
+                    self.audioPlayer = nil
+                case .insert:
+                    // Perform inserts before updates
+                    self.messagesTableView.insertRows(at: [ IndexPath(row: Int(update.newIndex), section: 0) ], with: .none)
+                    if update.viewItem?.interaction is TSOutgoingMessage
+                        || (update.viewItem?.interaction as? TSInfoMessage)?.messageType == .call {
+                        shouldScrollToBottom = true
+                    } else {
+                        shouldScrollToBottom = self.isCloseToBottom
+                    }
+                case .update:
+                    self.messagesTableView.reloadRows(at: [ IndexPath(row: Int(update.oldIndex), section: 0) ], with: .none)
+                    if Int(update.oldIndex) == lastRowIndex && wasNearBottom {
+                        shouldScrollToBottom = true
+                    }
+                    if update.viewItem?.interaction.uniqueId == self.showingReactionListForMessageId {
+                        NotificationCenter.default.post(name: .emojiReactsUpdated, object: nil)
+                    }
+                default: preconditionFailure()
                 }
                 
                 // Update the nav items if the message request was approved
@@ -1532,7 +1573,7 @@ final class ConversationVC : BaseVC, ConversationViewModelDelegate, OWSConversat
         // See more https://developer.apple.com/documentation/uikit/uisearchbar/1624283-showscancelbutton?language=objc
         if UIDevice.current.isIPad {
             let ipadCancelButton = UIButton()
-            ipadCancelButton.setTitle("Cancel", for: .normal)
+            ipadCancelButton.setTitle(NSLocalizedString("CANCEL", comment: ""), for: .normal)
             ipadCancelButton.addTarget(self, action: #selector(hideSearchUI(_ :)), for: .touchUpInside)
             ipadCancelButton.setTitleColor(Colors.text, for: .normal)
             searchBarContainer.addSubview(ipadCancelButton)

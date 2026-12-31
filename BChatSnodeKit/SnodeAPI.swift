@@ -62,8 +62,8 @@ public final class SnodeAPI : NSObject {
 
         public var errorDescription: String? {
             switch self {
-                case .generic: return "An error occurred."
-                case .clockOutOfSync: return "Your clock is out of sync with the Master Node network. Please check that your device's clock is set to automatic time."
+                case .generic: return NSLocalizedString("ERROR_AN_ERROR_OCCURRED", comment: "")
+                case .clockOutOfSync: return NSLocalizedString("ERROR_CLOCK_OUT_OF_SYNC", comment: "")
                 case .snodePoolUpdatingFailed: return "Failed to update the Master Node pool."
                 case .inconsistentSnodePools: return "Received inconsistent Master Node pool information from the Master Node network."
                 case .noKeyPair: return "Missing user key pair."

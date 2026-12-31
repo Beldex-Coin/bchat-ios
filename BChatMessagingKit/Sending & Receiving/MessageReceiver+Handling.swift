@@ -116,6 +116,11 @@ extension MessageReceiver {
         case .screenshot: type = .screenshotNotification
         case .mediaSaved: type = .mediaSavedNotification
         }
+        let existing = TSInteraction.interactions(withTimestamp: message.sentTimestamp!, filter: { interaction in
+            guard let info = interaction as? TSInfoMessage else { return false }
+            return info.messageType == type && info.uniqueThreadId == thread.uniqueId
+        }, with: transaction)
+        guard existing.isEmpty else { return }
         let message = DataExtractionNotificationInfoMessage(type: type, sentTimestamp: message.sentTimestamp!, thread: thread, referencedAttachmentTimestamp: nil)
         message.save(with: transaction)
     }

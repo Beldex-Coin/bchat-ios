@@ -37,10 +37,15 @@ public extension UISearchBar {
         if UIScreen.main.traitCollection.userInterfaceStyle == .dark && isLightMode {
             searchTextField.textColor = Colors.darkThemeTextBoxColor
         }
-        searchTextField.attributedPlaceholder = NSAttributedString(string: NSLocalizedString("Search", comment: ""), attributes: [ .foregroundColor : Colors.searchBarPlaceholder ])
+        searchTextField.attributedPlaceholder = NSAttributedString(string: NSLocalizedString("SEARCH", comment: ""), attributes: [ .foregroundColor : Colors.searchBarPlaceholder ])
         searchTextField.becomeFirstResponder()
-        setPositionAdjustment(UIOffset(horizontal: 4, vertical: 0), for: UISearchBar.Icon.search)
-        searchTextPositionAdjustment = UIOffset(horizontal: 2, vertical: 0)
-        setPositionAdjustment(UIOffset(horizontal: -4, vertical: 0), for: UISearchBar.Icon.clear)
+        // The in-app language is stored under "PreferredLanguage" (see AppLanguage); this module cannot import it
+        let preferredLanguage = UserDefaults.standard.string(forKey: "PreferredLanguage") ?? "en"
+        let isRTL = Locale.characterDirection(forLanguage: preferredLanguage) == .rightToLeft
+        let direction: CGFloat = isRTL ? -1 : 1
+        searchTextField.textAlignment = isRTL ? .right : .natural
+        setPositionAdjustment(UIOffset(horizontal: 4 * direction, vertical: 0), for: UISearchBar.Icon.search)
+        searchTextPositionAdjustment = UIOffset(horizontal: 2 * direction, vertical: 0)
+        setPositionAdjustment(UIOffset(horizontal: -4 * direction, vertical: 0), for: UISearchBar.Icon.clear)
     }
 }

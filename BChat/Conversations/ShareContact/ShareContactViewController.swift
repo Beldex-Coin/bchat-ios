@@ -76,7 +76,9 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
 
     private func setupNavigation() {
         setUpNavBarStyle()
-        navigationItem.title = state == .fromAttachment ? "Share Contacts" : "View Contacts"
+        navigationItem.title = state == .fromAttachment
+            ? NSLocalizedString("SHARE_CONTACTS", comment: "")
+            : NSLocalizedString("CONVERSATION_VIEW_CONTACTS", comment: "")
         if state == .fromAttachment {
             self.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .cancel,
                                                                     target: self,
@@ -90,7 +92,7 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
         searchTextField.isHidden = state == .fromChat
         
         searchTextField.attributedPlaceholder = NSAttributedString(
-            string: "Search Contact",
+            string: NSLocalizedString("SEARCH_CONTACT", comment: ""),
             attributes: [NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor]
         )
         searchTextField.font = Fonts.regularOpenSans(ofSize: 14)
@@ -101,7 +103,7 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
         searchTextField.layer.borderWidth = 1
         searchTextField.layer.borderColor = Colors.borderColor3.cgColor
         searchTextField.textColor = Colors.titleColor3
-        searchTextField.textAlignment = .left
+        searchTextField.textAlignment = .natural // follows the in-app language (right in Arabic)
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 45, height: 16))
@@ -116,13 +118,13 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
         // Create an UIImageView and set its image for search icon
         var searchImageView = UIImageView()
         searchImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchImageView.frame = CGRect(x: 16, y: 0, width: 16, height: 16)
+        searchImageView.frame = CGRect(x: AppLocalization.isRTL ? 13 :16, y: 0, width: 16, height: 16) // same gap from the edge in Arabic
         searchImageView.contentMode = .scaleAspectFit
         paddingViewLeft.addSubview(searchImageView)
         
         // Create an UIImageView for close icon initially hidden
         searchCloseImageView = UIImageView(image: UIImage(named: "ic_closeNew"))
-        searchCloseImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 14)
+        searchCloseImageView.frame = CGRect(x: AppLocalization.isRTL ? 10 : 0, y: 0, width: 20, height: 14) // keep the "x" off the edge in Arabic
         searchCloseImageView.contentMode = .scaleAspectFit
         searchCloseImageView.isHidden = true
         paddingViewRight.addSubview(searchCloseImageView)
@@ -164,7 +166,7 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
     }
 
     private func setupSendButton() {
-        sendButton.setTitle("Send", for: .normal)
+        sendButton.setTitle(NSLocalizedString("SEND", comment: ""), for: .normal)
         sendButton.backgroundColor = Colors.bothGreenColor
         sendButton.setTitleColor(.white, for: .normal)
         sendButton.layer.cornerRadius = 12
@@ -189,7 +191,7 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
         
         // No Contact Label
         let noContactLabel = UILabel()
-        noContactLabel.text = "No Contact Found!"
+        noContactLabel.text = NSLocalizedString("NO_CONTACT_FOUND", comment: "")
         noContactLabel.textColor = Colors.noDataLabelColor
         noContactLabel.font = Fonts.semiOpenSans(ofSize: 16)
         noContactLabel.textAlignment = .center
@@ -320,9 +322,9 @@ final class ShareContactViewController: BaseVC, UITableViewDataSource, UITableVi
             info: ConfirmationModal.Info(
                 modalType: .shareContact,
                 title: (Array(filterDict.values)[index].capitalized),
-                body: .text("Do you want to chat with this contact now?"),
+                body: .text(NSLocalizedString("CONVERSATION_CHAT_WITH_CONTACT_NOW", comment: "")),
                 showCondition: .disabled,
-                confirmTitle: "Message",
+                confirmTitle: NSLocalizedString("MESSAGE", comment: ""),
                 onConfirm: { _ in
                     CATransaction.begin()
                     CATransaction.setCompletionBlock {

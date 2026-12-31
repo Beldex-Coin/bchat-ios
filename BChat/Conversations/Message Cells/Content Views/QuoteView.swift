@@ -198,8 +198,8 @@ final class QuoteView : UIView {
         // Content view
         let contentView = UIView()
         addSubview(contentView)
-        contentView.pin([ UIView.HorizontalEdge.left, UIView.VerticalEdge.top, UIView.VerticalEdge.bottom ], to: self)
-        contentView.rightAnchor.constraint(lessThanOrEqualTo: self.rightAnchor).isActive = true
+        contentView.pin([ UIView.HorizontalEdge.leading, UIView.VerticalEdge.top, UIView.VerticalEdge.bottom ], to: self)
+        contentView.trailingAnchor.constraint(lessThanOrEqualTo: self.trailingAnchor).isActive = true
         // Line view
         let lineView = UIView()
         lineView.backgroundColor = .clear
@@ -212,9 +212,11 @@ final class QuoteView : UIView {
             let isImage = MIMETypeUtil.isImage(attachments.first!.contentType ?? "")
             let isVideo = MIMETypeUtil.isVideo(attachments.first!.contentType ?? "")
             if (body ?? "").isEmpty {
-                body = (thumbnail != nil) ? "Image" : (isAudio ? "Audio" : (isImage ? "Image" : (isVideo ? "Video" : "Document")))
+                let imageText = NSLocalizedString("MEDIA_IMAGE", comment: "")
+                let videoText = NSLocalizedString("MEDIA_VIDEO", comment: "")
+                body = (thumbnail != nil) ? imageText : (isAudio ? NSLocalizedString("CONVERSATION_AUDIO", comment: "") : (isImage ? imageText : (isVideo ? videoText : NSLocalizedString("DOCUMENT", comment: ""))))
                 if thumbnailType?.lowercased().range(of:"video") != nil {
-                    body = "Video"
+                    body = videoText
                 }
             }
         }
@@ -279,7 +281,7 @@ final class QuoteView : UIView {
                 attributedString: given(text) {
                     MentionUtilities.highlightMentions(in: $0, isOutgoingMessage: isOutgoing, threadID: thread.uniqueId!, attributes: baseAttributes)
                 } ?? given(attachments.first?.contentType) {
-                    NSAttributedString(string: MIMETypeUtil.isAudio($0) ? "Audio" : "Document", attributes: baseAttributes)
+                    NSAttributedString(string: MIMETypeUtil.isAudio($0) ? NSLocalizedString("CONVERSATION_AUDIO", comment: "") : "Document", attributes: baseAttributes)
                 } ?? NSAttributedString(string: "Document", attributes: baseAttributes)
             )
             attributedText.addAttributesPreservingColor(clearText: true)
@@ -295,7 +297,7 @@ final class QuoteView : UIView {
             let authorLabel = UILabel()
             authorLabel.lineBreakMode = .byTruncatingTail
             let context: Contact.Context = groupThread.isOpenGroup ? .openGroup : .regular
-            authorLabel.text = authorID == getUserHexEncodedPublicKey() ? "You" : Storage.shared.getContact(with: authorID)?.displayName(for: context)?.capitalized ?? authorID
+            authorLabel.text = authorID == getUserHexEncodedPublicKey() ? NSLocalizedString("YOU", comment: "") : Storage.shared.getContact(with: authorID)?.displayName(for: context)?.capitalized ?? authorID
             authorLabel.textColor = textColor
             authorLabel.font = Fonts.semiOpenSans(ofSize: 12)
             let authorLabelSize = authorLabel.systemLayoutSizeFitting(availableSpace)
@@ -313,7 +315,7 @@ final class QuoteView : UIView {
             let authorLabel = UILabel()
             authorLabel.lineBreakMode = .byTruncatingTail
             let context: Contact.Context = .regular
-            authorLabel.text = authorID == getUserHexEncodedPublicKey() ? "You" : Storage.shared.getContact(with: authorID)?.displayName(for: context)?.capitalized ?? authorID
+            authorLabel.text = authorID == getUserHexEncodedPublicKey() ? NSLocalizedString("YOU", comment: "") : Storage.shared.getContact(with: authorID)?.displayName(for: context)?.capitalized ?? authorID
             authorLabel.textColor = textColor
             authorLabel.font = Fonts.semiOpenSans(ofSize: 12)
             let authorLabelSize = authorLabel.systemLayoutSizeFitting(availableSpace)
@@ -417,7 +419,7 @@ final class QuoteView : UIView {
             addSubview(cancelBackgroundView)
             addSubview(cancelButton)
             cancelButton.pin(.top, to: .top, of: self, withInset: -5)
-            cancelButton.pin(.right, to: .right, of: self, withInset: 5)
+            cancelButton.pin(.trailing, to: .trailing, of: self, withInset: 5)
             cancelBackgroundView.center(in: cancelButton)
         }
         NSLayoutConstraint.activate([

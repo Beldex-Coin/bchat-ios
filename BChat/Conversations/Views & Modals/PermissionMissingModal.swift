@@ -29,7 +29,7 @@ final class PermissionMissingModal : Modal {
         let messageLabel = UILabel()
         messageLabel.textColor = Colors.text
         messageLabel.font = Fonts.regularOpenSans(ofSize: Values.smallFontSize)
-        let message = "BChat needs \(permission) access to continue. You can enable access in the iOS settings."
+        let message = String(format: NSLocalizedString("PERMISSION_ACCESS_REQUIRED_FORMAT", comment: ""), permission)
         let attributedMessage = NSMutableAttributedString(string: message)
         attributedMessage.addAttributes([ .font : Fonts.boldOpenSans(ofSize: Values.smallFontSize) ], range: (message as NSString).range(of: permission))
         messageLabel.attributedText = attributedMessage
@@ -45,7 +45,7 @@ final class PermissionMissingModal : Modal {
         // settingsButton.backgroundColor = Colors.buttonBackground
         settingsButton.titleLabel!.font = Fonts.regularOpenSans(ofSize: Values.smallFontSize)
         settingsButton.setTitleColor(Colors.text, for: UIControl.State.normal)
-        settingsButton.setTitle("Settings", for: UIControl.State.normal)
+        settingsButton.setTitle(NSLocalizedString("SETTINGS", comment: ""), for: UIControl.State.normal)
         settingsButton.addTarget(self, action: #selector(goToSettings), for: .touchUpInside)
         // Button stack view
         let buttonStackView = UIStackView(arrangedSubviews: [ cancelButton, settingsButton ])

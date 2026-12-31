@@ -94,7 +94,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         let result = UILabel()
         result.textColor = Colors.bothGreenColor
         result.font = Fonts.boldOpenSans(ofSize: 12)
-        result.text = "BNS Verified"
+        result.text = NSLocalizedString("MY_ACCOUNT_BNS_VERIFIED", comment: "")
         result.textAlignment = .center
         result.numberOfLines = 0
         result.lineBreakMode = .byCharWrapping
@@ -222,10 +222,14 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Beldex Address NameLabel
     private lazy var beldexAddressNameLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("Beldex Address", comment: "")
+        result.text = NSLocalizedString("BELDEX_ADDRESS", comment: "")
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 11)
         result.textAlignment = .center
+        // Longer translations (e.g. Arabic) shrink to fit the card instead of spilling over it.
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -233,10 +237,14 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Bchat Name Label
     private lazy var bchatNameLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("BChat ID", comment: "")
+        result.text = NSLocalizedString("BCHAT_ID", comment: "")
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 11)
         result.textAlignment = .center
+        // Longer translations (e.g. Arabic) shrink to fit the card instead of spilling over it.
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -244,10 +252,14 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Show Qr Code Label
     private lazy var showQrCodeLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("Show QR", comment: "")
+        result.text = NSLocalizedString("MY_ACCOUNT_SHOW_QR", comment: "")
         result.textColor = Colors.titleColor
         result.font = Fonts.semiOpenSans(ofSize: 11)
         result.textAlignment = .center
+        // Longer translations (e.g. Arabic) shrink to fit the card instead of spilling over it.
+        result.numberOfLines = 1
+        result.adjustsFontSizeToFitWidth = true
+        result.minimumScaleFactor = 0.6
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -314,7 +326,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Link Your BNS Name Label
     private lazy var linkYourBNSNameLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("Link Your BNS", comment: "")
+        result.text = NSLocalizedString("MY_ACCOUNT_LINK_YOUR_BNS", comment: "")
         result.textColor = .white
         result.font = Fonts.semiOpenSans(ofSize: 12)
         result.textAlignment = .center
@@ -334,7 +346,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Read More About BNS Name Label
     private lazy var readMoreAboutBNSNameLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("Read more about BNS", comment: "")
+        result.text = NSLocalizedString("MY_ACCOUNT_READ_MORE_ABOUT_BNS", comment: "")
         result.textColor = Colors.textFieldPlaceHolderColor
         result.font = Fonts.regularOpenSans(ofSize: 12)
         result.textAlignment = .center
@@ -393,7 +405,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Beldex Address Name Title Label
     private lazy var beldexAddressNameTitleLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("Beldex Address", comment: "")
+        result.text = NSLocalizedString("BELDEX_ADDRESS", comment: "")
         result.textColor = Colors.bothGreenColor
         result.font = Fonts.boldOpenSans(ofSize: 12)
         result.textAlignment = .center
@@ -406,7 +418,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.numberOfLines = 0
         result.lineBreakMode = .byCharWrapping
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -416,7 +428,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Bchat ID Title Label
     private lazy var bchatIDTitleLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("BChat ID", comment: "")
+        result.text = NSLocalizedString("BCHAT_ID", comment: "")
         result.textColor = Colors.bothGreenColor
         result.font = Fonts.boldOpenSans(ofSize: 12)
         result.textAlignment = .center
@@ -429,7 +441,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.numberOfLines = 0
         result.lineBreakMode = .byCharWrapping
         result.translatesAutoresizingMaskIntoConstraints = false
@@ -439,7 +451,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Scan QR Title Label
     private lazy var scanQRTitleLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("Scan QR Code", comment: "")
+        result.text = NSLocalizedString("MY_ACCOUNT_SCAN_QR_CODE", comment: "")
         result.textColor = Colors.bothGreenColor
         result.font = Fonts.boldOpenSans(ofSize: 12)
         result.textAlignment = .center
@@ -468,12 +480,14 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     /// Share Button
     private lazy var shareButton: UIButton = {
         let button = UIButton()
-        button.setTitle(NSLocalizedString("SHARE_OPTION_NEW", comment: ""), for: .normal)
+        button.setTitle(NSLocalizedString("SHARE", comment: ""), for: .normal)
         button.layer.cornerRadius = 24
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
         button.setTitleColor(.white, for: .normal)
         button.titleLabel!.font = Fonts.boldOpenSans(ofSize: 16)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 24, bottom: 0, right: 24 + 25)
+        button.titleLabel?.lineBreakMode = .byClipping
         button.addTarget(self, action: #selector(shareButtonTapped(_:)), for: .touchUpInside)
         return button
     }()
@@ -507,24 +521,30 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     
     private lazy var editButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Edit", for: .normal)
+        button.setTitle(NSLocalizedString("EDIT", comment: ""), for: .normal)
         button.layer.cornerRadius = 12
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.cellGroundColor2
         button.setTitleColor(Colors.bothGreenColor, for: .normal)
         button.titleLabel!.font = Fonts.semiOpenSans(ofSize: 12)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 10)
+        button.titleLabel?.lineBreakMode = .byClipping
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.addTarget(self, action: #selector(editButtonTapped(_:)), for: .touchUpInside)
         return button
     }()
     
     private lazy var doneButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Done", for: .normal)
+        button.setTitle(NSLocalizedString("DONE", comment: ""), for: .normal)
         button.layer.cornerRadius = 13
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.bothGreenColor
         button.setTitleColor(Colors.bothWhiteColor, for: .normal)
         button.titleLabel!.font = Fonts.semiOpenSans(ofSize: 14)
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
+        button.titleLabel?.lineBreakMode = .byClipping
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.addTarget(self, action: #selector(doneButtonTapped(_:)), for: .touchUpInside)
         return button
     }()
@@ -586,10 +606,10 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     
     private lazy var profilePictureLabel: UILabel = {
         let result = UILabel()
-        result.text = NSLocalizedString("PROFILE_PICTURE_NEW", comment: "")
+        result.text = NSLocalizedString("PROFILE_PICTURE", comment: "")
         result.textColor = Colors.bothGreenColor
         result.font = UIDevice.current.isIPad ? Fonts.boldOpenSans(ofSize: 20) : Fonts.boldOpenSans(ofSize: 18)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -617,7 +637,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     
     private lazy var removePictureButton: UIButton = {
         let result = UIButton()
-        result.setTitle(NSLocalizedString(NSLocalizedString("REMOVE_PICTURE_ACTION_NEW", comment: ""), comment: ""), for: .normal)
+        result.setTitle(NSLocalizedString(NSLocalizedString("REMOVE_PICTURE", comment: ""), comment: ""), for: .normal)
         result.titleLabel!.font = Fonts.regularOpenSans(ofSize: 14)
         result.addTarget(self, action: #selector(removePictureButtonAction), for: .touchUpInside)
         result.layer.borderWidth = 0.5
@@ -630,7 +650,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     
     private lazy var saveButton: UIButton = {
         let result = UIButton()
-        result.setTitle(NSLocalizedString(NSLocalizedString("SAVA_OPTION_NEW", comment: ""), comment: ""), for: .normal)
+        result.setTitle(NSLocalizedString(NSLocalizedString("SAVE", comment: ""), comment: ""), for: .normal)
         result.titleLabel!.font = Fonts.regularOpenSans(ofSize: 14)
         result.addTarget(self, action: #selector(saveButtonAction), for: .touchUpInside)
         result.layer.cornerRadius = Values.buttonRadius
@@ -658,7 +678,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     
     private lazy var nameTextField: UITextField = {
         let result = UITextField()
-        result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("NAME_TITLE_NEW", comment: ""), attributes:[NSAttributedString.Key.foregroundColor: UIColor(hex: 0xA7A7BA)])
+        result.attributedPlaceholder = NSAttributedString(string:NSLocalizedString("DISPLAY_NAME", comment: ""), attributes:[NSAttributedString.Key.foregroundColor: UIColor(hex: 0xA7A7BA)])
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = Fonts.boldOpenSans(ofSize: 18)
         result.backgroundColor = .clear
@@ -718,7 +738,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         view.backgroundColor = Colors.viewBackgroundColorNew
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
         setUpTopCornerRadius()
-        self.title = "Account Settings"
+        self.title = NSLocalizedString("MY_ACCOUNT_SETTINGS_TITLE", comment: "")
         
         let containerViewtapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
         beldexInfoView.isUserInteractionEnabled = true
@@ -726,7 +746,7 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         
         shareButton.addRightIcon(image: UIImage(named: "ic_black_share")!.withRenderingMode(.alwaysTemplate))
         shareButton.tintColor = .white
-        
+        shareButton.titleEdgeInsets = .zero
         view.addSubview(topBackGroundView)
         topBackGroundView.addSubview(shadowBackgroundImage)
         topBackGroundView.addSubview(profilePictureImage)
@@ -833,12 +853,12 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
             editButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
             editButton.bottomAnchor.constraint(equalTo: topBackGroundView.topAnchor, constant: -7),
             editButton.heightAnchor.constraint(equalToConstant: 24),
-            editButton.widthAnchor.constraint(equalToConstant: 49),
+            editButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 49),
             
             doneButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
             doneButton.bottomAnchor.constraint(equalTo: topBackGroundView.topAnchor, constant: -14),
             doneButton.heightAnchor.constraint(equalToConstant: 26),
-            doneButton.widthAnchor.constraint(equalToConstant: 66.7),
+            doneButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 66.7),
             
             profilePictureImage.topAnchor.constraint(equalTo: view.topAnchor, constant: 16),
             profilePictureImage.widthAnchor.constraint(equalToConstant: 86),
@@ -894,12 +914,18 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
             
             beldexAddressNameLabel.bottomAnchor.constraint(equalTo: beldexAddressView.bottomAnchor, constant: -9),
             beldexAddressNameLabel.centerXAnchor.constraint(equalTo: beldexAddressView.centerXAnchor),
+            beldexAddressNameLabel.leadingAnchor.constraint(greaterThanOrEqualTo: beldexAddressView.leadingAnchor, constant: 4),
+            beldexAddressNameLabel.trailingAnchor.constraint(lessThanOrEqualTo: beldexAddressView.trailingAnchor, constant: -4),
             
             bchatNameLabel.bottomAnchor.constraint(equalTo: bchatIdView.bottomAnchor, constant: -9),
             bchatNameLabel.centerXAnchor.constraint(equalTo: bchatIdView.centerXAnchor),
+            bchatNameLabel.leadingAnchor.constraint(greaterThanOrEqualTo: bchatIdView.leadingAnchor, constant: 4),
+            bchatNameLabel.trailingAnchor.constraint(lessThanOrEqualTo: bchatIdView.trailingAnchor, constant: -4),
             
             showQrCodeLabel.bottomAnchor.constraint(equalTo: showQrView.bottomAnchor, constant: -9),
             showQrCodeLabel.centerXAnchor.constraint(equalTo: showQrView.centerXAnchor),
+            showQrCodeLabel.leadingAnchor.constraint(greaterThanOrEqualTo: showQrView.leadingAnchor, constant: 4),
+            showQrCodeLabel.trailingAnchor.constraint(lessThanOrEqualTo: showQrView.trailingAnchor, constant: -4),
             
             beldexLogoImage.widthAnchor.constraint(equalToConstant: 28),
             beldexLogoImage.heightAnchor.constraint(equalToConstant: 28),
@@ -1030,7 +1056,9 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
             qrCodeImage.trailingAnchor.constraint(equalTo: qrBackgroundView.trailingAnchor, constant: -10),
             qrCodeImage.bottomAnchor.constraint(equalTo: qrBackgroundView.bottomAnchor, constant: -10),
             
-            shareButton.widthAnchor.constraint(equalToConstant: 150),
+            shareButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 150),
+            shareButton.leadingAnchor.constraint(greaterThanOrEqualTo: showQRExpandView.leadingAnchor, constant: 20),
+            shareButton.trailingAnchor.constraint(lessThanOrEqualTo: showQRExpandView.trailingAnchor, constant: -20),
             shareButton.heightAnchor.constraint(equalToConstant: 48),
             shareButton.centerXAnchor.constraint(equalTo: qrBackgroundView.centerXAnchor),
             shareButton.topAnchor.constraint(equalTo: qrBackgroundView.bottomAnchor, constant: 19),
@@ -1121,9 +1149,9 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
         let qrCode = QRCode.generate(for: getUserHexEncodedPublicKey(), hasBackground: true)
         qrCodeImage.image = qrCode
         
-        tableView.leftAnchor.constraint(equalTo: bottomBackGroundView.leftAnchor, constant: 0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: bottomBackGroundView.leadingAnchor, constant: 0).isActive = true
         tableView.topAnchor.constraint(equalTo: bottomBackGroundView.topAnchor, constant: 16).isActive = true
-        tableView.rightAnchor.constraint(equalTo: bottomBackGroundView.rightAnchor, constant: 0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: bottomBackGroundView.trailingAnchor, constant: 0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: bottomBackGroundView.bottomAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self
@@ -1197,16 +1225,16 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
     
     
     @objc func innerProfileImageTapped() {
-        let alert:UIAlertController=UIAlertController(title: "Choose Image", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
-        let cameraAction = UIAlertAction(title: "Camera", style: UIAlertAction.Style.default) {
+        let alert:UIAlertController=UIAlertController(title: NSLocalizedString("MY_ACCOUNT_CHOOSE_IMAGE", comment: ""), message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+        let cameraAction = UIAlertAction(title: NSLocalizedString("accessibility_camera_button", comment: ""), style: UIAlertAction.Style.default) {
             UIAlertAction in
             self.openCamera(UIImagePickerController.SourceType.camera)
         }
-        let gallaryAction = UIAlertAction(title: "Choose Photo", style: UIAlertAction.Style.default) {
+        let gallaryAction = UIAlertAction(title: NSLocalizedString("MY_ACCOUNT_CHOOSE_PHOTO", comment: ""), style: UIAlertAction.Style.default) {
             UIAlertAction in
             self.openCamera(UIImagePickerController.SourceType.photoLibrary)
         }
-        let cancelAction = UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel) {
+        let cancelAction = UIAlertAction(title: NSLocalizedString("CANCEL", comment: ""), style: UIAlertAction.Style.cancel) {
             UIAlertAction in
         }
         // Add the actions
@@ -1316,17 +1344,17 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
                         if let error = error as? FileServerAPIV2.Error {
                             isMaxFileSizeExceeded = (error == .maxFileSizeExceeded)
                         }
-                        let title = isMaxFileSizeExceeded ? "Maximum File Size Exceeded" : "Couldn't Update Profile"
-                        let fallbackMessage = "Please check your internet connection and try again"
+                        let title = isMaxFileSizeExceeded ? NSLocalizedString("MY_ACCOUNT_MAX_FILE_SIZE_TITLE", comment: "") : NSLocalizedString("MY_ACCOUNT_UPDATE_PROFILE_FAILED", comment: "")
+                        let fallbackMessage = NSLocalizedString("COMMON_CHECK_INTERNET_AND_RETRY", comment: "")
                         let message: String
                         if isMaxFileSizeExceeded {
-                            message = "Please select a smaller photo and try again"
+                            message = NSLocalizedString("MY_ACCOUNT_SELECT_SMALLER_PHOTO", comment: "")
                         } else {
                             let localizedMessage = (error as NSError).localizedDescription.trimmingCharacters(in: .whitespacesAndNewlines)
                             message = localizedMessage.isEmpty ? fallbackMessage : localizedMessage
                         }
                         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-                        alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
+                        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                         self?.present(alert, animated: true, completion: nil)
                     }
                 }
@@ -1353,8 +1381,8 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
             self.outerProfileView.isHidden = true
             updateProfile(isUpdatingDisplayName: false, isUpdatingProfilePicture: true)
         } else {
-            let alert = UIAlertController(title: "Please pick a profile picture", message: "", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
+            let alert = UIAlertController(title: NSLocalizedString("MY_ACCOUNT_PICK_PROFILE_PICTURE", comment: ""), message: "", preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
             self.present(alert, animated: true, completion: nil)
         }
     }
@@ -1499,15 +1527,15 @@ class MyAccountBnsViewController: BaseVC, UITextFieldDelegate, UIImagePickerCont
                 lineView.isHidden = false
                 nameIdLabelTapped()
                 let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-                alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
+                alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                 presentAlert(alert)
             }
             let displayName = nameTextField.text!.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
             guard !displayName.isEmpty else {
-                return showError(title: NSLocalizedString("vc_settings_display_name_missing_error", comment: ""))
+                return showError(title: NSLocalizedString("PLEASE_PICK_DISPLAY_NAME", comment: ""))
             }
             guard !OWSProfileManager.shared().isProfileNameTooLong(displayName) else {
-                return showError(title: NSLocalizedString("vc_settings_display_name_too_long_error", comment: ""))
+                return showError(title: NSLocalizedString("PLEASE_PICK_SHORTER_DISPLAY_NAME", comment: ""))
             }
             isEditingDisplayName = false
             displayNameToBeUploaded = displayName

@@ -48,7 +48,7 @@ class HopsSelectionViewController: BaseVC {
         label.textColor = Colors.titleColor
         label.font = Fonts.regularOpenSans(ofSize: 12)
         label.numberOfLines = 0
-        label.textAlignment = .left
+        label.textAlignment = .natural // follows the in-app language (right in Arabic)
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()

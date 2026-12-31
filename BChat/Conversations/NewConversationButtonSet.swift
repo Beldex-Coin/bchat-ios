@@ -26,7 +26,7 @@ final class NewConversationButtonSet : UIView {
         let result: UILabel = UILabel()
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = UIFont.systemFont(ofSize: Values.verySmallFontSize22, weight: .bold)
-        result.text = NSLocalizedString("SECRET GROUP", comment: "").uppercased()
+        result.text = NSLocalizedString("SECRET_GROUP", comment: "").uppercased()
         result.textColor = Colors.grey
         result.textAlignment = .center
         
@@ -37,7 +37,7 @@ final class NewConversationButtonSet : UIView {
         let result: UILabel = UILabel()
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = UIFont.systemFont(ofSize: Values.verySmallFontSize22, weight: .bold)
-        result.text = NSLocalizedString("SOCIAL GROUP", comment: "").uppercased()
+        result.text = NSLocalizedString("SOCIAL_GROUP", comment: "").uppercased()
         result.textColor = Colors.grey
         result.textAlignment = .center
         
@@ -48,7 +48,7 @@ final class NewConversationButtonSet : UIView {
         let result: UILabel = UILabel()
         result.translatesAutoresizingMaskIntoConstraints = false
         result.font = UIFont.systemFont(ofSize: Values.verySmallFontSize22, weight: .bold)
-        result.text = NSLocalizedString("NEW CHAT", comment: "").uppercased()
+        result.text = NSLocalizedString("NEW_CHAT", comment: "").uppercased()
         result.textColor = Colors.grey
         result.textAlignment = .center
         
@@ -78,7 +78,7 @@ final class NewConversationButtonSet : UIView {
         let inset = (NewConversationButtonSet.expandedButtonSize - NewConversationButtonSet.collapsedButtonSize) / 2
         addSubview(joinOpenGroupLabel)
         addSubview(joinOpenGroupButton)
-        horizontalButtonConstraints[joinOpenGroupButton] = joinOpenGroupButton.pin(.left, to: .left, of: self, withInset: inset)
+        horizontalButtonConstraints[joinOpenGroupButton] = joinOpenGroupButton.pin(.leading, to: .leading, of: self, withInset: inset)
         verticalButtonConstraints[joinOpenGroupButton] = joinOpenGroupButton.pin(.bottom, to: .bottom, of: self, withInset: -inset)
         joinOpenGroupLabel.center(.horizontal, in: joinOpenGroupButton)
         joinOpenGroupLabel.pin(.top, to: .bottom, of: joinOpenGroupButton, withInset: 8)
@@ -90,7 +90,7 @@ final class NewConversationButtonSet : UIView {
         newDMLabel.pin(.top, to: .bottom, of: newDMButton, withInset: 8)
         addSubview(createClosedGroupLabel)
         addSubview(createClosedGroupButton)
-        horizontalButtonConstraints[createClosedGroupButton] = createClosedGroupButton.pin(.right, to: .right, of: self, withInset: -inset)
+        horizontalButtonConstraints[createClosedGroupButton] = createClosedGroupButton.pin(.trailing, to: .trailing, of: self, withInset: -inset)
         verticalButtonConstraints[createClosedGroupButton] = createClosedGroupButton.pin(.bottom, to: .bottom, of: self, withInset: -inset)
         createClosedGroupLabel.center(.horizontal, in: createClosedGroupButton)
         createClosedGroupLabel.pin(.top, to: .bottom, of: createClosedGroupButton, withInset: 8)

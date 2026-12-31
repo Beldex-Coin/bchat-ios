@@ -80,7 +80,7 @@ final class ConversationTitleView : UIView {
             return thread.groupModel.groupName!
         }
         else if thread.isNoteToSelf() {
-            return "Note to Self"
+            return NSLocalizedString("NOTE_TO_SELF", comment: "")
         }
         else {
             let bchatID = (thread as! TSContactThread).contactBChatID()
@@ -118,7 +118,7 @@ final class ConversationTitleView : UIView {
         let result = NSMutableAttributedString()
         if thread.isMuted {
             result.append(NSAttributedString(string: "\u{e067}  ", attributes: [ .font : UIFont.ows_elegantIconsFont(10), .foregroundColor : Colors.text ]))
-            result.append(NSAttributedString(string: "Muted"))
+            result.append(NSAttributedString(string: NSLocalizedString("COMMON_MUTED", comment: "")))
             return result
         } else if let thread = self.thread as? TSGroupThread {
             if thread.isOnlyNotifyingForMentions {
@@ -140,7 +140,7 @@ final class ConversationTitleView : UIView {
                 default: break
                 }
                 if let userCount = userCount {
-                    return NSAttributedString(string: "\(userCount) members")
+                    return NSAttributedString(string: "\(userCount) " + NSLocalizedString("MEMBERS", comment: ""))
                 }
             }
         }

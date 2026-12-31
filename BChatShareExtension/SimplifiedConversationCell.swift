@@ -102,7 +102,7 @@ final class SimplifiedConversationCell : UITableViewCell {
         if threadViewModel.isGroupThread {
             if threadViewModel.name.isEmpty {
                 // TODO: Localization
-                return "Unknown Group"
+                return NSLocalizedString("COMMON_UNKNOWN_GROUP", comment: "")
             }
             
             return threadViewModel.name
@@ -114,7 +114,7 @@ final class SimplifiedConversationCell : UITableViewCell {
         
         guard let hexEncodedPublicKey: String = threadViewModel.contactBChatID else {
             // TODO: Localization
-            return "Unknown"
+            return NSLocalizedString("COMMON_UNKNOWN", comment: "")
         }
         
         return (

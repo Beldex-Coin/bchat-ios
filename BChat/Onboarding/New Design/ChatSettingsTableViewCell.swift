@@ -60,7 +60,7 @@ class ChatSettingsTableViewCell: UITableViewCell {
        let result = UILabel()
         result.textColor = Colors.titleColor
        result.font = Fonts.semiOpenSans(ofSize: 14)
-       result.textAlignment = .left
+       result.textAlignment = .natural
        result.translatesAutoresizingMaskIntoConstraints = false
        return result
    }()

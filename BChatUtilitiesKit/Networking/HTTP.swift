@@ -110,9 +110,9 @@ public enum HTTP {
 
         public var errorDescription: String? {
             switch self {
-                case .generic: return "An error occurred."
+                case .generic: return NSLocalizedString("ERROR_AN_ERROR_OCCURRED", comment: "")
                 case .httpRequestFailed(let statusCode, _): return "HTTP request failed with status code: \(statusCode)."
-                case .invalidJSON: return "Invalid JSON."
+                case .invalidJSON: return NSLocalizedString("ERROR_INVALID_JSON", comment: "")
             }
         }
     }

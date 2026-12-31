@@ -153,7 +153,7 @@ public class MediaView: UIView {
         backgroundColor = (isDarkMode ? .ows_gray90 : .ows_gray05)
         let loader = MediaLoaderView()
         addSubview(loader)
-        loader.pin([ UIView.HorizontalEdge.left, UIView.VerticalEdge.bottom, UIView.HorizontalEdge.right ], to: self)
+        loader.pin([ UIView.HorizontalEdge.leading, UIView.VerticalEdge.bottom, UIView.HorizontalEdge.trailing ], to: self)
     }
 
     private func addUploadProgressIfNecessary(_ subview: UIView) -> Bool {
@@ -162,7 +162,7 @@ public class MediaView: UIView {
         guard !attachmentStream.isUploaded else { return false }
         let loader = MediaLoaderView()
         addSubview(loader)
-        loader.pin([ UIView.HorizontalEdge.left, UIView.VerticalEdge.bottom, UIView.HorizontalEdge.right ], to: self)
+        loader.pin([ UIView.HorizontalEdge.leading, UIView.VerticalEdge.bottom, UIView.HorizontalEdge.trailing ], to: self)
         return true
     }
 

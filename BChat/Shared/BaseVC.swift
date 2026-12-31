@@ -224,12 +224,18 @@ class BaseVC : UIViewController {
     }
     
     internal func setUpNavBarSessionHeading() {
-        let headingImageView = UIImageView()
-        headingImageView.tintColor = Colors.text
-        headingImageView.image = UIImage(named: "BChat_chats")?.withRenderingMode(.alwaysTemplate)
-        headingImageView.contentMode = .scaleAspectFit
-        headingImageView.set(.width, to: 55)
-        headingImageView.set(.height, to: 27)
+        // "Chats" title as translated text (it was an English-only image).
+        // Long translations shrink to fit instead of being cut.
+        let headingLabel = UILabel()
+        headingLabel.text = NSLocalizedString("CHATS", comment: "")
+        headingLabel.font = Fonts.boldOpenSans(ofSize: 24)
+        headingLabel.textColor = Colors.text
+        headingLabel.numberOfLines = 1
+        headingLabel.adjustsFontSizeToFitWidth = true
+        headingLabel.minimumScaleFactor = 0.5
+        headingLabel.setContentHuggingPriority(.required, for: .horizontal)
+        headingLabel.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
+        headingLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 160).isActive = true
         if let statusView = view.viewWithTag(333222) {
             statusView.removeFromSuperview()
         }
@@ -240,17 +246,21 @@ class BaseVC : UIViewController {
         pathStatusView.set(.width, to: 6)
         pathStatusView.set(.height, to: 6)
         pathStatusView.layer.cornerRadius = 3
+        // Flexible spacer: takes whatever room the title doesn't use
         let spacer = UIView()
-        spacer.set(.width, to: UIScreen.main.bounds.width - 261 + 20)
         spacer.set(.height, to: Values.mediumFontSize)
+        spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        spacer.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         
         let spacer2 = UIView()
         spacer2.set(.width, to: 3)
         spacer2.set(.height, to: Values.mediumFontSize)
         
-        let stack = UIStackView(arrangedSubviews: [headingImageView, spacer2, pathStatusView, spacer])
+        let stack = UIStackView(arrangedSubviews: [headingLabel, spacer2, pathStatusView, spacer])
         stack.axis = .horizontal
         stack.alignment = .center
+        // Same total width as before (old image 55 + 3 + dot 6 + old spacer), so the bar buttons stay where they were
+        stack.set(.width, to: UIScreen.main.bounds.width - 261 + 20 + 55 + 3 + 6)
         navigationItem.titleView = stack
     }
     
@@ -306,9 +316,9 @@ class BaseVC : UIViewController {
     }
     
     func showBlockedNUnblockedPopup(_ isBlocked: Bool) {
-        let title = isBlocked ? "Unblock Contact" : "Block Contact"
-        let message = isBlocked ? "Are you sure you want to Unblock this contact?" : "Are you sure you want to Block this contact?"
-        let buttonTitle = isBlocked ? "Unblock" : "Block"
+        let title = isBlocked ? NSLocalizedString("UNBLOCK_CONTACT", comment: "") : NSLocalizedString("BLOCK_CONTACT", comment: "")
+        let message = isBlocked ? NSLocalizedString("UNBLOCK_CONTACT_CONFIRMATION", comment: "") : NSLocalizedString("BLOCK_CONTACT_CONFIRMATION", comment: "")
+        let buttonTitle = isBlocked ? NSLocalizedString("UNBLOCK", comment: "") : NSLocalizedString("BLOCK", comment: "")
         let modalType: ConfirmationModalType = isBlocked ? .unblockContact : .blockContact
         // show confirmation modal
         let confirmationModal: ConfirmationModal = ConfirmationModal(
@@ -378,7 +388,7 @@ extension BaseVC {
                 title: title,
                 body: .attributedText(description),
                 showCondition: .disabled,
-                confirmTitle: "Settings",
+                confirmTitle: NSLocalizedString("SETTINGS", comment: ""),
                 onConfirm: { _ in
                     onConfirmed?()
                 }, dismissHandler: {
@@ -398,11 +408,11 @@ extension BaseVC {
     }
     
     func callPermisionDescription() -> NSAttributedString {
-        let string = "You can enable the ‘Voice and video calls’ permission in the Privacy Settings."
+        let string = NSLocalizedString("ENABLE_VOICE_VIDEO_CALLS", comment: "")
         let attributedString = NSMutableAttributedString(string: string)
-        // Apply bold font to "Voice and video calls"
+        // Apply bold font to the call permission label
         let boldFontAttribute: [NSAttributedString.Key: Any] = [NSAttributedString.Key.font: Fonts.boldOpenSans(ofSize: 14)]
-        attributedString.addAttributes(boldFontAttribute, range: (string as NSString).range(of: "Voice and video calls"))
+        attributedString.addAttributes(boldFontAttribute, range: (string as NSString).range(of: NSLocalizedString("VOICE_VIDEO_CALLS", comment: "")))
         // Apply bold font to "Privacy Settings"
         attributedString.addAttributes(boldFontAttribute, range: (string as NSString).range(of: "Privacy Settings"))
         // The attributed string

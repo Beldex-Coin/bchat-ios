@@ -10,13 +10,13 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         let result = UITextField()
         result.textColor = Colors.titleColor3
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         result.translatesAutoresizingMaskIntoConstraints = false
         result.backgroundColor = Colors.cellGroundColor3
         result.layer.cornerRadius = Values.buttonRadius
         result.setLeftPaddingPoints(12)
         result.attributedPlaceholder = NSAttributedString(
-            string: "Enter Group name",
+            string: NSLocalizedString("ENTER_SECRET_GROUP_NAME", comment: ""),
             attributes: [NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor]
         )
         return result
@@ -32,7 +32,7 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
     private lazy var searchTextField: UITextField = {
         let result = UITextField()
         result.attributedPlaceholder = NSAttributedString(
-            string: "Search Contact",
+            string: NSLocalizedString("SEARCH_CONTACT", comment: ""),
             attributes: [NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor]
         )
         result.font = Fonts.regularOpenSans(ofSize: 14)
@@ -42,7 +42,7 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 1
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 23, height: result.frame.size.height))
@@ -56,13 +56,13 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         
         // Create an UIImageView and set its image for search icon
         let searchIconImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchIconImageView.frame = CGRect(x: 0, y: 0, width: 16, height: 16)
+        searchIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 24 : 0, y: 0, width: 16, height: 16)
         searchIconImageView.contentMode = .scaleAspectFit
         paddingViewRight.addSubview(searchIconImageView)
         
         // Create an UIImageView for close icon initially hidden
         let closeIconImageView = UIImageView(image: UIImage(named: "ic_closeNew"))
-        closeIconImageView.frame = CGRect(x: 0, y: 0, width: 20, height: 12)
+        closeIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 20 : 0, y: 0, width: 20, height: 12)
         closeIconImageView.contentMode = .scaleAspectFit
         closeIconImageView.tag = 1 // Set a tag to distinguish it from the search icon
         closeIconImageView.isHidden = true
@@ -100,7 +100,7 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
     
     private lazy var createButton: UIButton = {
         let button = UIButton()
-        button.setTitle("Create", for: .normal)
+        button.setTitle(NSLocalizedString("CREATE", comment: ""), for: .normal)
         button.layer.cornerRadius = Values.buttonRadius
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = Colors.unlockButtonBackgroundColor
@@ -124,7 +124,7 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         
         view.backgroundColor = Colors.viewBackgroundColorSocialGroup//Colors.mainBackGroundColor4
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Secret Group"
+        self.title = NSLocalizedString("SECRET_GROUP", comment: "")
         
         view.addSubViews(groupNameTextField, separatorView, searchTextField, bottomButtonView, searchImageView)
         bottomButtonView.addSubview(createButton)
@@ -133,9 +133,9 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
         groupNameTextField.delegate = self
         searchTextField.delegate = self
         
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 14.0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14.0).isActive = true
         tableView.topAnchor.constraint(equalTo: searchTextField.bottomAnchor, constant: 12.0).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -14.0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14.0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: bottomButtonView.topAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self
@@ -406,23 +406,23 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
     @objc private func createButtonTapped() {
         func showError(title: String, message: String = "") {
             let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
+            alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
             presentAlert(alert)
         }
         guard let name = groupNameTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines), name.count > 0 else {
-            return showError(title: NSLocalizedString("vc_create_closed_group_group_name_missing_error", comment: ""))
+            return showError(title: NSLocalizedString("ENTER_GROUP_NAME", comment: ""))
         }
         guard name.count < 64 else {
-            return showError(title: NSLocalizedString("vc_create_closed_group_group_name_too_long_error", comment: ""))
+            return showError(title: NSLocalizedString("SHORTER_GROUP_NAME", comment: ""))
         }
         guard selectedContacts.count >= 1 else {
-            return showError(title: "Please pick at least 1 group member")
+            return showError(title: "PICK_GROUP_MEMBER")
         }
         guard selectedContacts.count < 100 else { // Minus one because we're going to include self later
             return showError(title: NSLocalizedString("vc_create_closed_group_too_many_group_members_error", comment: ""))
         }
         let selectedContacts = self.selectedContacts
-        let message: String? = (selectedContacts.count > 20) ? "Please wait while the group is created..." : nil
+        let message: String? = (selectedContacts.count > 20) ? NSLocalizedString("CREATE_GROUP_PLEASE_WAIT", comment: "") : nil
         var promise: Promise<TSGroupThread>!
         ModalActivityIndicatorViewController.present(fromViewController: navigationController!, message: message) { [weak self] _ in
             Storage.write(with: { transaction in
@@ -435,10 +435,10 @@ class CreateSecretGroupScreenVC: BaseVC, UITableViewDataSource, UITableViewDeleg
                 }
                 promise.catch(on: DispatchQueue.main) { error in
                     self?.dismiss(animated: true, completion: nil) // Dismiss the loader
-                    let title = "Couldn't Create Group"
-                    let message = "Please check your internet connection and try again."
+                    let title = NSLocalizedString("CREATE_GROUP_FAILED_TITLE", comment: "")
+                    let message = NSLocalizedString("COMMON_CHECK_INTERNET_AND_RETRY", comment: "")
                     let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-                    alert.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_OK", comment: ""), style: .default, handler: nil))
+                    alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
                     self?.presentAlert(alert)
                 }
             })

@@ -7,7 +7,7 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
     private lazy var searchTextField: UITextField = {
         let result = UITextField()
         result.attributedPlaceholder = NSAttributedString(
-            string: "Search people",
+            string: NSLocalizedString("SEARCH_MEMBERS_PLACEHOLDER", comment: ""),
             attributes: [NSAttributedString.Key.foregroundColor: Colors.textFieldPlaceHolderColor]
         )
         result.font = Fonts.regularOpenSans(ofSize: 14)
@@ -17,7 +17,7 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
         result.layer.cornerRadius = 24
         result.layer.borderWidth = 0
         result.textColor = Colors.titleColor3
-        result.textAlignment = .left
+        result.textAlignment = AppLocalization.isRTL ? .right : .left
         
         // Add left padding
         let paddingViewLeft = UIView(frame: CGRect(x: 0, y: 0, width: 17 + 16 + 10, height: 16))
@@ -31,13 +31,13 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
         
         // Create an UIImageView and set its image for search icon
         let searchIconImageView = UIImageView(image: UIImage(named: "ic_Search_Vector_New"))
-        searchIconImageView.frame = CGRect(x: 17, y: 0, width: 16, height: 16)
+        searchIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 10 : 17, y: 0, width: 16, height: 16)
         searchIconImageView.contentMode = .scaleAspectFit
         paddingViewLeft.addSubview(searchIconImageView)
         
         // Create an UIImageView for close icon initially hidden
         let closeIconImageView = UIImageView(image: UIImage(named: "ic_close_searchMember"))
-        closeIconImageView.frame = CGRect(x: 2, y: 5, width: 20, height: 20)
+        closeIconImageView.frame = CGRect(x: AppLocalization.isRTL ? 8 : 2, y: 5, width: 20, height: 20)
         closeIconImageView.contentMode = .center
         closeIconImageView.tag = 1 // Set a tag to distinguish it from the search icon
         closeIconImageView.isHidden = true
@@ -79,7 +79,7 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
         super.viewDidLoad()
         
         // NavigationBar Title
-        title = "Search Members"
+        title = NSLocalizedString("SEARCH_MEMBERS", comment: "")
         
         // Remove Back Button Title
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
@@ -96,9 +96,9 @@ class SearchGroupMemberVC: BaseVC, UITextFieldDelegate {
             
         ])
         
-        tableView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 0).isActive = true
+        tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0).isActive = true
         tableView.topAnchor.constraint(equalTo: searchTextField.bottomAnchor, constant: 8).isActive = true
-        tableView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: 0).isActive = true
+        tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0).isActive = true
         tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 0).isActive = true
         tableView.dataSource = self
         tableView.delegate = self

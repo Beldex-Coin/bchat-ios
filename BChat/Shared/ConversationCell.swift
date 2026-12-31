@@ -399,7 +399,7 @@ final class ConversationCell : UITableViewCell {
     private func getMessageAuthorName(message: TSMessage) -> String? {
         guard threadViewModel.isGroupThread else { return nil }
         if let incomingMessage = message as? TSIncomingMessage {
-            return Storage.shared.getContact(with: incomingMessage.authorId)?.displayName(for: .regular) ?? "Anonymous"
+            return Storage.shared.getContact(with: incomingMessage.authorId)?.displayName(for: .regular) ?? NSLocalizedString("COMMON_ANONYMOUS", comment: "")
         }
         return nil
     }
@@ -420,7 +420,7 @@ final class ConversationCell : UITableViewCell {
     private func getDisplayName() -> String {
         if threadViewModel.isGroupThread {
             if threadViewModel.name.isEmpty {
-                return "Unknown Group"
+                return NSLocalizedString("COMMON_UNKNOWN_GROUP", comment: "")
             }
             else {
                 return threadViewModel.name

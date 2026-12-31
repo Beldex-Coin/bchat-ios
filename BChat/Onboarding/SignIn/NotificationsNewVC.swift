@@ -20,15 +20,15 @@ class NotificationsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         return result
     }()
     
-    let sectionNames = ["Notification Strategy", "Notification Sounds", "Notification Content"]
+    let sectionNames = [NSLocalizedString("NOTIFICATION_STRATEGY", comment: ""), NSLocalizedString("NOTIFICATION_SOUNDS", comment: ""), NSLocalizedString("NOTIFICATION_CONTENT", comment: "")]
     
-    var notificationStrategyTitleArray = ["Use Fast Mode"]
-    var notificationStrategyDescArray = ["You will be notified for messaged reliably  and immediately using googles notification servers."]
+    var notificationStrategyTitleArray = [NSLocalizedString("USE_FAST_MODE", comment: "")]
+    var notificationStrategyDescArray = [NSLocalizedString("FAST_MODE_DESCRIPTION", comment: "")]
     
-    var notificationSoundsTitleArray = ["Message Sound","Play while App is open"]
+    var notificationSoundsTitleArray = [NSLocalizedString("MESSAGE_SOUND", comment: ""), NSLocalizedString("PLAY_WHILE_OPEN", comment: "")]
     
-    var notificationContentTitleArray = ["Show"]
-    var notificationContentDescArray = ["The information shown in notifications when your phone is locked."]
+    var notificationContentTitleArray = [NSLocalizedString("SHOW", comment: "")]
+    var notificationContentDescArray = [NSLocalizedString("NOTIFICATION CONTENT DESCRIPTION", comment: "")]
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -36,7 +36,7 @@ class NotificationsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         // Do any additional setup after loading the view.
         view.backgroundColor = Colors.viewBackgroundColorNew
         navigationController?.navigationBar.topItem?.backBarButtonItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
-        self.title = "Notifications"
+        self.title = NSLocalizedString("NOTIFICATIONS", comment: "")
         setUpTopCornerRadius()
         
         view.addSubview(tableView)
@@ -166,7 +166,7 @@ class NotificationsNewVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
         let label = UILabel()
         label.text = sectionNames[section]
         label.textColor = Colors.bothGreenColor
-        label.frame = CGRect(x: 30, y: 5, width: tableView.frame.width - 30, height: 30)
+        label.frame = CGRect(x: 30, y: 5, width: tableView.frame.width - 60, height: 30)
         label.font = Fonts.semiOpenSans(ofSize: 16)
         footerView.addSubview(label)
         return footerView
@@ -232,7 +232,10 @@ class NotificationTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
+        result.numberOfLines = 0
+        result.lineBreakMode = .byWordWrapping
+        result.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -248,7 +251,7 @@ class NotificationTableCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -283,17 +286,22 @@ class NotificationTableCell: UITableViewCell {
             backGroundView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 10),
             backGroundView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -0),
             backGroundView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -10),
-            logoImage.topAnchor.constraint(equalTo: backGroundView.topAnchor, constant: 24),
+            logoImage.topAnchor.constraint(greaterThanOrEqualTo: backGroundView.topAnchor, constant: 24),
             logoImage.leadingAnchor.constraint(equalTo: backGroundView.leadingAnchor, constant: 24),
             logoImage.widthAnchor.constraint(equalToConstant: 18),
             logoImage.heightAnchor.constraint(equalToConstant: 18),
-            logoImage.bottomAnchor.constraint(equalTo: backGroundView.bottomAnchor, constant: -24),
+            logoImage.bottomAnchor.constraint(lessThanOrEqualTo: backGroundView.bottomAnchor, constant: -24),
+            logoImage.centerYAnchor.constraint(equalTo: backGroundView.centerYAnchor),
             toggleSwitch.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -20),
             toggleSwitch.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
             resultTitleLabel.trailingAnchor.constraint(equalTo: backGroundView.trailingAnchor, constant: -20),
             resultTitleLabel.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
             titleLabel.leadingAnchor.constraint(equalTo: logoImage.trailingAnchor, constant: 20),
             titleLabel.centerYAnchor.constraint(equalTo: logoImage.centerYAnchor),
+            titleLabel.topAnchor.constraint(greaterThanOrEqualTo: backGroundView.topAnchor, constant: 16),
+            titleLabel.bottomAnchor.constraint(lessThanOrEqualTo: backGroundView.bottomAnchor, constant: -16),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: toggleSwitch.leadingAnchor, constant: -12),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: resultTitleLabel.leadingAnchor, constant: -12),
         ])
     }
     
@@ -320,7 +328,7 @@ class NotificationTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -328,7 +336,8 @@ class NotificationTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsResultTitleCellLabelColor
         result.font = Fonts.regularOpenSans(ofSize: 14)
-        result.textAlignment = .left
+        result.textAlignment = .natural
+        result.setContentCompressionResistancePriority(.required, for: .horizontal)
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -336,7 +345,7 @@ class NotificationTableCell2: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.settingsDescriptionCellLabelColor
         result.font = Fonts.semiOpenSans(ofSize: 12)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         result.numberOfLines = 0
         return result

@@ -78,7 +78,7 @@ class NewSettingsTableViewCell: UITableViewCell {
         let result = UILabel()
         result.textColor = Colors.titleColor
         result.font = Fonts.regularOpenSans(ofSize: 16)
-        result.textAlignment = .left
+        result.textAlignment = .natural
         result.translatesAutoresizingMaskIntoConstraints = false
         return result
     }()
@@ -89,7 +89,7 @@ class NewSettingsTableViewCell: UITableViewCell {
         button.setTitle("", for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.backgroundColor = .clear
-        button.setBackgroundImage(UIImage(named: "ic_arrow"), for: .normal)
+        button.setBackgroundImage(UIImage(named: "ic_arrow")?.bchatFlippedIfRTL(), for: .normal) // points left in Arabic
         button.isUserInteractionEnabled = false
         return button
     }()

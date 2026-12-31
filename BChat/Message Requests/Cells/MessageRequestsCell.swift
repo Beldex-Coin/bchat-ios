@@ -48,7 +48,7 @@ class MessageRequestsCell: UITableViewCell {
         result.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         result.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         result.font = Fonts.boldOpenSans(ofSize: Values.mediumFontSize)
-        result.text = NSLocalizedString("MESSAGE_REQUESTS_TITLE", comment: "")
+        result.text = NSLocalizedString("MESSAGE_REQUESTS", comment: "")
         result.textColor = Colors.bchatLabelNameColor
         result.lineBreakMode = .byTruncatingTail
         
@@ -94,8 +94,8 @@ class MessageRequestsCell: UITableViewCell {
     private func setupLayout() {
         NSLayoutConstraint.activate([
             contentView.heightAnchor.constraint(equalToConstant: 68),
-            iconContainerView.leftAnchor.constraint(
-                equalTo: contentView.leftAnchor,
+            iconContainerView.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
                 // Need 'accentLineThickness' to line up correctly with the 'ConversationCell'
                 constant: (Values.accentLineThickness + Values.mediumSpacing)
             ),
@@ -106,16 +106,16 @@ class MessageRequestsCell: UITableViewCell {
             iconImageView.centerYAnchor.constraint(equalTo: iconContainerView.centerYAnchor),
             iconImageView.widthAnchor.constraint(equalToConstant: 25),
             iconImageView.heightAnchor.constraint(equalToConstant: 22),
-            titleLabel.leftAnchor.constraint(equalTo: iconContainerView.rightAnchor, constant: Values.mediumSpacing),
-            titleLabel.rightAnchor.constraint(lessThanOrEqualTo: contentView.rightAnchor, constant: -Values.mediumSpacing),
+            titleLabel.leadingAnchor.constraint(equalTo: iconContainerView.trailingAnchor, constant: Values.mediumSpacing),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: contentView.trailingAnchor, constant: -Values.mediumSpacing),
             titleLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
-            unreadCountView.leftAnchor.constraint(equalTo: titleLabel.rightAnchor, constant: (Values.smallSpacing / 2)),
+            unreadCountView.leadingAnchor.constraint(equalTo: titleLabel.trailingAnchor, constant: (Values.smallSpacing / 2)),
             unreadCountView.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor),
             unreadCountView.widthAnchor.constraint(equalToConstant: ConversationCell.unreadCountViewSize),
             unreadCountView.heightAnchor.constraint(equalToConstant: ConversationCell.unreadCountViewSize),
             unreadCountLabel.topAnchor.constraint(equalTo: unreadCountView.topAnchor),
-            unreadCountLabel.leftAnchor.constraint(equalTo: unreadCountView.leftAnchor),
-            unreadCountLabel.rightAnchor.constraint(equalTo: unreadCountView.rightAnchor),
+            unreadCountLabel.leadingAnchor.constraint(equalTo: unreadCountView.leadingAnchor),
+            unreadCountLabel.trailingAnchor.constraint(equalTo: unreadCountView.trailingAnchor),
             unreadCountLabel.bottomAnchor.constraint(equalTo: unreadCountView.bottomAnchor),
         ])
     }
